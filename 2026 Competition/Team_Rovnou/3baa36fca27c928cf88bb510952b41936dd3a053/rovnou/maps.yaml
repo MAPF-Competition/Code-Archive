@@ -1,0 +1,44 @@
+# rovnou per-map mechanism profiles (human-editable source of truth).
+#
+# Edit this file, then regenerate the checked-in C++ table:
+#     python3 scripts/gen_map_profiles.py
+# The RUNTIME reads only rovnou/static/map_profiles.gen.h (plain C++, stdlib-only,
+# eval-safe: no file IO, no YAML parser at eval). YAML gives readable editing;
+# the codegen keeps the binary dependency-free and deterministic.
+#
+# Resolution order per knob (LATER WINS):
+#   1. structural dispatch  -- classify the grid's choke density (open->flow,
+#      dense->lanes). Generalises to UNSEEN eval maps. Used when `default.dispatch`.
+#   2. this per-map table   -- hand-tuned override for KNOWN maps (matched by the
+#      map's dimensions rows x cols, the eval-legal signature).
+#   3. env override         -- LORR_ROVNOU_FLOW/_LANES/... , DEV A/B only.
+#
+# `run`: whether rovnou live drives this map at all. Default false = incumbent
+# dp_fork keeps the map. rovnou is still BELOW dp_fork everywhere (open ~91%,
+# dense ~54%), so nothing ships yet -- flip `run: true` per map only once rovnou's
+# gate BEATS dp_fork there. Until then this table configures DEV experiments
+# (LORR_ROVNOU=1 LORR_ROVNOU_MODE=live auto-picks the right mechanism per map).
+
+default:
+  dispatch: true        # unknown maps -> structural choke-density classifier
+
+maps:
+  # open / dispersed-congestion class: flow (congestion-in-distance reroute).
+  # random-64-64-10 (all rand + rand-proxy instances share this 64x64 map).
+  - name: random-64-64-10
+    rows: 64
+    cols: 64
+    run: false          # remote: flow 700 = ~92% of dp_fork 758 (not yet ahead)
+    flow: true
+    flow_lambda: 4
+    lanes: false
+
+  # dense corridor class: lanes (static one-way). flow OFF (its per-cycle Dijkstra
+  # times out on 70k cells). warehouse_large_corridor 140 x 500.
+  - name: warehouse
+    rows: 140
+    cols: 500
+    run: false          # remote: lanes 472 = ~56% of dp_fork 842 (not yet ahead)
+    flow: false
+    lanes: true
+    lanes_penalty: 10

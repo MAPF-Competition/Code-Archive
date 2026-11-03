@@ -1,0 +1,3 @@
+# Global-assign S=1 (real 1000ms) confirmation — the regime that flipped
+# p=8 and fw-off. S=4 gate showed +47.97% sig; ship only if S=1 agrees.
+ga_wh_s1 | LORR_GLOBAL_ASSIGN=on | | --problem warehouse --ticks 2000 --seeds 4

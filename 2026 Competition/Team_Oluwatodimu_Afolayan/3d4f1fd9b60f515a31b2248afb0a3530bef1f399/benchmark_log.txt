@@ -1,0 +1,59 @@
+./build/lifelong -i example_problems/city.domain/bos-example_600.json \
+  --plannerPython true --schedulerPython true --executorPython true \
+  -s 1000 -t 500 -o output.json
+
+python script/run.py \
+  --map /mnt/c/Users/toadi/Documents/Coding/RobotRunners2026/LORR26_oafolaya/example_problems/city.domain/maps/Boston_0_256.map \
+  --plan /mnt/c/Users/toadi/Documents/Coding/RobotRunners2026/LORR26_oafolaya/output.json
+
+Run Settings - City Domain, 1000 time, 600 agents
+
+Baseline Solution:
+	Greedy task scheduler
+    	Reactive greedy Manhattan steering planner
+    	Random 50/50 GO-STOP executor
+	
+	Score: 2
+	
+	notes: lots of seemingly unnecessary waiting (likely due to executor)
+
+V1: GO-Only executor
+	Score: 7
+
+	notes: agents eventually get blocked by other agents or obstacle
+
+V2: 
+	Greedy task scheduler
+	Single Agent A* planner with Timeout
+	GO-Only Executor
+
+	Score: 0
+
+	notes: most agents seem to not move (failure mode: blocked by agent)
+
+V2.1:
+	Greedy task scheduler
+	Mildy Agent Aware A* planner with Timeout
+	GO-Only Executor
+
+	Score: 0
+	
+	notes: still gets blocked so agent awareness flawed
+
+V2.2 
+	Greedy task scheduler
+	Space-Time Short Run A* Path Planner (paths of 3)
+	GO-Only Executor
+
+	Score: 6
+	
+	notes: clusters of the agents would get blocked over time
+
+V3 
+	Distance-Based task scheduler
+	Space-Time Short Run A* Path Planner (paths of 4) with priority hold
+	Single-action rolling executor
+
+	Score: 41
+	
+	notes: agents still stop permanently as time progresses

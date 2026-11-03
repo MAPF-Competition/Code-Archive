@@ -1,0 +1,5 @@
+# Isolate the rand-A -6.8% production regression: does current HEAD differ
+# from the rescue-equivalent (everything that ships off for random IS off,
+# so this should be ~parity unless a shared-path regression crept in).
+# A arm = HEAD defaults; B arm = force the rescue-era executor/planner knobs.
+randa_head | | LORR_DELAY_AWARE=off LORR_PLANNER_DELAY=off LORR_ROT_RANK=off | --problem random --ticks 3000 --time-scale 4 --seeds 8

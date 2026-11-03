@@ -1,0 +1,29 @@
+{
+  "maze_2000t": {
+    "teamSize": 40,
+    "makespan": 2000,
+    "numTaskFinished": 5,
+    "numScheduleErrors": 5,
+    "numPlannerErrors": 0,
+    "numEntryTimeouts": 0,
+    "actionModel": "MAPF_T"
+  },
+  "random_1500t": {
+    "teamSize": 400,
+    "makespan": 1500,
+    "numTaskFinished": 0,
+    "numScheduleErrors": 0,
+    "numPlannerErrors": 0,
+    "numEntryTimeouts": 0,
+    "actionModel": "MAPF_T"
+  },
+  "random_3000t": {
+    "teamSize": 400,
+    "makespan": 3000,
+    "numTaskFinished": 9,
+    "numScheduleErrors": 11,
+    "numPlannerErrors": 0,
+    "numEntryTimeouts": 0,
+    "actionModel": "MAPF_T"
+  }
+}

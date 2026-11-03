@@ -1,0 +1,1038 @@
+# scenario: fulfill-C
+# planner=PEPIBTX_LNS scheduler=CONFIG guidance=CONFIG executor=CONFIG micro_planner=CONFIG combined_mode=False
+# executor_env: LORR_THREADS=16
+# env_extra: LORR_PLANNER_MODE=STEP
+# input: /home/evyukhnevich/LORR26_Straple/example_problems/warehouse.domain/fulfill-C.json
+# run simulation (OMP_NUM_THREADS=1)
+$ LORR_PLANNER=PEPIBTX_LNS LORR_SCHEDULER=CONFIG LORR_GUIDANCE=CONFIG LORR_EXECUTOR=CONFIG LORR_MICRO_PLANNER=CONFIG LORR_EPIBT_DEPTH=3 LORR_THREADS=16 LORR_PLANNER_MODE=STEP /home/evyukhnevich/LORR26_Straple/bench_build/lifelong --inputFile /home/evyukhnevich/LORR26_Straple/example_problems/warehouse.domain/fulfill-C.json -o /home/evyukhnevich/LORR26_Straple/logs/out/out_fulfill-C_02_PEPIBTX_LNS_d3_CONFIG_CONFIG_CONFIG_planner_mode=STEP.json -c 1 -s 10000 -d 3 -p 1800000 -t 3000
+BRIDGE debug  [straple_bridge] map_type initialized: WAREHOUSE (source=map_basename_inference, map_name="warehouse_long_corridor_large.map", rows=140, cols=500)
+GENERAL info  [straple_config] LORR_PLANNER resolved to PEPIBTX_LNS (source=LORR_PLANNER)
+GENERAL info  [straple_config] LORR_PLANNER_MODE resolved to STEP (source=LORR_PLANNER_MODE)
+GENERAL info  [straple_config] LORR_SCHEDULER resolved to TOPK_HUNGARIAN_GREEDY (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_MODE resolved to BACKGROUND (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_GUIDANCE resolved to ENABLE (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_FIELD resolved to PROGRAM (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EXECUTOR resolved to PRIORITY_TPG (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBT_DEPTH resolved to 3 (source=LORR_EPIBT_DEPTH)
+GENERAL info  [straple_config] LORR_EPIBT_REVISIT resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_OP_WEIGHT_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_OP_WEIGHT_AGG resolved to SUM (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_OP_WEIGHT_GAMMA resolved to 0.5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TRAFFIC_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TRAFFIC_DECAY resolved to 0.99 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TRAFFIC_MODE resolved to HEADON (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_PREFIX resolved to 600 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_ITER_MULTIPLIER resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_CONGESTION_WEIGHT resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_EDGE_CONGESTION_WEIGHT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_USE_HM_HEURISTIC resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_MULTIPLICATIVE_COST resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_DEADLINE_MS resolved to 2000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_RECOMPUTE_EVERY resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_OFF_PATH_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_OFF_PATH_CAP resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_REPLACE_HM resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_GUIDE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_GUIDE_LAMBDA resolved to 0.5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_GUIDE_MODE resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_REWARD_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_PENALTY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FREE_RADIUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW_PENALTY_CAP resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW_LOOKAHEAD resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW_USE_DHM resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW_BG_MIN_PERIOD_MS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_PENALTY_CONNECTIVITY_SCALE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_TRACE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_CONNECTIVITY_RADIUS resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_CONGESTION_PENALTY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_MULTI_CONFLICT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_MULTI_MAX_DEPS resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_MULTI_MAX_ATTEMPTS resolved to 32 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PEPIBTX_LNS2_THREADS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PEPIBTX_ALNS resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DELAY_HANDLING resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIST_COMPRESS_MODE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIST_COMPRESS_SCALE resolved to 12 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIST_COMPRESS_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_EARLY_HIT_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_IDLE_TAIL_PENALTY resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_F_STREAK_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_CONGESTION_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_CONGESTION_DECAY resolved to 0.99 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_LAMBDA resolved to 3 (source=LORR_EPIBTX_STUCK_LAMBDA)
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_DECAY resolved to 0.99 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_WAIT_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_NOPROGRESS_WEIGHT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_COLLECT_MODE resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_THRESHOLD resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_APPLY_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_SIGNAL_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_DECAY_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_ADD_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_CAP resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_RADIUS resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_RADIUS_FALLOFF resolved to 0.5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_STREAK_SCALE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_STREAK_CAP resolved to 20 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_NORM_MODE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_NORM_REF resolved to 1000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_PATH_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_POST_COMPRESS resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_SPREAD_MODE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_SPREAD_SIGMA resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_SPREAD_MASS_NORMALIZE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_LAMBDA resolved to 6 (source=LORR_EPIBTX_DIJKSTRA_LAMBDA)
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_SCALE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_RECOMPUTE_EVERY resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_MAX_TARGETS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_BUDGET_MS resolved to 40 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_RECOMPUTE_AFTER_SOLVE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_APPLY_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_EXCESS_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_WAREHOUSE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_PARTITION resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_PARTITION_SIZE resolved to 16 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_THRESHOLD resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_PENALTY_CAP resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_ANTICIPATORY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_ANTICIPATORY_SCALE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_ANTICIPATORY_RADIUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_ANTICIPATORY_RANDOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CONGESTION_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CONGESTION_SCALE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CONGESTION_CAP resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CONGESTION_DUMP_EVERY resolved to 200 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_USAGE_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_CONTRA_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_ANTICIPATORY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_SCALE resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_DECAY resolved to 0.98 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_CAP resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_RECOMPUTE_EVERY resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_WAREHOUSE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_USE_DYN_GG resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_HEAT_PRIORITY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_HEAT_PRIORITY_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_PRIORITY_FIELD_DECAY resolved to 0.5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_PRIORITY_FIELD_BOOST_EMA resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_PRIORITY_BASE_NEXT_WP resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PEPIBTX_ST_CONSTRUCT resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_ROBOT_POWER_EXPONENT resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_SOLVE_PASSES resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_SINGLE_PASS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_BARGAINING_MODE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_GAIT_TIEBREAK resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OP_INHERIT resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_INHERIT_BONUS resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_RESERVATION_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_F_EDGE_MASK resolved to 51 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_FREEZE_COMMITTED resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_WAIT_RETRY resolved to 2147483647 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_WAIT_RETRY_PASSES resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_WAIT_RETRY_PUSH resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_WAIT_RETRY_STUCK_SORT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_THROTTLE_FRACTION resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_THROTTLE_POWER_SCALE resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_THROTTLE_RETREAT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_BLOCK_PENALTY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_BLOCK_PENALTY_MIN_MY_PRI resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_BLOCK_PENALTY_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_PATH_PROGRESS_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_PATH_PROGRESS_RANDOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_FOLLOW_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_FOLLOW_SAMEDIR resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_FOLLOW_ROOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_ARRIVE_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_UNIFORM_POWER resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_UNIFORM_POWER_RANDOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_POWER_FLOOR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_LNS_ANNEAL_TOL_CFG resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_LNS_ANNEAL_TOL_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_STUCK_FLATTEN_THR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_STUCK_FLATTEN_RANDOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_NEARGOAL_DEPRIO_DIST resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_NEARGOAL_DEPRIO_FACTOR resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_GAMMA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_ALPHA resolved to 0.2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_BASE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_CAP_LO resolved to 0.25 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_CAP_HI resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_SCORE_GATE_WAREHOUSE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_SCORE_GATE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_CHAIN_DEAD_END resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_CHAIN_DEPTH_LIMIT resolved to 4294967295 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_PUSH_THR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_TIEBREAK resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_TIEBREAK_THR resolved to 50 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_FORCE_ROTATE_PER_AGENT_THR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_FORCE_ROTATE_TIGHT_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_HIGH_PRI_PREPASS_TOPK resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TWO_PHASE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TWO_PHASE_REVERSE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_W_REASONS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_W_REASONS_TICK_FROM resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_W_REASONS_TICK_TO resolved to 2000000000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_W_REASONS_MAX resolved to 30 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TRACE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TRACE_TICK_FROM resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TRACE_TICK_TO resolved to 2000000000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIAG_STATS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_STRAPLE_OP_SELECT_STATS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_INHERIT_LOG resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_FROM_DEPTH resolved to 4294967295 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_PENALTY resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_EDGES resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_EMIT_SAFE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_PREFER_FREE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_VERTICES resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_WAIT_STRICT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_SCORE_GATE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_STUCK_THR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_GREEDY_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MULTI_GREEDY_QUEUE_DEPTH resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MULTI_GREEDY_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HUNGARIAN_GREEDY_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HUNGARIAN_GREEDY_THRESHOLD resolved to 300 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HUNGARIAN_GREEDY_STABILITY_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_THRESHOLD resolved to 2000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_K resolved to 100 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_LOOKAHEAD_K resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_LOOKAHEAD_PCT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_LOOKAHEAD_BASE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_QUEUE_DEPTH resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_LOOKAHEAD_OFFSET_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_STABILITY_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_SCALE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_RECOMPUTE_EVERY resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_MAX_TARGETS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_BUDGET_MS resolved to 40 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_REFINE_ITERS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_REFINE_K resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_GREEDY_REGRET_ORDER resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_TASK_METRIC_MIN_DIRS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_TASK_METRIC_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_SCHED_CONG_WEIGHT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_SCHED_CONG_ZONE resolved to 16 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_GREEDY_ZONE_WEIGHT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_GREEDY_ZONE_SIZE resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_GREEDY_ZONE_STEP_CAP resolved to 64 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_REASSIGN resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_BG_REASSIGN_GUARD resolved to 6 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_BG_REASSIGN_GUARD_RANDOM resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_REASSIGN_CAP resolved to 3000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_BACKGROUND_TL_MS resolved to 1000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_STEP_STRETCH resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_PERSIST_DP resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_PERSIST_DP_REBUILD_BUDGET_MS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_ACTIVE_FRACTION resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_ACTIVE_NEAREST_FRACTION resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_THROTTLE_STUCK_ZONE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_THROTTLE_STUCK_TICKS resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_THROTTLE_STUCK_MIN resolved to 6 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_THROTTLE_STUCK_PARK_OWNERS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_STRACK_PROFILE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SSP_GREEDY_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SSP_GREEDY_THRESHOLD resolved to 2000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SSP_GREEDY_K resolved to 20 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_MAX_ITERS resolved to 100000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_SWAP_FRACTION resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_INITIAL_SOLVER resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_INITIAL_HUNGARIAN_THRESHOLD resolved to 300 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_OBJECTIVE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_DESTROY_MAX_ITERS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_FULL_BUDGET resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_MAX_ITERS resolved to 100000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_SWAP_FRACTION resolved to 20 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_INITIAL_SOLVER resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_INITIAL_HUNGARIAN_THRESHOLD resolved to 300 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_OBJECTIVE resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_DESTROY_MAX_ITERS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DIST_WEIGHT resolved to 100 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_STAGED_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_AGE_WEIGHT resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DELAY_WEIGHT resolved to 50 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_SWAP_CHECK resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_MAX_PASSES resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_USE_HM resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_CHAIN_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_RANDOM_TIE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_FLOW_GATE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_FLOW_DEGREE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_FLOW_RADIUS resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_FLOW_OCC_CAP resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_COND_FLOW resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_BLOCKED_CAP resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_ORIENT_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_COND_DELAY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_ADAPTIVE_PASSES resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_ADAPTIVE_THRESH resolved to 40 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_SWAP_DEGREE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_NEAR_GOAL_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_NEAR_GOAL_DIST resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_REPROMOTE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_CONGESTION_WINDOW resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DENSITY_SOFTEN resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DENSITY_THRESH resolved to 100 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_MOMENTUM_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_JAM_AVOID resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_JAM_THRESH resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DEADEND resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_LOOKAHEAD_PEN resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_LOOKAHEAD_CELLS resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_COND_FLOW_DEGREE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_OSC_PENALTY resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_PARK_STUCK_ZONE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_PARK_STUCK_TICKS resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_PARK_STUCK_MIN resolved to 6 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EXEC_DIAG_ASSERTS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_THROTTLE_PARKING_MIN_SCORE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_THROTTLE_PARKING_RETREAT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_THRESHOLD_GIB resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_MANHATTAN_FALLBACK_CELLS resolved to 500000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_ALT_LANDMARKS resolved to 20 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_BLOCKPDB_ROTATION_AWARE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_BLOCKPDB_ROTATION_BLOCK_SIZE resolved to 12 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CLUSTER_PDB resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CLUSTER_SIZE resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CLUSTER_COMPACT_GROW resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_FULFILL_A resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_FULFILL_B resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_FULFILL_C resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_ROOM_A resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_ROOM_B resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_ROOM resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_RAND resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_MAZE_A resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_MAZE_B resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_MAZE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_SIMPLE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_TUNNEL resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_IRON resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_ORZ resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_BOS resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_UNDEFINED resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_THREADS resolved to 16 (source=LORR_THREADS)
+BRIDGE debug  [straple_bridge] test_type initialized: FULFILL_C (map_type=WAREHOUSE, agents=10000, action_cost=10)
+GENERAL info  ──────── Straple config ────────
+GENERAL info    test      = FULFILL_C   threads = 16
+GENERAL info    planner   = PEPIBTX_LNS  (mode STEP)
+GENERAL info    scheduler = TOPK_HUNGARIAN_GREEDY  (mode BACKGROUND)
+GENERAL info    executor  = PRIORITY_TPG
+GENERAL info    guidance  = ENABLE   priority_field = PROGRAM
+GENERAL info    epibt     : depth=3 revisit=10 op_weight{lambda=0 agg=SUM gamma=0.5} multi_conflict=0
+GENERAL info    epibtx    : delay=0 op_inherit=1 inherit_bonus=4 solve_passes=4 single_pass=0 bargaining=0 gait_tiebreak=0 robot_power_exp=3 resv_mode=0
+GENERAL info    scheduler : reassign=1 cap=3000 bg_guard=6 bg_tl_ms=1000 step_stretch=0
+GENERAL info    exec.tpg  : dist=100 staged=1 age=10 delay=50 swap_check=0 max_passes=2 flow_gate{str=0 deg=2 r=1 cap=4} cond_flow=0 blocked_cap=0 orient_bonus=0 cond_delay=0 adaptive_passes{bonus=0 thr=40} swap_degree=0 near_goal{bonus=0 dist=3} repromote=0 congestion_window=0 density{soften=0 thr=100} momentum=0 jam_avoid{pen=0 thr=5} deadend=0 lookahead{pen=0 cells=3} cond_flow_degree=0 osc_penalty=0
+GENERAL info    hm        : threshold_gib=2 manhattan_fallback=500000 alt_landmarks=20 cluster_pdb=1 cluster_size=10 blockpdb_rot=0
+GENERAL info    epibtx.stuck   : lambda=3 decay=0.99 threshold=0 cap=0 radius=2 random_only=1
+GENERAL info    epibtx.dijkstra: lambda=6 scale=4 recompute_every=5 budget_ms=40 warehouse=1 partition=0 random_only=1
+GENERAL info    epibt.tflow    : lambda=0 guide=0 replace_hm=0 deadline_ms=2000 recompute_every=1
+GENERAL info    sched.greedy   : source_weight=1
+GENERAL info    sched.topk     : lookahead_k=0 lookahead_pct=0 dhm_lambda=0 dhm_budget_ms=40
+GENERAL info    tests          : fulfill[A=1 B=1 C=1] room[A=1 B=1 gen=1] rand=1 maze[A=1 B=1 gen=1] simple=1 tunnel=1 iron=1 orz=1 bos=1 undef=1
+BRIDGE debug  [straple_bridge] loaded GG from 'solution/guidance_graphs/warehouse_long_corridor_large.txt' (140x500)
+GENERAL debug  [priority_field] classes: intersections=1860 x100 tees=0 x1 links=0 x1 tunnels=0 x1 near=0 x1 (radius 2)
+GENERAL debug  [priority_field] programmatic build: map_type=3 marked=1860 x100 (140x500)
+BRIDGE debug  [straple_bridge] priority_field=PROGRAM: built programmatic field (140x500)
+GENERAL debug  [HM] Precomputed backend: map_type=WAREHOUSE (~11392 MiB, F=38643)
+GENERAL debug  [HM] largest physical component at (r=0, c=4) covers 38643 free cells
+EXEC debug  [predict_quality] writing per-round NDJSON to /home/evyukhnevich/LORR26_Straple/logs/out/out_fulfill-C_02_PEPIBTX_LNS_d3_CONFIG_CONFIG_CONFIG_planner_mode=STEP.json.predict.ndjson
+EXEC debug  [predict] tick=0 N=10000 cmp=10000 pos_miss=0(0%) node_miss=0(0%) ori_miss=0 mh_avg=0 mh_max=0 worst_agent=-1
+EXEC debug  [predict] tick=28 N=10000 cmp=10000 pos_miss=68(0.68%) node_miss=68(0.68%) ori_miss=0 mh_avg=0.0068 mh_max=1 worst_agent=18
+EXEC debug  [predict] tick=53 N=10000 cmp=10000 pos_miss=0(0%) node_miss=0(0%) ori_miss=0 mh_avg=0 mh_max=0 worst_agent=-1
+EXEC debug  [predict] tick=81 N=10000 cmp=10000 pos_miss=0(0%) node_miss=0(0%) ori_miss=0 mh_avg=0 mh_max=0 worst_agent=-1
+EXEC debug  [predict] tick=108 N=10000 cmp=10000 pos_miss=0(0%) node_miss=0(0%) ori_miss=0 mh_avg=0 mh_max=0 worst_agent=-1
+EXEC debug  [predict] tick=134 N=10000 cmp=10000 pos_miss=0(0%) node_miss=0(0%) ori_miss=0 mh_avg=0 mh_max=0 worst_agent=-1
+PLANPLAN warn  [epibtx] WARN: robot 1254 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ warn  [epibtx] WARN: robot 49 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLANPLAN warn  [epibtx] WARN: robot PLAN warn  [epibtx] WARN: robot 693 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.57 warn  PLAN warn  [epibtx] WARN: robot PLANPLAN warn
+PLAN[epibtx] WARN: robot  warn3154 in mid-primitive (mp=PLANPLAN PLAN warn  [epibtx] WARN: robot 2555PLAN  warn  PLAN in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.PLAN 1273PLANPLANwarn  [epibtx] WARN: robot PLAN warn  [epibtx] WARN: robot 8953 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+[epibtx] WARN: robot 946 in mid-primitive (mp=PLAN warn  [epibtx] WARN: robot PLAN warn  [epibtx] WARN: robot  in mid-primitive (mp=C ) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+5751 in mid-primitive (mp=C warn  [epibtx] WARN: robot 5012 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+  [epibtx] WARN: robot CPLAN) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.PLAN
+ warn  warn  [epibtx] WARN: robot   [epibtx] WARN: robot ) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+3773PLAN 
+warn  [epibtx] WARN: robot 8446 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+4401 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ PLAN  warnwarn    7039 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ warn  [epibtx] WARN: robot 1354 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLAN warn  [epibtx] WARN: robot warnC9024) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+7590PLAN warnwarn3181 in mid-primitive (mp=PLAN  in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.PLAN in mid-primitive (mp=[epibtx] WARN: robot 9424 in mid-primitive (mp=  [epibtx] WARN: robot 2170[epibtx] WARN: robot 6416 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+
+  [epibtx] WARN: robot  in mid-primitive (mp=PLAN C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.  [epibtx] WARN: robot warnPLANPLAN warn  PLAN 
+ in mid-primitive (mp=[epibtx] WARN: robot 8613 in mid-primitive (mp=PLANPLAN warn  [epibtx] WARN: robot 3849 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+4410 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+  PLAN PLAN warn warn  [epibtx] WARN: robot [epibtx] WARN: robot warn  [epibtx] WARN: robot C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ warn  [epibtx] WARN: robot 6459 in mid-primitive (mp=CC) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+1097 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.7191 in mid-primitive (mp=C5753C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.warn    C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive. ) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLAN warn
+[epibtx] WARN: robot [epibtx] WARN: robot [epibtx] WARN: robot 1388 in mid-primitive (mp=
+warn
+90952601 in mid-primitive (mp=PLAN) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+  PLAN
+PLAN C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.PLAN
+PLAN   [epibtx] WARN: robot  warn  9572  in mid-primitive (mp=warn  [epibtx] WARN: robot 1140PLANC in mid-primitive (mp=warn in mid-primitive (mp=  3922[epibtx] WARN: robot 4446 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ warn  [epibtx] WARN: robot 3227 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLAN warn  [epibtx] WARN: robot 7806 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLANwarn[epibtx] WARN: robot 5290 in mid-primitive (mp= warn in mid-primitive (mp=PLANwarnwarn  PLAN warn  [epibtx] WARN: robot   [epibtx] WARN: robot 9115 in mid-primitive (mp=CPLAN   [epibtx] WARN: robot 6542 in mid-primitive (mp=C [epibtx] WARN: robot PLANC) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ PLAN warn  [epibtx] WARN: robot ) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+[epibtx] WARN: robot 8709 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLAN in mid-primitive (mp=PLAN warnwarn  [epibtx] WARN: robot 3313PLAN PLAN warn  [epibtx] WARN: robot 1236 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.PLAN warn  [epibtx] WARN: robot 5468 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+warnPLAN warn  [epibtx] WARN: robot  warn  7828PLAN warn  [epibtx] WARN: robot 8729 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+  [epibtx] WARN: robot 9138C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ warn  [epibtx] WARN: robot 1431 in mid-primitive (mp=Cwarn  [epibtx] WARN: robot 2621 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+4590  [epibtx] WARN: robot [epibtx] WARN: robot 7217 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive. in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLAN  in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+5483
+  PLAN warnPLANPLAN warn  PLAN warn  [epibtx] WARN: robot  in mid-primitive (mp= in mid-primitive (mp=2301[epibtx] WARN: robot 143 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive. warn  9606 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLAN warn  [epibtx] WARN: robot 2663 in mid-primitive (mp=CC) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+ in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+  [epibtx] WARN: robot 7366[epibtx] WARN: robot 4673 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+PLANPLANwarn  [epibtx] WARN: robot 9139 in mid-primitive (mp=C
+[epibtx] WARN: robot warn  [epibtx] WARN: robot 4081 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+
+5845 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive. warn  [epibtx] WARN: robot 5528 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive. 
+6620 in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+warn  [epibtx] WARN: mid-primitive-no-continuation flood — подавляю дальнейшие (первые  in mid-primitive (mp=C) has no valid continuation op — fallback WWW (op 0). Simulator forces primitive.
+64 показаны; вероятен planner-gridlock).
+
+EXEC debug  [predict] tick=160 N=10000 cmp=10000 pos_miss=9153(91.53%) node_miss=9873(98.73%) ori_miss=3942 mh_avg=1.4173 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=185 N=10000 cmp=10000 pos_miss=7527(75.27%) node_miss=8243(82.43%) ori_miss=4106 mh_avg=1.4976 mh_max=3 worst_agent=1
+EXEC debug  [predict] tick=211 N=10000 cmp=10000 pos_miss=8111(81.11%) node_miss=9271(92.71%) ori_miss=4526 mh_avg=1.4535 mh_max=3 worst_agent=4
+EXEC debug  [predict] tick=236 N=10000 cmp=10000 pos_miss=6480(64.8%) node_miss=8790(87.9%) ori_miss=3306 mh_avg=0.9038 mh_max=3 worst_agent=5
+EXEC debug  [predict] tick=261 N=10000 cmp=10000 pos_miss=8471(84.71%) node_miss=9534(95.34%) ori_miss=4957 mh_avg=1.5231 mh_max=3 worst_agent=1
+EXEC debug  [predict] tick=286 N=10000 cmp=10000 pos_miss=7757(77.57%) node_miss=9161(91.61%) ori_miss=4026 mh_avg=1.1625 mh_max=3 worst_agent=5
+EXEC debug  [predict] tick=311 N=10000 cmp=10000 pos_miss=8771(87.71%) node_miss=9638(96.38%) ori_miss=4617 mh_avg=1.5919 mh_max=3 worst_agent=1
+EXEC debug  [predict] tick=335 N=10000 cmp=10000 pos_miss=7949(79.49%) node_miss=9204(92.04%) ori_miss=3673 mh_avg=1.2112 mh_max=3 worst_agent=41
+EXEC debug  [predict] tick=359 N=10000 cmp=10000 pos_miss=7795(77.95%) node_miss=9190(91.9%) ori_miss=3654 mh_avg=1.1792 mh_max=3 worst_agent=15
+EXEC debug  [predict] tick=382 N=10000 cmp=10000 pos_miss=8830(88.3%) node_miss=9613(96.13%) ori_miss=3728 mh_avg=1.71 mh_max=3 worst_agent=2
+EXEC debug  [predict] tick=405 N=10000 cmp=10000 pos_miss=7968(79.68%) node_miss=9126(91.26%) ori_miss=3161 mh_avg=1.2486 mh_max=3 worst_agent=59
+EXEC debug  [predict] tick=429 N=10000 cmp=10000 pos_miss=7891(78.91%) node_miss=9074(90.74%) ori_miss=3077 mh_avg=1.2433 mh_max=3 worst_agent=4
+EXEC debug  [predict] tick=452 N=10000 cmp=10000 pos_miss=8797(87.97%) node_miss=9513(95.13%) ori_miss=3415 mh_avg=1.7121 mh_max=3 worst_agent=2
+EXEC debug  [predict] tick=474 N=10000 cmp=10000 pos_miss=7887(78.87%) node_miss=9040(90.4%) ori_miss=2828 mh_avg=1.2468 mh_max=3 worst_agent=24
+EXEC debug  [predict] tick=496 N=10000 cmp=10000 pos_miss=7881(78.81%) node_miss=9063(90.63%) ori_miss=2922 mh_avg=1.2554 mh_max=3 worst_agent=9
+EXEC debug  [predict] tick=518 N=10000 cmp=10000 pos_miss=7707(77.07%) node_miss=8909(89.09%) ori_miss=2799 mh_avg=1.2074 mh_max=3 worst_agent=27
+EXEC debug  [predict] tick=540 N=10000 cmp=10000 pos_miss=8648(86.48%) node_miss=9426(94.26%) ori_miss=3155 mh_avg=1.6719 mh_max=3 worst_agent=3
+EXEC debug  [predict] tick=561 N=10000 cmp=10000 pos_miss=7729(77.29%) node_miss=8943(89.43%) ori_miss=2842 mh_avg=1.1931 mh_max=3 worst_agent=9
+EXEC debug  [predict] tick=582 N=10000 cmp=10000 pos_miss=7755(77.55%) node_miss=8925(89.25%) ori_miss=2812 mh_avg=1.1927 mh_max=3 worst_agent=175
+EXEC debug  [predict] tick=602 N=10000 cmp=10000 pos_miss=7745(77.45%) node_miss=9019(90.19%) ori_miss=2897 mh_avg=1.1896 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=622 N=10000 cmp=10000 pos_miss=7675(76.75%) node_miss=8898(88.98%) ori_miss=2799 mh_avg=1.1815 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=642 N=10000 cmp=10000 pos_miss=7655(76.55%) node_miss=8856(88.56%) ori_miss=2753 mh_avg=1.1766 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=662 N=10000 cmp=10000 pos_miss=7646(76.46%) node_miss=8905(89.05%) ori_miss=2735 mh_avg=1.1764 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=682 N=10000 cmp=10000 pos_miss=7645(76.45%) node_miss=8863(88.63%) ori_miss=2743 mh_avg=1.1717 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=702 N=10000 cmp=10000 pos_miss=7570(75.7%) node_miss=8908(89.08%) ori_miss=2861 mh_avg=1.1637 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=721 N=10000 cmp=10000 pos_miss=7604(76.04%) node_miss=8883(88.83%) ori_miss=2796 mh_avg=1.1596 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=740 N=10000 cmp=10000 pos_miss=7548(75.48%) node_miss=8811(88.11%) ori_miss=2746 mh_avg=1.1525 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=758 N=10000 cmp=10000 pos_miss=6201(62.01%) node_miss=8266(82.66%) ori_miss=2168 mh_avg=0.7105 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=776 N=10000 cmp=10000 pos_miss=7395(73.95%) node_miss=8820(88.2%) ori_miss=2775 mh_avg=1.1441 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=795 N=10000 cmp=10000 pos_miss=7489(74.89%) node_miss=8843(88.43%) ori_miss=2757 mh_avg=1.1425 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=814 N=10000 cmp=10000 pos_miss=7477(74.77%) node_miss=8822(88.22%) ori_miss=2804 mh_avg=1.1311 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=832 N=10000 cmp=10000 pos_miss=7541(75.41%) node_miss=8860(88.6%) ori_miss=2704 mh_avg=1.1434 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=850 N=10000 cmp=10000 pos_miss=7556(75.56%) node_miss=8854(88.54%) ori_miss=2731 mh_avg=1.1459 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=867 N=10000 cmp=10000 pos_miss=6229(62.29%) node_miss=8281(82.81%) ori_miss=2181 mh_avg=0.7122 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=885 N=10000 cmp=10000 pos_miss=7419(74.19%) node_miss=8785(87.85%) ori_miss=2724 mh_avg=1.1195 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=903 N=10000 cmp=10000 pos_miss=7500(75%) node_miss=8848(88.48%) ori_miss=2690 mh_avg=1.124 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=920 N=10000 cmp=10000 pos_miss=7507(75.07%) node_miss=8820(88.2%) ori_miss=2716 mh_avg=1.1326 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=936 N=10000 cmp=10000 pos_miss=6216(62.16%) node_miss=8287(82.87%) ori_miss=2157 mh_avg=0.7002 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=953 N=10000 cmp=10000 pos_miss=7334(73.34%) node_miss=8721(87.21%) ori_miss=2627 mh_avg=1.0886 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=970 N=10000 cmp=10000 pos_miss=7464(74.64%) node_miss=8721(87.21%) ori_miss=2544 mh_avg=1.1284 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=986 N=10000 cmp=10000 pos_miss=6284(62.84%) node_miss=8346(83.46%) ori_miss=2181 mh_avg=0.7111 mh_max=2 worst_agent=26
+EXEC debug  [predict] tick=1003 N=10000 cmp=10000 pos_miss=7336(73.36%) node_miss=8848(88.48%) ori_miss=2642 mh_avg=1.0972 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=1020 N=10000 cmp=10000 pos_miss=7517(75.17%) node_miss=8804(88.04%) ori_miss=2615 mh_avg=1.1364 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=1036 N=10000 cmp=10000 pos_miss=6106(61.06%) node_miss=8111(81.11%) ori_miss=2126 mh_avg=0.6967 mh_max=2 worst_agent=47
+EXEC debug  [predict] tick=1052 N=10000 cmp=10000 pos_miss=7378(73.78%) node_miss=8713(87.13%) ori_miss=2498 mh_avg=1.0941 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=1068 N=10000 cmp=10000 pos_miss=6183(61.83%) node_miss=8216(82.16%) ori_miss=2140 mh_avg=0.6978 mh_max=2 worst_agent=30
+EXEC debug  [predict] tick=1084 N=10000 cmp=10000 pos_miss=7463(74.63%) node_miss=8790(87.9%) ori_miss=2509 mh_avg=1.1211 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=1100 N=10000 cmp=10000 pos_miss=7509(75.09%) node_miss=8763(87.63%) ori_miss=2559 mh_avg=1.1186 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1116 N=10000 cmp=10000 pos_miss=6244(62.44%) node_miss=8253(82.53%) ori_miss=2125 mh_avg=0.7102 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=1132 N=10000 cmp=10000 pos_miss=7394(73.94%) node_miss=8790(87.9%) ori_miss=2684 mh_avg=1.0688 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1148 N=10000 cmp=10000 pos_miss=6213(62.13%) node_miss=8215(82.15%) ori_miss=2130 mh_avg=0.7089 mh_max=2 worst_agent=22
+EXEC debug  [predict] tick=1164 N=10000 cmp=10000 pos_miss=7500(75%) node_miss=8785(87.85%) ori_miss=2490 mh_avg=1.114 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1180 N=10000 cmp=10000 pos_miss=7532(75.32%) node_miss=8791(87.91%) ori_miss=2530 mh_avg=1.1237 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1196 N=10000 cmp=10000 pos_miss=6252(62.52%) node_miss=8182(81.82%) ori_miss=2047 mh_avg=0.7181 mh_max=2 worst_agent=53
+EXEC debug  [predict] tick=1212 N=10000 cmp=10000 pos_miss=7447(74.47%) node_miss=8812(88.12%) ori_miss=2618 mh_avg=1.0931 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1228 N=10000 cmp=10000 pos_miss=6277(62.77%) node_miss=8417(84.17%) ori_miss=2225 mh_avg=0.7141 mh_max=2 worst_agent=25
+EXEC debug  [predict] tick=1244 N=10000 cmp=10000 pos_miss=7430(74.3%) node_miss=8785(87.85%) ori_miss=2560 mh_avg=1.1047 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1261 N=10000 cmp=10000 pos_miss=7547(75.47%) node_miss=8844(88.44%) ori_miss=2527 mh_avg=1.1396 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=1277 N=10000 cmp=10000 pos_miss=6247(62.47%) node_miss=8184(81.84%) ori_miss=2052 mh_avg=0.7104 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=1293 N=10000 cmp=10000 pos_miss=7509(75.09%) node_miss=8788(87.88%) ori_miss=2510 mh_avg=1.0958 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=1309 N=10000 cmp=10000 pos_miss=6154(61.54%) node_miss=8189(81.89%) ori_miss=2137 mh_avg=0.6994 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=1325 N=10000 cmp=10000 pos_miss=7364(73.64%) node_miss=8633(86.33%) ori_miss=2513 mh_avg=1.1268 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=1342 N=10000 cmp=10000 pos_miss=7346(73.46%) node_miss=8758(87.58%) ori_miss=2594 mh_avg=1.0968 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=1358 N=10000 cmp=10000 pos_miss=6226(62.26%) node_miss=8201(82.01%) ori_miss=2094 mh_avg=0.7175 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=1375 N=10000 cmp=10000 pos_miss=7207(72.07%) node_miss=8714(87.14%) ori_miss=2676 mh_avg=1.1068 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=1391 N=10000 cmp=10000 pos_miss=7338(73.38%) node_miss=8772(87.72%) ori_miss=2654 mh_avg=1.079 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=1407 N=10000 cmp=10000 pos_miss=6271(62.71%) node_miss=8354(83.54%) ori_miss=2194 mh_avg=0.7176 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=1424 N=10000 cmp=10000 pos_miss=7325(73.25%) node_miss=8736(87.36%) ori_miss=2587 mh_avg=1.094 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=1440 N=10000 cmp=10000 pos_miss=7481(74.81%) node_miss=8775(87.75%) ori_miss=2536 mh_avg=1.1169 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=1456 N=10000 cmp=10000 pos_miss=6263(62.63%) node_miss=8216(82.16%) ori_miss=2070 mh_avg=0.716 mh_max=2 worst_agent=17
+EXEC debug  [predict] tick=1473 N=10000 cmp=10000 pos_miss=7413(74.13%) node_miss=8716(87.16%) ori_miss=2461 mh_avg=1.1016 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=1489 N=10000 cmp=10000 pos_miss=6281(62.81%) node_miss=8285(82.85%) ori_miss=2088 mh_avg=0.7132 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=1505 N=10000 cmp=10000 pos_miss=7453(74.53%) node_miss=8852(88.52%) ori_miss=2583 mh_avg=1.1422 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=1522 N=10000 cmp=10000 pos_miss=7362(73.62%) node_miss=8683(86.83%) ori_miss=2500 mh_avg=1.1074 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=1538 N=10000 cmp=10000 pos_miss=6309(63.09%) node_miss=8343(83.43%) ori_miss=2136 mh_avg=0.7246 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=1554 N=10000 cmp=10000 pos_miss=7444(74.44%) node_miss=8775(87.75%) ori_miss=2566 mh_avg=1.113 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=1570 N=10000 cmp=10000 pos_miss=7574(75.74%) node_miss=8868(88.68%) ori_miss=2507 mh_avg=1.1378 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=1586 N=10000 cmp=10000 pos_miss=6259(62.59%) node_miss=8325(83.25%) ori_miss=2177 mh_avg=0.7174 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=1602 N=10000 cmp=10000 pos_miss=7394(73.94%) node_miss=8759(87.59%) ori_miss=2540 mh_avg=1.0768 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1618 N=10000 cmp=10000 pos_miss=6148(61.48%) node_miss=8193(81.93%) ori_miss=2153 mh_avg=0.7118 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=1634 N=10000 cmp=10000 pos_miss=7341(73.41%) node_miss=8657(86.57%) ori_miss=2508 mh_avg=1.0872 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1650 N=10000 cmp=10000 pos_miss=7429(74.29%) node_miss=8798(87.98%) ori_miss=2590 mh_avg=1.1106 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1666 N=10000 cmp=10000 pos_miss=6331(63.31%) node_miss=8268(82.68%) ori_miss=2074 mh_avg=0.7174 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=1683 N=10000 cmp=10000 pos_miss=7240(72.4%) node_miss=8714(87.14%) ori_miss=2559 mh_avg=1.0577 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1699 N=10000 cmp=10000 pos_miss=5215(52.15%) node_miss=6374(63.74%) ori_miss=1270 mh_avg=0.6081 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=1715 N=10000 cmp=10000 pos_miss=7473(74.73%) node_miss=8809(88.09%) ori_miss=2756 mh_avg=1.0777 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=1731 N=10000 cmp=10000 pos_miss=6923(69.23%) node_miss=8543(85.43%) ori_miss=2597 mh_avg=1.0326 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1747 N=10000 cmp=10000 pos_miss=6082(60.82%) node_miss=7964(79.64%) ori_miss=1995 mh_avg=0.698 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=1764 N=10000 cmp=10000 pos_miss=7326(73.26%) node_miss=8634(86.34%) ori_miss=2392 mh_avg=1.0901 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1781 N=10000 cmp=10000 pos_miss=7312(73.12%) node_miss=8637(86.37%) ori_miss=2478 mh_avg=1.1067 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1797 N=10000 cmp=10000 pos_miss=6122(61.22%) node_miss=8087(80.87%) ori_miss=2067 mh_avg=0.7021 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=1814 N=10000 cmp=10000 pos_miss=7236(72.36%) node_miss=8708(87.08%) ori_miss=2617 mh_avg=1.0799 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1830 N=10000 cmp=10000 pos_miss=7315(73.15%) node_miss=8747(87.47%) ori_miss=2597 mh_avg=1.0794 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1846 N=10000 cmp=10000 pos_miss=6161(61.61%) node_miss=8214(82.14%) ori_miss=2145 mh_avg=0.7201 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=1863 N=10000 cmp=10000 pos_miss=7364(73.64%) node_miss=8722(87.22%) ori_miss=2551 mh_avg=1.0814 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1879 N=10000 cmp=10000 pos_miss=5959(59.59%) node_miss=7992(79.92%) ori_miss=2129 mh_avg=0.6731 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=1896 N=10000 cmp=10000 pos_miss=7383(73.83%) node_miss=8743(87.43%) ori_miss=2607 mh_avg=1.1302 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1913 N=10000 cmp=10000 pos_miss=7193(71.93%) node_miss=8691(86.91%) ori_miss=2624 mh_avg=1.076 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=1929 N=10000 cmp=10000 pos_miss=6165(61.65%) node_miss=8194(81.94%) ori_miss=2153 mh_avg=0.6963 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=1945 N=10000 cmp=10000 pos_miss=7342(73.42%) node_miss=8711(87.11%) ori_miss=2548 mh_avg=1.1114 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=1961 N=10000 cmp=10000 pos_miss=7496(74.96%) node_miss=8785(87.85%) ori_miss=2513 mh_avg=1.1055 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=1977 N=10000 cmp=10000 pos_miss=6355(63.55%) node_miss=8317(83.17%) ori_miss=2050 mh_avg=0.7345 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=1993 N=10000 cmp=10000 pos_miss=7411(74.11%) node_miss=8752(87.52%) ori_miss=2488 mh_avg=1.085 mh_max=2 worst_agent=0
+EXEC debug  [PRED] tick=2000 boundaries=200 Navg=10000 loc=9.20255% ori=1.59335% delay=1.50445% mid=25.0429% div=14.8225%
+EXEC debug  [predict] tick=2009 N=10000 cmp=10000 pos_miss=6249(62.49%) node_miss=8280(82.8%) ori_miss=2127 mh_avg=0.7084 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=2025 N=10000 cmp=10000 pos_miss=7456(74.56%) node_miss=8843(88.43%) ori_miss=2609 mh_avg=1.1256 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2042 N=10000 cmp=10000 pos_miss=7561(75.61%) node_miss=8861(88.61%) ori_miss=2555 mh_avg=1.135 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=2058 N=10000 cmp=10000 pos_miss=6417(64.17%) node_miss=8303(83.03%) ori_miss=1995 mh_avg=0.7323 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=2074 N=10000 cmp=10000 pos_miss=7594(75.94%) node_miss=8821(88.21%) ori_miss=2410 mh_avg=1.1257 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2090 N=10000 cmp=10000 pos_miss=7513(75.13%) node_miss=8772(87.72%) ori_miss=2502 mh_avg=1.1286 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2106 N=10000 cmp=10000 pos_miss=6403(64.03%) node_miss=8271(82.71%) ori_miss=1971 mh_avg=0.7311 mh_max=2 worst_agent=10
+EXEC debug  [predict] tick=2123 N=10000 cmp=10000 pos_miss=7347(73.47%) node_miss=8750(87.5%) ori_miss=2604 mh_avg=1.0845 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2139 N=10000 cmp=10000 pos_miss=6395(63.95%) node_miss=8374(83.74%) ori_miss=2081 mh_avg=0.7219 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2155 N=10000 cmp=10000 pos_miss=7404(74.04%) node_miss=8693(86.93%) ori_miss=2460 mh_avg=1.1393 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2172 N=10000 cmp=10000 pos_miss=7547(75.47%) node_miss=8851(88.51%) ori_miss=2525 mh_avg=1.1374 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=2188 N=10000 cmp=10000 pos_miss=6392(63.92%) node_miss=8336(83.36%) ori_miss=2049 mh_avg=0.7256 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=2204 N=10000 cmp=10000 pos_miss=7475(74.75%) node_miss=8888(88.88%) ori_miss=2539 mh_avg=1.125 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=2220 N=10000 cmp=10000 pos_miss=7448(74.48%) node_miss=8849(88.49%) ori_miss=2690 mh_avg=1.1222 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=2236 N=10000 cmp=10000 pos_miss=6393(63.93%) node_miss=8450(84.5%) ori_miss=2184 mh_avg=0.7253 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=2252 N=10000 cmp=10000 pos_miss=7364(73.64%) node_miss=8898(88.98%) ori_miss=2663 mh_avg=1.0796 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2268 N=10000 cmp=10000 pos_miss=6203(62.03%) node_miss=8174(81.74%) ori_miss=2080 mh_avg=0.7051 mh_max=2 worst_agent=10
+EXEC debug  [predict] tick=2284 N=10000 cmp=10000 pos_miss=7409(74.09%) node_miss=8790(87.9%) ori_miss=2568 mh_avg=1.0976 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2300 N=10000 cmp=10000 pos_miss=7351(73.51%) node_miss=8745(87.45%) ori_miss=2586 mh_avg=1.0961 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2316 N=10000 cmp=10000 pos_miss=6292(62.92%) node_miss=8295(82.95%) ori_miss=2093 mh_avg=0.7211 mh_max=2 worst_agent=19
+EXEC debug  [predict] tick=2332 N=10000 cmp=10000 pos_miss=7407(74.07%) node_miss=8814(88.14%) ori_miss=2594 mh_avg=1.0872 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2348 N=10000 cmp=10000 pos_miss=6160(61.6%) node_miss=8197(81.97%) ori_miss=2147 mh_avg=0.7082 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=2365 N=10000 cmp=10000 pos_miss=7422(74.22%) node_miss=8813(88.13%) ori_miss=2656 mh_avg=1.1313 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2381 N=10000 cmp=10000 pos_miss=7535(75.35%) node_miss=8908(89.08%) ori_miss=2536 mh_avg=1.1211 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2397 N=10000 cmp=10000 pos_miss=6336(63.36%) node_miss=8371(83.71%) ori_miss=2143 mh_avg=0.7105 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=2414 N=10000 cmp=10000 pos_miss=7387(73.87%) node_miss=8714(87.14%) ori_miss=2637 mh_avg=1.1088 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2430 N=10000 cmp=10000 pos_miss=7381(73.81%) node_miss=8730(87.3%) ori_miss=2749 mh_avg=1.102 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=2446 N=10000 cmp=10000 pos_miss=6263(62.63%) node_miss=8275(82.75%) ori_miss=2090 mh_avg=0.7151 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=2462 N=10000 cmp=10000 pos_miss=7371(73.71%) node_miss=8766(87.66%) ori_miss=2597 mh_avg=1.0734 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2478 N=10000 cmp=10000 pos_miss=6194(61.94%) node_miss=8184(81.84%) ori_miss=2087 mh_avg=0.7087 mh_max=2 worst_agent=60
+EXEC debug  [predict] tick=2494 N=10000 cmp=10000 pos_miss=7315(73.15%) node_miss=8779(87.79%) ori_miss=2583 mh_avg=1.09 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2511 N=10000 cmp=10000 pos_miss=7388(73.88%) node_miss=8675(86.75%) ori_miss=2543 mh_avg=1.1063 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2527 N=10000 cmp=10000 pos_miss=6107(61.07%) node_miss=8203(82.03%) ori_miss=2217 mh_avg=0.7035 mh_max=2 worst_agent=14
+EXEC debug  [predict] tick=2543 N=10000 cmp=10000 pos_miss=7210(72.1%) node_miss=8678(86.78%) ori_miss=2675 mh_avg=1.0484 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2559 N=10000 cmp=10000 pos_miss=6236(62.36%) node_miss=8303(83.03%) ori_miss=2146 mh_avg=0.7078 mh_max=2 worst_agent=19
+EXEC debug  [predict] tick=2575 N=10000 cmp=10000 pos_miss=7373(73.73%) node_miss=8728(87.28%) ori_miss=2657 mh_avg=1.1202 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=2591 N=10000 cmp=10000 pos_miss=7368(73.68%) node_miss=8812(88.12%) ori_miss=2633 mh_avg=1.0941 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=2607 N=10000 cmp=10000 pos_miss=6163(61.63%) node_miss=8227(82.27%) ori_miss=2170 mh_avg=0.6963 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=2623 N=10000 cmp=10000 pos_miss=7339(73.39%) node_miss=8740(87.4%) ori_miss=2545 mh_avg=1.076 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2639 N=10000 cmp=10000 pos_miss=6105(61.05%) node_miss=8109(81.09%) ori_miss=2070 mh_avg=0.6887 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=2655 N=10000 cmp=10000 pos_miss=7270(72.7%) node_miss=8687(86.87%) ori_miss=2600 mh_avg=1.0996 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=2671 N=10000 cmp=10000 pos_miss=7389(73.89%) node_miss=8808(88.08%) ori_miss=2618 mh_avg=1.0929 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=2687 N=10000 cmp=10000 pos_miss=6039(60.39%) node_miss=8149(81.49%) ori_miss=2249 mh_avg=0.6891 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=2704 N=10000 cmp=10000 pos_miss=7190(71.9%) node_miss=8650(86.5%) ori_miss=2675 mh_avg=1.0822 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2720 N=10000 cmp=10000 pos_miss=7449(74.49%) node_miss=8790(87.9%) ori_miss=2681 mh_avg=1.1053 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2736 N=10000 cmp=10000 pos_miss=6238(62.38%) node_miss=8300(83%) ori_miss=2155 mh_avg=0.713 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=2752 N=10000 cmp=10000 pos_miss=7365(73.65%) node_miss=8767(87.67%) ori_miss=2616 mh_avg=1.0653 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2768 N=10000 cmp=10000 pos_miss=6061(60.61%) node_miss=8188(81.88%) ori_miss=2251 mh_avg=0.6883 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=2784 N=10000 cmp=10000 pos_miss=7267(72.67%) node_miss=8718(87.18%) ori_miss=2739 mh_avg=1.0615 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=2800 N=10000 cmp=10000 pos_miss=7387(73.87%) node_miss=8778(87.78%) ori_miss=2729 mh_avg=1.1015 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2816 N=10000 cmp=10000 pos_miss=6157(61.57%) node_miss=8227(82.27%) ori_miss=2181 mh_avg=0.6994 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=2832 N=10000 cmp=10000 pos_miss=7484(74.84%) node_miss=8813(88.13%) ori_miss=2580 mh_avg=1.0973 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2849 N=10000 cmp=10000 pos_miss=6041(60.41%) node_miss=8048(80.48%) ori_miss=2122 mh_avg=0.6833 mh_max=2 worst_agent=47
+EXEC debug  [predict] tick=2865 N=10000 cmp=10000 pos_miss=6415(64.15%) node_miss=8504(85.04%) ori_miss=2398 mh_avg=0.9505 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=2881 N=10000 cmp=10000 pos_miss=7060(70.6%) node_miss=8372(83.72%) ori_miss=2297 mh_avg=1.0273 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=2897 N=10000 cmp=10000 pos_miss=5731(57.31%) node_miss=7884(78.84%) ori_miss=2269 mh_avg=0.6544 mh_max=2 worst_agent=34
+EXEC debug  [predict] tick=2913 N=10000 cmp=10000 pos_miss=7140(71.4%) node_miss=8576(85.76%) ori_miss=2709 mh_avg=1.0278 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=2929 N=10000 cmp=10000 pos_miss=6041(60.41%) node_miss=8048(80.48%) ori_miss=2098 mh_avg=0.6845 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=2945 N=10000 cmp=10000 pos_miss=7197(71.97%) node_miss=8693(86.93%) ori_miss=2656 mh_avg=1.0785 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=2962 N=10000 cmp=10000 pos_miss=7264(72.64%) node_miss=8687(86.87%) ori_miss=2593 mh_avg=1.0896 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=2978 N=10000 cmp=10000 pos_miss=6044(60.44%) node_miss=8154(81.54%) ori_miss=2234 mh_avg=0.6873 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=2994 N=10000 cmp=10000 pos_miss=7136(71.36%) node_miss=8616(86.16%) ori_miss=2610 mh_avg=1.0525 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3011 N=10000 cmp=10000 pos_miss=7222(72.22%) node_miss=8671(86.71%) ori_miss=2625 mh_avg=1.0979 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3027 N=10000 cmp=10000 pos_miss=6124(61.24%) node_miss=8129(81.29%) ori_miss=2116 mh_avg=0.691 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3043 N=10000 cmp=10000 pos_miss=7227(72.27%) node_miss=8723(87.23%) ori_miss=2646 mh_avg=1.0641 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3059 N=10000 cmp=10000 pos_miss=6118(61.18%) node_miss=8236(82.36%) ori_miss=2238 mh_avg=0.6895 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3075 N=10000 cmp=10000 pos_miss=7232(72.32%) node_miss=8621(86.21%) ori_miss=2591 mh_avg=1.0917 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=3091 N=10000 cmp=10000 pos_miss=7272(72.72%) node_miss=8631(86.31%) ori_miss=2600 mh_avg=1.07 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=3107 N=10000 cmp=10000 pos_miss=6118(61.18%) node_miss=8264(82.64%) ori_miss=2243 mh_avg=0.699 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=3123 N=10000 cmp=10000 pos_miss=7224(72.24%) node_miss=8652(86.52%) ori_miss=2562 mh_avg=1.0524 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=3139 N=10000 cmp=10000 pos_miss=6102(61.02%) node_miss=8100(81%) ori_miss=2085 mh_avg=0.6858 mh_max=2 worst_agent=14
+EXEC debug  [predict] tick=3155 N=10000 cmp=10000 pos_miss=7333(73.33%) node_miss=8731(87.31%) ori_miss=2694 mh_avg=1.1102 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3171 N=10000 cmp=10000 pos_miss=7338(73.38%) node_miss=8785(87.85%) ori_miss=2662 mh_avg=1.0871 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3187 N=10000 cmp=10000 pos_miss=6154(61.54%) node_miss=8296(82.96%) ori_miss=2246 mh_avg=0.6996 mh_max=2 worst_agent=14
+EXEC debug  [predict] tick=3203 N=10000 cmp=10000 pos_miss=7392(73.92%) node_miss=8753(87.53%) ori_miss=2693 mh_avg=1.0798 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3219 N=10000 cmp=10000 pos_miss=6151(61.51%) node_miss=8317(83.17%) ori_miss=2228 mh_avg=0.6859 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=3235 N=10000 cmp=10000 pos_miss=7389(73.89%) node_miss=8769(87.69%) ori_miss=2668 mh_avg=1.1098 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3251 N=10000 cmp=10000 pos_miss=7283(72.83%) node_miss=8688(86.88%) ori_miss=2662 mh_avg=1.078 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3267 N=10000 cmp=10000 pos_miss=6133(61.33%) node_miss=8253(82.53%) ori_miss=2258 mh_avg=0.6972 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=3283 N=10000 cmp=10000 pos_miss=7325(73.25%) node_miss=8771(87.71%) ori_miss=2642 mh_avg=1.0658 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=3299 N=10000 cmp=10000 pos_miss=6107(61.07%) node_miss=8164(81.64%) ori_miss=2178 mh_avg=0.6925 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3315 N=10000 cmp=10000 pos_miss=7238(72.38%) node_miss=8735(87.35%) ori_miss=2794 mh_avg=1.0868 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=3331 N=10000 cmp=10000 pos_miss=7199(71.99%) node_miss=8632(86.32%) ori_miss=2608 mh_avg=1.0619 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3347 N=10000 cmp=10000 pos_miss=6333(63.33%) node_miss=8403(84.03%) ori_miss=2175 mh_avg=0.7182 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=3364 N=10000 cmp=10000 pos_miss=7155(71.55%) node_miss=8767(87.67%) ori_miss=2750 mh_avg=1.0399 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3381 N=10000 cmp=10000 pos_miss=6363(63.63%) node_miss=8492(84.92%) ori_miss=2539 mh_avg=0.9674 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=3397 N=10000 cmp=10000 pos_miss=6029(60.29%) node_miss=7606(76.06%) ori_miss=1716 mh_avg=0.6851 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=3414 N=10000 cmp=10000 pos_miss=6596(65.96%) node_miss=8490(84.9%) ori_miss=2922 mh_avg=0.9569 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=3430 N=10000 cmp=10000 pos_miss=6982(69.82%) node_miss=8522(85.22%) ori_miss=2807 mh_avg=0.9591 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=3447 N=10000 cmp=10000 pos_miss=6008(60.08%) node_miss=7979(79.79%) ori_miss=2131 mh_avg=0.7451 mh_max=2 worst_agent=33
+EXEC debug  [predict] tick=3464 N=10000 cmp=10000 pos_miss=6285(62.85%) node_miss=8246(82.46%) ori_miss=2705 mh_avg=0.9152 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=3480 N=10000 cmp=10000 pos_miss=5879(58.79%) node_miss=8372(83.72%) ori_miss=2613 mh_avg=0.6749 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=3496 N=10000 cmp=10000 pos_miss=6298(62.98%) node_miss=8337(83.37%) ori_miss=2339 mh_avg=0.8924 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3513 N=10000 cmp=10000 pos_miss=6797(67.97%) node_miss=8475(84.75%) ori_miss=2704 mh_avg=0.9969 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3529 N=10000 cmp=10000 pos_miss=5870(58.7%) node_miss=7911(79.11%) ori_miss=2144 mh_avg=0.6646 mh_max=2 worst_agent=17
+EXEC debug  [predict] tick=3546 N=10000 cmp=10000 pos_miss=7089(70.89%) node_miss=8523(85.23%) ori_miss=2665 mh_avg=1.0345 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3562 N=10000 cmp=10000 pos_miss=6426(64.26%) node_miss=8245(82.45%) ori_miss=2608 mh_avg=0.913 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=3578 N=10000 cmp=10000 pos_miss=5626(56.26%) node_miss=7918(79.18%) ori_miss=2413 mh_avg=0.6744 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3594 N=10000 cmp=10000 pos_miss=6950(69.5%) node_miss=8401(84.01%) ori_miss=2390 mh_avg=0.9927 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3610 N=10000 cmp=10000 pos_miss=6754(67.54%) node_miss=8505(85.05%) ori_miss=2896 mh_avg=0.905 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=3626 N=10000 cmp=10000 pos_miss=6103(61.03%) node_miss=8102(81.02%) ori_miss=2190 mh_avg=0.7636 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=3642 N=10000 cmp=10000 pos_miss=7130(71.3%) node_miss=8603(86.03%) ori_miss=2642 mh_avg=1.0257 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=3658 N=10000 cmp=10000 pos_miss=6065(60.65%) node_miss=8182(81.82%) ori_miss=2252 mh_avg=0.699 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3675 N=10000 cmp=10000 pos_miss=7169(71.69%) node_miss=8624(86.24%) ori_miss=2632 mh_avg=1.0838 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=3691 N=10000 cmp=10000 pos_miss=7196(71.96%) node_miss=8662(86.62%) ori_miss=2652 mh_avg=1.0656 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=3707 N=10000 cmp=10000 pos_miss=6243(62.43%) node_miss=8291(82.91%) ori_miss=2170 mh_avg=0.7124 mh_max=2 worst_agent=39
+EXEC debug  [predict] tick=3725 N=10000 cmp=10000 pos_miss=7335(73.35%) node_miss=8838(88.38%) ori_miss=2725 mh_avg=1.093 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=3742 N=10000 cmp=10000 pos_miss=6639(66.39%) node_miss=8579(85.79%) ori_miss=2757 mh_avg=0.9732 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=3758 N=10000 cmp=10000 pos_miss=5516(55.16%) node_miss=7727(77.27%) ori_miss=2298 mh_avg=0.6439 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=3775 N=10000 cmp=10000 pos_miss=6594(65.94%) node_miss=8420(84.2%) ori_miss=2266 mh_avg=0.9537 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=3792 N=10000 cmp=10000 pos_miss=6788(67.88%) node_miss=8441(84.41%) ori_miss=2514 mh_avg=0.9956 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=3808 N=10000 cmp=10000 pos_miss=5666(56.66%) node_miss=7876(78.76%) ori_miss=2332 mh_avg=0.6504 mh_max=2 worst_agent=10
+EXEC debug  [predict] tick=3825 N=10000 cmp=10000 pos_miss=7055(70.55%) node_miss=8663(86.63%) ori_miss=2916 mh_avg=1.0311 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3841 N=10000 cmp=10000 pos_miss=7092(70.92%) node_miss=8677(86.77%) ori_miss=2775 mh_avg=0.9964 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3857 N=10000 cmp=10000 pos_miss=6176(61.76%) node_miss=8118(81.18%) ori_miss=2055 mh_avg=0.729 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=3873 N=10000 cmp=10000 pos_miss=7112(71.12%) node_miss=8629(86.29%) ori_miss=2664 mh_avg=1.0439 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=3889 N=10000 cmp=10000 pos_miss=6111(61.11%) node_miss=8135(81.35%) ori_miss=2128 mh_avg=0.6901 mh_max=2 worst_agent=30
+EXEC debug  [predict] tick=3905 N=10000 cmp=10000 pos_miss=7309(73.09%) node_miss=8815(88.15%) ori_miss=2772 mh_avg=1.1009 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=3921 N=10000 cmp=10000 pos_miss=7208(72.08%) node_miss=8633(86.33%) ori_miss=2653 mh_avg=1.046 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=3937 N=10000 cmp=10000 pos_miss=6026(60.26%) node_miss=8114(81.14%) ori_miss=2207 mh_avg=0.6934 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=3953 N=10000 cmp=10000 pos_miss=7135(71.35%) node_miss=8576(85.76%) ori_miss=2640 mh_avg=1.0386 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=3969 N=10000 cmp=10000 pos_miss=6048(60.48%) node_miss=8150(81.5%) ori_miss=2225 mh_avg=0.6815 mh_max=2 worst_agent=14
+EXEC debug  [predict] tick=3985 N=10000 cmp=10000 pos_miss=7126(71.26%) node_miss=8659(86.59%) ori_miss=2810 mh_avg=1.0761 mh_max=2 worst_agent=2
+EXEC debug  [PRED] tick=4000 boundaries=400 Navg=10000 loc=7.13028% ori=1.43965% delay=1.4975% mid=24.643% div=12.4741%
+EXEC debug  [EXEC_DIAG t=4000 N=10000 cum_ticks=3990]
+  plans: empty=16.7% W=4.9% F=58.1% Rot=20.3% (sum=100.0%)
+  state: in_delay=1.5% mid_primitive=73.6% no_goal=100.0%(info) invalid_loc=0.00%
+  movement: moved=7.6% never_moved=0(0.0%) avg_moves/agent=302.0 min=228 max=364
+  stuck_consec: >=4000=0(0.0%) >=2000=0(0.0%) >=1000=0(0.0%) >=500=0(0.0%) max_ever=249
+EXEC debug  [predict] tick=4001 N=10000 cmp=10000 pos_miss=7249(72.49%) node_miss=8825(88.25%) ori_miss=2824 mh_avg=1.0602 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=4017 N=10000 cmp=10000 pos_miss=6055(60.55%) node_miss=8234(82.34%) ori_miss=2299 mh_avg=0.6973 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=4033 N=10000 cmp=10000 pos_miss=7189(71.89%) node_miss=8709(87.09%) ori_miss=2702 mh_avg=1.0419 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=4049 N=10000 cmp=10000 pos_miss=5999(59.99%) node_miss=8176(81.76%) ori_miss=2297 mh_avg=0.6796 mh_max=2 worst_agent=14
+EXEC debug  [predict] tick=4065 N=10000 cmp=10000 pos_miss=7142(71.42%) node_miss=8729(87.29%) ori_miss=2841 mh_avg=1.0832 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=4081 N=10000 cmp=10000 pos_miss=7259(72.59%) node_miss=8705(87.05%) ori_miss=2736 mh_avg=1.072 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4097 N=10000 cmp=10000 pos_miss=5984(59.84%) node_miss=8117(81.17%) ori_miss=2260 mh_avg=0.6785 mh_max=2 worst_agent=29
+EXEC debug  [predict] tick=4113 N=10000 cmp=10000 pos_miss=7184(71.84%) node_miss=8655(86.55%) ori_miss=2689 mh_avg=1.0499 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4129 N=10000 cmp=10000 pos_miss=6038(60.38%) node_miss=8218(82.18%) ori_miss=2281 mh_avg=0.6798 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=4146 N=10000 cmp=10000 pos_miss=7189(71.89%) node_miss=8643(86.43%) ori_miss=2809 mh_avg=1.086 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4162 N=10000 cmp=10000 pos_miss=6599(65.99%) node_miss=8595(85.95%) ori_miss=2822 mh_avg=0.9676 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=4178 N=10000 cmp=10000 pos_miss=5633(56.33%) node_miss=7921(79.21%) ori_miss=2373 mh_avg=0.6469 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=4195 N=10000 cmp=10000 pos_miss=7069(70.69%) node_miss=8501(85.01%) ori_miss=2360 mh_avg=1.0381 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=4212 N=10000 cmp=10000 pos_miss=6863(68.63%) node_miss=8571(85.71%) ori_miss=2869 mh_avg=1.0093 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=4228 N=10000 cmp=10000 pos_miss=5924(59.24%) node_miss=7932(79.32%) ori_miss=2110 mh_avg=0.679 mh_max=2 worst_agent=35
+EXEC debug  [predict] tick=4244 N=10000 cmp=10000 pos_miss=6965(69.65%) node_miss=8576(85.76%) ori_miss=2664 mh_avg=1.0108 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4260 N=10000 cmp=10000 pos_miss=7242(72.42%) node_miss=8699(86.99%) ori_miss=2676 mh_avg=1.0469 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=4276 N=10000 cmp=10000 pos_miss=5951(59.51%) node_miss=8241(82.41%) ori_miss=2403 mh_avg=0.7094 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=4292 N=10000 cmp=10000 pos_miss=7074(70.74%) node_miss=8681(86.81%) ori_miss=2789 mh_avg=1.03 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=4308 N=10000 cmp=10000 pos_miss=5830(58.3%) node_miss=8036(80.36%) ori_miss=2335 mh_avg=0.6637 mh_max=2 worst_agent=31
+EXEC debug  [predict] tick=4324 N=10000 cmp=10000 pos_miss=7167(71.67%) node_miss=8680(86.8%) ori_miss=2798 mh_avg=1.0494 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=4340 N=10000 cmp=10000 pos_miss=7168(71.68%) node_miss=8720(87.2%) ori_miss=2850 mh_avg=1.0538 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=4356 N=10000 cmp=10000 pos_miss=5889(58.89%) node_miss=8044(80.44%) ori_miss=2272 mh_avg=0.671 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=4373 N=10000 cmp=10000 pos_miss=7139(71.39%) node_miss=8660(86.6%) ori_miss=2728 mh_avg=1.0414 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=4389 N=10000 cmp=10000 pos_miss=5906(59.06%) node_miss=8161(81.61%) ori_miss=2328 mh_avg=0.6722 mh_max=2 worst_agent=25
+EXEC debug  [predict] tick=4405 N=10000 cmp=10000 pos_miss=7178(71.78%) node_miss=8758(87.58%) ori_miss=2931 mh_avg=1.0684 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=4422 N=10000 cmp=10000 pos_miss=7204(72.04%) node_miss=8653(86.53%) ori_miss=2790 mh_avg=1.0636 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=4438 N=10000 cmp=10000 pos_miss=5936(59.36%) node_miss=8162(81.62%) ori_miss=2346 mh_avg=0.6723 mh_max=2 worst_agent=36
+EXEC debug  [predict] tick=4454 N=10000 cmp=10000 pos_miss=7116(71.16%) node_miss=8641(86.41%) ori_miss=2808 mh_avg=1.041 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=4470 N=10000 cmp=10000 pos_miss=7120(71.2%) node_miss=8702(87.02%) ori_miss=2830 mh_avg=1.0701 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4487 N=10000 cmp=10000 pos_miss=5872(58.72%) node_miss=7941(79.41%) ori_miss=2191 mh_avg=0.6644 mh_max=2 worst_agent=11
+EXEC debug  [predict] tick=4503 N=10000 cmp=10000 pos_miss=6138(61.38%) node_miss=8334(83.34%) ori_miss=2480 mh_avg=0.9019 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4519 N=10000 cmp=10000 pos_miss=6103(61.03%) node_miss=7522(75.22%) ori_miss=1535 mh_avg=0.6911 mh_max=2 worst_agent=30
+EXEC debug  [predict] tick=4535 N=10000 cmp=10000 pos_miss=6623(66.23%) node_miss=8335(83.35%) ori_miss=2686 mh_avg=0.9793 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4551 N=10000 cmp=10000 pos_miss=7035(70.35%) node_miss=8538(85.38%) ori_miss=2777 mh_avg=1.0194 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4567 N=10000 cmp=10000 pos_miss=5833(58.33%) node_miss=7942(79.42%) ori_miss=2233 mh_avg=0.6687 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=4584 N=10000 cmp=10000 pos_miss=6978(69.78%) node_miss=8613(86.13%) ori_miss=2810 mh_avg=1.0255 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=4601 N=10000 cmp=10000 pos_miss=6990(69.9%) node_miss=8562(85.62%) ori_miss=2753 mh_avg=1.0543 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4617 N=10000 cmp=10000 pos_miss=5867(58.67%) node_miss=8104(81.04%) ori_miss=2325 mh_avg=0.6681 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=4633 N=10000 cmp=10000 pos_miss=7008(70.08%) node_miss=8682(86.82%) ori_miss=2839 mh_avg=1.0174 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4649 N=10000 cmp=10000 pos_miss=5957(59.57%) node_miss=8111(81.11%) ori_miss=2251 mh_avg=0.6707 mh_max=2 worst_agent=30
+EXEC debug  [predict] tick=4665 N=10000 cmp=10000 pos_miss=7164(71.64%) node_miss=8637(86.37%) ori_miss=2676 mh_avg=1.0675 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4681 N=10000 cmp=10000 pos_miss=7208(72.08%) node_miss=8711(87.11%) ori_miss=2723 mh_avg=1.0545 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=4697 N=10000 cmp=10000 pos_miss=5918(59.18%) node_miss=8106(81.06%) ori_miss=2325 mh_avg=0.6784 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4714 N=10000 cmp=10000 pos_miss=7079(70.79%) node_miss=8687(86.87%) ori_miss=2826 mh_avg=1.0364 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4730 N=10000 cmp=10000 pos_miss=7235(72.35%) node_miss=8731(87.31%) ori_miss=2816 mh_avg=1.0756 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=4746 N=10000 cmp=10000 pos_miss=6119(61.19%) node_miss=8074(80.74%) ori_miss=2114 mh_avg=0.6941 mh_max=2 worst_agent=11
+EXEC debug  [predict] tick=4762 N=10000 cmp=10000 pos_miss=7118(71.18%) node_miss=8647(86.47%) ori_miss=2688 mh_avg=1.0423 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=4778 N=10000 cmp=10000 pos_miss=5962(59.62%) node_miss=8119(81.19%) ori_miss=2265 mh_avg=0.6766 mh_max=2 worst_agent=11
+EXEC debug  [predict] tick=4794 N=10000 cmp=10000 pos_miss=7060(70.6%) node_miss=8587(85.87%) ori_miss=2711 mh_avg=1.0463 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=4810 N=10000 cmp=10000 pos_miss=7250(72.5%) node_miss=8702(87.02%) ori_miss=2821 mh_avg=1.0655 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=4826 N=10000 cmp=10000 pos_miss=5982(59.82%) node_miss=8186(81.86%) ori_miss=2307 mh_avg=0.6788 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=4842 N=10000 cmp=10000 pos_miss=7248(72.48%) node_miss=8773(87.73%) ori_miss=2796 mh_avg=1.0462 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4858 N=10000 cmp=10000 pos_miss=5894(58.94%) node_miss=8174(81.74%) ori_miss=2408 mh_avg=0.6675 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=4875 N=10000 cmp=10000 pos_miss=7157(71.57%) node_miss=8648(86.48%) ori_miss=2894 mh_avg=1.0624 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=4891 N=10000 cmp=10000 pos_miss=7020(70.2%) node_miss=8673(86.73%) ori_miss=2942 mh_avg=1.029 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=4907 N=10000 cmp=10000 pos_miss=5911(59.11%) node_miss=8207(82.07%) ori_miss=2428 mh_avg=0.6678 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=4924 N=10000 cmp=10000 pos_miss=6938(69.38%) node_miss=8582(85.82%) ori_miss=2902 mh_avg=1.0282 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4940 N=10000 cmp=10000 pos_miss=7194(71.94%) node_miss=8775(87.75%) ori_miss=2916 mh_avg=1.0577 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=4956 N=10000 cmp=10000 pos_miss=5875(58.75%) node_miss=8219(82.19%) ori_miss=2467 mh_avg=0.6685 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=4972 N=10000 cmp=10000 pos_miss=7114(71.14%) node_miss=8683(86.83%) ori_miss=2833 mh_avg=1.0226 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=4988 N=10000 cmp=10000 pos_miss=5975(59.75%) node_miss=8226(82.26%) ori_miss=2352 mh_avg=0.6769 mh_max=2 worst_agent=4
+EXEC debug  [STEP_LNS] tick=4990 boundaries=500 got_async=0.998 stale=0.002 cold=1 worker_ms(avg/max)=738.702/900 block_ms(avg/max)=0.164/82 dead_ticks~=0 budget_ms=980
+EXEC debug  [predict] tick=5004 N=10000 cmp=10000 pos_miss=7086(70.86%) node_miss=8671(86.71%) ori_miss=2712 mh_avg=1.046 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=5020 N=10000 cmp=10000 pos_miss=7256(72.56%) node_miss=8747(87.47%) ori_miss=2829 mh_avg=1.0724 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=5036 N=10000 cmp=10000 pos_miss=6050(60.5%) node_miss=8235(82.35%) ori_miss=2317 mh_avg=0.6825 mh_max=2 worst_agent=57
+EXEC debug  [predict] tick=5052 N=10000 cmp=10000 pos_miss=7219(72.19%) node_miss=8808(88.08%) ori_miss=2900 mh_avg=1.0465 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5068 N=10000 cmp=10000 pos_miss=6094(60.94%) node_miss=8305(83.05%) ori_miss=2324 mh_avg=0.6917 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=5084 N=10000 cmp=10000 pos_miss=7102(71.02%) node_miss=8617(86.17%) ori_miss=2803 mh_avg=1.0443 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5100 N=10000 cmp=10000 pos_miss=7226(72.26%) node_miss=8622(86.22%) ori_miss=2755 mh_avg=1.0654 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5116 N=10000 cmp=10000 pos_miss=5909(59.09%) node_miss=8219(82.19%) ori_miss=2419 mh_avg=0.6789 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=5132 N=10000 cmp=10000 pos_miss=7137(71.37%) node_miss=8735(87.35%) ori_miss=2887 mh_avg=1.0314 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5148 N=10000 cmp=10000 pos_miss=5907(59.07%) node_miss=8301(83.01%) ori_miss=2507 mh_avg=0.6722 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=5164 N=10000 cmp=10000 pos_miss=7160(71.6%) node_miss=8798(87.98%) ori_miss=2969 mh_avg=1.0544 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=5180 N=10000 cmp=10000 pos_miss=7003(70.03%) node_miss=8537(85.37%) ori_miss=2800 mh_avg=1.0342 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=5196 N=10000 cmp=10000 pos_miss=5973(59.73%) node_miss=8116(81.16%) ori_miss=2270 mh_avg=0.6831 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=5213 N=10000 cmp=10000 pos_miss=6945(69.45%) node_miss=8558(85.58%) ori_miss=2856 mh_avg=1.0112 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=5229 N=10000 cmp=10000 pos_miss=5927(59.27%) node_miss=8116(81.16%) ori_miss=2305 mh_avg=0.6686 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=5245 N=10000 cmp=10000 pos_miss=7211(72.11%) node_miss=8717(87.17%) ori_miss=2718 mh_avg=1.0831 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=5261 N=10000 cmp=10000 pos_miss=7024(70.24%) node_miss=8561(85.61%) ori_miss=2719 mh_avg=1.0319 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=5277 N=10000 cmp=10000 pos_miss=6055(60.55%) node_miss=8189(81.89%) ori_miss=2240 mh_avg=0.6994 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=5293 N=10000 cmp=10000 pos_miss=7143(71.43%) node_miss=8608(86.08%) ori_miss=2667 mh_avg=1.0353 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=5309 N=10000 cmp=10000 pos_miss=6050(60.5%) node_miss=8140(81.4%) ori_miss=2183 mh_avg=0.689 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=5325 N=10000 cmp=10000 pos_miss=7314(73.14%) node_miss=8783(87.83%) ori_miss=2658 mh_avg=1.0882 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5341 N=10000 cmp=10000 pos_miss=7245(72.45%) node_miss=8689(86.89%) ori_miss=2733 mh_avg=1.0761 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5357 N=10000 cmp=10000 pos_miss=6069(60.69%) node_miss=8335(83.35%) ori_miss=2363 mh_avg=0.693 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=5373 N=10000 cmp=10000 pos_miss=7105(71.05%) node_miss=8737(87.37%) ori_miss=2806 mh_avg=1.0259 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5389 N=10000 cmp=10000 pos_miss=6035(60.35%) node_miss=8199(81.99%) ori_miss=2299 mh_avg=0.6802 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=5405 N=10000 cmp=10000 pos_miss=7176(71.76%) node_miss=8723(87.23%) ori_miss=2829 mh_avg=1.0786 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5421 N=10000 cmp=10000 pos_miss=7222(72.22%) node_miss=8691(86.91%) ori_miss=2699 mh_avg=1.0599 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=5437 N=10000 cmp=10000 pos_miss=6108(61.08%) node_miss=8220(82.2%) ori_miss=2226 mh_avg=0.7017 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=5453 N=10000 cmp=10000 pos_miss=7178(71.78%) node_miss=8624(86.24%) ori_miss=2708 mh_avg=1.0443 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5469 N=10000 cmp=10000 pos_miss=6077(60.77%) node_miss=8220(82.2%) ori_miss=2229 mh_avg=0.6931 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=5485 N=10000 cmp=10000 pos_miss=7126(71.26%) node_miss=8614(86.14%) ori_miss=2705 mh_avg=1.0698 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5501 N=10000 cmp=10000 pos_miss=7199(71.99%) node_miss=8648(86.48%) ori_miss=2703 mh_avg=1.0626 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=5517 N=10000 cmp=10000 pos_miss=6066(60.66%) node_miss=8182(81.82%) ori_miss=2243 mh_avg=0.6949 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5533 N=10000 cmp=10000 pos_miss=7099(70.99%) node_miss=8690(86.9%) ori_miss=2780 mh_avg=1.0343 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=5549 N=10000 cmp=10000 pos_miss=5898(58.98%) node_miss=8174(81.74%) ori_miss=2397 mh_avg=0.663 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=5565 N=10000 cmp=10000 pos_miss=7213(72.13%) node_miss=8808(88.08%) ori_miss=2844 mh_avg=1.0795 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=5581 N=10000 cmp=10000 pos_miss=7298(72.98%) node_miss=8830(88.3%) ori_miss=2821 mh_avg=1.0525 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5597 N=10000 cmp=10000 pos_miss=5997(59.97%) node_miss=8180(81.8%) ori_miss=2294 mh_avg=0.6902 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=5613 N=10000 cmp=10000 pos_miss=7239(72.39%) node_miss=8811(88.11%) ori_miss=2857 mh_avg=1.0422 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=5629 N=10000 cmp=10000 pos_miss=6147(61.47%) node_miss=8241(82.41%) ori_miss=2205 mh_avg=0.6937 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=5645 N=10000 cmp=10000 pos_miss=7120(71.2%) node_miss=8668(86.68%) ori_miss=2758 mh_avg=1.0767 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=5661 N=10000 cmp=10000 pos_miss=7381(73.81%) node_miss=8879(88.79%) ori_miss=2774 mh_avg=1.0729 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5677 N=10000 cmp=10000 pos_miss=6035(60.35%) node_miss=8184(81.84%) ori_miss=2264 mh_avg=0.6889 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=5693 N=10000 cmp=10000 pos_miss=6921(69.21%) node_miss=8629(86.29%) ori_miss=2791 mh_avg=1.0066 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=5709 N=10000 cmp=10000 pos_miss=6048(60.48%) node_miss=8242(82.42%) ori_miss=2296 mh_avg=0.6871 mh_max=2 worst_agent=32
+EXEC debug  [predict] tick=5725 N=10000 cmp=10000 pos_miss=7145(71.45%) node_miss=8605(86.05%) ori_miss=2774 mh_avg=1.0755 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=5741 N=10000 cmp=10000 pos_miss=7247(72.47%) node_miss=8772(87.72%) ori_miss=2744 mh_avg=1.057 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5757 N=10000 cmp=10000 pos_miss=6098(60.98%) node_miss=8286(82.86%) ori_miss=2297 mh_avg=0.6997 mh_max=2 worst_agent=11
+EXEC debug  [predict] tick=5774 N=10000 cmp=10000 pos_miss=7031(70.31%) node_miss=8643(86.43%) ori_miss=2781 mh_avg=1.0464 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5790 N=10000 cmp=10000 pos_miss=7187(71.87%) node_miss=8725(87.25%) ori_miss=2781 mh_avg=1.0739 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5806 N=10000 cmp=10000 pos_miss=5881(58.81%) node_miss=8103(81.03%) ori_miss=2308 mh_avg=0.6751 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=5823 N=10000 cmp=10000 pos_miss=7363(73.63%) node_miss=8780(87.8%) ori_miss=2692 mh_avg=1.073 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=5839 N=10000 cmp=10000 pos_miss=6109(61.09%) node_miss=8342(83.42%) ori_miss=2331 mh_avg=0.6922 mh_max=2 worst_agent=25
+EXEC debug  [predict] tick=5855 N=10000 cmp=10000 pos_miss=7191(71.91%) node_miss=8676(86.76%) ori_miss=2842 mh_avg=1.0755 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=5872 N=10000 cmp=10000 pos_miss=7115(71.15%) node_miss=8640(86.4%) ori_miss=2784 mh_avg=1.0564 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=5888 N=10000 cmp=10000 pos_miss=6036(60.36%) node_miss=8268(82.68%) ori_miss=2349 mh_avg=0.6884 mh_max=2 worst_agent=25
+EXEC debug  [predict] tick=5904 N=10000 cmp=10000 pos_miss=7197(71.97%) node_miss=8812(88.12%) ori_miss=2755 mh_avg=1.0641 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=5921 N=10000 cmp=10000 pos_miss=7144(71.44%) node_miss=8711(87.11%) ori_miss=2830 mh_avg=1.0694 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=5937 N=10000 cmp=10000 pos_miss=6054(60.54%) node_miss=8260(82.6%) ori_miss=2333 mh_avg=0.6886 mh_max=2 worst_agent=31
+EXEC debug  [predict] tick=5953 N=10000 cmp=10000 pos_miss=7108(71.08%) node_miss=8613(86.13%) ori_miss=2717 mh_avg=1.0301 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=5969 N=10000 cmp=10000 pos_miss=5784(57.84%) node_miss=8098(80.98%) ori_miss=2409 mh_avg=0.6522 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=5985 N=10000 cmp=10000 pos_miss=6986(69.86%) node_miss=8539(85.39%) ori_miss=2762 mh_avg=1.0502 mh_max=2 worst_agent=2
+EXEC debug  [PRED] tick=6000 boundaries=600 Navg=10000 loc=6.21878% ori=1.25758% delay=1.50052% mid=23.1286% div=11.2765%
+EXEC debug  [predict] tick=6001 N=10000 cmp=10000 pos_miss=7168(71.68%) node_miss=8684(86.84%) ori_miss=2757 mh_avg=1.0513 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6017 N=10000 cmp=10000 pos_miss=5903(59.03%) node_miss=8198(81.98%) ori_miss=2405 mh_avg=0.6703 mh_max=2 worst_agent=11
+EXEC debug  [predict] tick=6033 N=10000 cmp=10000 pos_miss=7102(71.02%) node_miss=8643(86.43%) ori_miss=2814 mh_avg=1.0311 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6049 N=10000 cmp=10000 pos_miss=5860(58.6%) node_miss=8261(82.61%) ori_miss=2484 mh_avg=0.6612 mh_max=2 worst_agent=23
+EXEC debug  [predict] tick=6065 N=10000 cmp=10000 pos_miss=7241(72.41%) node_miss=8754(87.54%) ori_miss=2800 mh_avg=1.081 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=6081 N=10000 cmp=10000 pos_miss=7138(71.38%) node_miss=8590(85.9%) ori_miss=2705 mh_avg=1.0479 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6097 N=10000 cmp=10000 pos_miss=5863(58.63%) node_miss=8161(81.61%) ori_miss=2419 mh_avg=0.6704 mh_max=2 worst_agent=23
+EXEC debug  [predict] tick=6113 N=10000 cmp=10000 pos_miss=7002(70.02%) node_miss=8660(86.6%) ori_miss=2845 mh_avg=1.0119 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6129 N=10000 cmp=10000 pos_miss=5867(58.67%) node_miss=8214(82.14%) ori_miss=2425 mh_avg=0.6627 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=6145 N=10000 cmp=10000 pos_miss=6952(69.52%) node_miss=8598(85.98%) ori_miss=2896 mh_avg=1.0459 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6161 N=10000 cmp=10000 pos_miss=7213(72.13%) node_miss=8708(87.08%) ori_miss=2904 mh_avg=1.0517 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=6177 N=10000 cmp=10000 pos_miss=5852(58.52%) node_miss=8157(81.57%) ori_miss=2440 mh_avg=0.6704 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=6193 N=10000 cmp=10000 pos_miss=7176(71.76%) node_miss=8723(87.23%) ori_miss=2822 mh_avg=1.0334 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=6209 N=10000 cmp=10000 pos_miss=5969(59.69%) node_miss=8168(81.68%) ori_miss=2328 mh_avg=0.6777 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=6225 N=10000 cmp=10000 pos_miss=7286(72.86%) node_miss=8701(87.01%) ori_miss=2669 mh_avg=1.0956 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=6241 N=10000 cmp=10000 pos_miss=7134(71.34%) node_miss=8690(86.9%) ori_miss=2853 mh_avg=1.048 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=6257 N=10000 cmp=10000 pos_miss=6035(60.35%) node_miss=8232(82.32%) ori_miss=2295 mh_avg=0.6899 mh_max=2 worst_agent=25
+EXEC debug  [predict] tick=6273 N=10000 cmp=10000 pos_miss=7053(70.53%) node_miss=8695(86.95%) ori_miss=2799 mh_avg=1.0207 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=6289 N=10000 cmp=10000 pos_miss=5985(59.85%) node_miss=8177(81.77%) ori_miss=2307 mh_avg=0.6825 mh_max=2 worst_agent=10
+EXEC debug  [predict] tick=6305 N=10000 cmp=10000 pos_miss=7131(71.31%) node_miss=8631(86.31%) ori_miss=2785 mh_avg=1.0515 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6322 N=10000 cmp=10000 pos_miss=7158(71.58%) node_miss=8676(86.76%) ori_miss=2770 mh_avg=1.0596 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6338 N=10000 cmp=10000 pos_miss=6069(60.69%) node_miss=8196(81.96%) ori_miss=2236 mh_avg=0.6972 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=6354 N=10000 cmp=10000 pos_miss=7143(71.43%) node_miss=8627(86.27%) ori_miss=2657 mh_avg=1.0612 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6371 N=10000 cmp=10000 pos_miss=7362(73.62%) node_miss=8718(87.18%) ori_miss=2675 mh_avg=1.1071 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=6387 N=10000 cmp=10000 pos_miss=5944(59.44%) node_miss=8218(82.18%) ori_miss=2375 mh_avg=0.6783 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=6404 N=10000 cmp=10000 pos_miss=7143(71.43%) node_miss=8674(86.74%) ori_miss=2704 mh_avg=1.0658 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6421 N=10000 cmp=10000 pos_miss=7257(72.57%) node_miss=8857(88.57%) ori_miss=2943 mh_avg=1.0829 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=6437 N=10000 cmp=10000 pos_miss=6012(60.12%) node_miss=8157(81.57%) ori_miss=2283 mh_avg=0.6927 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6453 N=10000 cmp=10000 pos_miss=7131(71.31%) node_miss=8704(87.04%) ori_miss=2813 mh_avg=1.0346 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=6469 N=10000 cmp=10000 pos_miss=5918(59.18%) node_miss=8163(81.63%) ori_miss=2321 mh_avg=0.669 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6485 N=10000 cmp=10000 pos_miss=7051(70.51%) node_miss=8730(87.3%) ori_miss=2916 mh_avg=1.0658 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=6502 N=10000 cmp=10000 pos_miss=7216(72.16%) node_miss=8729(87.29%) ori_miss=2890 mh_avg=1.0612 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6518 N=10000 cmp=10000 pos_miss=6010(60.1%) node_miss=8194(81.94%) ori_miss=2294 mh_avg=0.6827 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6534 N=10000 cmp=10000 pos_miss=7191(71.91%) node_miss=8706(87.06%) ori_miss=2678 mh_avg=1.0631 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6550 N=10000 cmp=10000 pos_miss=7200(72%) node_miss=8704(87.04%) ori_miss=2832 mh_avg=1.0771 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6566 N=10000 cmp=10000 pos_miss=5927(59.27%) node_miss=8210(82.1%) ori_miss=2417 mh_avg=0.6739 mh_max=2 worst_agent=11
+EXEC debug  [predict] tick=6582 N=10000 cmp=10000 pos_miss=7170(71.7%) node_miss=8704(87.04%) ori_miss=2829 mh_avg=1.0463 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6598 N=10000 cmp=10000 pos_miss=5945(59.45%) node_miss=8204(82.04%) ori_miss=2364 mh_avg=0.68 mh_max=2 worst_agent=25
+EXEC debug  [predict] tick=6614 N=10000 cmp=10000 pos_miss=7290(72.9%) node_miss=8662(86.62%) ori_miss=2617 mh_avg=1.082 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=6630 N=10000 cmp=10000 pos_miss=7263(72.63%) node_miss=8689(86.89%) ori_miss=2660 mh_avg=1.0896 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6646 N=10000 cmp=10000 pos_miss=5964(59.64%) node_miss=8132(81.32%) ori_miss=2271 mh_avg=0.6791 mh_max=2 worst_agent=25
+EXEC debug  [predict] tick=6662 N=10000 cmp=10000 pos_miss=7197(71.97%) node_miss=8613(86.13%) ori_miss=2611 mh_avg=1.0564 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6678 N=10000 cmp=10000 pos_miss=6116(61.16%) node_miss=8216(82.16%) ori_miss=2227 mh_avg=0.6944 mh_max=2 worst_agent=38
+EXEC debug  [predict] tick=6694 N=10000 cmp=10000 pos_miss=7108(71.08%) node_miss=8647(86.47%) ori_miss=2694 mh_avg=1.0511 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=6710 N=10000 cmp=10000 pos_miss=7163(71.63%) node_miss=8664(86.64%) ori_miss=2659 mh_avg=1.0687 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=6726 N=10000 cmp=10000 pos_miss=6045(60.45%) node_miss=8279(82.79%) ori_miss=2341 mh_avg=0.6963 mh_max=2 worst_agent=14
+EXEC debug  [predict] tick=6742 N=10000 cmp=10000 pos_miss=7159(71.59%) node_miss=8754(87.54%) ori_miss=2798 mh_avg=1.0344 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=6758 N=10000 cmp=10000 pos_miss=6001(60.01%) node_miss=8247(82.47%) ori_miss=2361 mh_avg=0.692 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=6774 N=10000 cmp=10000 pos_miss=7063(70.63%) node_miss=8634(86.34%) ori_miss=2807 mh_avg=1.0309 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=6790 N=10000 cmp=10000 pos_miss=7221(72.21%) node_miss=8780(87.8%) ori_miss=2974 mh_avg=1.0684 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6806 N=10000 cmp=10000 pos_miss=5977(59.77%) node_miss=8243(82.43%) ori_miss=2411 mh_avg=0.6779 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=6822 N=10000 cmp=10000 pos_miss=7209(72.09%) node_miss=8806(88.06%) ori_miss=2862 mh_avg=1.0368 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6838 N=10000 cmp=10000 pos_miss=6074(60.74%) node_miss=8289(82.89%) ori_miss=2316 mh_avg=0.6987 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=6854 N=10000 cmp=10000 pos_miss=7135(71.35%) node_miss=8703(87.03%) ori_miss=2723 mh_avg=1.0492 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6870 N=10000 cmp=10000 pos_miss=7196(71.96%) node_miss=8717(87.17%) ori_miss=2832 mh_avg=1.065 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6886 N=10000 cmp=10000 pos_miss=6111(61.11%) node_miss=8144(81.44%) ori_miss=2170 mh_avg=0.6954 mh_max=2 worst_agent=21
+EXEC debug  [predict] tick=6902 N=10000 cmp=10000 pos_miss=7086(70.86%) node_miss=8642(86.42%) ori_miss=2718 mh_avg=1.0298 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6918 N=10000 cmp=10000 pos_miss=6177(61.77%) node_miss=8241(82.41%) ori_miss=2165 mh_avg=0.7135 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=6934 N=10000 cmp=10000 pos_miss=7235(72.35%) node_miss=8760(87.6%) ori_miss=2719 mh_avg=1.0621 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=6950 N=10000 cmp=10000 pos_miss=7185(71.85%) node_miss=8610(86.1%) ori_miss=2731 mh_avg=1.0697 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=6966 N=10000 cmp=10000 pos_miss=6096(60.96%) node_miss=8118(81.18%) ori_miss=2119 mh_avg=0.7016 mh_max=2 worst_agent=40
+EXEC debug  [predict] tick=6982 N=10000 cmp=10000 pos_miss=7182(71.82%) node_miss=8660(86.6%) ori_miss=2726 mh_avg=1.0465 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=6998 N=10000 cmp=10000 pos_miss=6152(61.52%) node_miss=8202(82.02%) ori_miss=2163 mh_avg=0.6994 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=7014 N=10000 cmp=10000 pos_miss=7254(72.54%) node_miss=8598(85.98%) ori_miss=2574 mh_avg=1.0717 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=7031 N=10000 cmp=10000 pos_miss=7231(72.31%) node_miss=8689(86.89%) ori_miss=2751 mh_avg=1.0885 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7047 N=10000 cmp=10000 pos_miss=6266(62.66%) node_miss=8438(84.38%) ori_miss=2259 mh_avg=0.7213 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=7064 N=10000 cmp=10000 pos_miss=7217(72.17%) node_miss=8709(87.09%) ori_miss=2621 mh_avg=1.0681 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7080 N=10000 cmp=10000 pos_miss=7212(72.12%) node_miss=8606(86.06%) ori_miss=2593 mh_avg=1.0901 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7096 N=10000 cmp=10000 pos_miss=5973(59.73%) node_miss=8101(81.01%) ori_miss=2269 mh_avg=0.6824 mh_max=2 worst_agent=22
+EXEC debug  [predict] tick=7113 N=10000 cmp=10000 pos_miss=7196(71.96%) node_miss=8701(87.01%) ori_miss=2701 mh_avg=1.0553 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=7129 N=10000 cmp=10000 pos_miss=6017(60.17%) node_miss=8156(81.56%) ori_miss=2208 mh_avg=0.6862 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=7145 N=10000 cmp=10000 pos_miss=7138(71.38%) node_miss=8638(86.38%) ori_miss=2659 mh_avg=1.0718 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7161 N=10000 cmp=10000 pos_miss=7204(72.04%) node_miss=8641(86.41%) ori_miss=2680 mh_avg=1.0659 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=7177 N=10000 cmp=10000 pos_miss=5983(59.83%) node_miss=8101(81.01%) ori_miss=2234 mh_avg=0.6783 mh_max=2 worst_agent=42
+EXEC debug  [predict] tick=7193 N=10000 cmp=10000 pos_miss=7294(72.94%) node_miss=8717(87.17%) ori_miss=2598 mh_avg=1.0654 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=7209 N=10000 cmp=10000 pos_miss=6034(60.34%) node_miss=8234(82.34%) ori_miss=2312 mh_avg=0.6795 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7225 N=10000 cmp=10000 pos_miss=7275(72.75%) node_miss=8713(87.13%) ori_miss=2761 mh_avg=1.092 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=7241 N=10000 cmp=10000 pos_miss=7267(72.67%) node_miss=8758(87.58%) ori_miss=2800 mh_avg=1.0713 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7257 N=10000 cmp=10000 pos_miss=6124(61.24%) node_miss=8235(82.35%) ori_miss=2182 mh_avg=0.7022 mh_max=2 worst_agent=21
+EXEC debug  [predict] tick=7274 N=10000 cmp=10000 pos_miss=7220(72.2%) node_miss=8651(86.51%) ori_miss=2649 mh_avg=1.0762 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7290 N=10000 cmp=10000 pos_miss=7087(70.87%) node_miss=8615(86.15%) ori_miss=2844 mh_avg=1.0575 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=7306 N=10000 cmp=10000 pos_miss=6073(60.73%) node_miss=8140(81.4%) ori_miss=2160 mh_avg=0.6981 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=7323 N=10000 cmp=10000 pos_miss=7277(72.77%) node_miss=8773(87.73%) ori_miss=2686 mh_avg=1.0689 mh_max=2 worst_agent=11
+EXEC debug  [predict] tick=7339 N=10000 cmp=10000 pos_miss=6082(60.82%) node_miss=8248(82.48%) ori_miss=2293 mh_avg=0.6954 mh_max=2 worst_agent=21
+EXEC debug  [predict] tick=7355 N=10000 cmp=10000 pos_miss=7149(71.49%) node_miss=8633(86.33%) ori_miss=2735 mh_avg=1.0775 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7371 N=10000 cmp=10000 pos_miss=7280(72.8%) node_miss=8779(87.79%) ori_miss=2723 mh_avg=1.074 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=7387 N=10000 cmp=10000 pos_miss=6023(60.23%) node_miss=8180(81.8%) ori_miss=2255 mh_avg=0.6941 mh_max=2 worst_agent=12
+EXEC debug  [predict] tick=7403 N=10000 cmp=10000 pos_miss=7025(70.25%) node_miss=8595(85.95%) ori_miss=2784 mh_avg=1.0208 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=7419 N=10000 cmp=10000 pos_miss=6030(60.3%) node_miss=8180(81.8%) ori_miss=2243 mh_avg=0.6893 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=7435 N=10000 cmp=10000 pos_miss=7207(72.07%) node_miss=8768(87.68%) ori_miss=2798 mh_avg=1.0766 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7451 N=10000 cmp=10000 pos_miss=7168(71.68%) node_miss=8714(87.14%) ori_miss=2879 mh_avg=1.0401 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7467 N=10000 cmp=10000 pos_miss=6122(61.22%) node_miss=8270(82.7%) ori_miss=2275 mh_avg=0.7041 mh_max=2 worst_agent=49
+EXEC debug  [predict] tick=7483 N=10000 cmp=10000 pos_miss=7202(72.02%) node_miss=8785(87.85%) ori_miss=2771 mh_avg=1.0549 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7499 N=10000 cmp=10000 pos_miss=6173(61.73%) node_miss=8217(82.17%) ori_miss=2129 mh_avg=0.6988 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=7515 N=10000 cmp=10000 pos_miss=7343(73.43%) node_miss=8698(86.98%) ori_miss=2551 mh_avg=1.1072 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7531 N=10000 cmp=10000 pos_miss=7235(72.35%) node_miss=8657(86.57%) ori_miss=2656 mh_avg=1.0591 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=7547 N=10000 cmp=10000 pos_miss=5921(59.21%) node_miss=8088(80.88%) ori_miss=2282 mh_avg=0.6801 mh_max=2 worst_agent=41
+EXEC debug  [predict] tick=7563 N=10000 cmp=10000 pos_miss=7230(72.3%) node_miss=8673(86.73%) ori_miss=2642 mh_avg=1.0399 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=7579 N=10000 cmp=10000 pos_miss=5946(59.46%) node_miss=8123(81.23%) ori_miss=2300 mh_avg=0.6739 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=7595 N=10000 cmp=10000 pos_miss=7257(72.57%) node_miss=8589(85.89%) ori_miss=2691 mh_avg=1.0688 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=7611 N=10000 cmp=10000 pos_miss=7029(70.29%) node_miss=8613(86.13%) ori_miss=2735 mh_avg=1.0408 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7627 N=10000 cmp=10000 pos_miss=5915(59.15%) node_miss=8090(80.9%) ori_miss=2268 mh_avg=0.681 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=7643 N=10000 cmp=10000 pos_miss=7106(71.06%) node_miss=8619(86.19%) ori_miss=2680 mh_avg=1.0292 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=7659 N=10000 cmp=10000 pos_miss=5830(58.3%) node_miss=8097(80.97%) ori_miss=2377 mh_avg=0.6597 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=7675 N=10000 cmp=10000 pos_miss=7097(70.97%) node_miss=8642(86.42%) ori_miss=2784 mh_avg=1.0675 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7692 N=10000 cmp=10000 pos_miss=7274(72.74%) node_miss=8648(86.48%) ori_miss=2659 mh_avg=1.0825 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7708 N=10000 cmp=10000 pos_miss=6042(60.42%) node_miss=8269(82.69%) ori_miss=2333 mh_avg=0.6929 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=7725 N=10000 cmp=10000 pos_miss=7169(71.69%) node_miss=8717(87.17%) ori_miss=2780 mh_avg=1.076 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7741 N=10000 cmp=10000 pos_miss=7243(72.43%) node_miss=8694(86.94%) ori_miss=2640 mh_avg=1.0741 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7757 N=10000 cmp=10000 pos_miss=6166(61.66%) node_miss=8262(82.62%) ori_miss=2195 mh_avg=0.703 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=7773 N=10000 cmp=10000 pos_miss=7286(72.86%) node_miss=8701(87.01%) ori_miss=2613 mh_avg=1.0561 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7789 N=10000 cmp=10000 pos_miss=6012(60.12%) node_miss=8100(81%) ori_miss=2196 mh_avg=0.6881 mh_max=2 worst_agent=29
+EXEC debug  [predict] tick=7805 N=10000 cmp=10000 pos_miss=7215(72.15%) node_miss=8761(87.61%) ori_miss=2766 mh_avg=1.0745 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7821 N=10000 cmp=10000 pos_miss=7162(71.62%) node_miss=8684(86.84%) ori_miss=2729 mh_avg=1.062 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7837 N=10000 cmp=10000 pos_miss=6165(61.65%) node_miss=8295(82.95%) ori_miss=2226 mh_avg=0.7107 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=7853 N=10000 cmp=10000 pos_miss=7095(70.95%) node_miss=8614(86.14%) ori_miss=2689 mh_avg=1.0231 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7869 N=10000 cmp=10000 pos_miss=6158(61.58%) node_miss=8223(82.23%) ori_miss=2210 mh_avg=0.7025 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=7885 N=10000 cmp=10000 pos_miss=7238(72.38%) node_miss=8750(87.5%) ori_miss=2779 mh_avg=1.0876 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7901 N=10000 cmp=10000 pos_miss=7170(71.7%) node_miss=8715(87.15%) ori_miss=2800 mh_avg=1.0472 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7917 N=10000 cmp=10000 pos_miss=6143(61.43%) node_miss=8297(82.97%) ori_miss=2265 mh_avg=0.7006 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=7933 N=10000 cmp=10000 pos_miss=7261(72.61%) node_miss=8753(87.53%) ori_miss=2724 mh_avg=1.0524 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7949 N=10000 cmp=10000 pos_miss=6005(60.05%) node_miss=8192(81.92%) ori_miss=2276 mh_avg=0.6767 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=7965 N=10000 cmp=10000 pos_miss=7210(72.1%) node_miss=8705(87.05%) ori_miss=2779 mh_avg=1.0872 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=7981 N=10000 cmp=10000 pos_miss=7197(71.97%) node_miss=8727(87.27%) ori_miss=2715 mh_avg=1.0572 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=7997 N=10000 cmp=10000 pos_miss=6115(61.15%) node_miss=8240(82.4%) ori_miss=2235 mh_avg=0.6984 mh_max=2 worst_agent=13
+EXEC debug  [PRED] tick=8000 boundaries=800 Navg=10000 loc=5.68767% ori=1.11471% delay=1.50192% mid=21.8342% div=10.5158%
+EXEC debug  [EXEC_DIAG t=8000 N=10000 cum_ticks=7988]
+  plans: empty=15.5% W=4.8% F=58.5% Rot=21.2% (sum=100.0%)
+  state: in_delay=1.5% mid_primitive=73.2% no_goal=100.0%(info) invalid_loc=0.00%
+  movement: moved=7.7% never_moved=0(0.0%) avg_moves/agent=614.1 min=494 max=725
+  stuck_consec: >=4000=0(0.0%) >=2000=0(0.0%) >=1000=0(0.0%) >=500=0(0.0%) max_ever=249
+EXEC debug  [predict] tick=8013 N=10000 cmp=10000 pos_miss=7228(72.28%) node_miss=8757(87.57%) ori_miss=2665 mh_avg=1.0542 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8029 N=10000 cmp=10000 pos_miss=6194(61.94%) node_miss=8226(82.26%) ori_miss=2128 mh_avg=0.7041 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=8045 N=10000 cmp=10000 pos_miss=7241(72.41%) node_miss=8726(87.26%) ori_miss=2738 mh_avg=1.0972 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8061 N=10000 cmp=10000 pos_miss=7144(71.44%) node_miss=8651(86.51%) ori_miss=2687 mh_avg=1.059 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8077 N=10000 cmp=10000 pos_miss=6190(61.9%) node_miss=8306(83.06%) ori_miss=2232 mh_avg=0.7104 mh_max=2 worst_agent=17
+EXEC debug  [predict] tick=8093 N=10000 cmp=10000 pos_miss=7097(70.97%) node_miss=8649(86.49%) ori_miss=2665 mh_avg=1.0369 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8109 N=10000 cmp=10000 pos_miss=6189(61.89%) node_miss=8325(83.25%) ori_miss=2254 mh_avg=0.7007 mh_max=2 worst_agent=17
+EXEC debug  [predict] tick=8125 N=10000 cmp=10000 pos_miss=7230(72.3%) node_miss=8758(87.58%) ori_miss=2783 mh_avg=1.0905 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=8141 N=10000 cmp=10000 pos_miss=7143(71.43%) node_miss=8595(85.95%) ori_miss=2665 mh_avg=1.0484 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=8157 N=10000 cmp=10000 pos_miss=6209(62.09%) node_miss=8338(83.38%) ori_miss=2221 mh_avg=0.7149 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=8173 N=10000 cmp=10000 pos_miss=7113(71.13%) node_miss=8660(86.6%) ori_miss=2787 mh_avg=1.0192 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8189 N=10000 cmp=10000 pos_miss=6127(61.27%) node_miss=8174(81.74%) ori_miss=2181 mh_avg=0.7008 mh_max=2 worst_agent=15
+EXEC debug  [predict] tick=8205 N=10000 cmp=10000 pos_miss=7142(71.42%) node_miss=8723(87.23%) ori_miss=2756 mh_avg=1.0765 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8221 N=10000 cmp=10000 pos_miss=7163(71.63%) node_miss=8608(86.08%) ori_miss=2620 mh_avg=1.0579 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8237 N=10000 cmp=10000 pos_miss=5994(59.94%) node_miss=8279(82.79%) ori_miss=2379 mh_avg=0.6787 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=8253 N=10000 cmp=10000 pos_miss=7241(72.41%) node_miss=8802(88.02%) ori_miss=2814 mh_avg=1.0465 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8269 N=10000 cmp=10000 pos_miss=5868(58.68%) node_miss=8139(81.39%) ori_miss=2368 mh_avg=0.6659 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=8285 N=10000 cmp=10000 pos_miss=7136(71.36%) node_miss=8639(86.39%) ori_miss=2760 mh_avg=1.066 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8302 N=10000 cmp=10000 pos_miss=7125(71.25%) node_miss=8682(86.82%) ori_miss=2827 mh_avg=1.0496 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=8318 N=10000 cmp=10000 pos_miss=6173(61.73%) node_miss=8262(82.62%) ori_miss=2210 mh_avg=0.6983 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=8334 N=10000 cmp=10000 pos_miss=7244(72.44%) node_miss=8768(87.68%) ori_miss=2676 mh_avg=1.0823 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=8350 N=10000 cmp=10000 pos_miss=7267(72.67%) node_miss=8749(87.49%) ori_miss=2752 mh_avg=1.0953 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=8366 N=10000 cmp=10000 pos_miss=6150(61.5%) node_miss=8249(82.49%) ori_miss=2192 mh_avg=0.7002 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8382 N=10000 cmp=10000 pos_miss=7217(72.17%) node_miss=8755(87.55%) ori_miss=2673 mh_avg=1.0579 mh_max=2 worst_agent=11
+EXEC debug  [predict] tick=8398 N=10000 cmp=10000 pos_miss=6137(61.37%) node_miss=8276(82.76%) ori_miss=2223 mh_avg=0.6977 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8414 N=10000 cmp=10000 pos_miss=7178(71.78%) node_miss=8752(87.52%) ori_miss=2713 mh_avg=1.0706 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8430 N=10000 cmp=10000 pos_miss=7062(70.62%) node_miss=8638(86.38%) ori_miss=2737 mh_avg=1.0594 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8446 N=10000 cmp=10000 pos_miss=5943(59.43%) node_miss=8047(80.47%) ori_miss=2215 mh_avg=0.6763 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8462 N=10000 cmp=10000 pos_miss=7045(70.45%) node_miss=8686(86.86%) ori_miss=2877 mh_avg=1.027 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=8478 N=10000 cmp=10000 pos_miss=6028(60.28%) node_miss=8280(82.8%) ori_miss=2395 mh_avg=0.6843 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8494 N=10000 cmp=10000 pos_miss=6943(69.43%) node_miss=8698(86.98%) ori_miss=2960 mh_avg=1.0192 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8510 N=10000 cmp=10000 pos_miss=7136(71.36%) node_miss=8677(86.77%) ori_miss=2791 mh_avg=1.0677 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8526 N=10000 cmp=10000 pos_miss=6063(60.63%) node_miss=8234(82.34%) ori_miss=2288 mh_avg=0.689 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=8543 N=10000 cmp=10000 pos_miss=7004(70.04%) node_miss=8601(86.01%) ori_miss=2713 mh_avg=1.0287 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8559 N=10000 cmp=10000 pos_miss=6113(61.13%) node_miss=8203(82.03%) ori_miss=2160 mh_avg=0.6928 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8575 N=10000 cmp=10000 pos_miss=7138(71.38%) node_miss=8696(86.96%) ori_miss=2774 mh_avg=1.0723 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=8591 N=10000 cmp=10000 pos_miss=7117(71.17%) node_miss=8664(86.64%) ori_miss=2774 mh_avg=1.0498 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8607 N=10000 cmp=10000 pos_miss=6066(60.66%) node_miss=8175(81.75%) ori_miss=2225 mh_avg=0.6939 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=8624 N=10000 cmp=10000 pos_miss=7197(71.97%) node_miss=8768(87.68%) ori_miss=2831 mh_avg=1.0675 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8641 N=10000 cmp=10000 pos_miss=7343(73.43%) node_miss=8779(87.79%) ori_miss=2702 mh_avg=1.115 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=8657 N=10000 cmp=10000 pos_miss=6143(61.43%) node_miss=8266(82.66%) ori_miss=2264 mh_avg=0.6983 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=8674 N=10000 cmp=10000 pos_miss=7169(71.69%) node_miss=8790(87.9%) ori_miss=2822 mh_avg=1.0749 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=8690 N=10000 cmp=10000 pos_miss=7194(71.94%) node_miss=8790(87.9%) ori_miss=2809 mh_avg=1.0753 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=8706 N=10000 cmp=10000 pos_miss=6048(60.48%) node_miss=8341(83.41%) ori_miss=2395 mh_avg=0.6933 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=8722 N=10000 cmp=10000 pos_miss=7110(71.1%) node_miss=8756(87.56%) ori_miss=2907 mh_avg=1.0238 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=8738 N=10000 cmp=10000 pos_miss=6051(60.51%) node_miss=8261(82.61%) ori_miss=2335 mh_avg=0.6857 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=8754 N=10000 cmp=10000 pos_miss=7123(71.23%) node_miss=8638(86.38%) ori_miss=2743 mh_avg=1.0558 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=8770 N=10000 cmp=10000 pos_miss=7411(74.11%) node_miss=8878(88.78%) ori_miss=2862 mh_avg=1.0954 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=8786 N=10000 cmp=10000 pos_miss=6001(60.01%) node_miss=8192(81.92%) ori_miss=2286 mh_avg=0.6814 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=8802 N=10000 cmp=10000 pos_miss=7316(73.16%) node_miss=8747(87.47%) ori_miss=2702 mh_avg=1.0503 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=8818 N=10000 cmp=10000 pos_miss=6079(60.79%) node_miss=8245(82.45%) ori_miss=2278 mh_avg=0.6976 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8834 N=10000 cmp=10000 pos_miss=7185(71.85%) node_miss=8618(86.18%) ori_miss=2733 mh_avg=1.0556 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=8850 N=10000 cmp=10000 pos_miss=7163(71.63%) node_miss=8673(86.73%) ori_miss=2793 mh_avg=1.0638 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=8866 N=10000 cmp=10000 pos_miss=6105(61.05%) node_miss=8313(83.13%) ori_miss=2345 mh_avg=0.6943 mh_max=2 worst_agent=36
+EXEC debug  [predict] tick=8883 N=10000 cmp=10000 pos_miss=7111(71.11%) node_miss=8736(87.36%) ori_miss=2878 mh_avg=1.0422 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=8899 N=10000 cmp=10000 pos_miss=6047(60.47%) node_miss=8188(81.88%) ori_miss=2235 mh_avg=0.6876 mh_max=2 worst_agent=31
+EXEC debug  [predict] tick=8916 N=10000 cmp=10000 pos_miss=7337(73.37%) node_miss=8803(88.03%) ori_miss=2770 mh_avg=1.1273 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=8932 N=10000 cmp=10000 pos_miss=7092(70.92%) node_miss=8637(86.37%) ori_miss=2763 mh_avg=1.0346 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=8948 N=10000 cmp=10000 pos_miss=6140(61.4%) node_miss=8222(82.22%) ori_miss=2208 mh_avg=0.6965 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=8964 N=10000 cmp=10000 pos_miss=7110(71.1%) node_miss=8619(86.19%) ori_miss=2718 mh_avg=1.0486 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=8980 N=10000 cmp=10000 pos_miss=7185(71.85%) node_miss=8751(87.51%) ori_miss=2804 mh_avg=1.0776 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=8996 N=10000 cmp=10000 pos_miss=5985(59.85%) node_miss=8246(82.46%) ori_miss=2385 mh_avg=0.6848 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=9012 N=10000 cmp=10000 pos_miss=7134(71.34%) node_miss=8723(87.23%) ori_miss=2858 mh_avg=1.0271 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9028 N=10000 cmp=10000 pos_miss=6037(60.37%) node_miss=8312(83.12%) ori_miss=2371 mh_avg=0.6881 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=9044 N=10000 cmp=10000 pos_miss=6989(69.89%) node_miss=8584(85.84%) ori_miss=2768 mh_avg=1.0328 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=9060 N=10000 cmp=10000 pos_miss=7164(71.64%) node_miss=8572(85.72%) ori_miss=2668 mh_avg=1.0687 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9076 N=10000 cmp=10000 pos_miss=6074(60.74%) node_miss=8299(82.99%) ori_miss=2335 mh_avg=0.6862 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=9092 N=10000 cmp=10000 pos_miss=7003(70.03%) node_miss=8533(85.33%) ori_miss=2711 mh_avg=1.0327 mh_max=2 worst_agent=9
+EXEC debug  [predict] tick=9108 N=10000 cmp=10000 pos_miss=6148(61.48%) node_miss=8156(81.56%) ori_miss=2127 mh_avg=0.6994 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=9124 N=10000 cmp=10000 pos_miss=7227(72.27%) node_miss=8731(87.31%) ori_miss=2756 mh_avg=1.0691 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9140 N=10000 cmp=10000 pos_miss=7304(73.04%) node_miss=8781(87.81%) ori_miss=2760 mh_avg=1.0889 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9156 N=10000 cmp=10000 pos_miss=6053(60.53%) node_miss=8250(82.5%) ori_miss=2307 mh_avg=0.6937 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=9172 N=10000 cmp=10000 pos_miss=7175(71.75%) node_miss=8664(86.64%) ori_miss=2679 mh_avg=1.0427 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=9188 N=10000 cmp=10000 pos_miss=6087(60.87%) node_miss=8234(82.34%) ori_miss=2262 mh_avg=0.7002 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=9204 N=10000 cmp=10000 pos_miss=7182(71.82%) node_miss=8680(86.8%) ori_miss=2633 mh_avg=1.0606 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9220 N=10000 cmp=10000 pos_miss=7211(72.11%) node_miss=8585(85.85%) ori_miss=2564 mh_avg=1.0704 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=9236 N=10000 cmp=10000 pos_miss=6105(61.05%) node_miss=8076(80.76%) ori_miss=2085 mh_avg=0.693 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=9252 N=10000 cmp=10000 pos_miss=7109(71.09%) node_miss=8642(86.42%) ori_miss=2793 mh_avg=1.0286 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=9268 N=10000 cmp=10000 pos_miss=5941(59.41%) node_miss=8279(82.79%) ori_miss=2461 mh_avg=0.6828 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=9284 N=10000 cmp=10000 pos_miss=7215(72.15%) node_miss=8721(87.21%) ori_miss=2779 mh_avg=1.0509 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=9300 N=10000 cmp=10000 pos_miss=7181(71.81%) node_miss=8657(86.57%) ori_miss=2752 mh_avg=1.0697 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=9316 N=10000 cmp=10000 pos_miss=6114(61.14%) node_miss=8143(81.43%) ori_miss=2179 mh_avg=0.7019 mh_max=2 worst_agent=5
+EXEC debug  [predict] tick=9332 N=10000 cmp=10000 pos_miss=7217(72.17%) node_miss=8681(86.81%) ori_miss=2687 mh_avg=1.0388 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=9348 N=10000 cmp=10000 pos_miss=6171(61.71%) node_miss=8327(83.27%) ori_miss=2283 mh_avg=0.7112 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=9364 N=10000 cmp=10000 pos_miss=7078(70.78%) node_miss=8667(86.67%) ori_miss=2837 mh_avg=1.0454 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=9380 N=10000 cmp=10000 pos_miss=7276(72.76%) node_miss=8803(88.03%) ori_miss=2796 mh_avg=1.0849 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9396 N=10000 cmp=10000 pos_miss=6084(60.84%) node_miss=8273(82.73%) ori_miss=2328 mh_avg=0.7018 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=9412 N=10000 cmp=10000 pos_miss=7161(71.61%) node_miss=8788(87.88%) ori_miss=2792 mh_avg=1.0425 mh_max=2 worst_agent=2
+EXEC debug  [predict] tick=9428 N=10000 cmp=10000 pos_miss=6149(61.49%) node_miss=8146(81.46%) ori_miss=2116 mh_avg=0.7053 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=9444 N=10000 cmp=10000 pos_miss=7173(71.73%) node_miss=8726(87.26%) ori_miss=2798 mh_avg=1.0539 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=9460 N=10000 cmp=10000 pos_miss=7184(71.84%) node_miss=8750(87.5%) ori_miss=2813 mh_avg=1.075 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9476 N=10000 cmp=10000 pos_miss=5942(59.42%) node_miss=8146(81.46%) ori_miss=2333 mh_avg=0.6797 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9492 N=10000 cmp=10000 pos_miss=7214(72.14%) node_miss=8720(87.2%) ori_miss=2835 mh_avg=1.0444 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=9508 N=10000 cmp=10000 pos_miss=6102(61.02%) node_miss=8232(82.32%) ori_miss=2233 mh_avg=0.6967 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9525 N=10000 cmp=10000 pos_miss=7196(71.96%) node_miss=8650(86.5%) ori_miss=2641 mh_avg=1.0963 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9542 N=10000 cmp=10000 pos_miss=7146(71.46%) node_miss=8569(85.69%) ori_miss=2529 mh_avg=1.0553 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=9558 N=10000 cmp=10000 pos_miss=6133(61.33%) node_miss=8121(81.21%) ori_miss=2110 mh_avg=0.7019 mh_max=2 worst_agent=8
+EXEC debug  [predict] tick=9574 N=10000 cmp=10000 pos_miss=7177(71.77%) node_miss=8714(87.14%) ori_miss=2759 mh_avg=1.0598 mh_max=2 worst_agent=7
+EXEC debug  [predict] tick=9590 N=10000 cmp=10000 pos_miss=7303(73.03%) node_miss=8681(86.81%) ori_miss=2633 mh_avg=1.0873 mh_max=2 worst_agent=4
+EXEC debug  [predict] tick=9606 N=10000 cmp=10000 pos_miss=6059(60.59%) node_miss=8188(81.88%) ori_miss=2261 mh_avg=0.6906 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=9622 N=10000 cmp=10000 pos_miss=7067(70.67%) node_miss=8715(87.15%) ori_miss=2833 mh_avg=1.0355 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=9638 N=10000 cmp=10000 pos_miss=6071(60.71%) node_miss=8226(82.26%) ori_miss=2269 mh_avg=0.6932 mh_max=2 worst_agent=10
+EXEC debug  [predict] tick=9654 N=10000 cmp=10000 pos_miss=7148(71.48%) node_miss=8649(86.49%) ori_miss=2696 mh_avg=1.0536 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9670 N=10000 cmp=10000 pos_miss=7270(72.7%) node_miss=8662(86.62%) ori_miss=2711 mh_avg=1.0856 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9686 N=10000 cmp=10000 pos_miss=6118(61.18%) node_miss=8351(83.51%) ori_miss=2332 mh_avg=0.6998 mh_max=2 worst_agent=13
+EXEC debug  [predict] tick=9703 N=10000 cmp=10000 pos_miss=7420(74.2%) node_miss=8761(87.61%) ori_miss=2696 mh_avg=1.0819 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9719 N=10000 cmp=10000 pos_miss=6025(60.25%) node_miss=8258(82.58%) ori_miss=2326 mh_avg=0.6876 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9735 N=10000 cmp=10000 pos_miss=7397(73.97%) node_miss=8812(88.12%) ori_miss=2724 mh_avg=1.1143 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9751 N=10000 cmp=10000 pos_miss=7138(71.38%) node_miss=8733(87.33%) ori_miss=2819 mh_avg=1.0602 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9767 N=10000 cmp=10000 pos_miss=6263(62.63%) node_miss=8218(82.18%) ori_miss=2055 mh_avg=0.7265 mh_max=2 worst_agent=6
+EXEC debug  [predict] tick=9783 N=10000 cmp=10000 pos_miss=7133(71.33%) node_miss=8658(86.58%) ori_miss=2715 mh_avg=1.0306 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=9799 N=10000 cmp=10000 pos_miss=6111(61.11%) node_miss=8210(82.1%) ori_miss=2204 mh_avg=0.7 mh_max=2 worst_agent=22
+EXEC debug  [predict] tick=9815 N=10000 cmp=10000 pos_miss=7289(72.89%) node_miss=8804(88.04%) ori_miss=2680 mh_avg=1.1036 mh_max=2 worst_agent=3
+EXEC debug  [predict] tick=9831 N=10000 cmp=10000 pos_miss=7279(72.79%) node_miss=8699(86.99%) ori_miss=2667 mh_avg=1.0601 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9847 N=10000 cmp=10000 pos_miss=6130(61.3%) node_miss=8170(81.7%) ori_miss=2140 mh_avg=0.7105 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9863 N=10000 cmp=10000 pos_miss=7044(70.44%) node_miss=8649(86.49%) ori_miss=2680 mh_avg=1.03 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9879 N=10000 cmp=10000 pos_miss=6191(61.91%) node_miss=8204(82.04%) ori_miss=2107 mh_avg=0.7064 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9895 N=10000 cmp=10000 pos_miss=7274(72.74%) node_miss=8749(87.49%) ori_miss=2775 mh_avg=1.0988 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9911 N=10000 cmp=10000 pos_miss=7241(72.41%) node_miss=8745(87.45%) ori_miss=2748 mh_avg=1.0665 mh_max=2 worst_agent=1
+EXEC debug  [predict] tick=9927 N=10000 cmp=10000 pos_miss=6013(60.13%) node_miss=8349(83.49%) ori_miss=2467 mh_avg=0.6986 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=9943 N=10000 cmp=10000 pos_miss=7075(70.75%) node_miss=8773(87.73%) ori_miss=2930 mh_avg=1.032 mh_max=2 worst_agent=0
+EXEC debug  [predict] tick=9959 N=10000 cmp=10000 pos_miss=6051(60.51%) node_miss=8210(82.1%) ori_miss=2271 mh_avg=0.6874 mh_max=2 worst_agent=16
+EXEC debug  [predict] tick=9975 N=10000 cmp=10000 pos_miss=7099(70.99%) node_miss=8630(86.3%) ori_miss=2806 mh_avg=1.0674 mh_max=2 worst_agent=3
+EXEC debug  [STEP_LNS] tick=9990 boundaries=1000 got_async=1 stale=0 cold=1 worker_ms(avg/max)=832.338/897 block_ms(avg/max)=0/0 dead_ticks~=0 budget_ms=980
+EXEC debug  [predict] tick=9991 N=10000 cmp=10000 pos_miss=7173(71.73%) node_miss=8615(86.15%) ori_miss=2654 mh_avg=1.0543 mh_max=2 worst_agent=2
+[motion_metrics] n=10000 makespan=10000 planner=1 computed+written in 10236 ms

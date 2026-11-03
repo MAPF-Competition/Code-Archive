@@ -1,0 +1,12 @@
+# 每次循环时，随机生成这两个参数
+SIM_LENGTH=$(shuf -i 3000-60000 -n 1)
+COMM_TIME=$(shuf -i 250-5000 -n 1)
+
+# 传入模拟器
+./build/lifelong -i /home/public/xht/LORR26_xht252/training_envs/env_random-32-32-10_t424.json -o output.json \
+    --executorPython true \
+    --prettyPrintJson true \
+    --outputScreen 3 \
+    -s $SIM_LENGTH \
+    -t $COMM_TIME \
+    -a 100

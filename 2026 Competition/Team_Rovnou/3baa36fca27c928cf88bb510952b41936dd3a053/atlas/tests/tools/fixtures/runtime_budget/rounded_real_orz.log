@@ -1,0 +1,22 @@
+[ATLAS:PERF] owner=main exec_calls=2550 exec_p50_us=10000 exec_p95_us=10000 exec_p99_us=10000 exec_max_us=12248 ledger_cycles=256 ledger_closed=256 all_closed=1 ever_open=0 ind_ok_all=1
+[ATLAS:PERF] owner=planner join=post plan_calls=256 plan_p50_us=500000 plan_p95_us=500000 plan_p99_us=500000 plan_max_us=417885 busy_after_deadline=0 cache_invalidations=0 sched_conserved=1
+[2026-07-14 01:11:29.265075] [0x00007cf999869200] [info]    Task 6456 is revealed
+[2026-07-14 01:11:29.556994] [0x00007cf999869200] [info]    [timetick=2850] planner returns
+[2026-07-14 01:11:29.636911] [0x00007cf999869200] [info]    [timetick=2855] Agent 1276 finishes task 3093
+[2026-07-14 01:11:29.637065] [0x00007cf999869200] [info]    Task 6457 is revealed
+[2026-07-14 01:11:29.969637] [0x00007cf999869200] [info]    [timetick=2860] planner returns
+[ATLAS:PLAN] cycles=288 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=418 candidates=109344 astar_expansions=813930265 cache_hit=3794 cache_miss=14712 horizon_depth=4 horizon_avg=3.09 horizon_robots=784426 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=888219 push_failures=106350 nodes=4147200 max_depth=65 certified_motions=2421166 demoted_by_certificate=244066 budget_hits=0 deadline_hits=0 rot_geometry=38795 rot_shape=193709 rot_contention=164275
+[ATLAS:HOLD] moved=2968189 held_no_errand=2726 held_at_errand=35987 held_contended=648002 held_no_better_cell=492290 fallback_rankings=1032816 guide_rankings=3111570
+[ATLAS:LEDGER] published=2413962 rejected=609597 (order_cut=603764) staged=1804365 completed=1798395 superseded=4586 in_queue=1384 eq1=1 eq2=1 order_stops=301851 build_us=1912216 gate_us=717894
+[ATLAS:CUT] cut_motions=603764 eq3=1 residue=0 oversupply=251547 contended=315097 no_supply=20183 turning_root=14564 held_root=2373 unknown=0 retainable=603764
+[ATLAS:WALL] budget_ms=1000 windows=288 sched_ms_max=277.2 sched_ms_mean=13.0 plan_ms_mean=381.5 window_ms_max=509.6 window_ms_mean=394.6 util_max=0.510 util_mean=0.395 headroom_ms_mean=605.4 threads=1
+[ATLAS:EXECWALL] owner=main clock=execution_tick exec_ms_max=12.713 exec_ms_mean=7.2654 exec_ticks=2870
+[ATLAS:STARVE_ORIGIN] starved=1664751 eq4=1 residue=0 none=0 at_errand=0 no_prefix=319928 cut_to_zero=628189 cut_then_drained=277720 staged_then_drained=422149 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=16765 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=1664751 eq5=1 residue=0 none=1664751 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=1482 cut_misses=1480 cut_expansions=163709297 cut_us=18244735 other_lookups=17024 other_misses=13232 other_expansions=650220968 other_us=71873075 cut_miss_rate=0.9987 other_miss_rate=0.7773
+[ATLAS:M0] ticks=10332000 exclusive=1 productive=0.4302 no_errand=0.0007 no_route=0.1168 starved=0.1631 contended=0.1286 stopped_order=0.0232 stopped_cert=0.0310 delayed=0.0126 turning=0.1003 at_errand=0.0061
+[ATLAS:ROUTE] legs=0 shortest=0 forwards=0 detour=0.000 price_eligible=0 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=288 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=10196961 moving=0.531 blocked_cert=0.037 blocked_order=0.030 starved=0.402 no_progress_max=0.183 delayed_ticks=128142 idle_ticks=6897 GATE_starved(<=0.25)=FAIL GATE_no_progress(<=0.10)=FAIL
+[2026-07-14 01:11:30.378398] [0x00007cf999869200] [info]    [timetick=2870] planner returns

@@ -1,0 +1,13 @@
+Phase-2 LORR_SCHEDULER_CONTINUOUS_HARD_COMMIT=0(OFF)/1(ON) — fulfill A/B, 10k ticks, p2 t16, real delay
+finished tasks (numTaskFinished):
+  fulfill-A: OFF=22412 ON=22527 delta=+115 delta%=+0.513%
+  fulfill-B: OFF=36612 ON=36561 delta=-51  delta%=-0.139%
+scheduler.reassign (OFF / ON), derived switch_after_open = committed - before_open - after_gone:
+  fulfill-A OFF: committed=87433 before_open=27847 after_gone=22364 switch_after_open=37222 ever_thrashed=9851 obs_ticks=354
+  fulfill-A ON : committed=84946 before_open=25745 after_gone=22478 switch_after_open=36723 ever_thrashed=9834 obs_ticks=354
+  fulfill-B OFF: committed=127968 before_open=37176 after_gone=36594 switch_after_open=54198 ever_thrashed=4993 obs_ticks=1569
+  fulfill-B ON : committed=126458 before_open=36213 after_gone=36541 switch_after_open=53704 ever_thrashed=4986 obs_ticks=1557
+metrics.world (ON only; OFF has NO metrics.world):
+  fulfill-A ON: hard_commit_total=31999 done_total=22523 (~numTaskFinished 22527)
+  fulfill-B ON: hard_commit_total=41210 done_total=36559 (~numTaskFinished 36561)
+config sanity (ON): enable_reassign=1 reassign_cap=3000 bg_reassign_guard=6

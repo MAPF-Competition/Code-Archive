@@ -1,0 +1,3 @@
+# P0a DistanceOracle validation at REAL time (S=1) on the large maps.
+oracle_game | | LORR_ORACLE=off | --problem game --seeds 4
+oracle_iron | | LORR_ORACLE=off | --problem iron_mini --ticks 600 --seeds 3

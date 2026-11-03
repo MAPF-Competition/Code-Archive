@@ -1,0 +1,330 @@
+{
+ "raw_output_sha256": {
+  "fulfill_s0_A.json": "8b1be3acd09e01d605d95b9a68ece703dd14fd5d5f277fd0362d0af7182606ff",
+  "fulfill_s0_B.json": "faa53e38049e27347b24111bfbf7b8e498d3d0ff740eb095e5fc69831c289b1b",
+  "fulfill_s1_A.json": "80c16c158fc9377aa044f4e9c09c706c268514f3c812b5403ffdc56a01c6deae",
+  "fulfill_s1_B.json": "29e4978500c33742e144c1773de85d852dbd80dff14ccd512b79dfec5ea1c2b4",
+  "ironmini_s0_A.json": "d07f1528a2a91c5f7ef25b5a3ddfa9387e4c2125231c6995b5bd284f20c36796",
+  "ironmini_s0_B.json": "0bf835686492ed905128e10dd40b2ea751b1a5e6bff9f8b29208d35ded1f20ce",
+  "ironmini_s1_A.json": "e011e070dd2b6d112f2cb717c945419b4ad483cf755eca2da67132ce8bf9e4b0",
+  "ironmini_s1_B.json": "01f9bf684e5f126a2ebb2a9be4e6f4e73cde8e0ad0fb69777f9f76b0dbeab43b",
+  "maze_s0_A.json": "b3c69dadd9b310a6922e39b6300027b9ea3e6bc0f0814aa48b451c6dfc5881df",
+  "maze_s0_B.json": "4771a2606812dabaa0e4dbd77a023c54df4f73de67e48f12eb876d7ddb47d026",
+  "maze_s1_A.json": "a65652498e761ae915460e095700d74c1276b71210657068be9ee4e2eb715ad4",
+  "maze_s1_B.json": "98abad02edf02c728b2d3c129a320a3399da704608e20e2663ec8591ae825b44",
+  "maze_s2_A.json": "44ff35794faebd60001c8ddec0897c26fc48328c924cf3b1dc36920005f7e2af",
+  "maze_s2_B.json": "d0cda65fc3d5f8ca89ae3bab81205fa74ade739e0e9d5b08896909011aecca46",
+  "maze_s3_A.json": "c36ed40eb4af892264349d5c6cf7307156a8053a4a95baa5c5b800624aa6a9ad",
+  "maze_s3_B.json": "52377f43fbcb549065e598cf45d2398d4bf4ee32117d4cbfcf76e988f66b94cf",
+  "orz_s0_A.json": "75804dbd82358c8fca9c88cdc019a711c51b830b735f55ca91b6f3d9c99ca0a2",
+  "orz_s0_B.json": "15725d05db710f72d48967b33866750462096cf74df926ce0c5b664046936c1c",
+  "orz_s1_A.json": "63b23be4b749e101c45349b695992230263789d1ad844ca8ac2356ae7a43b4d0",
+  "orz_s1_B.json": "6f54ca87ed16dcefb6212971fbabc4b12bfcad3a5b1fc461c33b547dd727cca5",
+  "random_s0_A.json": "410a427f5e38c98de791b013080d697e665d1d4c1dbb6bfa3a438f8dd20654bf",
+  "random_s0_B.json": "227a75e50106e21574ecd0f3498a0481ac6d36c1333b9f09d2aa3831d50d5800",
+  "random_s1_A.json": "f7619c4707d9f69787f0819e55affeaf9b1e52e58dc725b9037bf4e113ff28de",
+  "random_s1_B.json": "bc40bf6ad4479c96867ff92aa66aec3863850571cd68e0d0caf55b846a97363c",
+  "random_s2_A.json": "c2042d33c554017685d1f139fd9367af7fa4682776e3c62814374e4d114737df",
+  "random_s2_B.json": "30b8847b4d6fb3e43a420d5680192ef4a05fcaec583d1a974a4def3cf158275f",
+  "random_s3_A.json": "b524d90653b101809c47ee367deaab8b861f9183d01e661e70b1786ea313a883",
+  "random_s3_B.json": "6ae23c6a39d7539b25e10f6abd4d84088bf777598a171cd2344ebf429155a669",
+  "room_s0_A.json": "40bdcce5bdc45fa2835da3d916baa29f881c738a970cd51be0115b3dcd8ebf72",
+  "room_s0_B.json": "b10baaec8080eb34e7913c5793452c32f2ceeb3c6c993912f4a3b8a7d385b928",
+  "room_s1_A.json": "d4cf60305c342b7c68914a5c2d1d49da0bd2a90e810f758ae5880d8b5d44ffc7",
+  "room_s1_B.json": "618da8539ae40c455f4710e6248756fcaa9d8268340ca79427e0c42c1ef8f052",
+  "room_s2_A.json": "2d160e80e401184379b01e350f219554512ccfd26f7a10ab22e2dd48211ea8e7",
+  "room_s2_B.json": "ed46093f5a4962d826dcebab5ef8a4c5bc358b59bec0a3d845d653a42faa9242",
+  "room_s3_A.json": "a2ef43a8525bf46671a141f8b03c4712224b67210e438546d3a7653b336ab683",
+  "room_s3_B.json": "b9b0684e08333e124d4090a014f073d4570295462dc0294e24b877ec0db55966"
+ },
+ "runs": {
+  "fulfill_s0_A.json": {
+   "makespan": 2500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 0,
+   "teamSize": 2500
+  },
+  "fulfill_s0_B.json": {
+   "makespan": 2500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 3905,
+   "teamSize": 2500
+  },
+  "fulfill_s1_A.json": {
+   "makespan": 2500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 0,
+   "teamSize": 2500
+  },
+  "fulfill_s1_B.json": {
+   "makespan": 2500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 3903,
+   "teamSize": 2500
+  },
+  "ironmini_s0_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 0,
+   "teamSize": 2000
+  },
+  "ironmini_s0_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 288,
+   "teamSize": 2000
+  },
+  "ironmini_s1_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 0,
+   "teamSize": 2000
+  },
+  "ironmini_s1_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 300,
+   "teamSize": 2000
+  },
+  "maze_s0_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 7,
+   "teamSize": 40
+  },
+  "maze_s0_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 199,
+   "teamSize": 40
+  },
+  "maze_s1_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 7,
+   "teamSize": 40
+  },
+  "maze_s1_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 201,
+   "teamSize": 40
+  },
+  "maze_s2_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 7,
+   "teamSize": 40
+  },
+  "maze_s2_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 193,
+   "teamSize": 40
+  },
+  "maze_s3_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 7,
+   "teamSize": 40
+  },
+  "maze_s3_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 197,
+   "teamSize": 40
+  },
+  "orz_s0_A.json": {
+   "makespan": 1800,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 0,
+   "teamSize": 1800
+  },
+  "orz_s0_B.json": {
+   "makespan": 1800,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 660,
+   "teamSize": 1800
+  },
+  "orz_s1_A.json": {
+   "makespan": 1800,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 0,
+   "teamSize": 1800
+  },
+  "orz_s1_B.json": {
+   "makespan": 1800,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 654,
+   "teamSize": 1800
+  },
+  "random_s0_A.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 16,
+   "teamSize": 400
+  },
+  "random_s0_B.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 1161,
+   "teamSize": 400
+  },
+  "random_s1_A.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 17,
+   "teamSize": 400
+  },
+  "random_s1_B.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 1159,
+   "teamSize": 400
+  },
+  "random_s2_A.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 16,
+   "teamSize": 400
+  },
+  "random_s2_B.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 1164,
+   "teamSize": 400
+  },
+  "random_s3_A.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 15,
+   "teamSize": 400
+  },
+  "random_s3_B.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 1169,
+   "teamSize": 400
+  },
+  "room_s0_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 15,
+   "teamSize": 150
+  },
+  "room_s0_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 295,
+   "teamSize": 150
+  },
+  "room_s1_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 14,
+   "teamSize": 150
+  },
+  "room_s1_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 328,
+   "teamSize": 150
+  },
+  "room_s2_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 16,
+   "teamSize": 150
+  },
+  "room_s2_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 323,
+   "teamSize": 150
+  },
+  "room_s3_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 15,
+   "teamSize": 150
+  },
+  "room_s3_B.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 331,
+   "teamSize": 150
+  }
+ }
+}

@@ -1,0 +1,1304 @@
+==> Compiling once (shared binary for both arms)
+CMake Warning (dev) at CMakeLists.txt:1 (project):
+  cmake_minimum_required() should be called prior to this top-level project()
+  call.  Please see the cmake-commands(7) manual for usage documentation of
+  both commands.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- LORR_BUILD_STAMP: 68aaae6-20260712T154448Z
+-- LORR_CUDA: no CUDA toolkit -> CPU-only build (binary identical to today; gpu_dist.cu not compiled)
+CMake Warning (dev) at CMakeLists.txt:109 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /home/ekusiadadus/.local/lib/python3.10/site-packages/pybind11/share/cmake/pybind11/FindPythonLibsNew.cmake:101 (message):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning, or
+  preferably upgrade to using FindPython, either by calling it explicitly
+  before pybind11, or by setting PYBIND11_FINDPYTHON ON before pybind11.
+Call Stack (most recent call first):
+  /home/ekusiadadus/.local/lib/python3.10/site-packages/pybind11/share/cmake/pybind11/pybind11Tools.cmake:50 (find_package)
+  /home/ekusiadadus/.local/lib/python3.10/site-packages/pybind11/share/cmake/pybind11/pybind11Common.cmake:202 (include)
+  /home/ekusiadadus/.local/lib/python3.10/site-packages/pybind11/share/cmake/pybind11/pybind11Config.cmake:250 (include)
+  CMakeLists.txt:131 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found pybind11: /home/ekusiadadus/.local/lib/python3.10/site-packages/pybind11/include (found version "2.13.1")
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ekusiadadus/LORR26_ekusiadadus/build
+make: Entering directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+make[1]: Entering directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+make[2]: Entering directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+make[3]: Entering directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+make[3]: Leaving directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+[ 29%] Built target atlas_controller
+make[3]: Entering directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+make[3]: Leaving directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+make[3]: Entering directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+[ 31%] Building CXX object CMakeFiles/lifelong.dir/python/common/MAPFbinding.cpp.o
+[ 33%] Building CXX object CMakeFiles/lifelong.dir/python/common/pyExecutor.cpp.o
+[ 35%] Building CXX object CMakeFiles/lifelong.dir/python/common/pyMAPFPlanner.cpp.o
+[ 37%] Building CXX object CMakeFiles/lifelong.dir/python/common/pyTaskScheduler.cpp.o
+[ 39%] Building CXX object CMakeFiles/lifelong.dir/default_planner/default_executor.cpp.o
+[ 41%] Building CXX object CMakeFiles/lifelong.dir/default_planner/flow.cpp.o
+[ 43%] Building CXX object CMakeFiles/lifelong.dir/default_planner/heuristics.cpp.o
+[ 45%] Building CXX object CMakeFiles/lifelong.dir/default_planner/pibt.cpp.o
+[ 47%] Building CXX object CMakeFiles/lifelong.dir/default_planner/planner.cpp.o
+[ 50%] Building CXX object CMakeFiles/lifelong.dir/default_planner/scheduler.cpp.o
+[ 52%] Building CXX object CMakeFiles/lifelong.dir/default_planner/search.cpp.o
+[ 54%] Building CXX object CMakeFiles/lifelong.dir/default_planner/utils.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/TaskScheduler.h:2,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyTaskScheduler.hpp:6,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyTaskScheduler.cpp:5:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:2:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/MAPFPlanner.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyMAPFPlanner.hpp:6,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyMAPFPlanner.cpp:5:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.cpp:7:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.h:4,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp:3:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.h:19,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.h:18,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:11:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/python/common/MAPFbinding.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Executor.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyExecutor.hpp:6,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyExecutor.cpp:5:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:2:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:2:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp: In function ‘void DefaultPlanner::init_heuristic(DefaultPlanner::HeuristicTable&, SharedEnvironment*, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:44:60: warning: unused parameter ‘env’ [-Wunused-parameter]
+   44 | void init_heuristic(HeuristicTable& ht, SharedEnvironment* env, int goal_location){
+      |                                         ~~~~~~~~~~~~~~~~~~~^~~
+In file included from /usr/include/c++/11/cassert:44,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heap.h:18,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:2:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp: In function ‘int DefaultPlanner::get_heuristic(DefaultPlanner::HeuristicTable&, SharedEnvironment*, int, DefaultPlanner::Neighbors*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:75:58: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   75 |                                 assert(next >= 0 && next < env->map.size());
+      |                                                     ~~~~~^~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:60:27: warning: variable ‘diff’ set but not used [-Wunused-but-set-variable]
+   60 |                 int cost, diff;
+      |                           ^~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp: In function ‘void DefaultPlanner::init_dist_2_path(DefaultPlanner::Dist2Path&, SharedEnvironment*, DefaultPlanner::Traj&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:116:57: warning: unused parameter ‘env’ [-Wunused-parameter]
+  116 | void init_dist_2_path(Dist2Path& dp, SharedEnvironment* env, Traj& path){
+      |                                      ~~~~~~~~~~~~~~~~~~~^~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp: In function ‘std::pair<int, int> DefaultPlanner::get_source_2_path(DefaultPlanner::Dist2Path&, SharedEnvironment*, int, DefaultPlanner::Neighbors*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:142:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  142 |     if (it_source != dp.dist2path.end() && it_source->second.label == dp.label && it_source->second.cost < MAX_TIMESTEP)
+      |     ^~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:145:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  145 |         std::vector<int> neighbors;
+      |         ^~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.cpp:139:72: warning: unused parameter ‘env’ [-Wunused-parameter]
+  139 | std::pair<int,int> get_source_2_path(Dist2Path& dp, SharedEnvironment* env, int source, Neighbors* ns)
+      |                                                     ~~~~~~~~~~~~~~~~~~~^~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/cassert:44,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heap.h:18,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp: In function ‘DefaultPlanner::s_node DefaultPlanner::astar(SharedEnvironment*, std::vector<DefaultPlanner::Int4>&, DefaultPlanner::HeuristicTable&, DefaultPlanner::Traj&, DefaultPlanner::MemoryPool&, int, int, DefaultPlanner::Neighbors*, const TimePoint*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:79:38: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   79 |             assert(next >= 0 && next < env->map.size());
+      |                                 ~~~~~^~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:46:34: warning: unused variable ‘total_cross’ [-Wunused-variable]
+   46 |     int  diff, d, cost, op_flow, total_cross, all_vertex_flow,vertex_flow, depth,p_diff, p_d;
+      |                                  ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:46:63: warning: unused variable ‘vertex_flow’ [-Wunused-variable]
+   46 |     int  diff, d, cost, op_flow, total_cross, all_vertex_flow,vertex_flow, depth,p_diff, p_d;
+      |                                                               ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:47:9: warning: unused variable ‘next_d1’ [-Wunused-variable]
+   47 |     int next_d1, next_d2, next_d1_loc, next_d2_loc;
+      |         ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:47:18: warning: unused variable ‘next_d2’ [-Wunused-variable]
+   47 |     int next_d1, next_d2, next_d1_loc, next_d2_loc;
+      |                  ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:47:27: warning: unused variable ‘next_d1_loc’ [-Wunused-variable]
+   47 |     int next_d1, next_d2, next_d1_loc, next_d2_loc;
+      |                           ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:47:40: warning: unused variable ‘next_d2_loc’ [-Wunused-variable]
+   47 |     int next_d1, next_d2, next_d1_loc, next_d2_loc;
+      |                                        ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:49:25: warning: unused variable ‘decay_factor’ [-Wunused-variable]
+   49 |     double tie_breaker, decay_factor;
+      |                         ^~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:53:9: warning: unused variable ‘next_neighbors’ [-Wunused-variable]
+   53 |     int next_neighbors[4];
+      |         ^~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.cpp:7:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.cpp:7:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.cpp: In function ‘void DefaultPlanner::schedule_initialize(int, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.cpp:15:30: warning: unused parameter ‘preprocess_time_limit’ [-Wunused-parameter]
+   15 | void schedule_initialize(int preprocess_time_limit, SharedEnvironment* env)
+      |                          ~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.cpp:15:72: warning: unused parameter ‘env’ [-Wunused-parameter]
+   15 | void schedule_initialize(int preprocess_time_limit, SharedEnvironment* env)
+      |                                                     ~~~~~~~~~~~~~~~~~~~^~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.cpp: In function ‘void DefaultPlanner::schedule_plan(int, std::vector<int>&, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.cpp:35:13: warning: unused variable ‘start’ [-Wunused-variable]
+   35 |     clock_t start = clock();
+      |             ^~~~~
+In file included from /usr/include/boost/assert.hpp:58,
+                 from /usr/include/boost/atomic/detail/atomic_impl.hpp:20,
+                 from /usr/include/boost/atomic/atomic.hpp:26,
+                 from /usr/include/boost/log/attributes/counter.hpp:26,
+                 from /usr/include/boost/log/utility/setup/common_attributes.hpp:22,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Logger.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/ActionModel.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp: In function ‘void DefaultPlanner::getNeighbors(const SharedEnvironment*, std::vector<std::pair<int, int> >&, int, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:42:42: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   42 |         assert(location >= 0 && location < env->map.size());
+      |                                 ~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:59:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |     if (new_direction == -1)
+      |     ^~
+In file included from /usr/include/boost/assert.hpp:58,
+                 from /usr/include/boost/atomic/detail/atomic_impl.hpp:20,
+                 from /usr/include/boost/atomic/atomic.hpp:26,
+                 from /usr/include/boost/log/attributes/counter.hpp:26,
+                 from /usr/include/boost/log/utility/setup/common_attributes.hpp:22,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Logger.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/ActionModel.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:61:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   61 |         assert(new_direction >= 0 && new_direction < 4);
+      |         ^~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:65:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   65 |     if (new_direction == 4)
+      |     ^~
+In file included from /usr/include/boost/assert.hpp:58,
+                 from /usr/include/boost/atomic/detail/atomic_impl.hpp:20,
+                 from /usr/include/boost/atomic/atomic.hpp:26,
+                 from /usr/include/boost/log/attributes/counter.hpp:26,
+                 from /usr/include/boost/log/utility/setup/common_attributes.hpp:22,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Logger.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/ActionModel.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:67:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   67 |         assert(new_direction >= 0 && new_direction < 4);
+      |         ^~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp: In function ‘void DefaultPlanner::getNeighbors_nowait(const SharedEnvironment*, std::vector<std::pair<int, int> >&, int, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:75:42: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   75 |         assert(location >= 0 && location < env->map.size());
+      |                                 ~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:80:48: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   80 |                 assert(forward >= 0 && forward < env->map.size());
+      |                                        ~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:85:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   85 |     if (new_direction == -1)
+      |     ^~
+In file included from /usr/include/boost/assert.hpp:58,
+                 from /usr/include/boost/atomic/detail/atomic_impl.hpp:20,
+                 from /usr/include/boost/atomic/atomic.hpp:26,
+                 from /usr/include/boost/log/attributes/counter.hpp:26,
+                 from /usr/include/boost/log/utility/setup/common_attributes.hpp:22,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Logger.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/ActionModel.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:87:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   87 |         assert(new_direction >= 0 && new_direction < 4);
+      |         ^~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:91:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   91 |     if (new_direction == 4)
+      |     ^~
+In file included from /usr/include/boost/assert.hpp:58,
+                 from /usr/include/boost/atomic/detail/atomic_impl.hpp:20,
+                 from /usr/include/boost/atomic/atomic.hpp:26,
+                 from /usr/include/boost/log/attributes/counter.hpp:26,
+                 from /usr/include/boost/log/utility/setup/common_attributes.hpp:22,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Logger.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/ActionModel.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:93:9: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   93 |         assert(new_direction >= 0 && new_direction < 4);
+      |         ^~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp: In function ‘void DefaultPlanner::getNeighborLocs(const Neighbors*, std::vector<int>&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:100:42: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<int> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  100 |         assert(location >= 0 && location < ns->size());
+      |                                 ~~~~~~~~~^~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp: In function ‘void DefaultPlanner::getNeighborLocs(const Neighbors*, int*, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:109:42: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<int> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  109 |         assert(location >= 0 && location < ns->size());
+      |                                 ~~~~~~~~~^~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/utils.cpp:112:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  112 |                 if (i < ns->at(location).size()){
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp: In function ‘void DefaultPlanner::execute_initialize(int, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:25:29: warning: unused parameter ‘preprocess_time_limit’ [-Wunused-parameter]
+   25 | void execute_initialize(int preprocess_time_limit, SharedEnvironment* env)
+      |                         ~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp: In function ‘std::vector<State> DefaultPlanner::execute_process_new_plan(int, Plan&, std::vector<std::vector<Action> >&, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:34:33: warning: comparison of integer expressions of different signedness: ‘std::vector<State>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   34 |     if (predicted_states.size() != env->num_of_agents)
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:63:37: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<Action>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   63 |     for (int timestep = 0; timestep < plan[0].size() && timestep < window_size; timestep++)
+      |                            ~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:65:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<Action> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   65 |         for (int i = 0; i < plan.size(); i++)
+      |                         ~~^~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:109:42: warning: comparison of integer expressions of different signedness: ‘std::vector<Action>::size_type’ {aka ‘long unsigned int’} and ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’} [-Wsign-compare]
+  109 |             if (staged_actions[i].size() <= action_index[i])//no action left to proceed
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:178:29: warning: comparison of integer expressions of different signedness: ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’} and ‘std::vector<Action>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  178 |         if (action_index[i] < staged_actions[i].size())
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:31:44: warning: unused parameter ‘sync_time_limit’ [-Wunused-parameter]
+   31 | vector<State> execute_process_new_plan(int sync_time_limit, Plan& plan_struct, vector<vector<Action>> & staged_actions, SharedEnvironment* env)
+      |                                        ~~~~^~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp: In function ‘void DefaultPlanner::execute_next_command(int, std::vector<ExecutionCommand>&, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:192:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<State>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  192 |     for (int i = 0; i < env->system_states.size(); i++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:205:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<State>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  205 |     for (int i = 0; i < env->system_states.size(); i++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp:3:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp:3:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/default_executor.cpp:189:31: warning: unused parameter ‘exec_time_limit’ [-Wunused-parameter]
+  189 | void execute_next_command(int exec_time_limit, std::vector<ExecutionCommand> & agent_command, SharedEnvironment* env)
+      |                           ~~~~^~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp: In function ‘void DefaultPlanner::add_traj(DefaultPlanner::TrajLNS&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp:46:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   46 |     for (int j = 1; j < lns.trajs[agent].size(); j++){
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/cassert:44,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heap.h:18,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp:3:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp: In function ‘void DefaultPlanner::frank_wolfe(DefaultPlanner::TrajLNS&, std::unordered_set<int>&, TimePoint)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp:97:32: warning: comparison of integer expressions of different signedness: ‘std::vector<DefaultPlanner::FW_Metric>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   97 |     assert(replan_order.size() == lns.env->num_of_agents);
+      |            ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp:94:56: warning: unused parameter ‘updated’ [-Wunused-parameter]
+   94 | void frank_wolfe(TrajLNS& lns,std::unordered_set<int>& updated, TimePoint timelimit){
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp: In function ‘void DefaultPlanner::init_dist_table(DefaultPlanner::TrajLNS&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/flow.cpp:153:57: warning: comparison of integer expressions of different signedness: ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  153 |         if(!lns.trajs[i].empty() && lns.trajs[i].size() == get_heuristic(lns.heuristics[lns.trajs[i].back()], lns.env,lns.trajs[i].front(),&(lns.neighbors)))
+      |                                     ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+In file included from /usr/include/c++/11/cassert:44,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heap.h:18,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp: In function ‘bool DefaultPlanner::causalPIBT(int, int, std::vector<State>&, std::vector<State>&, std::vector<int>&, std::vector<int>&, std::vector<bool>&, DefaultPlanner::TrajLNS&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp:57:42: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   57 |         assert(prev_loc >= 0 && prev_loc < lns.env->map.size());
+      |                                 ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp: In lambda function:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp:87:29: warning: unused variable ‘diff’ [-Wunused-variable]
+   87 |                         int diff[4] = {1,lns.env->cols,-1,-lns.env->cols};
+      |                             ^~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp: In function ‘bool DefaultPlanner::causalPIBT(int, int, std::vector<State>&, std::vector<State>&, std::vector<int>&, std::vector<int>&, std::vector<bool>&, DefaultPlanner::TrajLNS&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/pibt.cpp:59:13: warning: unused variable ‘target’ [-Wunused-variable]
+   59 |         int target = lns.tasks.at(curr_id);
+      |             ^~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.h:20,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.h:20,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp: In function ‘State DefaultPlanner::rollout_next_state(const State&, Action, const SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:85:39: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   85 |         if (next_loc >= 0 && next_loc < env->map.size() && validateMove(state.location, next_loc, env))
+      |                              ~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp: In function ‘void DefaultPlanner::setup_multistep_episode_state(SharedEnvironment*, TimePoint, std::vector<double>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:112:35: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::pair<int, int> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  112 |                 for (int j = 0; j < env->goal_locations[i].size(); j++)
+      |                                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/11/cassert:44,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heap.h:18,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.h:20,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp: In function ‘void DefaultPlanner::run_multistep_pibt_once(SharedEnvironment*, std::vector<double>&, std::vector<Action>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:241:79: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  241 |                 assert(prev_states[i].location >=0 && prev_states[i].location < env->map.size());
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:267:20: warning: unused variable ‘elapsed_us’ [-Wunused-variable]
+  267 |         const auto elapsed_us = std::chrono::duration_cast<std::chrono::microseconds>(
+      |                    ^~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp: In function ‘void DefaultPlanner::initialize(int, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:307:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  307 |             for (int i = 0; i < ids.size();i++){
+      |                             ~~^~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:321:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  321 |             for (int i = 0; i < ids.size();i++){
+      |                             ~~^~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:295:25: warning: unused parameter ‘preprocess_time_limit’ [-Wunused-parameter]
+  295 |     void initialize(int preprocess_time_limit, SharedEnvironment* env){
+      |                     ~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp: In function ‘void DefaultPlanner::plan(int, std::vector<std::vector<Action> >&, SharedEnvironment*, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:381:20: warning: unused variable ‘setup_elapsed_ms’ [-Wunused-variable]
+  381 |         const auto setup_elapsed_ms = std::chrono::duration_cast<std::chrono::milliseconds>(after_setup - episode_start).count();
+      |                    ^~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyTaskScheduler.cpp:5:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyTaskScheduler.hpp: At global scope:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyTaskScheduler.hpp:12:7: warning: ‘pyTaskScheduler’ declared with greater visibility than the type of its field ‘pyTaskScheduler::py_scheduler’ [-Wattributes]
+   12 | class pyTaskScheduler : public TaskScheduler
+      |       ^~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyExecutor.cpp:5:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyExecutor.hpp: At global scope:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyExecutor.hpp:12:7: warning: ‘pyExecutor’ declared with greater visibility than the type of its field ‘pyExecutor::py_executor’ [-Wattributes]
+   12 | class pyExecutor : public Executor
+      |       ^~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/search.cpp:138:40: warning: ‘tie_breaker’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+  138 |                 next_node->tie_breaker = tie_breaker;
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyMAPFPlanner.cpp:5:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyMAPFPlanner.hpp: At global scope:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyMAPFPlanner.hpp:12:7: warning: ‘pyMAPFPlanner’ declared with greater visibility than the type of its field ‘pyMAPFPlanner::py_planner’ [-Wattributes]
+   12 | class pyMAPFPlanner : public MAPFPlanner
+      |       ^~~~~~~~~~~~~
+[ 56%] Building CXX object CMakeFiles/lifelong.dir/src/ActionModel.cpp.o
+[ 58%] Building CXX object CMakeFiles/lifelong.dir/src/CompetitionSystem.cpp.o
+[ 60%] Building CXX object CMakeFiles/lifelong.dir/src/DelayGenerator.cpp.o
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp: At global scope:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.cpp:29:24: warning: ‘const char* DefaultPlanner::debug_action_to_string(Action)’ defined but not used [-Wunused-function]
+   29 |     static const char* debug_action_to_string(Action action)
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+[ 62%] Building CXX object CMakeFiles/lifelong.dir/src/Entry.cpp.o
+[ 64%] Building CXX object CMakeFiles/lifelong.dir/src/Evaluation.cpp.o
+[ 66%] Building CXX object CMakeFiles/lifelong.dir/src/Executor.cpp.o
+[ 68%] Building CXX object CMakeFiles/lifelong.dir/src/Grid.cpp.o
+[ 70%] Building CXX object CMakeFiles/lifelong.dir/src/Logger.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/CompetitionSystem.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:2:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+[ 72%] Building CXX object CMakeFiles/lifelong.dir/src/MAPFPlanner.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Entry.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Entry.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/Grid.cpp: In constructor ‘Grid::Grid(std::string)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/Grid.cpp:68:12: warning: unused variable ‘runtime’ [-Wunused-variable]
+   68 |     double runtime = (std::clock() - t) / CLOCKS_PER_SEC;
+      |            ^~~~~~~
+[ 75%] Building CXX object CMakeFiles/lifelong.dir/src/Simulator.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/MAPFPlanner.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Evaluation.h:2,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Evaluation.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/CompetitionSystem.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:2:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h: In constructor ‘TaskManager::TaskManager(std::vector<std::__cxx11::list<int> >&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:84:29: warning: ‘TaskManager::tasks’ will be initialized after [-Wreorder]
+   84 |     std::vector<list<int>>& tasks;
+      |                             ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:77:9: warning:   ‘int TaskManager::num_of_agents’ [-Wreorder]
+   77 |     int num_of_agents;
+      |         ^~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:45:5: warning:   when initialized here [-Wreorder]
+   45 |     TaskManager(std::vector<list<int>>& tasks, int num_of_agents):
+      |     ^~~~~~~~~~~
+[ 77%] Building CXX object CMakeFiles/lifelong.dir/src/States.cpp.o
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp: In member function ‘void BaseSystem::simulate(int, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:144:14: warning: unused variable ‘res’ [-Wunused-variable]
+  144 |         auto res = future.get();
+      |              ^~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:173:18: warning: unused variable ‘res’ [-Wunused-variable]
+  173 |             auto res = future.get();
+      |                  ^~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:197:22: warning: unused variable ‘res’ [-Wunused-variable]
+  197 |                 auto res = future.get();
+      |                      ^~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp: In member function ‘void BaseSystem::saveResults(const string&, int, bool) const’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:421:29: warning: loop variable ‘schedule’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+  421 |             for (const auto schedule : task_manager.actual_schedule[i])
+      |                             ^~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:421:29: note: use reference type to prevent copying
+  421 |             for (const auto schedule : task_manager.actual_schedule[i])
+      |                             ^~~~~~~~
+      |                             &
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:448:29: warning: loop variable ‘schedule’ creates a copy from type ‘const std::pair<int, int>’ [-Wrange-loop-construct]
+  448 |             for (const auto schedule : task_manager.planner_schedule[i])
+      |                             ^~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/CompetitionSystem.cpp:448:29: note: use reference type to prevent copying
+  448 |             for (const auto schedule : task_manager.planner_schedule[i])
+      |                             ^~~~~~~~
+      |                             &
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Entry.cpp:5:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Entry.cpp:5:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/Evaluation.cpp: In member function ‘virtual std::vector<Action> DummyPlanner::plan(int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/Evaluation.cpp:42:44: warning: unused parameter ‘time_limit’ [-Wunused-parameter]
+   42 | std::vector<Action> DummyPlanner::plan(int time_limit)
+      |                                        ~~~~^~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/ActionModel.cpp: In member function ‘State ActionModelWithRotate::result_state(const State&, Action)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/ActionModel.cpp:476:26: warning: operation on ‘new_location’ may be undefined [-Wsequence-point]
+  476 |             new_location = new_location += moves[prev.orientation];
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Executor.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Executor.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+[ 79%] Building CXX object CMakeFiles/lifelong.dir/src/TaskManager.cpp.o
+[ 81%] Building CXX object CMakeFiles/lifelong.dir/src/TaskScheduler.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dp_common.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.h:21,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Executor.cpp:21:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dp_common.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.h:21,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Executor.cpp:21:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/ActionModel.cpp: At global scope:
+/home/ekusiadadus/LORR26_ekusiadadus/src/ActionModel.cpp:79:6: warning: ‘bool {anonymous}::is_directional_physical_dependency_edge(int, int, const {anonymous}::StepResolveContext&)’ defined but not used [-Wunused-function]
+   79 | bool is_directional_physical_dependency_edge(int from_agent, int to_agent, const StepResolveContext& ctx)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 83%] Building CXX object CMakeFiles/lifelong.dir/src/common.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Entry.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/MAPFPlanner.cpp:9:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+[ 85%] Building CXX object CMakeFiles/lifelong.dir/src/dp_fork/default_executor.cpp.o
+[ 87%] Building CXX object CMakeFiles/lifelong.dir/src/dp_fork/flow.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.h:20,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/MAPFPlanner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/planner.h:20,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/MAPFPlanner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/MAPFPlanner.cpp:28:
+/home/ekusiadadus/LORR26_ekusiadadus/src/../rovnou/mid/guide_cursor.h: In static member function ‘static rovnou::GuideObservation rovnou::GuideCursor::observe(const rovnou::Grid&, const rovnou::FleetState&, const rovnou::GuidePathPool&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/../rovnou/mid/guide_cursor.h:70:49: warning: unused parameter ‘grid’ [-Wunused-parameter]
+   70 |     static GuideObservation observe(const Grid& grid, const FleetState& fleet,
+      |                                     ~~~~~~~~~~~~^~~~
+[ 89%] Building CXX object CMakeFiles/lifelong.dir/src/dp_fork/pibt.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:1,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/TaskScheduler.h:2,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/TaskScheduler.cpp:13:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+[ 91%] Building CXX object CMakeFiles/lifelong.dir/src/dp_fork/planner.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Simulator.h:2,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+[ 93%] Building CXX object CMakeFiles/lifelong.dir/src/dp_fork/search.cpp.o
+[ 95%] Building CXX object CMakeFiles/lifelong.dir/src/driver.cpp.o
+In file included from /usr/include/boost/assert.hpp:58,
+                 from /usr/include/boost/atomic/detail/atomic_impl.hpp:20,
+                 from /usr/include/boost/atomic/atomic.hpp:26,
+                 from /usr/include/boost/log/attributes/counter.hpp:26,
+                 from /usr/include/boost/log/utility/setup/common_attributes.hpp:22,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Logger.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/ActionModel.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/Simulator.h:1,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp: In member function ‘void Simulator::record_planned_movements(Action, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp:490:50: warning: comparison of integer expressions of different signedness: ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’} and ‘std::vector<std::__cxx11::list<std::pair<Action, int> > >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  490 |     assert(current_planner_chunk_index[agent_id] < chunked_planner_movements[agent_id].size());
+/home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp: In member function ‘void Simulator::record_actual_movements(State, Action, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp:524:49: warning: comparison of integer expressions of different signedness: ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’} and ‘std::vector<std::__cxx11::list<std::pair<Action, int> > >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  524 |     assert(current_actual_chunk_index[agent_id] < chunked_actual_movements[agent_id].size());
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h: In constructor ‘TaskManager::TaskManager(std::vector<std::__cxx11::list<int> >&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:84:29: warning: ‘TaskManager::tasks’ will be initialized after [-Wreorder]
+   84 |     std::vector<list<int>>& tasks;
+      |                             ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:77:9: warning:   ‘int TaskManager::num_of_agents’ [-Wreorder]
+   77 |     int num_of_agents;
+      |         ^~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:45:5: warning:   when initialized here [-Wreorder]
+   45 |     TaskManager(std::vector<list<int>>& tasks, int num_of_agents):
+      |     ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp: In member function ‘bool TaskManager::validate_task_assignment(std::vector<int>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:17:27: warning: comparison of integer expressions of different signedness: ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   17 |     if (assignment.size() != num_of_agents)
+      |         ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:27:35: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   27 |     for (int i_agent = 0; i_agent < assignment.size(); i_agent ++)
+      |                           ~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp: In member function ‘bool TaskManager::set_task_assignment(std::vector<int>&, const std::vector<State>&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:84:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   84 |     for (int a = 0; a < assignment.size(); a++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:97:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   97 |     for (int a = 0; a < assignment.size(); a++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:105:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  105 |     for (int a = 0; a < assignment.size(); a++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:131:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  131 |     for (int a = 0; a < current_assignment.size(); a++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:82:43: warning: unused parameter ‘timestep’ [-Wunused-parameter]
+   82 |                                       int timestep)
+      |                                       ~~~~^~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp: In member function ‘void TaskManager::sync_shared_env(SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:195:44: warning: implicitly-declared ‘Task& Task::operator=(const Task&)’ is deprecated [-Wdeprecated-copy]
+  195 |         env->task_pool[task.first] = *task.second;
+      |                                            ^~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:1,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:54:5: note: because ‘Task’ has user-provided ‘Task::Task(const Task&)’
+   54 |     Task(const Task& other)
+      |     ^~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp: In member function ‘void TaskManager::reveal_tasks(int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/TaskManager.cpp:212:33: warning: comparison of integer expressions of different signedness: ‘std::unordered_map<int, Task*>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  212 |     while (ongoing_tasks.size() < num_tasks_reveal)
+      |            ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+[ 97%] Building CXX object CMakeFiles/lifelong.dir/rovnou/adapters/rovnou_entry.cpp.o
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/TaskScheduler.cpp:19:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/scheduler.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/TaskScheduler.cpp:19:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/TaskScheduler.cpp:31:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dist_oracle.h: In function ‘void DPFork::DistOracle::bfs_into(const SharedEnvironment*, int, std::vector<short unsigned int>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dist_oracle.h:389:47: warning: unused parameter ‘env’ [-Wunused-parameter]
+  389 | inline void bfs_into(const SharedEnvironment* env, int src,
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.h:4,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.cpp:3:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp: In member function ‘json Simulator::starts_to_json() const’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp:777:24: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  777 |             s.push_back("S");
+      |             ~~~~~~~~~~~^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/Simulator.cpp:778:9: note: here
+  778 |         case 2:
+      |         ^~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.h:19,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:11:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.cpp:3:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.cpp:3:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.cpp: In function ‘void DPFork::add_traj(DefaultPlanner::TrajLNS&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.cpp:277:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  277 |     for (int j = 1; j < lns.trajs[agent].size(); j++){
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.h:19,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.cpp: In function ‘void DPFork::init_dist_table(DefaultPlanner::TrajLNS&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/flow.cpp:875:57: warning: comparison of integer expressions of different signedness: ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  875 |         if(!lns.trajs[i].empty() && lns.trajs[i].size() == get_heuristic(lns.heuristics[lns.trajs[i].back()], lns.env,lns.trajs[i].front(),&(lns.neighbors)))
+      |                                     ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/CompetitionSystem.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dp_common.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.h:21,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:11:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dp_common.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.h:21,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:11:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/Types.h:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.h:5,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘int Task::get_next_loc()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:19:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   19 |         if (idx_next_loc < locations.size())
+      |             ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h: In member function ‘bool Task::is_finished()’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/Tasks.h:32:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+   32 |         return idx_next_loc == locations.size();
+      |                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp: In function ‘void DPFork::execute_initialize(int, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:146:29: warning: unused parameter ‘preprocess_time_limit’ [-Wunused-parameter]
+  146 | void execute_initialize(int preprocess_time_limit, SharedEnvironment* env)
+      |                         ~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp: In function ‘std::vector<State> DPFork::execute_process_new_plan(int, Plan&, std::vector<std::vector<Action> >&, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:173:37: warning: comparison of integer expressions of different signedness: ‘std::vector<State>::size_type’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+  173 |         if (predicted_states.size() != env->num_of_agents)
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:235:37: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<Action>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  235 |     for (int timestep = 0; timestep < plan[0].size() && timestep < window_size; timestep++)
+      |                            ~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:237:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<Action> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  237 |         for (int i = 0; i < plan.size(); i++)
+      |                         ~~^~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:361:42: warning: comparison of integer expressions of different signedness: ‘std::vector<Action>::size_type’ {aka ‘long unsigned int’} and ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’} [-Wsign-compare]
+  361 |             if (staged_actions[i].size() <= action_index[i])//no action left to proceed
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:467:29: warning: comparison of integer expressions of different signedness: ‘__gnu_cxx::__alloc_traits<std::allocator<int>, int>::value_type’ {aka ‘int’} and ‘std::vector<Action>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  467 |         if (action_index[i] < staged_actions[i].size())
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:164:48: warning: unused parameter ‘sync_time_limit’ [-Wunused-parameter]
+  164 |     vector<State> execute_process_new_plan(int sync_time_limit, Plan& plan_struct, vector<vector<Action>> & staged_actions, SharedEnvironment* env)
+      |                                            ~~~~^~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp: In function ‘void DPFork::execute_next_command(int, std::vector<ExecutionCommand>&, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:505:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<State>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  505 |     for (int i = 0; i < env->system_states.size(); i++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:530:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<State>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  530 |     for (int i = 0; i < env->system_states.size(); i++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:830:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<State>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  830 |     for (int i = 0; i < env->system_states.size(); i++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:869:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<State>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  869 |     for (int i = 0; i < env->system_states.size(); i++)
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/default_executor.cpp:502:31: warning: unused parameter ‘exec_time_limit’ [-Wunused-parameter]
+  502 | void execute_next_command(int exec_time_limit, std::vector<ExecutionCommand> & agent_command, SharedEnvironment* env)
+      |                           ~~~~^~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp:8:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dist_oracle.h: In function ‘void DPFork::DistOracle::bfs_into(const SharedEnvironment*, int, std::vector<short unsigned int>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dist_oracle.h:389:47: warning: unused parameter ‘env’ [-Wunused-parameter]
+  389 | inline void bfs_into(const SharedEnvironment* env, int src,
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from /usr/include/c++/11/cassert:44,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heap.h:18,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:7,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.h:12,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp: In function ‘bool DPFork::causalPIBT(int, int, std::vector<State>&, std::vector<State>&, std::vector<int>&, std::vector<int>&, std::vector<bool>&, DefaultPlanner::TrajLNS&, DPFork::TiebreakSource&, const std::vector<int>*, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp:161:42: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  161 |         assert(prev_loc >= 0 && prev_loc < lns.env->map.size());
+      |                                 ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp: In lambda function:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/pibt.cpp:365:29: warning: unused variable ‘diff’ [-Wunused-variable]
+  365 |                         int diff[4] = {1,lns.env->cols,-1,-lns.env->cols};
+      |                             ^~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.h:20,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.h:20,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:17:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/CompetitionSystem.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h: In constructor ‘TaskManager::TaskManager(std::vector<std::__cxx11::list<int> >&, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:84:29: warning: ‘TaskManager::tasks’ will be initialized after [-Wreorder]
+   84 |     std::vector<list<int>>& tasks;
+      |                             ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:77:9: warning:   ‘int TaskManager::num_of_agents’ [-Wreorder]
+   77 |     int num_of_agents;
+      |         ^~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/TaskManager.h:45:5: warning:   when initialized here [-Wreorder]
+   45 |     TaskManager(std::vector<list<int>>& tasks, int num_of_agents):
+      |     ^~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:22:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dist_oracle.h: In function ‘void DPFork::DistOracle::bfs_into(const SharedEnvironment*, int, std::vector<short unsigned int>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dist_oracle.h:389:47: warning: unused parameter ‘env’ [-Wunused-parameter]
+  389 | inline void bfs_into(const SharedEnvironment* env, int src,
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h: In constructor ‘DefaultPlanner::TrajLNS::TrajLNS(SharedEnvironment*, std::unordered_map<int, DefaultPlanner::HeuristicTable>&, DefaultPlanner::Neighbors&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:61:23: warning: ‘DefaultPlanner::TrajLNS::trajs’ will be initialized after [-Wreorder]
+   61 |     std::vector<Traj> trajs;
+      |                       ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:56:22: warning:   ‘std::vector<int> DefaultPlanner::TrajLNS::tasks’ [-Wreorder]
+   56 |     std::vector<int> tasks;
+      |                      ^~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heuristics.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.h:10,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/default_planner/TrajLNS.h:85:5: warning:   when initialized here [-Wreorder]
+   85 |     TrajLNS(SharedEnvironment* env, std::unordered_map<int, HeuristicTable>& heuristics, Neighbors& neighbors):
+      |     ^~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:7:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dist_oracle.h: In function ‘void DPFork::DistOracle::bfs_into(const SharedEnvironment*, int, std::vector<short unsigned int>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/dist_oracle.h:389:47: warning: unused parameter ‘env’ [-Wunused-parameter]
+  389 | inline void bfs_into(const SharedEnvironment* env, int src,
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+In file included from /usr/include/c++/11/cassert:44,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/default_planner/heap.h:18,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.h:8,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:4:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp: In function ‘DefaultPlanner::s_node DPFork::astar(SharedEnvironment*, std::vector<DefaultPlanner::Int4>&, DefaultPlanner::HeuristicTable&, DefaultPlanner::Traj&, DefaultPlanner::MemoryPool&, int, int, DefaultPlanner::Neighbors*, const TimePoint*, const std::vector<DefaultPlanner::Int4>*, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:195:38: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  195 |             assert(next >= 0 && next < env->map.size());
+      |                                 ~~~~~^~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:119:34: warning: unused variable ‘total_cross’ [-Wunused-variable]
+  119 |     int  diff, d, cost, op_flow, total_cross, all_vertex_flow,vertex_flow, depth,p_diff, p_d;
+      |                                  ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:119:63: warning: unused variable ‘vertex_flow’ [-Wunused-variable]
+  119 |     int  diff, d, cost, op_flow, total_cross, all_vertex_flow,vertex_flow, depth,p_diff, p_d;
+      |                                                               ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:120:9: warning: unused variable ‘next_d1’ [-Wunused-variable]
+  120 |     int next_d1, next_d2, next_d1_loc, next_d2_loc;
+      |         ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:120:18: warning: unused variable ‘next_d2’ [-Wunused-variable]
+  120 |     int next_d1, next_d2, next_d1_loc, next_d2_loc;
+      |                  ^~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:120:27: warning: unused variable ‘next_d1_loc’ [-Wunused-variable]
+  120 |     int next_d1, next_d2, next_d1_loc, next_d2_loc;
+      |                           ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:120:40: warning: unused variable ‘next_d2_loc’ [-Wunused-variable]
+  120 |     int next_d1, next_d2, next_d1_loc, next_d2_loc;
+      |                                        ^~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:122:25: warning: unused variable ‘decay_factor’ [-Wunused-variable]
+  122 |     double tie_breaker, decay_factor;
+      |                         ^~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/search.cpp:126:9: warning: unused variable ‘next_neighbors’ [-Wunused-variable]
+  126 |     int next_neighbors[4];
+      |         ^~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyEntry.hpp:15,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:16:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyMAPFPlanner.hpp: At global scope:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyMAPFPlanner.hpp:12:7: warning: ‘pyMAPFPlanner’ declared with greater visibility than the type of its field ‘pyMAPFPlanner::py_planner’ [-Wattributes]
+   12 | class pyMAPFPlanner : public MAPFPlanner
+      |       ^~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyEntry.hpp:16,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:16:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyTaskScheduler.hpp:12:7: warning: ‘pyTaskScheduler’ declared with greater visibility than the type of its field ‘pyTaskScheduler::py_scheduler’ [-Wattributes]
+   12 | class pyTaskScheduler : public TaskScheduler
+      |       ^~~~~~~~~~~~~~~
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/python/common/pyEntry.hpp:17,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:16:
+/home/ekusiadadus/LORR26_ekusiadadus/python/common/pyExecutor.hpp:12:7: warning: ‘pyExecutor’ declared with greater visibility than the type of its field ‘pyExecutor::py_executor’ [-Wattributes]
+   12 | class pyExecutor : public Executor
+      |       ^~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp: In function ‘void sigint_handler(int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:28:25: warning: unused parameter ‘a’ [-Wunused-parameter]
+   28 | void sigint_handler(int a)
+      |                     ~~~~^
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp: In function ‘int main(int, char**)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:127:30: warning: catching polymorphic type ‘using parse_error = class nlohmann::json_abi_v3_11_2::detail::parse_error’ {aka ‘class nlohmann::json_abi_v3_11_2::detail::parse_error’} by value [-Wcatch-value=]
+  127 |     catch (json::parse_error error)
+      |                              ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:67:13: warning: unused variable ‘start_time’ [-Wunused-variable]
+   67 |     clock_t start_time = clock();
+      |             ^~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp: In function ‘State DPFork::rollout_next_state(const State&, Action, const SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:179:39: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  179 |         if (next_loc >= 0 && next_loc < env->map.size() && validateMove(state.location, next_loc, env))
+      |                              ~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp: In function ‘void DPFork::setup_multistep_episode_state(SharedEnvironment*, TimePoint, std::vector<double>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:303:35: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::pair<int, int> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  303 |                 for (int j = 0; j < env->goal_locations[i].size(); j++)
+      |                                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:282:81: warning: unused parameter ‘flow_end_time’ [-Wunused-parameter]
+  282 |     static void setup_multistep_episode_state(SharedEnvironment* env, TimePoint flow_end_time,
+      |                                                                       ~~~~~~~~~~^~~~~~~~~~~~~
+In file included from /usr/include/c++/11/cassert:44,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/../../tests/planner_arena/arena_sim.h:25,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/../../tests/planner_arena/ae_calibrate.h:33,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/anneal_exec.h:33,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:41:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp: In function ‘void DPFork::run_multistep_pibt_once(DPFork::RolloutCtx&, const SharedEnvironment*, std::vector<double>&, std::vector<Action>&)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:796:87: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  796 |                 assert(ctx.prev_states[i].location >=0 && ctx.prev_states[i].location < env->map.size());
+In file included from /home/ekusiadadus/LORR26_ekusiadadus/inc/States.h:2,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/SharedEnv.h:2,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/inc/CompetitionSystem.h:3,
+                 from /home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:1:
+/home/ekusiadadus/LORR26_ekusiadadus/inc/common.h: In instantiation of ‘T read_param_json(nlohmann::json_abi_v3_11_2::json&, std::string) [with T = std::__cxx11::basic_string<char>; nlohmann::json_abi_v3_11_2::json = nlohmann::json_abi_v3_11_2::basic_json<>; std::string = std::__cxx11::basic_string<char>]’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:134:49:   required from here
+/home/ekusiadadus/LORR26_ekusiadadus/inc/common.h:162:38: warning: catching polymorphic type ‘using type_error = class nlohmann::json_abi_v3_11_2::detail::type_error’ {aka ‘class nlohmann::json_abi_v3_11_2::detail::type_error’} by value [-Wcatch-value=]
+  162 |     catch(nlohmann::json::type_error error)
+      |                                      ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/common.h: In instantiation of ‘T read_param_json(nlohmann::json_abi_v3_11_2::json&, std::string, T) [with T = float; nlohmann::json_abi_v3_11_2::json = nlohmann::json_abi_v3_11_2::basic_json<>; std::string = std::__cxx11::basic_string<char>]’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:160:46:   required from here
+/home/ekusiadadus/LORR26_ekusiadadus/inc/common.h:182:38: warning: catching polymorphic type ‘using type_error = class nlohmann::json_abi_v3_11_2::detail::type_error’ {aka ‘class nlohmann::json_abi_v3_11_2::detail::type_error’} by value [-Wcatch-value=]
+  182 |     catch(nlohmann::json::type_error error )
+      |                                      ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/common.h: In instantiation of ‘T read_param_json(nlohmann::json_abi_v3_11_2::json&, std::string) [with T = int; nlohmann::json_abi_v3_11_2::json = nlohmann::json_abi_v3_11_2::basic_json<>; std::string = std::__cxx11::basic_string<char>]’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:169:41:   required from here
+/home/ekusiadadus/LORR26_ekusiadadus/inc/common.h:162:38: warning: catching polymorphic type ‘using type_error = class nlohmann::json_abi_v3_11_2::detail::type_error’ {aka ‘class nlohmann::json_abi_v3_11_2::detail::type_error’} by value [-Wcatch-value=]
+  162 |     catch(nlohmann::json::type_error error)
+      |                                      ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/inc/common.h: In instantiation of ‘T read_param_json(nlohmann::json_abi_v3_11_2::json&, std::string, T) [with T = int; nlohmann::json_abi_v3_11_2::json = nlohmann::json_abi_v3_11_2::basic_json<>; std::string = std::__cxx11::basic_string<char>]’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/driver.cpp:196:114:   required from here
+/home/ekusiadadus/LORR26_ekusiadadus/inc/common.h:182:38: warning: catching polymorphic type ‘using type_error = class nlohmann::json_abi_v3_11_2::detail::type_error’ {aka ‘class nlohmann::json_abi_v3_11_2::detail::type_error’} by value [-Wcatch-value=]
+  182 |     catch(nlohmann::json::type_error error )
+      |                                      ^~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp: In function ‘void DPFork::initialize(int, SharedEnvironment*)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:1863:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+ 1863 |             for (int i = 0; i < ids.size();i++){
+      |                             ~~^~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:1904:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+ 1904 |             for (int i = 0; i < ids.size();i++){
+      |                             ~~^~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:1780:25: warning: unused parameter ‘preprocess_time_limit’ [-Wunused-parameter]
+ 1780 |     void initialize(int preprocess_time_limit, SharedEnvironment* env){
+      |                     ~~~~^~~~~~~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp: In function ‘void DPFork::plan(int, std::vector<std::vector<Action> >&, SharedEnvironment*, int)’:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:2068:20: warning: unused variable ‘setup_elapsed_ms’ [-Wunused-variable]
+ 2068 |         const auto setup_elapsed_ms = std::chrono::duration_cast<std::chrono::milliseconds>(after_setup - episode_start).count();
+      |                    ^~~~~~~~~~~~~~~~
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp: At global scope:
+/home/ekusiadadus/LORR26_ekusiadadus/src/dp_fork/planner.cpp:79:24: warning: ‘const char* DPFork::debug_action_to_string(Action)’ defined but not used [-Wunused-function]
+   79 |     static const char* debug_action_to_string(Action action)
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+[100%] Linking CXX executable lifelong
+make[3]: Leaving directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+[100%] Built target lifelong
+make[2]: Leaving directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+make[1]: Leaving directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+make: Leaving directory '/home/ekusiadadus/LORR26_ekusiadadus/build'
+Compile-only mode completed.
+==> clamping jobs 99 -> 2 (JOBS x 6g <= 16GB invariant)
+==> parallel mode: 2 slots, A/B sequential per seed, mem cap 6g
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s1_A.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s1_A.log)
+    seed=1 A tasks=448
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s1_B.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s1_B.log)
+    seed=1 B tasks=438
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s2_A.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s2_A.log)
+    seed=2 A tasks=446
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s2_B.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s2_B.log)
+    seed=2 B tasks=435
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s3_A.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s3_A.log)
+    seed=3 A tasks=447
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s3_B.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s3_B.log)
+    seed=3 B tasks=448
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s4_A.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s4_A.log)
+    seed=4 A tasks=443
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s4_B.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s4_B.log)
+    seed=4 B tasks=451
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s5_A.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s5_A.log)
+    seed=5 A tasks=430
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s5_B.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot0/random_s5_B.log)
+    seed=5 B tasks=437
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s6_A.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s6_A.log)
+    seed=6 A tasks=445
+knob-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s6_B.log)
+expect-verify ok (/home/ekusiadadus/LORR26_ekusiadadus/results/latest_slot1/random_s6_B.log)
+    seed=6 B tasks=449
+A = A
+B = B
+  seed        A        B     A-B
+     1      448      438     +10
+     2      446      435     +11
+     3      447      448      -1
+     4      443      451      -8
+     5      430      437      -7
+     6      445      449      -4
+
+n=6  mean(A-B)=+0.17  (+0.04% vs B)  sd=8.38
+95% CI: [-8.63, +8.96]   sign-test p=0.6875
+VERDICT: no significant difference (CI includes 0)

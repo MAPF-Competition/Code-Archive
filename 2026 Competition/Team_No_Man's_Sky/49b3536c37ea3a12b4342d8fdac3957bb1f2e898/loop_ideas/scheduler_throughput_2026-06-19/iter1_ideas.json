@@ -1,0 +1,304 @@
+{
+ "focuses": [
+  "objective_distance",
+  "candgen_topk_churn",
+  "background_reassign_scale",
+  "lns_graft_objective",
+  "data_bottleneck"
+ ],
+ "results": [
+  {
+   "focus": "Assignment objective and distance heuristic in TOPK_HUNGARIAN_GREEDY get_impl. Verified rand-C tasks are 2-waypoint (pickup,dropoff), so dist = source_weight*hm(robot->pickup) + hm(pickup->dropoff), where the dropoff term is task-intrinsic. The random maps (rand-C/A/D) are 71% of dense throughput volume.",
+   "ideas": [
+    {
+     "title": "Sweep source_weight under the live EPIBTX+reassign+BACKGROUND stack",
+     "file_anchors": [
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:126 — dist = base_offset*offset_weight + dist_to_target*source_weight + task_metric[t]",
+      "solution/src/utils/config.hpp:1623 — .source_weight = 5 (default)",
+      "solution/src/utils/config.cpp:351 — LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT parse",
+      "loop_ideas/scheduler_analysis_2026-06-19/raw_findings.json:612 — live-stack sw sweep listed as OPEN, never executed"
+     ],
+     "mechanism": "Pure env-var sweep LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT={2,3,5,7,9} on dense Σ8 (p16×t1), 3-run median on rand-C/A. No code. sw scales the robot->pickup leg relative to the task-intrinsic pickup->dropoff term. Confirmed rand-C tasks have exactly 2 waypoints, so task_metric=hm(pickup->dropoff) is a single segment and sw=5 means ~83% of cost is robot->pickup proximity.",
+     "hypothesis": "If sw differs from the stale pre-EPIBTX default of 5 (inherited from a no-reassign MSEPIBTX S-track sweep), dense Σ8 rises because the cost balance between 'nearest robot to pickup' and 'task length bias' shifted once reassign+BACKGROUND were adopted — reassign re-homes robots to nearby pickups every window, changing how much the first-leg weight should dominate.",
+     "lever_type": "knob_sweep",
+     "knob_or_flag": "LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT (sweep 2,3,5,7,9)",
+     "target_map": "dense",
+     "est_impact": "1-3% on rand-C (38% of dense volume). rand-C=20103/52307. A single-knob move on the highest-volume map; sw was never tuned under the current stack so non-trivial probability the optimum != 5.",
+     "risk": "none — env-var only, no code, no crash/OOM/feasibility risk. sw is clamped to >=1 in update(). Already-swept on a DIFFERENT stack so the value itself is safe.",
+     "dead_end_check": "Not in §7 dead-ends. §7 lists persist_dp, step_stretch, lookahead-in-BG, consider-gate, warm-start, hybrid-backend — none is source_weight. raw_findings.json:612 explicitly flags the live-stack sw sweep as never-done.",
+     "confidence": 6,
+     "id": 1
+    },
+    {
+     "title": "Re-activate + tune scheduler-DHM congestion on RANDOM maps (3-run median)",
+     "file_anchors": [
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:156-184 — dyn_or_hm / dyn_or_hm_from_cell (congestion-weighted distance, used in both get_dist and task_metric)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:187-273 — recompute_congestion (owner-gated, RANDOM_ONLY, budget-bounded)",
+      "solution/src/scheduler/scheduler_dispatch.cpp:453-458 — submit() freezes heatmap snapshot ONLY when dhm_lambda>0 (race-free in BACKGROUND)",
+      "solution/src/utils/config.hpp:1636-1641 — dhm_lambda=0 (off), dhm_scale=4, dhm_recompute_every=1, dhm_budget_ms=40, dhm_random_only=true",
+      "loop_ideas/scheduler_dhm/ notes — 1-run A/B: rand-C +6.45% at λ=6, overhead 16→59ms, never 3-run median, never λ-swept"
+     ],
+     "mechanism": "Env sweep LORR_TOPK_HUNGARIAN_DHM_LAMBDA={4,8,12} × LORR_TOPK_HUNGARIAN_DHM_RECOMPUTE_EVERY={1,3} (DHM_RANDOM_ONLY stays true), dense Σ8, 3-run median. Code is complete and default-off; this is a knob flip + sweep. dyn_or_hm replaces raw HM in the cost so the objective steers assignments along less-congested routes. Plumbing fully verified: heatmap is published by epibtx.cpp:3290 under the frozen STEP config, frozen privately in submit() and read by the worker without a live-heatmap race.",
+     "hypothesis": "If congestion-weighting the assignment distance reduces robots being sent through jammed corridors on the open random maps, then rand-C (and possibly rand-A/D) finished rises — the +6.45% rand-C 1-run anchor becomes a confirmed win once λ and recompute_every are tuned so the 40ms recompute does not steal the BG worker's planning frequency.",
+     "lever_type": "knob_sweep",
+     "knob_or_flag": "LORR_TOPK_HUNGARIAN_DHM_LAMBDA (4,8,12), LORR_TOPK_HUNGARIAN_DHM_RECOMPUTE_EVERY (1,3); keep DHM_RANDOM_ONLY=true",
+     "target_map": "dense",
+     "est_impact": "rand-C +3-6% if the 1-run +6.45% holds under median; net dense Σ8 +1.5-3% (rand-C is 38% of Σ8). rand-A/B/D were in noise so the gain concentrates on rand-C.",
+     "risk": "stale-snapshot/overhead — recompute steals BG worker time (mitigated by recompute_every>1 and the 1000ms BG budget; RANDOM_ONLY excludes fulfill where it stalled). Bug-#1 (published_ data-race) is AVOIDED in BACKGROUND because the heatmap is snapshotted privately (submit:457); it only triggers in DEFAULT-mode. No eval-OOM (random maps are 64×64).",
+     "dead_end_check": "§7 explicitly says DHM is 'default-off; early A/B rand-C +6.45% / RAND +2.3% but overhead 16→59ms and needs a 3-run median + tuning. Open lever, not a settled win.' This idea IS that sanctioned follow-up (3-run median + λ/recompute tuning), not a re-litigation.",
+     "confidence": 6,
+     "id": 2
+    },
+    {
+     "title": "Drop the task-intrinsic dropoff term from the assignment objective (throughput proxy)",
+     "file_anchors": [
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:126-127 — dist = ... + task_metric[t]",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:585-596 — task_metric[t] = Σ hm(targets[i]->targets[i+1]) (for 2-wp rand tasks = single pickup->dropoff segment, task-intrinsic)",
+      "solution/src/utils/config.hpp:1623-1631 — TopkHungarianGreedyConfig fields (where to add task_metric_weight)",
+      "solution/src/utils/config.cpp:351-359 — TOPK env parse block (where to add LORR_TOPK_HUNGARIAN_TASK_METRIC_WEIGHT)"
+     ],
+     "mechanism": "Add default-off flag LORR_TOPK_HUNGARIAN_TASK_METRIC_WEIGHT (double, default 1.0 = current). In get_dist, replace '+ task_metric[t]' with '+ static_cast<uint64_t>(task_metric[t]*task_metric_weight)'. weight=0 drops the pickup->dropoff term, making assignment purely 'nearest free robot to each pickup'. Verified rand-C tasks are 2-waypoint so task_metric is exactly the task-intrinsic pickup->dropoff distance — it biases Hungarian to skip long-haul tasks, which then linger (CSV rand-C avg_service_ticks=13.4).",
+     "hypothesis": "If the dropoff term is systematically starving long tasks (they stay unassigned and never finish), then weight=0 raises numTaskFinished on rand-C/A/D because the objective stops penalizing task length — every task counts equally toward throughput, so 'nearest robot to pickup' is a cleaner proxy than 'minimize total travel including the immutable dropoff leg'.",
+     "lever_type": "code_flag",
+     "knob_or_flag": "LORR_TOPK_HUNGARIAN_TASK_METRIC_WEIGHT (sweep 0, 0.5, 1.0)",
+     "target_map": "both",
+     "est_impact": "rand-C/A/D 1-3%, uncertain sign — could help (stop starving long tasks) or hurt (over-assign long tasks). The {0,1.0} sweep settles it. High-volume maps (71% of dense Σ8) so even 1-2% matters.",
+     "risk": "feasibility/none — one multiply, fully reversible (default 1.0 = byte-identical). No crash risk. Counter-risk is a throughput DROP if dropping the term over-commits robots to far dropoffs; that is exactly what the sweep measures, default-off protects the baseline.",
+     "dead_end_check": "Not in §7 — no prior task_metric / dropoff-term sweep exists in loop_ideas or memory. Distinct from source_weight (which scales the OTHER leg). Not warm-start, not a consider-gate, not map-hybrid.",
+     "confidence": 5,
+     "id": 3
+    },
+    {
+     "title": "Congestion-weight ONLY the robot->pickup leg (cheaper, sharper DHM)",
+     "file_anchors": [
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:120-122 — dist_to_target via dyn_or_hm (robot->pickup leg)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:593 — task_metric uses dyn_or_hm for the pickup->dropoff chain",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:156-165 — dyn_or_hm definition",
+      "solution/src/utils/config.hpp:1636-1641 — dhm_* fields"
+     ],
+     "mechanism": "Add default-off flag LORR_TOPK_HUNGARIAN_DHM_FIRST_LEG_ONLY (bool, default false). When true (and dhm_lambda>0), task_metric (line 593) uses plain get_hm().get instead of dyn_or_hm, so only the robot->pickup leg consults congestion. Rationale: for 2-waypoint rand tasks the dropoff leg is task-intrinsic (identical for every robot), so congestion-weighting it does NOT change cross-robot ranking — it only consumes DHM target rows and recompute time. The robot->pickup leg is the sole robot-dependent term that actually steers assignment.",
+     "hypothesis": "If the dropoff-leg congestion is pure overhead (no effect on assignment ranking for 2-wp tasks), then first-leg-only DHM gives the same/better rand-C gain as full DHM at lower recompute cost, turning DHM net-positive where it was overhead-bound — the freed budget lets pickup-cell rows refresh more often within the same dhm_budget_ms.",
+     "lever_type": "code_flag",
+     "knob_or_flag": "LORR_TOPK_HUNGARIAN_DHM_FIRST_LEG_ONLY (false default); requires LORR_TOPK_HUNGARIAN_DHM_LAMBDA>0",
+     "target_map": "dense",
+     "est_impact": "rand-C similar to IDEA 2 (+3-6%) but at lower overhead → better net once recompute frequency is factored. Marginal over IDEA 2; mainly de-risks the overhead failure mode.",
+     "risk": "low — cost-side change only, default false = no-op, depends on DHM being enabled first. Note: recompute_congestion still builds all waypoint rows (it does not know leg roles), so the full overhead cut also needs gating dropoff cells out of the target set — the cost-side change alone is a valid first measurement. No OOM (random maps tiny).",
+     "dead_end_check": "Not in §7. Refines the sanctioned DHM lever rather than re-litigating it; distinct from IDEA 2 (which is the plain enable+tune). No prior leg-split DHM experiment exists in loop_ideas.",
+     "confidence": 4,
+     "id": 4
+    }
+   ]
+  },
+  {
+   "focus": "candidate generation, top-K sparsity, and assignment churn/flip-flop in the TOPK_HUNGARIAN_GREEDY flagship under reassign=ON + BACKGROUND",
+   "ideas": [
+    {
+     "title": "Cross-window anti-oscillation anchor in BACKGROUND dispatch pass-2 (hysteresis margin)",
+     "file_anchors": [
+      "solution/src/scheduler/scheduler_dispatch.cpp:743-776 (pass-2: applies w_out whenever w_out!=w_in, w_in is the STALE-snapshot input, no comparison to what was actually committed last window)",
+      "solution/src/scheduler/scheduler_dispatch.cpp:469-481 (latest_schedule returns out + in=snapshot.curr_task_schedule, the stale input)",
+      "solution/src/scheduler/scheduler_dispatch.cpp:549-558 (worker = fresh make_scheduler instance every window when persist_dp off => no in-instance memory of prior assignment)",
+      "loop_ideas/scheduler_analysis_2026-06-19/REPORT.md:114 (idea #3: anchor real->real reassign against worker's OWN last committed output, +1-3% est, margin=0 byte-identical)"
+     ],
+     "mechanism": "Add a dispatch-level static std::vector<int> last_committed_schedule_ (persists across windows, indexed by agent). In pass-2, when the worker proposes a real->real change (current live task = C, desired = D, D != C, both real tasks), only accept D if it was NOT the case that last_committed_schedule_[agent]==C->D->C cycle within an anchor margin. Concretely: keep a per-agent counter of how many recent windows the agent flipped task; if the proposed D equals the task this agent held two windows ago (ping-pong), require the worker's improvement to exceed a hysteresis margin before honoring it, else keep C. Margin/threshold behind LORR_SCHEDULER_REASSIGN_ANCHOR_MARGIN (uint, default 0 = byte-identical no-op). Update last_committed_schedule_ at the end of schedule_impl from the final proposed_schedule.",
+     "hypothesis": "If we damp cross-window A->B->A oscillation (which fresh-per-window Hungarian on stale snapshots produces because the global min-sum solution is unstable to small snapshot deltas), then rand-C/rand-A/rand-D rise because agents stop wasting plan-windows steering toward a task that gets re-stolen next window. reassignment_rate~0.29-0.30 on these maps shows a large real->real transition volume; a fraction is pure churn, not net-beneficial reassign.",
+     "lever_type": "code_flag",
+     "knob_or_flag": "LORR_SCHEDULER_REASSIGN_ANCHOR_MARGIN (new, default 0 = no-op)",
+     "target_map": "both",
+     "est_impact": "+1-3% on dense (rand-C/A/D where reassignment_rate is highest ~0.29) and plausibly fulfill-A (greedy-heap path, 170-210 schedule errors). Reasoning: ~30% of real assignments are reassignments; even cutting 10-20% of those that are wasteful ping-pong frees plan-windows.",
+     "risk": "stale-snapshot: must NOT block a genuinely-beneficial reassign (only ping-pong within margin). Low feasibility risk since margin=0 is exact no-op and the SAFETY INVARIANT at :820-854 still nullifies any dead task. Needs the static reset on map/run boundary (benchmark.py runs scenarios in separate processes, so static is fine).",
+     "dead_end_check": "NOT in dead-ends: §7 lists 'BG+reassign+guard=6 ~+18% already adopted' (this is ON TOP of that, a NEW hysteresis layer), and 'warm-start/horizon-memory between plannings is forbidden' — but that prohibition is PLANNER-side (desires seed); this is a dispatch-level apply-policy anchor that only suppresses redundant flips, it does not seed the scheduler's search. REPORT.md:114 explicitly proposes it as untested idea #3, NOT refuted.",
+     "confidence": 6,
+     "id": 5
+    },
+    {
+     "title": "Re-sweep TOPK top-K (K) downward under the live EPIBTX+reassign+BACKGROUND stack",
+     "file_anchors": [
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:716-733 (top-K union build: per free robot takes min(K, row.size()) from sorted dp[r]; M'=|union|)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:746-769 (cost matrix n x max(n,M'); Hungarian over the full union every window from scratch)",
+      "solution/src/utils/config.hpp:1624 (.k = 100, comment dates the choice to a 2026-05-03 MSEPIBTX/no-reassign sweep)",
+      "loop_ideas/scheduler_analysis_2026-06-19/REPORT.md:130 (joint k×threshold sweep flagged as untested under live stack, regime-switch non-monotone)"
+     ],
+     "mechanism": "Pure env sweep of LORR_TOPK_HUNGARIAN_K over {12,25,50,100} on dense (parallel16). Under reassign=ON, free_robots on random maps is ~27-152 (idle_share*N), so M'=union of K nearest tasks across that many robots can blow up to hundreds-to-1000s of columns, and the Hungarian re-solves a huge candidate set from scratch each window => window-to-window assignment instability (churn). A smaller K tightens each robot toward its own nearest tasks, shrinking M', stabilizing the optimum AND cutting solve cost.",
+     "hypothesis": "If K is lowered, then rand-C/A/D rise (or hold) with LOWER churn because the sparse matrix admits fewer global re-shuffles between windows; the union of nearest-K is smaller, so the min-sum solution moves less when the snapshot shifts slightly. The K=100 default was tuned without reassign — under reassign the effective n is far larger, changing the optimal sparsity.",
+     "lever_type": "knob_sweep",
+     "knob_or_flag": "LORR_TOPK_HUNGARIAN_K (existing, default 100) — sweep 12,25,50,100",
+     "target_map": "dense",
+     "est_impact": "+0.3-1.5% dense, primarily via reduced churn on rand-C/A and faster solve on rand-D (solve_phase_ms 5.5ms). Could be flat if regime-switch is non-monotone — sweep tells.",
+     "risk": "none (pure env sweep, no code, fully reversible). Only cost is one dense sweep run. Risk that very small K starves matching on rand-D (151 free robots) — sweep includes K=50/100 as safety upper end.",
+     "dead_end_check": "NOT a dead-end: §7 has no K-sweep entry. REPORT.md:130 explicitly lists 'Joint sweep TOPK k×threshold' as untested-under-live-stack, not refuted. The K=100 default provenance (no-reassign 2026-05-03) is documented in config.hpp:1624 comment, confirming it was never validated under the current reassign+BACKGROUND regime.",
+     "confidence": 6,
+     "id": 6
+    },
+    {
+     "title": "Enable + sweep stability_bonus now that reassign-ON makes it actually bite (prior 'no-op' note is stale)",
+     "file_anchors": [
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:131-134 (bonus subtracted from cost(r, robot_prev_task[r]); only for non-lookahead free robots)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:514-517 (robot_prev_task snapshot taken BEFORE the reassign-clear at :542-546)",
+      "solution/src/scheduler/scheduler_dispatch.cpp:254-273 (reassign=ON => task with idx_next_loc==0 AND Manhattan>2 is is_taken=false, agent_assigned set => it enters free_tasks and its owner enters free_robots in update => stability_bonus CAN bite)",
+      "solution/readme/scheduler/loop/analysis/ideas-algo.reviewed.md:120-129 (STALE claim: 'pin makes free_tasks unowned only, bonus has nothing to bite' — written for reassign=OFF, refuted by iter0 CSV reassignment_rate 0.29-0.59)"
+     ],
+     "mechanism": "Pure env sweep of LORR_TOPK_HUNGARIAN_STABILITY_BONUS over {0,200,1000,3000} on dense. Mechanism is sound and verified: when a reassignable agent is freed in update(), robot_prev_task[r] holds its prior task, and get_dist discounts that pair so the agent re-keeps its own task unless another beats it by > bonus. This kills WITHIN-window flip-flop that the global Hungarian induces on the freshly-freed reassignable set. Note this is orthogonal to and stackable with idea #1 (cross-window anchor).",
+     "hypothesis": "If stability_bonus>0, then dense (esp. room-A/B/maze where assignments_per_agent is high: 26.1/13.8/22.2) rises because reassignable agents stop being yanked off their near-optimal current task by marginal global-Hungarian gains. The HungarianGreedy sibling shipped this field (config.hpp:1612) for exactly this; it was never ported to the flagship and the only review concluding it 'can't bite' assumed reassign=OFF.",
+     "lever_type": "knob_sweep",
+     "knob_or_flag": "LORR_TOPK_HUNGARIAN_STABILITY_BONUS (existing, default 0) — sweep 0,200,1000,3000",
+     "target_map": "dense",
+     "est_impact": "+0.5-2% dense if churn on room/maze (assignments_per_agent 13-26) is partly within-window flip; could be flat if cross-window dominates (then idea #1 is the real fix). bonus=1000 won +9% in the historical HungarianGreedy bench (background_iter_results.md:105).",
+     "risk": "none (env sweep, no code, reversible). Over-large bonus could pin agents to a worse task on narrow maps (maze) — sweep brackets it. Note historical bench (background_iter_results.md:128) found a trade-off (errors up), so judge by finished, not errors.",
+     "dead_end_check": "NOT a dead-end. §7 does not list stability_bonus as refuted. The ideas-algo.reviewed.md 'no-op' verdict is provably STALE: it cites the is_taken pin making free_tasks unowned-only, but that pin only holds for reassign=OFF (dispatch.cpp:254-273); under the adopted reassign=ON baseline the iter0 CSV shows reassignment_rate up to 0.59, so freed-reassignable agents with robot_prev_task DO populate the matcher. This is a code-verified correction of a stale note, not a re-litigation.",
+     "confidence": 5,
+     "id": 7
+    }
+   ]
+  },
+  {
+   "focus": "LNS local-search graft & objective transfer onto the flagship TOPK_HUNGARIAN_GREEDY scheduler: capture LNS's maze-B/tail gains via a bounded, default-off swap/replacement refinement pass that reuses TOPK's leftover BACKGROUND budget with abort-on-fresh, without inheriting LNS's persistent-warm-start churn that costs it on maze-A and adds nothing on the high-volume random maps.",
+   "ideas": [
+    {
+     "title": "Graft LNS top-K-worst swap/replacement refinement onto TOPK as a default-off post-solve pass (LORR_TOPK_HUNGARIAN_REFINE_ITERS)",
+     "file_anchors": [
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:865 (solve(): after solve_topk_hungarian/greedy + fallback, before stats.solve_ms — exact graft point)",
+      "solution/src/scheduler/lns/lns_scheduler.cpp:454 (lns_loop: top-K-worst pass; (A) replacement over unassigned, (B) 2-opt swap over assigned, O(K·(N+U)) per pass — the machinery to port)",
+      "solution/src/scheduler/lns/lns_scheduler.cpp:1405 (obj_delta_swap) & :1429 (obj_delta_repl) — O(1) SUM deltas to copy for objective_kind=SUM only)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:395 (add) & :383 (remove): cur_score is already maintained as plain SUM (cur_score += get_dist), so SUM deltas drop in with zero new state)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:109 (get_dist already gives the SUM cost; dp[r] rows from rebuild_dp survive into solve())"
+     ],
+     "mechanism": "Add a private refine pass to TopkHungarianGreedyScheduler, called at the end of solve() after the greedy fallback. It builds assigned_dist (dist,r) over free_robots exactly like lns_loop, takes top-K worst by dist (nth_element+sort), and for each worst robot finds the best SUM-improving move among (A) replacement with an unassigned free task and (B) 2-opt swap with another assigned free robot, applying only strictly-negative-delta moves and updating cur_score/desires/task_to_robot via the existing add/remove bookkeeping. Loop passes until no improvement or end_time. Gated by a new SchedulerConfig.topk_hungarian_greedy field refine_iters (max passes; 0 = no-op = byte-identical baseline) plus refine_k (reuse swap_fraction semantics, K worst per pass). Pure SUM objective (TOPK already minimizes SUM via sparse Hungarian) — no P95 (P95 lost -6% on EPIBTX/dense per loop_ideas/scheduler_2026-06-18/03_lns_fullbudget_campaign.md:72). Default OFF.",
+     "hypothesis": "If TOPK runs a bounded SUM swap/replacement refinement in its large unused BACKGROUND budget (rand-C TOPK solve_ms_avg=33.9ms « 1000ms; maze-B avg_service_ticks 8.78 vs LNS 7.90), then maze-B rises toward LNS (+12%) and tail-heavy random maps tighten the assignment, because the top-K sparse Hungarian leaves globally-better long-leg matches (outside each robot's top-K) unreachable, and the swap pass recovers exactly those cross-robot improvements that LNS captures — WITHOUT LNS's persistent-warm-start churn (rand-C reassignment_rate LNS=127 vs TOPK=2.15) that costs LNS maze-A (29 vs 40).",
+     "lever_type": "code_flag",
+     "knob_or_flag": "new LORR_TOPK_HUNGARIAN_REFINE_ITERS (max passes, default 0) + LORR_TOPK_HUNGARIAN_REFINE_K (K worst/pass, default 0). Sweep REFINE_ITERS=0,5,50 once on; REFINE_K=10,30.",
+     "target_map": "dense",
+     "est_impact": "maze-B ~+10-12% (779->~870, matching LNS); rand-C/A/D ~+0.5-1.5% (tail tightening, cur_score already SUM-min so swaps only recover top-K-excluded cross matches); dense Σ8 ~+0.5-1% net. Reasoning: LNS's maze-B edge is the swap/DR loop, and TOPK keeps the better initial → should dominate LNS overall.",
+     "risk": "none-to-low: default-off => byte-identical no-op (refine_iters=0 skips the whole pass; add/remove/get_dist already exist and maintain SUM cur_score). With it on: must add an end_time check inside the pass (every ~8 moves, like lns_loop:484) so it cannot overrun the worker deadline; no feasibility risk (swaps preserve the assignment invariant, validated by existing validate()/ASSERT 507/508). No stale-snapshot/OOM risk (operates on the same in-memory free_robots, no extra allocations beyond O(N) assigned_dist).",
+     "dead_end_check": "NOT the rejected items: this is not persist_dp/capped rebuild_dp (touches only post-solve assignment, leaves rebuild_dp untouched), not step_stretch, not lookahead-pool-in-BG, not the one-step consider/score gate (it minimizes assignment SUM cost, never drops a sacrificial planner move — it operates on scheduler task→robot pairing, orthogonal to executor moves), not warm-start/horizon-memory (purely intra-call, no cross-tick state), not hybrid backend (same global TOPK type). The REPORT explicitly lists this as an open candidate (scheduler_analysis_2026-06-19/REPORT.md:124 'Anytime-improve for BACKGROUND worker: after one-shot solve spend remaining window on LNS-swap improvement') — proposed but never implemented on TOPK.",
+     "confidence": 7,
+     "id": 8
+    },
+    {
+     "title": "Wire abort-on-fresh (request.refresh_signal) into the TOPK refine pass so the leftover-budget refinement never collapses planning frequency",
+     "file_anchors": [
+      "solution/src/scheduler/scheduler.hpp:48 (Request::refresh_signal — const atomic<bool>*, already populated for the BACKGROUND worker)",
+      "solution/src/scheduler/scheduler_dispatch.cpp:557 (worker passes &refresh_signal_ into TOPK's get() Request TODAY — TOPK currently ignores it)",
+      "solution/src/scheduler/lns/lns_scheduler.cpp:48 (LNS captures request.refresh_signal) & :616-620 (full_budget loop aborts when refresh_signal true — the exact pattern to mirror)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:43 (get_impl: TOPK does NOT read request.refresh_signal — must capture it like LNS does)",
+      "loop_ideas/scheduler_2026-06-18/03_lns_fullbudget_campaign.md:44 (naive full_budget without abort = -11.6% via staleness; with abort = +1.83%)"
+     ],
+     "mechanism": "In TopkHungarianGreedyScheduler::get_impl, capture request.refresh_signal into a member (as LnsScheduler does at lns_scheduler.cpp:48). The refine pass (Idea #1) checks both get_now()>=end_time AND refresh_signal->load() on its periodic time-check; if a fresh snapshot arrived (main thread set refresh_signal true at scheduler_dispatch.cpp:461), it stops refining and returns the current (already-valid) assignment immediately, so the worker re-arms on fresh env instead of burning budget on a stale snapshot. This is a small addition coupled to Idea #1, not a standalone change; with refine_iters=0 the captured pointer is simply unused (byte-identical baseline).",
+     "hypothesis": "If TOPK's refine pass aborts the moment a fresh snapshot is available, then the +N% from refinement is realized WITHOUT the -11.6% staleness collapse that killed naive LNS full_budget, because the worker keeps producing fresh schedules at high frequency (free agents never idle waiting on a stale assignment) — exactly the mechanism documented for LNS (03_lns_fullbudget_campaign.md:18,44).",
+     "lever_type": "code_flag",
+     "knob_or_flag": "no new flag of its own — it is the safety wiring for LORR_TOPK_HUNGARIAN_REFINE_ITERS (Idea #1). Refresh-abort is unconditional once the refine pass exists (matches LNS which always honors it).",
+     "target_map": "both",
+     "est_impact": "Converts a likely-net-negative refine pass into a net-positive one: protects dense Σ8 and especially fulfill-A (where 216ms+ solve already exists and a longer refine loop would otherwise starve planning frequency on the 10k-agent map) from the -11.6%-class staleness regression. Direct finished delta is the difference between Idea #1 'with abort' (+) vs 'without abort' (likely -).",
+     "risk": "none: refresh_signal is already passed to TOPK by the dispatcher (scheduler_dispatch.cpp:557) and is nullptr-default on the sync/seed path (scheduler_dispatch.cpp:796), so the read is null-guarded exactly like LNS. No new allocation, no feasibility/crash/OOM impact. Default-off via Idea #1's flag.",
+     "dead_end_check": "NOT step_stretch (that was about making the executor WAIT for the scheduler at STEP boundaries and was harmful — this is the opposite: it makes the worker YIELD earlier to stay fresh). NOT persist_dp. NOT warm-start (no cross-tick state). It reuses the already-shipped refresh_signal infrastructure that today only LNS consumes; nothing here changes the global scheduler type/mode.",
+     "confidence": 8,
+     "id": 9
+    },
+    {
+     "title": "Knob-only sweep: re-measure scheduler=LNS with SUM objective tuned for EPIBTX-frozen config to decide flagship type, ruling the LNS-vs-TOPK question by data before grafting",
+     "file_anchors": [
+      "solution/src/utils/config.hpp:1655 (LNS kDefaults: source_weight=5, swap_fraction=10, objective_kind=0 SUM, full_budget=true — already SUM, already abort-capable)",
+      "solution/src/scheduler/lns/lns_scheduler.cpp:454 (lns_loop) & :1076 (destroy_repair_iteration) — the full search LNS already runs end-to-end with abort",
+      "solution/src/utils/config.cpp:376-383 (LORR_LNS_* env parse surface — all sweepable, zero code)",
+      "loop_ideas/scheduler_throughput_2026-06-19/iter0_dense.csv (iter0: TOPK Σ8=52307 vs LNS=51739; LNS wins maze-B 43 vs 36 but loses maze-A 29 vs 40, room/rand ~tied)"
+     ],
+     "mechanism": "No code. Sweep the existing LNS knobs under the exact frozen config to find whether LNS's maze-A loss is fixable purely via knobs (it is the only map where LNS clearly loses). Candidates: LORR_LNS_INITIAL_SOLVER=1 vs 0 (Hungarian-initial gated at N<300 → maze-A N=50 uses Hungarian; verify it is actually optimal-initial there), LORR_LNS_SWAP_FRACTION=10,30 (K worst/pass), LORR_LNS_DESTROY_MAX_ITERS=0 vs full_budget already on, LORR_LNS_SOURCE_WEIGHT=5 (match TOPK). The decisive question: is LNS's maze-A regression from the search loop (then grafting it onto TOPK would also hurt maze-A) or from persistent warm-start churn (lns_scheduler.cpp:360 warm_start + :1258 persistent save — reassignment_rate LNS rand-C=127 vs TOPK=2.15)? If a knob config makes LNS neutral-or-better than TOPK on ALL 8 dense scenarios, LNS becomes the flagship-type candidate (no graft needed); if not, it isolates that the churn (not the swap loop) is the culprit, de-risking Idea #1.",
+     "hypothesis": "If LNS's maze-A deficit (29 vs 40) is driven by persistent_assignment warm-start churn rather than the swap loop, then no LNS knob will close it (warm-start has no env toggle), which both rules LNS out as flagship AND proves the swap loop itself is safe to graft onto TOPK (Idea #1) since TOPK has no persistent warm-start; conversely if a knob closes it, LNS-as-flagship is a zero-code win on the high-volume maps too.",
+     "lever_type": "knob_sweep",
+     "knob_or_flag": "LORR_LNS_INITIAL_SOLVER, LORR_LNS_SWAP_FRACTION, LORR_LNS_SOURCE_WEIGHT, LORR_LNS_DESTROY_MAX_ITERS, LORR_LNS_FULL_BUDGET (existing, --env-sweep on dense)",
+     "target_map": "dense",
+     "est_impact": "Decision-value, not direct finished. Either promotes LNS (potential dense Σ8 parity-or-better as a zero-code flagship swap, pending fulfill-A) or definitively de-risks Idea #1 by attributing LNS's maze-A loss to warm-start churn (which TOPK does not have). Cheap: 1 dense sweep.",
+     "risk": "none (pure knob sweep, no code). LNS is a shipped scheduler type; switching --schedulers LNS is an allowed A/B per PROMPT §4.3. Note: scheduler.hpp:25 / REPORT bug-#1 — LNS+TOPK share a non-atomic metrics slot only during BACKGROUND warmup (torn diagnostics, NOT finished/schedule), so finished numbers are trustworthy.",
+     "dead_end_check": "NOT the adopted BG+reassign+guard=6 baseline (that is orthogonal scheduler-global reassign, kept fixed). NOT re-litigating the swap_fraction sweep that was 'all in noise ~0.6%' (03_lns_fullbudget_campaign.md:72) — that was the LNS-self-improvement sweep at fixed SUM; this sweep targets the maze-A attribution question (warm-start vs loop) which was never isolated, and uses INITIAL_SOLVER/DESTROY which that prior sweep did not vary. NOT warm-start smuggling (warm-start is internal to LNS already; this just measures whether to keep LNS at all).",
+     "confidence": 6,
+     "id": 10
+    }
+   ]
+  },
+  {
+   "focus": "Data-driven bottleneck hunt: BACKGROUND worker schedule-staleness from rebuild_dp cost on the high-volume random maps. CSV shows worker call-frequency varies 15x (rand-D=202 → rand-A=3004 over 10k ticks) and inversely tracks idle_agent_share (rand-D 10.1%, rand-B 3.7%) and unfinished_task_pct (rand-B 28.8%, rand-D 17.4%). rebuild_dp_ms dominates per-call cost (13-35ms of the 25-51ms solve, vs solve_phase 1.3-5.5ms) and produces 527-1275ms cold spikes that crater frequency. Root: reassign_cap=3000 > 1500 dense agents → entire fleet is \"free\" each window → rebuild_dp is serial O(R·M log M) over all 1500 robots. Attack the cost/staleness of rebuild_dp, not the matching quality.",
+   "ideas": [
+    {
+     "title": "Sweep reassign_cap below 1500 to throttle the free-fleet that rebuild_dp re-prices each window on dense randoms",
+     "file_anchors": [
+      "solution/src/utils/config.hpp:1690 — .reassign_cap = 3000 (> 1500 dense agents → never binds on dense; whole fleet reassignable)",
+      "solution/src/scheduler/scheduler_dispatch.cpp:281 — `if (reassign_cap > 0 && reassignable.size() > reassign_cap)` pins back the CLOSEST-to-waypoint agents, leaving only the `reassign_cap` farthest as reassignable",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:435 — rebuild_dp(end_time) builds dp rows for ALL free_robots, serial on dense (threads=1)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:550 — busy_robots vs free_robots split: a task pinned (is_taken) keeps its robot OUT of free_robots → fewer dp rows"
+     ],
+     "mechanism": "Pure env sweep of LORR_SCHEDULER_REASSIGN_CAP on dense across {200,400,800,1200,1500,3000}. Lowering it pins more near-waypoint owners (is_taken=true in prepare_robots_and_task_pool), so they stay busy_robots and are excluded from free_robots → free_robots shrinks → rebuild_dp's O(R·M log M) shrinks → worker call-frequency rises → fresher schedules → lower idle/unfinished. The cap keeps the FARTHEST (highest-benefit) reassignments, dropping only the marginal near-waypoint churn.",
+     "hypothesis": "If reassign_cap is lowered to ~400-800 on dense, rand-D/rand-B call-frequency rises from 202/335 toward rand-A's 3004, idle_agent_share drops from 10.1%/3.7%, and dense Σ8 rises — because the schedule stops going stale between the rare worker iterations. The current 3000 cap is a no-op on dense (1500<3000) so dense has never been throttled.",
+     "lever_type": "knob_sweep",
+     "knob_or_flag": "LORR_SCHEDULER_REASSIGN_CAP (sweep 200,400,800,1200,1500,3000); promote dense winner to fulfill-A to confirm no regression",
+     "target_map": "dense",
+     "est_impact": "+1-4% dense Σ8: the volume is in rand-D (10.1% idle, 17.4% unfinished, 202 calls) and rand-B (28.8% unfinished, 335 calls); halving rebuild_dp cost roughly doubles their call-frequency. rand-A already saturated (3004 calls) so neutral there.",
+     "risk": "none — pure env sweep, zero code, fully reversible. Only caveat: fulfill-A is already tuned around cap=3000 for the 10k-agent budget-bloat; the dense-optimal cap must be confirmed neutral on fulfill-A before adopting (one global config). If dense wants <1500 but fulfill wants 3000, park as N-scaled or leave map-neutral.",
+     "dead_end_check": "NOT persist_dp (that capped rebuild_dp oldest-first per-row and was rejected −0.35% on fulfill-A because dp is primary cost & staleness hurts proportionally). This instead REDUCES the number of robots needing rebuild by pinning near-waypoint owners — it shrinks R, not the per-row freshness. reassign_cap was only characterized at 2 points (uncapped=−80%, 3000=+56% on fulfill-A); mid-range and the dense regime are explicitly unexplored per the REPORT idea-5.",
+     "confidence": 7,
+     "default_off_plan": "reassign_cap=3000 stays the compiled default; the sweep only flips it via env for measurement. Adopt a new default only if a single value beats baseline on BOTH dense and fulfill-A beyond noise.",
+     "id": 11
+    },
+    {
+     "title": "Cap the cold first-iteration rebuild: bound free_robots dp rebuild via persist_dp_rebuild_budget_ms ONLY when free_robots is huge, to kill 527-1275ms solve_ms_max spikes",
+     "file_anchors": [
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:447 — rebuild_deadline = dp_rebuild_deadline(end_time, persist_dp_rebuild_budget_ms); budget=0 → full rebuild every call",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:472 — worker loop exits on get_now()>=rebuild_deadline, leaving un-rebuilt rows STALE (oldest-first order at :451)",
+      "solution/src/scheduler/scheduler_dispatch.cpp:547 — persist_dp_active gate: persist instance reused only when persist_dp||budget_ms>0 (currently both off → fresh instance, full rebuild)",
+      "loop_ideas/scheduler_throughput_2026-06-19/iter0_dense.csv — rand-A/C solve_ms_max=1270/1275ms, rand-D=667ms: single cold rebuilds blow the ~1000ms budget and stall the worker for ~50 ticks"
+     ],
+     "mechanism": "New default-off flag LORR_SCHEDULER_FIRST_REBUILD_CAP_MS (config.hpp SchedulerConfig field + config.cpp parse, default 0 = no-op). When >0 AND it's the worker's first iteration after a (re)build (instance freshly made), pass min(end_time, now+cap) as the rebuild_deadline so the very first O(R·M) pass is time-boxed; subsequent windows get full budget. Distinct from persist_dp: it does NOT reuse the instance or cap steady-state — it only prevents the documented cold-start spike from starving the first ~50 ticks of schedule updates.",
+     "hypothesis": "If the first cold rebuild is time-boxed (e.g. 100-200ms), the 1275ms solve_ms_max spikes on rand-A/C and 667ms on rand-D disappear, the worker emits its first usable schedule far sooner, and dense Σ8 rises a little because agents aren't sitting on the seed/DEFAULT schedule for the opening window.",
+     "lever_type": "code_flag",
+     "knob_or_flag": "LORR_SCHEDULER_FIRST_REBUILD_CAP_MS (new, default 0=off); sweep 0,100,200,400 on dense",
+     "target_map": "dense",
+     "est_impact": "+0.5-2% dense Σ8, concentrated in the slow-call maps (rand-D 202 calls, rand-B 335). Marginal on rand-A (already 3004 calls). The opening-window stall is a fixed cost amortized over 10k ticks, so impact is modest but real.",
+     "risk": "stale-snapshot: time-boxing leaves un-rebuilt dp rows; their tasks fall to the greedy-tail/linear fallback (already handles missing rows). Low crash risk (the deadline path at :472 already exists and is exercised by persist). Must verify the partial-rebuild schedule stays valid (dispatch sched_guard at scheduler_dispatch.cpp:832 nullifies any stale task_id, so safety holds).",
+     "dead_end_check": "NOT the rejected persist_dp/DHM-capped-rebuild: that capped EVERY call's rebuild oldest-first across windows (staleness compounds → −20% capped). This caps ONLY the first cold pass per fresh instance and gives full budget thereafter, so steady-state freshness is unchanged — it targets the cold-start spike the CSV shows (solve_ms_max » solve_ms_avg), a different mechanism.",
+     "confidence": 5,
+     "default_off_plan": "Flag defaults to 0 (no-op, byte-identical to current full rebuild). Adopted only if a cap value beats baseline beyond noise on dense without regressing fulfill-A.",
+     "id": 12
+    },
+    {
+     "title": "Map-gated TOPK source_weight: re-sweep and split sw for narrow maps (maze/room) where sw=5 is documented to hurt, using the sanctioned *_RANDOM_ONLY pattern",
+     "file_anchors": [
+      "solution/src/utils/config.hpp:1623 — .source_weight = 5 (chosen 2026-05-03 under MSEPIBTX/no-reassign S-track, PREDATES the EPIBTX+reassign+BACKGROUND stack)",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:126 — dist = base_offset*w + dist_to_target*source_weight + task_metric[t]; sw scales the robot→first-waypoint leg vs the task's internal waypoint chain",
+      "solution/src/utils/config.cpp:296 — existing LORR_EPIBTX_DIST_COMPRESS_RANDOM_ONLY pattern proves map-type gating of an EFFECT is sanctioned (not a backend split)",
+      "loop_ideas/scheduler_analysis_2026-06-19/REPORT.md:115 — documents maze-A −35% / room-A −7% at sw=5; idea-4 'map-gated source_weight'"
+     ],
+     "mechanism": "Two parts. (a) First a pure env sweep LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT over {2,3,5,7} on dense under the live stack — sw=5 was tuned for a different planner/no-reassign, the optimum may have moved. (b) If narrow maps (maze/room) want lower sw than randoms, add a default-off flag LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT_RANDOM (config.hpp+config.cpp, default 0=use the single sw everywhere) that, when >0, applies that sw only on MapType::RANDOM and the base source_weight elsewhere — read in update() at topk...:521 where source_weight is loaded, gated by get_map_type()==RANDOM (same gate style as recompute_congestion at :209).",
+     "hypothesis": "If sw stays 5 on the high-volume RANDOM maps (where it was validated +18% rand-C) but drops to ~2-3 on maze/room, the documented maze-A −35%/room-A −7% partially recovers while randoms are unchanged — because on narrow maps over-weighting the approach leg starves agents whose internal waypoint chain matters more, while on open randoms the approach leg dominates correctly.",
+     "lever_type": "code_flag",
+     "knob_or_flag": "Phase a: LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT sweep {2,3,5,7}. Phase b (if split needed): new LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT_RANDOM (default 0=off=single global sw)",
+     "target_map": "dense",
+     "est_impact": "+0.3-1.5% dense Σ8. maze-A (408) + room-A (1435) are small absolute contributors (~3.5% of Σ8), so even a −35%→−10% recovery on maze-A adds <1% to Σ8; the win is mostly insurance against the narrow-map regression, low ceiling.",
+     "risk": "none for phase-a (env sweep). Phase-b flag is default-off no-op; the RANDOM gate already exists for DHM so the MapType plumbing is proven. Must confirm randoms (the volume) are not regressed by any sw change — they dominate Σ8 (71%).",
+     "dead_end_check": "NOT a hybrid backend by map type (scheduler.type/mode stay global TOPK/BACKGROUND) — this is an EFFECT-level coefficient gate, exactly the sanctioned *_RANDOM_ONLY pattern. The sw=5 default is acknowledged in the REPORT as a stale pre-stack value that has never been re-swept under EPIBTX+reassign+BACKGROUND, so this is not re-litigating a settled result.",
+     "confidence": 6,
+     "default_off_plan": "sw=5 stays the compiled default; the RANDOM-split flag defaults to 0 (single global sw, byte-identical). Adopt a split only if it improves narrow maps without touching the random-map volume, on one global config.",
+     "id": 13
+    },
+    {
+     "title": "Stability-bonus sweep to damp Hungarian flip-flop churn from the stale BACKGROUND snapshot on dense randoms",
+     "file_anchors": [
+      "solution/src/utils/config.hpp:1631 — .stability_bonus = 0 (off); the feature exists but is unswept under the current stack",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:131 — `if (stability_bonus > 0 && !lookahead && t == robot_prev_task[r]) dist -= bonus` — discounts a robot KEEPING its current task so it only flips on a >bonus real gain",
+      "solution/src/scheduler/hungarian/topk_hungarian_greedy_scheduler.cpp:514 — robot_prev_task snapshot taken BEFORE reassign reset, so the bonus correctly references the pre-window assignment",
+      "loop_ideas/scheduler_throughput_2026-06-19/iter0_dense.csv — reassignment_rate: maze-A 0.489, maze-B 0.576, room-A 0.587, room-B 0.523 (real→real churn ~50%); randoms lower (rand-A 0.296, rand-C 0.294)"
+     ],
+     "mechanism": "Pure env sweep of LORR_TOPK_HUNGARIAN_STABILITY_BONUS over {0,50,200,1000,5000}. The bonus is subtracted from a robot's cost-to-keep-its-current-task, so the global Hungarian (which is unstable window-to-window on a stale snapshot) only reassigns when the new task beats the held one by more than `bonus`. This directly damps the documented Hungarian flip-flop without forbidding genuinely-better reassignments.",
+     "hypothesis": "If stability_bonus is set to a value comparable to a few HM-steps (~50-200), the ~50% real→real reassignment_rate on maze/room drops, agents stop oscillating A→B→A across stale windows, avg_service_ticks falls and dense Σ8 rises — because the Hungarian instability on the stale snapshot is the churn source, and the bonus is the precise anti-churn knob already wired into get_dist.",
+     "lever_type": "knob_sweep",
+     "knob_or_flag": "LORR_TOPK_HUNGARIAN_STABILITY_BONUS (sweep 0,50,200,1000,5000); promote any dense winner to fulfill-A",
+     "target_map": "dense",
+     "est_impact": "+0.5-2.5% dense Σ8 if churn is genuinely wasteful on the ~50%-reassignment narrow maps. Could be neutral if the high reassignment_rate is mostly productive (agents legitimately re-targeting nearer tasks). The data is suggestive (high churn on low-throughput maze/room) but not conclusive — needs the A/B.",
+     "risk": "none — pure env sweep, reversible. Risk is it's within-noise (the prior Hungarian-greedy sweep found stability_bonus=0 best, but that was a DIFFERENT scheduler and pre-reassign/pre-BACKGROUND, where there was no stale-snapshot churn to damp — so the result does not transfer).",
+     "dead_end_check": "NOT warm-start/horizon-memory (forbidden) — robot_prev_task is read fresh from the live env snapshot each call (topk...:514), it is the CURRENT assignment, not a remembered previous-window seed; no cross-planning state is carried. NOT the rejected one-step consider/score gate (that dropped sacrificial moves and killed tunnels) — this only discounts task-KEEPING in the assignment cost, it never blocks a move. The HungarianGreedy sw-sweep that found bonus=0 was a different scheduler under no-reassign, so the stale-snapshot churn regime is unexplored for TOPK.",
+     "confidence": 5,
+     "default_off_plan": "stability_bonus=0 stays the compiled default (byte-identical no-op). A non-zero value becomes default only if it beats baseline beyond noise on dense and is neutral-or-better on fulfill-A.",
+     "id": 14
+    }
+   ]
+  }
+ ]
+}

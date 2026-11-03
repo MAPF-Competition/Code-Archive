@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/den520d.map",
+    "agentFile": "agents/den520d_t672.agents",
+    "teamSize": 672,
+    "taskFile": "tasks/den520d_t672.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 9,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 459260,
+        "minDelay": 1,
+        "maxDelay": 12,
+        "eventModel": "poisson",
+        "pDelay": 0.00022,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

@@ -1,0 +1,173 @@
++ echo '=== STAGE 1: image / platform ==='
+=== STAGE 1: image / platform ===
++ uname -a
+Linux 06d5380eb4a1 6.12.76-linuxkit #1 SMP Mon Mar 30 09:10:35 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
++ echo '=== STAGE 2: apt deps ==='
+=== STAGE 2: apt deps ===
++ apt-get update
++ tail -2
+Fetched 48.0 MB in 21s (2286 kB/s)
+Reading package lists...
++ tail -2
++ apt-get install -y --no-install-recommends curl ca-certificates
+Setting up curl (7.81.0-1ubuntu1.23) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.4) ...
++ xargs -a apt.txt apt-get install -y --no-install-recommends
++ tail -3
+Setting up libboost-mpi-dev (1.74.0.3ubuntu7) ...
+Setting up libboost-all-dev (1.74.0.3ubuntu7) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.4) ...
++ echo '=== STAGE 3: pip deps ==='
+=== STAGE 3: pip deps ===
++ tail -2
++ pip install --no-cache-dir 'pybind11-global>=2.10.1' numpy
+Successfully installed pybind11-global-3.0.4
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+=== STAGE 4: rust toolchain ===
++ echo '=== STAGE 4: rust toolchain ==='
++ curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs
++ sh -s -- -y --default-toolchain stable --profile minimal
++ tail -3
+source "$HOME/.cargo/env.tcsh"  # For tcsh
+. "$HOME/.cargo/env.ps1"        # For pwsh
+source "$HOME/.cargo/env.xsh"   # For xonsh
++ source /root/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=/root/.cargo/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/root/.cargo/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ rustc --version
+rustc 1.95.0 (59807616e 2026-04-14)
++ echo '=== STAGE 5: ./compile.sh — flat layout ==='
+=== STAGE 5: ./compile.sh — flat layout ===
++ tail -30
++ bash -c 'source $HOME/.cargo/env && ./compile.sh'
+compilation terminated.
+make[2]: *** [CMakeFiles/lifelong.dir/build.make:76: CMakeFiles/lifelong.dir/python/common/MAPFbinding.cpp.o] Error 1
+c++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+make[2]: *** [CMakeFiles/lifelong.dir/build.make:188: CMakeFiles/lifelong.dir/default_planner/planner.cpp.o] Error 1
+c++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+make[2]: *** [CMakeFiles/python_interface_test.dir/build.make:90: CMakeFiles/python_interface_test.dir/python/common/MAPFbinding.cpp.o] Error 1
+c++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+make[2]: *** [CMakeFiles/python_interface_test.dir/build.make:314: CMakeFiles/python_interface_test.dir/src/Evaluation.cpp.o] Error 1
+/workspace/default_planner/pibt.cpp: In function 'Action DefaultPlanner::getAction(State&, int, SharedEnvironment*)':
+/workspace/default_planner/pibt.cpp:182:1: warning: control reaches end of non-void function [-Wreturn-type]
+  182 | }
+      | ^
+In file included from /workspace/python/common/pyExecutor.cpp:5:
+/workspace/python/common/pyExecutor.hpp:12:7: warning: 'pyExecutor' declared with greater visibility than the type of its field 'pyExecutor::py_executor' [-Wattributes]
+   12 | class pyExecutor : public Executor
+      |       ^~~~~~~~~~
+make[2]: Leaving directory '/workspace/build'
+make[1]: *** [CMakeFiles/Makefile2:170: CMakeFiles/multi_step_plan_test.dir/all] Error 2
+make[2]: Leaving directory '/workspace/build'
+make[1]: *** [CMakeFiles/Makefile2:118: CMakeFiles/lifelong.dir/all] Error 2
+make[2]: Leaving directory '/workspace/build'
+make[1]: *** [CMakeFiles/Makefile2:222: CMakeFiles/python_interface_test.dir/all] Error 2
+make[2]: Leaving directory '/workspace/build'
+make[1]: *** [CMakeFiles/Makefile2:92: CMakeFiles/MAPF.dir/all] Error 2
+make[1]: Leaving directory '/workspace/build'
+make: *** [Makefile:101: all] Error 2
+make: Leaving directory '/workspace/build'
++ echo '=== STAGE 6: --help ==='
+=== STAGE 6: --help ===
++ head -25
++ ./build/lifelong --help
+bash: line 18: ./build/lifelong: No such file or directory
++ echo '=== STAGE 7: smoke on maze-example_40 ==='
+=== STAGE 7: smoke on maze-example_40 ===
++ ./build/lifelong --inputFile example_problems/maze.domain/maze-example_40.json -o /tmp/test.json --simulationTime 50 --prettyPrintJson 1
++ tail -10
+bash: line 20: ./build/lifelong: No such file or directory
++ echo '=== STAGE 8: summary ==='
+=== STAGE 8: summary ===
++ python3 -c 'import json; d = json.load(open("/tmp/test.json")); keep = ["actionModel","teamSize","makespan","numTaskFinished","sumOfCost","numPlannerErrors","numScheduleErrors","numEntryTimeouts","agentMaxCounter"]; print({k: d[k] for k in keep if k in d})'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/test.json'
+=== STAGE 9: artifacts ===
++ echo '=== STAGE 9: artifacts ==='
++ ls -lh build/lifelong target/release/liblorr_adapter.so
+ls: cannot access 'build/lifelong': No such file or directory
+-rwxr-xr-x 2 root root 396K Apr 25 18:01 target/release/liblorr_adapter.so
+=== DONE ===
++ echo '=== DONE ==='
++ source /root/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=/root/.cargo/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/root/.cargo/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ echo '=== STAGE 5b: serial build (make -j 1) — workaround for amd64 emulation OOM ==='
+=== STAGE 5b: serial build (make -j 1) — workaround for amd64 emulation OOM ===
++ rm -rf build
++ cmake -B build ./ -DCMAKE_BUILD_TYPE=Release
++ tail -8
+-- Found PythonInterp: /opt/conda/bin/python3 (found suitable version "3.11.10", minimum required is "3.8")
+-- Found PythonLibs: /opt/conda/lib/libpython3.11.so
+-- Performing Test HAS_FLTO_AUTO
+-- Performing Test HAS_FLTO_AUTO - Success
+-- Found pybind11: /opt/conda/include (found version "3.0.4")
+-- Configuring done (3.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/build
++ echo '--- make lifelong (-j 1) ---'
+--- make lifelong (-j 1) ---
++ make -C build -j 1 lifelong
++ tail -10
+                 from /workspace/src/driver.cpp:14:
+/workspace/python/common/pyExecutor.hpp:12:7: warning: 'pyExecutor' declared with greater visibility than the type of its field 'pyExecutor::py_executor' [-Wattributes]
+   12 | class pyExecutor : public Executor
+      |       ^~~~~~~~~~
+[100%] Linking CXX executable lifelong
+make[3]: Leaving directory '/workspace/build'
+[100%] Built target lifelong
+make[2]: Leaving directory '/workspace/build'
+make[1]: Leaving directory '/workspace/build'
+make: Leaving directory '/workspace/build'
++ echo '--- ls build ---'
++ ls -lh build/lifelong
+--- ls build ---
+-rwxr-xr-x 1 root root 2.0M Apr 25 18:07 build/lifelong
++ echo '=== STAGE 6: --help ==='
+=== STAGE 6: --help ===
++ ./build/lifelong --help
++ head -15
+Allowed options:
+  --help                                produce help message
+  -a [ --actionMoveTimeLimit ] arg (=100)
+                                        the  time limit for move one action in 
+                                        milliseconds
+  -c [ --outputScreen ] arg (=1)        the level of details in the output 
+                                        file, 1--showing all the output, 
+                                        2--only actual plans, task completion 
+                                        and summary, 3--only summary
+  -d [ --logDetailLevel ] arg (=1)      the minimum severity level of log 
+                                        messages to display, 1--showing all the
+                                        messages, 2--showing warnings and fatal
+                                        errors, 3--showing fatal errors only
+  -f [ --fileStoragePath ] arg          the large file storage path
+  -i [ --inputFile ] arg                input file name
++ echo '=== STAGE 7: smoke ==='
+=== STAGE 7: smoke ===
++ ./build/lifelong --inputFile example_problems/maze.domain/maze-example_40.json -o /tmp/test.json --simulationTime 50 --prettyPrintJson 1
++ tail -8
+[2026-04-25 18:07:09.845177] [0x00007ffffc8c5780] [info]    Task 57 is revealed
+[2026-04-25 18:07:09.845178] [0x00007ffffc8c5780] [info]    Task 58 is revealed
+[2026-04-25 18:07:09.845179] [0x00007ffffc8c5780] [info]    Task 59 is revealed
+[2026-04-25 18:07:10.728215] [0x00007ffffc8c5780] [info]    [timetick=0] planner returns
+[2026-04-25 18:07:11.610404] [0x00007ffffc8c5780] [info]    [timetick=10] planner returns
+[2026-04-25 18:07:12.490899] [0x00007ffffc8c5780] [info]    [timetick=20] planner returns
+[2026-04-25 18:07:13.371329] [0x00007ffffc8c5780] [info]    [timetick=30] planner returns
+[2026-04-25 18:07:14.251829] [0x00007ffffc8c5780] [info]    [timetick=40] planner returns
++ echo '=== STAGE 8: summary ==='
+=== STAGE 8: summary ===
++ python3 -c 'import json; d = json.load(open("/tmp/test.json")); keep = ["actionModel","teamSize","makespan","numTaskFinished","numPlannerErrors","numScheduleErrors","numEntryTimeouts","agentMaxCounter"]; print({k: d[k] for k in keep if k in d})'
+{'actionModel': 'MAPF_T', 'teamSize': 40, 'makespan': 50, 'numTaskFinished': 0, 'numPlannerErrors': 0, 'numScheduleErrors': 0, 'numEntryTimeouts': 0, 'agentMaxCounter': 3}
++ echo '=== STAGE 9: artifacts ==='
++ ls -lh build/lifelong target/release/liblorr_adapter.so
+=== STAGE 9: artifacts ===
+-rwxr-xr-x 1 root root 2.0M Apr 25 18:07 build/lifelong
+-rwxr-xr-x 2 root root 396K Apr 25 18:01 target/release/liblorr_adapter.so
++ echo '=== DONE ==='
+=== DONE ===

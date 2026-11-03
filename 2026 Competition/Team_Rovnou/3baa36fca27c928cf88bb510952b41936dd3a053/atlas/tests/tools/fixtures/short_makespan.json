@@ -1,0 +1,29 @@
+{
+  "_README": [
+    "THE COVERAGE CLIFF, PINNED AS A REFUSAL. makespan is the REQUESTED horizon",
+    "(src/CompetitionSystem.cpp:355 writes js['makespan'] = simulation_time), while actualPaths",
+    "holds only the ticks that Simulator::record_actual_movements actually wrote. They diverge when",
+    "Simulator::process_new_plan burns move_all_wait ticks (src/Simulator.cpp:309): those advance the",
+    "GLOBAL clock that events and actualSchedule are stamped with, but are never written to a path.",
+    "",
+    "The JSON does not record WHERE the missing ticks fell, so no honest mapping from task ownership",
+    "to path index exists. This fixture exists so that a future maintainer cannot 'fix' the cliff by",
+    "INFERRING the offset: the ledger must REFUSE, and a run that hits this is INVALID, not weak.",
+    "",
+    "4 recorded ticks, makespan 5."
+  ],
+  "actionModel": "MAPF_T",
+  "version": "2026 LoRR",
+  "teamSize": 1,
+  "makespan": 5,
+  "agentMaxCounter": 1,
+  "numTaskFinished": 0,
+  "numPlannerErrors": 0,
+  "numScheduleErrors": 0,
+  "start": [[0, 0, "E"]],
+  "actualPaths": ["[(0,0,0,0,0):(W 4)]"],
+  "actualSchedule": ["741880117:1"],
+  "tasks": [[1, 0, [0, 0]]],
+  "events": [],
+  "delayIntervals": [[]]
+}

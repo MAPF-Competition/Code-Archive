@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/maze-32-32-2.map",
+    "agentFile": "agents/MAZE-28.agents",
+    "teamSize": 120,
+    "taskFile": "tasks/MAZE-28.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR",
+    "agentCounter": 5,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 1950185520,
+        "minDelay": 1,
+        "maxDelay": 122,
+        "eventModel": "poisson",
+        "pDelay": 0.00866,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

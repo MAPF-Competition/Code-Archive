@@ -1,0 +1,4 @@
+# Rerun of the three experiments whose outputs were swept mid-suite.
+pkg_hd | | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off | --problem random --time-scale 4 --seeds 6 --delay-profile high
+pkg_std | | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off | --problem random --time-scale 4 --seeds 6
+i1_hd | LORR_FROZEN_SCHED=off LORR_REASSIGN=off | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off | --problem random --time-scale 4 --seeds 6 --delay-profile high

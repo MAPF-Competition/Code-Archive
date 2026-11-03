@@ -1,0 +1,24 @@
+category	name	url	why_it_matters	next_action
+official	Current competitions API	https://www.leagueofrobotrunners.org/api/get_all_competitions	Current Main round window, active status, daily limit	Recheck before any official submission batch
+official	Problem setup	https://www.leagueofrobotrunners.org/external_page/Competition%20Setup.md	Defines tasks, staged actions, dual timescale execution, delays	Use as problem definition source of truth
+official	Evaluation	https://www.leagueofrobotrunners.org/external_page/evaluation.md	Defines hidden benchmark shape, resource limits, scoring	Align benchmark matrices with hidden ranges
+official	Start-Kit	https://github.com/MAPF-Competition/Start-Kit	Defines API and default implementation	Keep local clone synced for rule/API changes
+official	Code Archive	https://github.com/MAPF-Competition/Code-Archive	Public 2023/2024 submitted code and score tables	Study No Man's Sky, Kitty Knight, SYSU, RAPID entries
+official	Benchmark Archive	https://github.com/MAPF-Competition/Benchmark-Archive	Historical instances and best-known solutions	Download hidden-past instances for stress tests
+community	Expo 2024	https://expo24.leagueofrobotrunners.org/schedule/	2023 team reports and recordings	Extract Shadoks, AIRLAB, Kitty Knight lessons
+community	Expo 2025	https://expo25.leagueofrobotrunners.org/schedule/	2024 team reports and recordings	Extract EPIBT, scheduler, online CBS, CUDA lessons
+community	Google Groups announcement	https://groups.google.com/g/search-list/c/JkqPyJolZ_0	Official call, competition framing, Discord pointer	Use only for framing/community links
+paper	PIBT	https://www.ijcai.org/Proceedings/2019/76	Fast iterative MAPF primitive	Use as local repair backbone
+paper	Traffic Flow Optimisation	https://arxiv.org/abs/2308.11234	Explains congestion from free-flow shortest paths	Feed traffic costs into guidance and scheduler
+paper	RHCR	https://arxiv.org/abs/2005.07371	Rolling-horizon LMAPF framework	Use for replanning-window and subset-policy design
+paper	GGO	https://www.ijcai.org/proceedings/2024/35	Optimizes guidance graph edge weights	Build guidance graph compiler v1-v2
+paper	Online GGO	https://arxiv.org/abs/2411.16506	Adapts guidance to real-time traffic	Use after static guidance proves useful
+paper	MGGO	https://arxiv.org/abs/2602.23468	Optimizes both edge directions and weights	Consider for lane-style guidance after v1/v2
+paper	MAPF-LNS	https://www.ijcai.org/proceedings/2021/568	Anytime destroy-and-repair for MAPF	Use as bounded repair design reference
+paper	Adaptive delay LNS	https://arxiv.org/abs/2408.02960	Delay-seeded neighborhoods for repair	Use delayed/blocked agents as repair seeds
+paper	SILLM	https://arxiv.org/abs/2410.21415	GPU-friendly learned local policy with guidance	Keep as later distillation path
+competition	No Man's Sky EPIBT report	https://expo25.leagueofrobotrunners.org/resources/No-Man-Sky.pdf	Winning 2024 method: EPIBT, graph guidance, parallel LNS, fast scheduler	Implement operation-footprint controller
+competition	Verstand task assignment report	https://expo25.leagueofrobotrunners.org/resources/Verstand.pdf	Congestion-aware MG-TAPF scheduler	Add first-goal congestion features
+competition	Ausdroid online CBS report	https://expo25.leagueofrobotrunners.org/resources/Ausdroid-unimelb.pdf	Online CBS, adaptive scheduling, centrality heuristics	Use centrality as bottleneck/guidance feature
+competition	AIRLAB puzzle heuristics report	https://expo24.leagueofrobotrunners.org/resources/AIRLAB.pdf	Puzzle heuristics plus RHCR/MAPF-LNS2 and deadlock escape	Review randomized deadlock escape tactics
+competition	Shadoks report	https://expo24.leagueofrobotrunners.org/resources/shadoks.pdf	Instance-specific planners and conflict-aware path repair	Use as evidence for domain-specific lanes

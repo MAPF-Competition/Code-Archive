@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/warehouse_long_corridor_large.map",
+    "agentFile": "agents/fulfill-example_10000.agents",
+    "teamSize": 10000,
+    "taskFile": "tasks/fulfill-distB8_10000.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR",
+    "agentCounter": 10,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 0,
+        "minDelay": 2,
+        "maxDelay": 8,
+        "eventModel": "poisson",
+        "pDelay": 0.003,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

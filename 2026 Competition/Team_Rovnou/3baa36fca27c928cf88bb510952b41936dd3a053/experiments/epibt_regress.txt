@@ -1,0 +1,4 @@
+# Regression batch (run AFTER the gate passes; not decision-blocking).
+ep_random | LORR_EPIBT=on LORR_EPIBT_AGE=on | | --problem random --ticks 3000 --time-scale 4 --seeds 8
+ep_random_hd | LORR_EPIBT=on LORR_EPIBT_AGE=on | | --problem random --ticks 3000 --time-scale 4 --seeds 8 --delay-profile high
+ep_orz | LORR_EPIBT=on LORR_EPIBT_AGE=on | | --problem game --ticks 3000 --time-scale 4 --seeds 6

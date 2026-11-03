@@ -1,0 +1,12 @@
+// Boston_0_256 — MEDIUM city map, open + delay-dominated (forced_delay ~28%,
+// blocked ~23%, no chokepoint). No structural lever bites; the win is the
+// telemetry-learned DELAY FIELD (LORR_TFOG_WAITW): decayed per-cell stuck mass
+// priced into the guide — routes around persistent queueing hotspots.
+// Evidence: farm inverted-U dose peak WAITW=3 = +10.8% (n>=2 replicated,
+// mechanism-confirmed: blocked_wait -2.7pp -> productive move +2.4pp);
+// re-validated +11.1% n=3v3 on the vnext4 lineage; eval isolation (vnext4 vs
+// vnext3, 07-06) bos 8391 -> 8797 (+4.8%, direction-positive). WAITDEC stays
+// at the default 32. The MEDIUM activation cap stays OFF (medcapoff).
+{
+  "LORR_TFOG_WAITW": 3
+}

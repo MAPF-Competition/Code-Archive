@@ -1,0 +1,4 @@
+# Ship-config orz oracle CI — SCREENING DISCIPLINE: time-scale 4 keeps the
+# 3000-tick horizon (effects need ticks, not wall-time) at 75s/run.
+# Confirm final ship decisions at S=1 or via submission only.
+oracle_orz3k | | LORR_ORACLE=off | --problem game --ticks 3000 --time-scale 4 --seeds 8

@@ -1,0 +1,13 @@
+A = A
+B = B
+  seed        A        B     A-B
+     1      448      438     +10
+     2      446      435     +11
+     3      447      448      -1
+     4      443      451      -8
+     5      430      437      -7
+     6      445      449      -4
+
+n=6  mean(A-B)=+0.17  (+0.04% vs B)  sd=8.38
+95% CI: [-8.63, +8.96]   sign-test p=0.6875
+VERDICT: no significant difference (CI includes 0)

@@ -1,0 +1,26 @@
+{
+  "name": "runtime-v1-stable",
+  "date": "2026-03-27",
+  "description": "V1 evaluator with GOAL_BLOCKER only, entry_bias=1, COR_BODY retreat",
+  "flags": {
+    "EVAL_V2_MODE": false,
+    "SHADOW_GB_INFERENCE": false,
+    "entry_bias": 1.0,
+    "PARAM_COR_WEIGHT": 0.0,
+    "EVAL_MAX_INTERVENTIONS_BASE": 3,
+    "EVAL_BLOCKER_BOOST": -5.0
+  },
+  "warehouse_quick": {
+    "runs": [444, 455, 462],
+    "mean": 453.7,
+    "std": 9.1
+  },
+  "warehouse_20seeds_tasks": [457, 448, 447, 427, 461, 445, 462, 461, 443, 430,
+                               444, 455, 462, 440, 441, 445, 442, 457, 448, 447],
+  "random_quick": {
+    "runs": [90, 91, 93],
+    "mean": 91.3
+  },
+  "model": "none (heuristic V1)",
+  "dataset": "N/A"
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>LoRR metrics viewer — per-tick series</title>
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --fg:#d8dee9; --muted:#8b949e; --grid:#2a313c; --accent:#58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:13px/1.45 -apple-system,Segoe UI,Roboto,sans-serif; }
+  header { padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--grid); display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:14px; margin:0; font-weight:600; }
+  header .hint { color:var(--muted); font-size:12px; }
+  #wrap { display:flex; height:calc(100vh - 52px); }
+  #side { width:310px; min-width:310px; overflow-y:auto; padding:10px 12px; background:var(--panel); border-right:1px solid var(--grid); }
+  #main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  #chartbox { flex:1 1 auto; position:relative; min-height:120px; }
+  canvas { display:block; width:100%; height:100%; cursor:crosshair; }
+  .grp { margin-bottom:12px; }
+  .grp h3 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 6px; border-bottom:1px solid var(--grid); padding-bottom:3px; }
+  .ser { display:flex; align-items:center; gap:7px; padding:2px 0; cursor:pointer; user-select:none; }
+  .ser:hover { background:#1f2630; }
+  .sw { width:11px; height:11px; border-radius:2px; flex:none; }
+  .ser .nm { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ser .val { color:var(--muted); font-variant-numeric:tabular-nums; font-size:11px; }
+  .ser.off { opacity:.4; }
+  .ser.off .nm { text-decoration:line-through; }
+  label.ctl { display:inline-flex; gap:5px; align-items:center; color:var(--muted); }
+  input[type=file]{ color:var(--muted); }
+  button { background:#21262d; color:var(--fg); border:1px solid var(--grid); border-radius:5px; padding:4px 9px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  #status { color:var(--muted); }
+  #summary { flex:0 0 200px; padding:8px 12px; overflow-y:auto; background:var(--panel); border-top:1px solid var(--grid); font-size:12px; }
+  #summary table { border-collapse:collapse; width:100%; }
+  #summary td,#summary th { text-align:right; padding:1px 8px; border-bottom:1px solid var(--grid); white-space:nowrap; }
+  #summary td:first-child,#summary th:first-child { text-align:left; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LoRR metrics viewer</h1>
+  <input type="file" id="file" accept=".json,application/json">
+  <label class="ctl"><input type="checkbox" id="norm"> normalize (0..1, сравнить формы)</label>
+  <button id="all">all</button><button id="none">none</button>
+  <span class="hint">X = sim-тик. Загрузи <code>out_*.json</code>. Колесо = зум, drag = пан, 2×клик = сброс. <code>*Times</code> в мс.</span>
+  <span id="status"></span>
+</header>
+<div id="wrap">
+  <div id="side"></div>
+  <div id="main">
+    <div id="chartbox"><canvas id="cv"></canvas></div>
+    <div id="summary"></div>
+  </div>
+</div>
+<script>
+"use strict";
+const PALETTE = ["#58a6ff","#3fb950","#f85149","#d29922","#bc8cff","#ff7b72","#39c5cf","#db61a2","#a5d6ff","#ffa657","#7ee787","#ff9bce","#79c0ff","#56d364","#e3b341","#cea5fb"];
+let SERIES = [];                 // {key, group, xs:[ticks], ys:[vals], color, on}
+let domLo = 0, domHi = 1;        // полный домен по X (тики)
+let viewLo = 0, viewHi = 1;      // видимое окно (тики)
+let hoverTick = null;
+let dragPX = null, dragLo = 0, dragHi = 0;
+
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d");
+const status = m => { $("status").textContent = m; };
+
+// tick-массив (X), а не ряд (Y): "tick" или "...Timestep".
+const isTickKey = k => /(^|\.)tick$|timestep/i.test(k);
+
+function groupOf(key){
+  const k = key.toLowerCase().replace(/^metrics\./,"");
+  if (k.startsWith("throughput")) return "throughput";
+  if (k.startsWith("planner") || k.startsWith("stepplanner")) return "planner";
+  if (k.startsWith("scheduler")) return "scheduler";
+  if (k.startsWith("executor")) return "executor";
+  if (k.startsWith("motion")) return "motion";
+  if (k.startsWith("predict")) return "predict";
+  return "other";
+}
+const displayName = key =>
+  key.replace(/^metrics\.(planner|scheduler|executor|motion|throughput)\.(series\.)?/,"")
+     .replace(/^(planner|scheduler|executor|motion|throughput)\./,"");
+
+// Рекурсивно собрать числовые ряды (Y) + привязать их X (тики):
+//   - sibling-массив "tick"/"…Timestep" в том же объекте той же длины, иначе
+//   - индекс точки (fallback).
+function collectArrays(obj, prefix, out){
+  let sib = null;
+  for (const kk in obj){
+    const vv = obj[kk];
+    if (isTickKey(kk) && Array.isArray(vv) && vv.length>1 && vv.every(x=>typeof x==="number")){ sib = vv; break; }
+  }
+  for (const key in obj){
+    const v = obj[key];
+    const name = prefix ? prefix+"."+key : key;
+    if (isTickKey(key)) continue;                         // это X, не ряд
+    if (Array.isArray(v) && v.length>1 && v.every(x=>typeof x==="number")){
+      const xs = (sib && sib.length===v.length) ? sib : v.map((_,i)=>i);
+      out.push({key:name, ys:v, xs});
+    } else if (v && typeof v==="object" && !Array.isArray(v)){
+      collectArrays(v, name, out);
+    } else if (Array.isArray(v) && v.length && typeof v[0]==="object" && v[0]!==null && !Array.isArray(v[0])){
+      // массив объектов (per-call, напр. stepPlanner) → транспонируем в ряды.
+      // X = поле tick/timestep объекта (если есть), иначе индекс. bool → 0/1.
+      const keys = new Set();
+      v.forEach(o => { if(o && typeof o==="object") Object.keys(o).forEach(kk=>keys.add(kk)); });
+      let tickField=null; keys.forEach(kk=>{ if(isTickKey(kk)) tickField=kk; });
+      const xsTick = tickField ? v.map(o => (o && typeof o[tickField]==="number") ? o[tickField] : NaN) : null;
+      const num = x => typeof x==="number" ? x : (typeof x==="boolean" ? (x?1:0) : NaN);
+      keys.forEach(kk => {
+        if (isTickKey(kk)) return;  // tick — это X, не ряд
+        const arr = v.map(o => num(o ? o[kk] : undefined));
+        if (arr.some(x=>!isNaN(x))) out.push({key:name+"."+kk, ys:arr, xs: xsTick || arr.map((_,i)=>i)});
+      });
+    }
+  }
+}
+
+function load(json){
+  const raw = [];
+  collectArrays(json, "", raw);
+  if (!raw.length){ status("числовых рядов не найдено"); return; }
+  const defOn = /throughput|cumulative|predictPosMiss|predictNodeMiss|dead_tick|congestion|recursion|planned_wait|schedulerTimes|executorTimes/i;
+  SERIES = raw.map((r,i)=>({
+    key:r.key, group:groupOf(r.key), xs:r.xs, ys:r.ys,
+    color:PALETTE[i%PALETTE.length], on:defOn.test(r.key)
+  }));
+  if (!SERIES.some(s=>s.on)) SERIES.slice(0,4).forEach(s=>s.on=true);
+  domLo=Infinity; domHi=-Infinity;
+  SERIES.forEach(s=>{ if(s.xs.length){ if(s.xs[0]<domLo)domLo=s.xs[0]; if(s.xs[s.xs.length-1]>domHi)domHi=s.xs[s.xs.length-1]; } });
+  if(!isFinite(domLo)){domLo=0;domHi=1;} if(domLo===domHi)domHi=domLo+1;
+  viewLo=domLo; viewHi=domHi;
+  buildSide(); resize(); renderSummary();
+  status(`${SERIES.length} рядов, тики ${Math.round(domLo)}..${Math.round(domHi)}`);
+}
+
+function buildSide(){
+  const groups = {};
+  SERIES.forEach((s,i)=>{ (groups[s.group]=groups[s.group]||[]).push(i); });
+  const order = ["throughput","planner","scheduler","executor","motion","predict","other"];
+  let html = "";
+  order.filter(g=>groups[g]).forEach(g=>{
+    html += `<div class="grp"><h3>${g}</h3>`;
+    groups[g].forEach(i=>{
+      const s=SERIES[i];
+      html += `<div class="ser ${s.on?"":"off"}" data-i="${i}">
+        <span class="sw" style="background:${s.color}"></span>
+        <span class="nm" title="${s.key}">${displayName(s.key)}</span>
+        <span class="val" id="val${i}"></span></div>`;
+    });
+    html += `</div>`;
+  });
+  $("side").innerHTML = html;
+  $("side").querySelectorAll(".ser").forEach(el=>{
+    el.onclick = ()=>{ const i=+el.dataset.i; SERIES[i].on=!SERIES[i].on; el.classList.toggle("off",!SERIES[i].on); draw(); };
+  });
+}
+
+function ymm(s){
+  let mn=Infinity,mx=-Infinity;
+  for(const v of s.ys){ if(typeof v==="number"&&!isNaN(v)){ if(v<mn)mn=v; if(v>mx)mx=v; } }
+  if(mn===Infinity){mn=0;mx=1;} if(mn===mx){mx=mn+1;}
+  return [mn,mx];
+}
+// ближайший индекс в отсортированном по возрастанию xs
+function nearestIdx(xs,t){
+  if(!xs.length) return -1;
+  if(t<=xs[0]) return 0;
+  if(t>=xs[xs.length-1]) return xs.length-1;
+  let lo=0,hi=xs.length-1;
+  while(lo<hi){ const m=(lo+hi)>>1; if(xs[m]<t) lo=m+1; else hi=m; }
+  return (lo>0 && Math.abs(xs[lo-1]-t)<Math.abs(xs[lo]-t)) ? lo-1 : lo;
+}
+
+function resize(){
+  const box=$("chartbox");
+  cv.width = box.clientWidth*devicePixelRatio;
+  cv.height = box.clientHeight*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  draw();
+}
+
+function draw(){
+  const W=cv.width/devicePixelRatio, H=cv.height/devicePixelRatio;
+  const pad={l:52,r:14,t:12,b:24};
+  const plotW=W-pad.l-pad.r, plotH=H-pad.t-pad.b;
+  ctx.clearRect(0,0,W,H);
+  const on = SERIES.filter(s=>s.on);
+  const norm = $("norm").checked;
+  const span = Math.max(1e-9, viewHi-viewLo);
+  const xpx = t => pad.l + plotW*(t-viewLo)/span;
+  let gmn=Infinity,gmx=-Infinity;
+  if(!norm) on.forEach(s=>{const[a,b]=ymm(s); if(a<gmn)gmn=a; if(b>gmx)gmx=b;});
+  if(gmn===Infinity){gmn=0;gmx=1;} if(gmn===gmx)gmx=gmn+1;
+  const yv = v => pad.t + plotH*(1-(v-gmn)/(gmx-gmn));
+  // grid + Y labels
+  ctx.strokeStyle="#2a313c"; ctx.fillStyle="#8b949e"; ctx.lineWidth=1; ctx.font="10px sans-serif";
+  for(let g=0;g<=4;g++){ const yy=pad.t+plotH*g/4; ctx.beginPath(); ctx.moveTo(pad.l,yy); ctx.lineTo(W-pad.r,yy); ctx.stroke();
+    if(!norm){ const val=gmx-(gmx-gmn)*g/4; ctx.fillText(val.toPrecision(3),3,yy+3);} else { ctx.fillText((1-g/4).toFixed(2),6,yy+3);} }
+  // X ticks (реальные sim-тики по видимому окну)
+  for(let g=0;g<=5;g++){ const t=viewLo+span*g/5; const px=pad.l+plotW*g/5; ctx.fillText(Math.round(t), Math.min(px,W-pad.r-28)-4, H-8); }
+  // линии (клип по области графика)
+  ctx.save(); ctx.beginPath(); ctx.rect(pad.l,pad.t,plotW,plotH); ctx.clip();
+  on.forEach(s=>{
+    const[a,b]=ymm(s);
+    ctx.strokeStyle=s.color; ctx.lineWidth=1.4; ctx.beginPath(); let started=false;
+    for(let i=0;i<s.ys.length;i++){
+      const t=s.xs[i]; if(t<viewLo-span*0.1) { continue; } if(t>viewHi+span*0.1){ break; }
+      const v=s.ys[i]; if(typeof v!=="number"||isNaN(v)){started=false;continue;}
+      const px=xpx(t), py = norm ? pad.t+plotH*(1-(v-a)/(b-a)) : yv(v);
+      if(!started){ctx.moveTo(px,py);started=true;} else ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+  });
+  ctx.restore();
+  // hover
+  if(hoverTick!==null && hoverTick>=viewLo && hoverTick<=viewHi){
+    const cx=xpx(hoverTick); ctx.strokeStyle="#ffffff55"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(cx,pad.t); ctx.lineTo(cx,H-pad.b); ctx.stroke();
+    SERIES.forEach((s,si)=>{
+      const j = s.on ? nearestIdx(s.xs, hoverTick) : -1;
+      const el=$("val"+si);
+      if(j<0 || typeof s.ys[j]!=="number" || isNaN(s.ys[j])){ if(el) el.textContent=""; return; }
+      const v=s.ys[j];
+      const[a,b]=ymm(s);
+      const px=xpx(s.xs[j]), py = norm ? pad.t+plotH*(1-(v-a)/(b-a)) : yv(v);
+      ctx.fillStyle=s.color; ctx.beginPath(); ctx.arc(px,py,2.6,0,7); ctx.fill();
+      if(el) el.textContent = Math.abs(v)>=1000?v.toFixed(0):(Math.abs(v)>=1?v.toFixed(2):v.toPrecision(2));
+    });
+  }
+}
+
+function pxToTick(clientX){
+  const r=cv.getBoundingClientRect(); const plotW=r.width-52-14;
+  return viewLo + ((clientX-r.left-52)/plotW)*(viewHi-viewLo);
+}
+cv.addEventListener("mousemove", e=>{
+  if(dragPX!==null){
+    const r=cv.getBoundingClientRect(); const plotW=r.width-52-14;
+    const dT=((e.clientX-dragPX)/plotW)*(dragHi-dragLo);
+    let lo=dragLo-dT, hi=dragHi-dT; const w=hi-lo;
+    if(lo<domLo){lo=domLo;hi=domLo+w;} if(hi>domHi){hi=domHi;lo=domHi-w;}
+    viewLo=Math.max(domLo,lo); viewHi=Math.min(domHi,hi); draw(); return;
+  }
+  hoverTick=pxToTick(e.clientX); draw();
+});
+cv.addEventListener("wheel", e=>{ e.preventDefault();
+  const at=pxToTick(e.clientX); const f=e.deltaY<0?0.8:1.25;
+  let lo=at-(at-viewLo)*f, hi=at+(viewHi-at)*f;
+  lo=Math.max(domLo,lo); hi=Math.min(domHi,hi);
+  if(hi-lo>1e-6){ viewLo=lo; viewHi=hi; draw(); }
+}, {passive:false});
+cv.addEventListener("mousedown", e=>{ dragPX=e.clientX; dragLo=viewLo; dragHi=viewHi; cv.style.cursor="grabbing"; });
+window.addEventListener("mouseup", ()=>{ if(dragPX!==null){dragPX=null; cv.style.cursor="crosshair";} });
+cv.addEventListener("dblclick", ()=>{ viewLo=domLo; viewHi=domHi; draw(); });
+$("norm").onchange=draw; window.onresize=resize;
+$("all").onclick=()=>{SERIES.forEach(s=>s.on=true);buildSide();draw();};
+$("none").onclick=()=>{SERIES.forEach(s=>s.on=false);buildSide();draw();};
+
+function renderSummary(){
+  let h="<table><tr><th>series (X-range)</th><th>min</th><th>avg</th><th>max</th><th>last</th></tr>";
+  SERIES.forEach(s=>{ const d=s.ys.filter(v=>typeof v==="number"&&!isNaN(v)); if(!d.length)return;
+    const mn=Math.min(...d),mx=Math.max(...d),av=d.reduce((a,b)=>a+b,0)/d.length,last=d[d.length-1];
+    const f=v=>Math.abs(v)>=1000?v.toFixed(0):(Math.abs(v)>=1?v.toFixed(2):v.toPrecision(3));
+    const xr = s.xs.length ? `${Math.round(s.xs[0])}–${Math.round(s.xs[s.xs.length-1])}` : "?";
+    h+=`<tr><td><span class="sw" style="display:inline-block;background:${s.color}"></span> ${s.key} <span style="color:var(--muted)">[${xr}]</span></td><td>${f(mn)}</td><td>${f(av)}</td><td>${f(mx)}</td><td>${f(last)}</td></tr>`;
+  });
+  $("summary").innerHTML=h+"</table>";
+}
+
+$("file").addEventListener("change", e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{ try{ load(JSON.parse(rd.result)); }catch(err){ status("ошибка JSON: "+err.message); } };
+  rd.readAsText(f);
+});
+</script>
+</body>
+</html>

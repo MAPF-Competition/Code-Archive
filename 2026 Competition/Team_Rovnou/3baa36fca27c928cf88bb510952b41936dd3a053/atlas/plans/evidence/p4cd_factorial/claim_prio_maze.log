@@ -1,0 +1,990 @@
+[BUILD] stamp=490d679-20260713T170440Z
+[ATLAS:CONFIG] controller=atlas agent_size=1.000 src=owner_pinned:2026-07-11 robots=40 map=32x32 trace=0 trace_sample=100 atlas_cand_cap=32 atlas_repair=on atlas_reroute=2 atlas_horizon=4 atlas_stall_release=24 atlas_order=on atlas_starve_probe=off atlas_adaptive=off atlas_claim=on atlas_prio=on atlas_window=4 unsafe_combo=0 atlas_policy=joint atlas_guide_all=off atlas_reassign=0 reassign_pin=0 atlas_price=0 atlas_price_mode=head atlas_price_shadow=off atlas_price_publish=on atlas_price_period=8 atlas_turn_cost=0 atlas_cheap_price=off atlas_lanes=0 lanes_pin=0 lane_cells=0/1024 lane_ok=1 lane_alt=1 lane_runs=11 free_cells=666
+[2026-07-14 02:05:16.158385] [0x0000741135bdc200] [info]    [timetick=0] Preprocessing success
+[2026-07-14 02:05:16.158401] [0x0000741135bdc200] [info]    Task 0 is revealed
+[2026-07-14 02:05:16.158404] [0x0000741135bdc200] [info]    Task 1 is revealed
+[2026-07-14 02:05:16.158408] [0x0000741135bdc200] [info]    Task 2 is revealed
+[2026-07-14 02:05:16.158411] [0x0000741135bdc200] [info]    Task 3 is revealed
+[2026-07-14 02:05:16.158414] [0x0000741135bdc200] [info]    Task 4 is revealed
+[2026-07-14 02:05:16.158417] [0x0000741135bdc200] [info]    Task 5 is revealed
+[2026-07-14 02:05:16.158420] [0x0000741135bdc200] [info]    Task 6 is revealed
+[2026-07-14 02:05:16.158423] [0x0000741135bdc200] [info]    Task 7 is revealed
+[2026-07-14 02:05:16.158426] [0x0000741135bdc200] [info]    Task 8 is revealed
+[2026-07-14 02:05:16.158429] [0x0000741135bdc200] [info]    Task 9 is revealed
+[2026-07-14 02:05:16.158434] [0x0000741135bdc200] [info]    Task 10 is revealed
+[2026-07-14 02:05:16.158437] [0x0000741135bdc200] [info]    Task 11 is revealed
+[2026-07-14 02:05:16.158440] [0x0000741135bdc200] [info]    Task 12 is revealed
+[2026-07-14 02:05:16.158443] [0x0000741135bdc200] [info]    Task 13 is revealed
+[2026-07-14 02:05:16.158446] [0x0000741135bdc200] [info]    Task 14 is revealed
+[2026-07-14 02:05:16.158449] [0x0000741135bdc200] [info]    Task 15 is revealed
+[2026-07-14 02:05:16.158452] [0x0000741135bdc200] [info]    Task 16 is revealed
+[2026-07-14 02:05:16.158455] [0x0000741135bdc200] [info]    Task 17 is revealed
+[2026-07-14 02:05:16.158458] [0x0000741135bdc200] [info]    Task 18 is revealed
+[2026-07-14 02:05:16.158461] [0x0000741135bdc200] [info]    Task 19 is revealed
+[2026-07-14 02:05:16.158464] [0x0000741135bdc200] [info]    Task 20 is revealed
+[2026-07-14 02:05:16.158467] [0x0000741135bdc200] [info]    Task 21 is revealed
+[2026-07-14 02:05:16.158470] [0x0000741135bdc200] [info]    Task 22 is revealed
+[2026-07-14 02:05:16.158473] [0x0000741135bdc200] [info]    Task 23 is revealed
+[2026-07-14 02:05:16.158476] [0x0000741135bdc200] [info]    Task 24 is revealed
+[2026-07-14 02:05:16.158479] [0x0000741135bdc200] [info]    Task 25 is revealed
+[2026-07-14 02:05:16.158482] [0x0000741135bdc200] [info]    Task 26 is revealed
+[2026-07-14 02:05:16.158485] [0x0000741135bdc200] [info]    Task 27 is revealed
+[2026-07-14 02:05:16.158488] [0x0000741135bdc200] [info]    Task 28 is revealed
+[2026-07-14 02:05:16.158494] [0x0000741135bdc200] [info]    Task 29 is revealed
+[2026-07-14 02:05:16.158498] [0x0000741135bdc200] [info]    Task 30 is revealed
+[2026-07-14 02:05:16.158501] [0x0000741135bdc200] [info]    Task 31 is revealed
+[2026-07-14 02:05:16.158504] [0x0000741135bdc200] [info]    Task 32 is revealed
+[2026-07-14 02:05:16.158507] [0x0000741135bdc200] [info]    Task 33 is revealed
+[2026-07-14 02:05:16.158510] [0x0000741135bdc200] [info]    Task 34 is revealed
+[2026-07-14 02:05:16.158512] [0x0000741135bdc200] [info]    Task 35 is revealed
+[2026-07-14 02:05:16.158515] [0x0000741135bdc200] [info]    Task 36 is revealed
+[2026-07-14 02:05:16.158518] [0x0000741135bdc200] [info]    Task 37 is revealed
+[2026-07-14 02:05:16.158521] [0x0000741135bdc200] [info]    Task 38 is revealed
+[2026-07-14 02:05:16.158524] [0x0000741135bdc200] [info]    Task 39 is revealed
+[2026-07-14 02:05:16.158527] [0x0000741135bdc200] [info]    Task 40 is revealed
+[2026-07-14 02:05:16.158530] [0x0000741135bdc200] [info]    Task 41 is revealed
+[2026-07-14 02:05:16.158542] [0x0000741135bdc200] [info]    Task 42 is revealed
+[2026-07-14 02:05:16.158545] [0x0000741135bdc200] [info]    Task 43 is revealed
+[2026-07-14 02:05:16.158548] [0x0000741135bdc200] [info]    Task 44 is revealed
+[2026-07-14 02:05:16.158551] [0x0000741135bdc200] [info]    Task 45 is revealed
+[2026-07-14 02:05:16.158554] [0x0000741135bdc200] [info]    Task 46 is revealed
+[2026-07-14 02:05:16.158557] [0x0000741135bdc200] [info]    Task 47 is revealed
+[2026-07-14 02:05:16.158560] [0x0000741135bdc200] [info]    Task 48 is revealed
+[2026-07-14 02:05:16.158563] [0x0000741135bdc200] [info]    Task 49 is revealed
+[2026-07-14 02:05:16.158566] [0x0000741135bdc200] [info]    Task 50 is revealed
+[2026-07-14 02:05:16.158569] [0x0000741135bdc200] [info]    Task 51 is revealed
+[2026-07-14 02:05:16.158572] [0x0000741135bdc200] [info]    Task 52 is revealed
+[2026-07-14 02:05:16.158575] [0x0000741135bdc200] [info]    Task 53 is revealed
+[2026-07-14 02:05:16.158578] [0x0000741135bdc200] [info]    Task 54 is revealed
+[2026-07-14 02:05:16.158583] [0x0000741135bdc200] [info]    Task 55 is revealed
+[2026-07-14 02:05:16.158586] [0x0000741135bdc200] [info]    Task 56 is revealed
+[2026-07-14 02:05:16.158589] [0x0000741135bdc200] [info]    Task 57 is revealed
+[2026-07-14 02:05:16.158592] [0x0000741135bdc200] [info]    Task 58 is revealed
+[2026-07-14 02:05:16.158595] [0x0000741135bdc200] [info]    Task 59 is revealed
+[ATLAS:SCHED] cycles=1 patch_entries=40 applied=40 skipped_stale=0 skipped_live_dup=0 skipped_build=0 conserved=1
+[ATLAS:PLAN] cycles=1 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=0 candidates=1214 astar_expansions=965619 cache_hit=29 cache_miss=1185 horizon_depth=4 horizon_avg=3.27 horizon_robots=40 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=7 push_failures=0 nodes=111 max_depth=1 certified_motions=131 demoted_by_certificate=3 budget_hits=0 deadline_hits=0 rot_geometry=19 rot_shape=22 rot_contention=3
+[ATLAS:HOLD] moved=89 held_no_errand=0 held_at_errand=20 held_contended=2 held_no_better_cell=0 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=0 rejected=0 (order_cut=0) staged=0 completed=0 superseded=0 in_queue=0 eq1=1 eq2=1 order_stops=0 build_us=0 gate_us=0
+[ATLAS:CUT] cut_motions=0 eq3=1 residue=0 oversupply=0 contended=0 no_supply=0 turning_root=0 held_root=0 unknown=0 retainable=0
+[ATLAS:WALL] budget_ms=1000 windows=1 sched_ms_max=85.5 sched_ms_mean=85.5 plan_ms_mean=0.5 window_ms_max=86.0 window_ms_mean=86.0 util_max=0.086 util_mean=0.086 headroom_ms_mean=914.0 exec_ms_max=0.000 exec_ms_mean=0.0000 exec_ticks=0 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=1000 prio_urgency_mean=0.0 prio_urgency_max=0
+[ATLAS:STARVE_ORIGIN] starved=0 eq4=1 residue=0 none=0 at_errand=0 no_prefix=0 cut_to_zero=0 cut_then_drained=0 staged_then_drained=0 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=0 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=0 eq5=1 residue=0 none=0 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=0 exclusive=1 productive=0.0000 no_errand=0.0000 no_route=0.0000 starved=0.0000 contended=0.0000 stopped_order=0.0000 stopped_cert=0.0000 delayed=0.0000 turning=0.0000 at_errand=0.0000
+[ATLAS:ROUTE] legs=0 shortest=0 forwards=0 detour=0.000 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=1 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=0 moving=0.000 blocked_cert=0.000 blocked_order=0.000 starved=0.000 no_progress_max=0.000 delayed_ticks=0 idle_ticks=0 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-14 02:05:16.244910] [0x0000741135bdc200] [info]    [timetick=0] planner returns
+[ATLAS:EXEC] cycle=1 staged=130 completed=0 in_queue=130 superseded=0 rejected=1 published=131 independent=131 ind_ok=1 closes=1 mismatch=0 degraded=0 identity_rejects=0 stall_releases=0 order_cut=1 order_stops=0
+[ATLAS:PERF] plan_calls=1 plan_p50_us=500 plan_p95_us=500 plan_p99_us=500 plan_max_us=500 exec_calls=0 exec_p50_us=0 exec_p95_us=0 exec_p99_us=0 exec_max_us=0 busy_after_deadline=0 cache_invalidations=0 ledger_cycles=1 ledger_closed=1 all_closed=1 ever_open=0 sched_conserved=1 ind_ok_all=1
+[2026-07-14 02:05:16.331619] [0x0000741135bdc200] [info]    [timetick=10] planner returns
+[2026-07-14 02:05:16.388321] [0x0000741135bdc200] [info]    [timetick=20] planner returns
+[2026-07-14 02:05:16.423649] [0x0000741135bdc200] [info]    [timetick=30] planner returns
+[2026-07-14 02:05:16.446970] [0x0000741135bdc200] [info]    [timetick=40] planner returns
+[2026-07-14 02:05:16.466840] [0x0000741135bdc200] [info]    [timetick=50] planner returns
+[2026-07-14 02:05:16.478936] [0x0000741135bdc200] [info]    [timetick=60] planner returns
+[2026-07-14 02:05:16.493702] [0x0000741135bdc200] [info]    [timetick=70] planner returns
+[2026-07-14 02:05:16.503780] [0x0000741135bdc200] [info]    [timetick=80] planner returns
+[2026-07-14 02:05:16.513640] [0x0000741135bdc200] [info]    [timetick=90] planner returns
+[2026-07-14 02:05:16.518000] [0x0000741135bdc200] [info]    [timetick=100] planner returns
+[2026-07-14 02:05:16.518777] [0x0000741135bdc200] [info]    [timetick=106] Agent 25 finishes task 56
+[2026-07-14 02:05:16.518786] [0x0000741135bdc200] [info]    Task 60 is revealed
+[2026-07-14 02:05:16.522186] [0x0000741135bdc200] [info]    [timetick=110] planner returns
+[2026-07-14 02:05:16.522764] [0x0000741135bdc200] [info]    [timetick=114] Agent 11 finishes task 12
+[2026-07-14 02:05:16.522772] [0x0000741135bdc200] [info]    Task 61 is revealed
+[2026-07-14 02:05:16.526233] [0x0000741135bdc200] [info]    [timetick=120] planner returns
+[2026-07-14 02:05:16.530766] [0x0000741135bdc200] [info]    [timetick=130] planner returns
+[2026-07-14 02:05:16.531161] [0x0000741135bdc200] [info]    [timetick=132] Agent 8 finishes task 20
+[2026-07-14 02:05:16.531169] [0x0000741135bdc200] [info]    [timetick=132] Agent 18 finishes task 39
+[2026-07-14 02:05:16.531173] [0x0000741135bdc200] [info]    Task 62 is revealed
+[2026-07-14 02:05:16.531176] [0x0000741135bdc200] [info]    Task 63 is revealed
+[2026-07-14 02:05:16.535057] [0x0000741135bdc200] [info]    [timetick=140] planner returns
+[2026-07-14 02:05:16.541844] [0x0000741135bdc200] [info]    [timetick=150] planner returns
+[2026-07-14 02:05:16.542234] [0x0000741135bdc200] [info]    [timetick=152] Agent 6 finishes task 5
+[2026-07-14 02:05:16.542242] [0x0000741135bdc200] [info]    Task 64 is revealed
+[2026-07-14 02:05:16.542865] [0x0000741135bdc200] [info]    [timetick=159] Agent 14 finishes task 44
+[2026-07-14 02:05:16.542870] [0x0000741135bdc200] [info]    Task 65 is revealed
+[2026-07-14 02:05:16.546452] [0x0000741135bdc200] [info]    [timetick=160] planner returns
+[2026-07-14 02:05:16.546988] [0x0000741135bdc200] [info]    [timetick=163] Agent 0 finishes task 50
+[2026-07-14 02:05:16.546996] [0x0000741135bdc200] [info]    Task 66 is revealed
+[2026-07-14 02:05:16.555582] [0x0000741135bdc200] [info]    [timetick=170] planner returns
+[2026-07-14 02:05:16.556252] [0x0000741135bdc200] [info]    [timetick=174] Agent 13 finishes task 37
+[2026-07-14 02:05:16.556265] [0x0000741135bdc200] [info]    Task 67 is revealed
+[2026-07-14 02:05:16.556681] [0x0000741135bdc200] [info]    [timetick=178] Agent 5 finishes task 54
+[2026-07-14 02:05:16.556686] [0x0000741135bdc200] [info]    Task 68 is revealed
+[2026-07-14 02:05:16.569492] [0x0000741135bdc200] [info]    [timetick=180] planner returns
+[2026-07-14 02:05:16.569876] [0x0000741135bdc200] [info]    [timetick=182] Agent 12 finishes task 57
+[2026-07-14 02:05:16.569893] [0x0000741135bdc200] [info]    Task 69 is revealed
+[2026-07-14 02:05:16.582222] [0x0000741135bdc200] [info]    [timetick=190] planner returns
+[2026-07-14 02:05:16.595402] [0x0000741135bdc200] [info]    [timetick=200] planner returns
+[2026-07-14 02:05:16.607139] [0x0000741135bdc200] [info]    [timetick=210] planner returns
+[2026-07-14 02:05:16.613224] [0x0000741135bdc200] [info]    [timetick=220] planner returns
+[2026-07-14 02:05:16.613572] [0x0000741135bdc200] [info]    [timetick=221] Agent 32 finishes task 4
+[2026-07-14 02:05:16.613582] [0x0000741135bdc200] [info]    Task 70 is revealed
+[2026-07-14 02:05:16.613783] [0x0000741135bdc200] [info]    [timetick=223] Agent 15 finishes task 35
+[2026-07-14 02:05:16.613788] [0x0000741135bdc200] [info]    Task 71 is revealed
+[2026-07-14 02:05:16.619042] [0x0000741135bdc200] [info]    [timetick=230] planner returns
+[2026-07-14 02:05:16.619463] [0x0000741135bdc200] [info]    [timetick=231] Agent 16 finishes task 23
+[2026-07-14 02:05:16.619473] [0x0000741135bdc200] [info]    Task 72 is revealed
+[2026-07-14 02:05:16.620091] [0x0000741135bdc200] [info]    [timetick=237] Agent 19 finishes task 7
+[2026-07-14 02:05:16.620102] [0x0000741135bdc200] [info]    Task 73 is revealed
+[2026-07-14 02:05:16.630673] [0x0000741135bdc200] [info]    [timetick=240] planner returns
+[2026-07-14 02:05:16.631030] [0x0000741135bdc200] [info]    [timetick=241] Agent 37 finishes task 16
+[2026-07-14 02:05:16.631038] [0x0000741135bdc200] [info]    Task 74 is revealed
+[2026-07-14 02:05:16.646686] [0x0000741135bdc200] [info]    [timetick=250] planner returns
+[2026-07-14 02:05:16.663590] [0x0000741135bdc200] [info]    [timetick=260] planner returns
+[2026-07-14 02:05:16.664295] [0x0000741135bdc200] [info]    [timetick=264] Agent 23 finishes task 14
+[2026-07-14 02:05:16.664309] [0x0000741135bdc200] [info]    Task 75 is revealed
+[2026-07-14 02:05:16.678287] [0x0000741135bdc200] [info]    [timetick=270] planner returns
+[2026-07-14 02:05:16.693975] [0x0000741135bdc200] [info]    [timetick=280] planner returns
+[2026-07-14 02:05:16.694625] [0x0000741135bdc200] [info]    [timetick=284] Agent 17 finishes task 41
+[2026-07-14 02:05:16.694634] [0x0000741135bdc200] [info]    Task 76 is revealed
+[2026-07-14 02:05:16.705609] [0x0000741135bdc200] [info]    [timetick=290] planner returns
+[2026-07-14 02:05:16.706141] [0x0000741135bdc200] [info]    [timetick=293] Agent 12 finishes task 67
+[2026-07-14 02:05:16.706151] [0x0000741135bdc200] [info]    Task 77 is revealed
+[2026-07-14 02:05:16.718355] [0x0000741135bdc200] [info]    [timetick=300] planner returns
+[ATLAS:PLAN] cycles=32 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=7945 astar_expansions=6011679 cache_hit=1348 cache_miss=6597 horizon_depth=4 horizon_avg=3.31 horizon_robots=1149 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=349 push_failures=13 nodes=4150 max_depth=4 certified_motions=3799 demoted_by_certificate=229 budget_hits=0 deadline_hits=0 rot_geometry=367 rot_shape=340 rot_contention=112
+[ATLAS:HOLD] moved=3205 held_no_errand=107 held_at_errand=422 held_contended=416 held_no_better_cell=0 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=3688 rejected=789 (order_cut=770) staged=2899 completed=2854 superseded=19 in_queue=26 eq1=1 eq2=1 order_stops=370 build_us=1897 gate_us=31
+[ATLAS:CUT] cut_motions=770 eq3=1 residue=0 oversupply=338 contended=390 no_supply=23 turning_root=0 held_root=19 unknown=0 retainable=770
+[ATLAS:WALL] budget_ms=1000 windows=32 sched_ms_max=86.0 sched_ms_mean=16.9 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=17.3 util_max=0.086 util_mean=0.017 headroom_ms_mean=982.7 exec_ms_max=0.097 exec_ms_mean=0.0515 exec_ticks=310 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=146 prio_urgency_mean=12.4 prio_urgency_max=31
+[ATLAS:STARVE_ORIGIN] starved=1162 eq4=1 residue=0 none=0 at_errand=0 no_prefix=10 cut_to_zero=330 cut_then_drained=417 staged_then_drained=355 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=50 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=1162 eq5=1 residue=0 none=1162 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=12400 exclusive=1 productive=0.5251 no_errand=0.0216 no_route=0.0000 starved=0.0941 contended=0.0615 stopped_order=0.0232 stopped_cert=0.0443 delayed=0.0042 turning=0.1738 at_errand=0.0564
+[ATLAS:ROUTE] legs=31 shortest=622 forwards=2033 detour=3.268 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=32 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=12078 moving=0.714 blocked_cert=0.054 blocked_order=0.031 starved=0.201 no_progress_max=0.000 delayed_ticks=52 idle_ticks=270 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-14 02:05:16.723622] [0x0000741135bdc200] [info]    [timetick=310] planner returns
+[2026-07-14 02:05:16.723960] [0x0000741135bdc200] [info]    [timetick=311] Agent 22 finishes task 13
+[2026-07-14 02:05:16.723972] [0x0000741135bdc200] [info]    Task 78 is revealed
+[2026-07-14 02:05:16.724714] [0x0000741135bdc200] [info]    [timetick=319] Agent 20 finishes task 36
+[2026-07-14 02:05:16.724719] [0x0000741135bdc200] [info]    Task 79 is revealed
+[2026-07-14 02:05:16.724814] [0x0000741135bdc200] [info]    [timetick=320] Agent 5 finishes task 62
+[2026-07-14 02:05:16.724818] [0x0000741135bdc200] [info]    Task 80 is revealed
+[2026-07-14 02:05:16.730443] [0x0000741135bdc200] [info]    [timetick=320] planner returns
+[2026-07-14 02:05:16.744312] [0x0000741135bdc200] [info]    [timetick=330] planner returns
+[2026-07-14 02:05:16.744708] [0x0000741135bdc200] [info]    [timetick=332] Agent 21 finishes task 18
+[2026-07-14 02:05:16.744716] [0x0000741135bdc200] [info]    Task 81 is revealed
+[2026-07-14 02:05:16.744812] [0x0000741135bdc200] [info]    [timetick=333] Agent 39 finishes task 55
+[2026-07-14 02:05:16.744817] [0x0000741135bdc200] [info]    Task 82 is revealed
+[2026-07-14 02:05:16.749499] [0x0000741135bdc200] [info]    [timetick=340] planner returns
+[2026-07-14 02:05:16.749766] [0x0000741135bdc200] [info]    [timetick=341] Agent 35 finishes task 9
+[2026-07-14 02:05:16.749774] [0x0000741135bdc200] [info]    Task 83 is revealed
+[2026-07-14 02:05:16.750046] [0x0000741135bdc200] [info]    [timetick=344] Agent 30 finishes task 51
+[2026-07-14 02:05:16.750050] [0x0000741135bdc200] [info]    Task 84 is revealed
+[2026-07-14 02:05:16.762309] [0x0000741135bdc200] [info]    [timetick=350] planner returns
+[2026-07-14 02:05:16.762617] [0x0000741135bdc200] [info]    [timetick=351] Agent 15 finishes task 69
+[2026-07-14 02:05:16.762626] [0x0000741135bdc200] [info]    Task 85 is revealed
+[2026-07-14 02:05:16.762816] [0x0000741135bdc200] [info]    [timetick=353] Agent 28 finishes task 0
+[2026-07-14 02:05:16.762820] [0x0000741135bdc200] [info]    Task 86 is revealed
+[2026-07-14 02:05:16.780807] [0x0000741135bdc200] [info]    [timetick=360] planner returns
+[2026-07-14 02:05:16.781320] [0x0000741135bdc200] [info]    [timetick=362] Agent 4 finishes task 19
+[2026-07-14 02:05:16.781329] [0x0000741135bdc200] [info]    Task 87 is revealed
+[2026-07-14 02:05:16.781713] [0x0000741135bdc200] [info]    [timetick=366] Agent 7 finishes task 53
+[2026-07-14 02:05:16.781718] [0x0000741135bdc200] [info]    Task 88 is revealed
+[2026-07-14 02:05:16.799975] [0x0000741135bdc200] [info]    [timetick=370] planner returns
+[2026-07-14 02:05:16.829260] [0x0000741135bdc200] [info]    [timetick=380] planner returns
+[2026-07-14 02:05:16.850024] [0x0000741135bdc200] [info]    [timetick=390] planner returns
+[2026-07-14 02:05:16.850563] [0x0000741135bdc200] [info]    [timetick=393] Agent 3 finishes task 45
+[2026-07-14 02:05:16.850573] [0x0000741135bdc200] [info]    [timetick=393] Agent 10 finishes task 31
+[2026-07-14 02:05:16.850577] [0x0000741135bdc200] [info]    Task 89 is revealed
+[2026-07-14 02:05:16.850588] [0x0000741135bdc200] [info]    Task 90 is revealed
+[2026-07-14 02:05:16.850982] [0x0000741135bdc200] [info]    [timetick=397] Agent 14 finishes task 60
+[2026-07-14 02:05:16.850988] [0x0000741135bdc200] [info]    Task 91 is revealed
+[2026-07-14 02:05:16.851193] [0x0000741135bdc200] [info]    [timetick=399] Agent 12 finishes task 76
+[2026-07-14 02:05:16.851199] [0x0000741135bdc200] [info]    Task 92 is revealed
+[2026-07-14 02:05:16.863639] [0x0000741135bdc200] [info]    [timetick=400] planner returns
+[2026-07-14 02:05:16.864101] [0x0000741135bdc200] [info]    [timetick=402] Agent 34 finishes task 25
+[2026-07-14 02:05:16.864115] [0x0000741135bdc200] [info]    Task 93 is revealed
+[2026-07-14 02:05:16.864314] [0x0000741135bdc200] [info]    [timetick=404] Agent 1 finishes task 27
+[2026-07-14 02:05:16.864321] [0x0000741135bdc200] [info]    Task 94 is revealed
+[2026-07-14 02:05:16.864708] [0x0000741135bdc200] [info]    [timetick=408] Agent 9 finishes task 3
+[2026-07-14 02:05:16.864715] [0x0000741135bdc200] [info]    Task 95 is revealed
+[2026-07-14 02:05:16.884831] [0x0000741135bdc200] [info]    [timetick=410] planner returns
+[2026-07-14 02:05:16.909558] [0x0000741135bdc200] [info]    [timetick=420] planner returns
+[2026-07-14 02:05:16.933671] [0x0000741135bdc200] [info]    [timetick=430] planner returns
+[2026-07-14 02:05:16.934429] [0x0000741135bdc200] [info]    [timetick=433] Agent 26 finishes task 43
+[2026-07-14 02:05:16.934442] [0x0000741135bdc200] [info]    Task 96 is revealed
+[2026-07-14 02:05:16.952770] [0x0000741135bdc200] [info]    [timetick=440] planner returns
+[2026-07-14 02:05:16.973866] [0x0000741135bdc200] [info]    [timetick=450] planner returns
+[2026-07-14 02:05:16.974538] [0x0000741135bdc200] [info]    [timetick=453] Agent 6 finishes task 8
+[2026-07-14 02:05:16.974547] [0x0000741135bdc200] [info]    Task 97 is revealed
+[2026-07-14 02:05:16.975199] [0x0000741135bdc200] [info]    [timetick=460] Agent 5 finishes task 77
+[2026-07-14 02:05:16.975203] [0x0000741135bdc200] [info]    Task 98 is revealed
+[2026-07-14 02:05:16.991270] [0x0000741135bdc200] [info]    [timetick=460] planner returns
+[2026-07-14 02:05:16.991881] [0x0000741135bdc200] [info]    [timetick=463] Agent 0 finishes task 73
+[2026-07-14 02:05:16.991893] [0x0000741135bdc200] [info]    Task 99 is revealed
+[2026-07-14 02:05:17.010674] [0x0000741135bdc200] [info]    [timetick=470] planner returns
+[2026-07-14 02:05:17.011007] [0x0000741135bdc200] [info]    [timetick=471] Agent 8 finishes task 64
+[2026-07-14 02:05:17.011017] [0x0000741135bdc200] [info]    Task 100 is revealed
+[2026-07-14 02:05:17.032946] [0x0000741135bdc200] [info]    [timetick=480] planner returns
+[2026-07-14 02:05:17.033454] [0x0000741135bdc200] [info]    [timetick=483] Agent 33 finishes task 58
+[2026-07-14 02:05:17.033462] [0x0000741135bdc200] [info]    Task 101 is revealed
+[2026-07-14 02:05:17.033553] [0x0000741135bdc200] [info]    [timetick=484] Agent 29 finishes task 46
+[2026-07-14 02:05:17.033559] [0x0000741135bdc200] [info]    Task 102 is revealed
+[2026-07-14 02:05:17.065146] [0x0000741135bdc200] [info]    [timetick=490] planner returns
+[2026-07-14 02:05:17.065640] [0x0000741135bdc200] [info]    [timetick=492] Agent 36 finishes task 40
+[2026-07-14 02:05:17.065648] [0x0000741135bdc200] [info]    Task 103 is revealed
+[2026-07-14 02:05:17.096263] [0x0000741135bdc200] [info]    [timetick=500] planner returns
+[2026-07-14 02:05:17.097078] [0x0000741135bdc200] [info]    [timetick=505] Agent 31 finishes task 11
+[2026-07-14 02:05:17.097087] [0x0000741135bdc200] [info]    Task 104 is revealed
+[2026-07-14 02:05:17.127185] [0x0000741135bdc200] [info]    [timetick=510] planner returns
+[2026-07-14 02:05:17.152993] [0x0000741135bdc200] [info]    [timetick=520] planner returns
+[2026-07-14 02:05:17.178184] [0x0000741135bdc200] [info]    [timetick=530] planner returns
+[2026-07-14 02:05:17.201414] [0x0000741135bdc200] [info]    [timetick=540] planner returns
+[2026-07-14 02:05:17.226122] [0x0000741135bdc200] [info]    [timetick=550] planner returns
+[2026-07-14 02:05:17.247028] [0x0000741135bdc200] [info]    [timetick=560] planner returns
+[2026-07-14 02:05:17.248272] [0x0000741135bdc200] [info]    [timetick=569] Agent 37 finishes task 26
+[2026-07-14 02:05:17.248283] [0x0000741135bdc200] [info]    Task 105 is revealed
+[2026-07-14 02:05:17.264609] [0x0000741135bdc200] [info]    [timetick=570] planner returns
+[2026-07-14 02:05:17.289522] [0x0000741135bdc200] [info]    [timetick=580] planner returns
+[2026-07-14 02:05:17.303412] [0x0000741135bdc200] [info]    [timetick=590] planner returns
+[2026-07-14 02:05:17.303743] [0x0000741135bdc200] [info]    [timetick=591] Agent 22 finishes task 81
+[2026-07-14 02:05:17.303752] [0x0000741135bdc200] [info]    Task 106 is revealed
+[2026-07-14 02:05:17.304591] [0x0000741135bdc200] [info]    [timetick=600] Agent 10 finishes task 74
+[2026-07-14 02:05:17.304601] [0x0000741135bdc200] [info]    Task 107 is revealed
+[2026-07-14 02:05:17.317609] [0x0000741135bdc200] [info]    [timetick=600] planner returns
+[2026-07-14 02:05:17.317929] [0x0000741135bdc200] [info]    [timetick=601] Agent 3 finishes task 78
+[2026-07-14 02:05:17.317938] [0x0000741135bdc200] [info]    Task 108 is revealed
+[2026-07-14 02:05:17.318503] [0x0000741135bdc200] [info]    [timetick=607] Agent 23 finishes task 70
+[2026-07-14 02:05:17.318508] [0x0000741135bdc200] [info]    Task 109 is revealed
+[2026-07-14 02:05:17.332415] [0x0000741135bdc200] [info]    [timetick=610] planner returns
+[2026-07-14 02:05:17.332776] [0x0000741135bdc200] [info]    [timetick=611] Agent 35 finishes task 83
+[2026-07-14 02:05:17.332786] [0x0000741135bdc200] [info]    Task 110 is revealed
+[2026-07-14 02:05:17.333175] [0x0000741135bdc200] [info]    [timetick=615] Agent 2 finishes task 15
+[2026-07-14 02:05:17.333179] [0x0000741135bdc200] [info]    [timetick=615] Agent 25 finishes task 22
+[2026-07-14 02:05:17.333183] [0x0000741135bdc200] [info]    Task 111 is revealed
+[2026-07-14 02:05:17.333186] [0x0000741135bdc200] [info]    Task 112 is revealed
+[2026-07-14 02:05:17.347261] [0x0000741135bdc200] [info]    [timetick=620] planner returns
+[ATLAS:PLAN] cycles=64 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=16423 astar_expansions=12569445 cache_hit=3857 cache_miss=12566 horizon_depth=4 horizon_avg=3.29 horizon_robots=2275 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=655 push_failures=19 nodes=8406 max_depth=4 certified_motions=7496 demoted_by_certificate=408 budget_hits=0 deadline_hits=0 rot_geometry=693 rot_shape=651 rot_contention=191
+[ATLAS:HOLD] moved=6366 held_no_errand=448 held_at_errand=722 held_contended=870 held_no_better_cell=0 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=7369 rejected=1677 (order_cut=1620) staged=5692 completed=5622 superseded=41 in_queue=29 eq1=1 eq2=1 order_stops=908 build_us=3864 gate_us=63
+[ATLAS:CUT] cut_motions=1620 eq3=1 residue=0 oversupply=730 contended=790 no_supply=68 turning_root=3 held_root=29 unknown=0 retainable=1620
+[ATLAS:WALL] budget_ms=1000 windows=64 sched_ms_max=86.0 sched_ms_mean=18.2 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=18.6 util_max=0.086 util_mean=0.019 headroom_ms_mean=981.4 exec_ms_max=0.108 exec_ms_mean=0.0527 exec_ticks=630 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=150 prio_urgency_mean=16.3 prio_urgency_max=63
+[ATLAS:STARVE_ORIGIN] starved=2404 eq4=1 residue=0 none=0 at_errand=0 no_prefix=20 cut_to_zero=710 cut_then_drained=805 staged_then_drained=719 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=150 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=2404 eq5=1 residue=0 none=2404 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=25200 exclusive=1 productive=0.5161 no_errand=0.0431 no_route=0.0000 starved=0.0957 contended=0.0710 stopped_order=0.0247 stopped_cert=0.0412 delayed=0.0036 turning=0.1637 at_errand=0.0445
+[ATLAS:ROUTE] legs=95 shortest=2536 forwards=8437 detour=3.327 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=64 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=23890 moving=0.709 blocked_cert=0.054 blocked_order=0.038 starved=0.200 no_progress_max=0.000 delayed_ticks=90 idle_ticks=1220 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-14 02:05:17.369181] [0x0000741135bdc200] [info]    [timetick=630] planner returns
+[2026-07-14 02:05:17.370414] [0x0000741135bdc200] [info]    [timetick=640] Agent 17 finishes task 63
+[2026-07-14 02:05:17.370423] [0x0000741135bdc200] [info]    Task 113 is revealed
+[2026-07-14 02:05:17.386767] [0x0000741135bdc200] [info]    [timetick=640] planner returns
+[2026-07-14 02:05:17.387305] [0x0000741135bdc200] [info]    [timetick=643] Agent 5 finishes task 99
+[2026-07-14 02:05:17.387314] [0x0000741135bdc200] [info]    Task 114 is revealed
+[2026-07-14 02:05:17.387686] [0x0000741135bdc200] [info]    [timetick=647] Agent 28 finishes task 80
+[2026-07-14 02:05:17.387691] [0x0000741135bdc200] [info]    Task 115 is revealed
+[2026-07-14 02:05:17.408557] [0x0000741135bdc200] [info]    [timetick=650] planner returns
+[2026-07-14 02:05:17.409744] [0x0000741135bdc200] [info]    [timetick=658] Agent 4 finishes task 87
+[2026-07-14 02:05:17.409757] [0x0000741135bdc200] [info]    Task 116 is revealed
+[2026-07-14 02:05:17.430545] [0x0000741135bdc200] [info]    [timetick=660] planner returns
+[2026-07-14 02:05:17.457623] [0x0000741135bdc200] [info]    [timetick=670] planner returns
+[2026-07-14 02:05:17.484608] [0x0000741135bdc200] [info]    [timetick=680] planner returns
+[2026-07-14 02:05:17.485531] [0x0000741135bdc200] [info]    [timetick=686] Agent 13 finishes task 34
+[2026-07-14 02:05:17.485540] [0x0000741135bdc200] [info]    Task 117 is revealed
+[2026-07-14 02:05:17.485832] [0x0000741135bdc200] [info]    [timetick=689] Agent 7 finishes task 89
+[2026-07-14 02:05:17.485837] [0x0000741135bdc200] [info]    Task 118 is revealed
+[2026-07-14 02:05:17.505333] [0x0000741135bdc200] [info]    [timetick=690] planner returns
+[2026-07-14 02:05:17.506741] [0x0000741135bdc200] [info]    [timetick=699] Agent 12 finishes task 84
+[2026-07-14 02:05:17.506750] [0x0000741135bdc200] [info]    Task 119 is revealed
+[2026-07-14 02:05:17.527607] [0x0000741135bdc200] [info]    [timetick=700] planner returns
+[2026-07-14 02:05:17.528412] [0x0000741135bdc200] [info]    [timetick=704] Agent 11 finishes task 6
+[2026-07-14 02:05:17.528425] [0x0000741135bdc200] [info]    Task 120 is revealed
+[2026-07-14 02:05:17.548083] [0x0000741135bdc200] [info]    [timetick=710] planner returns
+[2026-07-14 02:05:17.548932] [0x0000741135bdc200] [info]    [timetick=715] Agent 39 finishes task 48
+[2026-07-14 02:05:17.548942] [0x0000741135bdc200] [info]    Task 121 is revealed
+[2026-07-14 02:05:17.549224] [0x0000741135bdc200] [info]    [timetick=717] Agent 30 finishes task 28
+[2026-07-14 02:05:17.549235] [0x0000741135bdc200] [info]    Task 122 is revealed
+[2026-07-14 02:05:17.567942] [0x0000741135bdc200] [info]    [timetick=720] planner returns
+[2026-07-14 02:05:17.569120] [0x0000741135bdc200] [info]    [timetick=729] Agent 20 finishes task 72
+[2026-07-14 02:05:17.569130] [0x0000741135bdc200] [info]    Task 123 is revealed
+[2026-07-14 02:05:17.595579] [0x0000741135bdc200] [info]    [timetick=730] planner returns
+[2026-07-14 02:05:17.596006] [0x0000741135bdc200] [info]    [timetick=731] Agent 38 finishes task 49
+[2026-07-14 02:05:17.596018] [0x0000741135bdc200] [info]    Task 124 is revealed
+[2026-07-14 02:05:17.596819] [0x0000741135bdc200] [info]    [timetick=739] Agent 26 finishes task 92
+[2026-07-14 02:05:17.596829] [0x0000741135bdc200] [info]    Task 125 is revealed
+[2026-07-14 02:05:17.618550] [0x0000741135bdc200] [info]    [timetick=740] planner returns
+[2026-07-14 02:05:17.643495] [0x0000741135bdc200] [info]    [timetick=750] planner returns
+[2026-07-14 02:05:17.664128] [0x0000741135bdc200] [info]    [timetick=760] planner returns
+[2026-07-14 02:05:17.664580] [0x0000741135bdc200] [info]    [timetick=761] Agent 33 finishes task 86
+[2026-07-14 02:05:17.664589] [0x0000741135bdc200] [info]    Task 126 is revealed
+[2026-07-14 02:05:17.664694] [0x0000741135bdc200] [info]    [timetick=762] Agent 24 finishes task 59
+[2026-07-14 02:05:17.664699] [0x0000741135bdc200] [info]    Task 127 is revealed
+[2026-07-14 02:05:17.664986] [0x0000741135bdc200] [info]    [timetick=765] Agent 14 finishes task 85
+[2026-07-14 02:05:17.664991] [0x0000741135bdc200] [info]    Task 128 is revealed
+[2026-07-14 02:05:17.665087] [0x0000741135bdc200] [info]    [timetick=766] Agent 27 finishes task 2
+[2026-07-14 02:05:17.665092] [0x0000741135bdc200] [info]    Task 129 is revealed
+[2026-07-14 02:05:17.665273] [0x0000741135bdc200] [info]    [timetick=768] Agent 10 finishes task 68
+[2026-07-14 02:05:17.665278] [0x0000741135bdc200] [info]    Task 130 is revealed
+[2026-07-14 02:05:17.681598] [0x0000741135bdc200] [info]    [timetick=770] planner returns
+[2026-07-14 02:05:17.708312] [0x0000741135bdc200] [info]    [timetick=780] planner returns
+[2026-07-14 02:05:17.729612] [0x0000741135bdc200] [info]    [timetick=790] planner returns
+[2026-07-14 02:05:17.730427] [0x0000741135bdc200] [info]    [timetick=794] Agent 19 finishes task 38
+[2026-07-14 02:05:17.730438] [0x0000741135bdc200] [info]    Task 131 is revealed
+[2026-07-14 02:05:17.748727] [0x0000741135bdc200] [info]    [timetick=800] planner returns
+[2026-07-14 02:05:17.749376] [0x0000741135bdc200] [info]    [timetick=804] Agent 36 finishes task 88
+[2026-07-14 02:05:17.749384] [0x0000741135bdc200] [info]    Task 132 is revealed
+[2026-07-14 02:05:17.749751] [0x0000741135bdc200] [info]    [timetick=808] Agent 1 finishes task 98
+[2026-07-14 02:05:17.749755] [0x0000741135bdc200] [info]    Task 133 is revealed
+[2026-07-14 02:05:17.763030] [0x0000741135bdc200] [info]    [timetick=810] planner returns
+[2026-07-14 02:05:17.764069] [0x0000741135bdc200] [info]    [timetick=819] Agent 21 finishes task 42
+[2026-07-14 02:05:17.764080] [0x0000741135bdc200] [info]    Task 134 is revealed
+[2026-07-14 02:05:17.784822] [0x0000741135bdc200] [info]    [timetick=820] planner returns
+[2026-07-14 02:05:17.785451] [0x0000741135bdc200] [info]    [timetick=824] Agent 31 finishes task 65
+[2026-07-14 02:05:17.785461] [0x0000741135bdc200] [info]    Task 135 is revealed
+[2026-07-14 02:05:17.805699] [0x0000741135bdc200] [info]    [timetick=830] planner returns
+[2026-07-14 02:05:17.824134] [0x0000741135bdc200] [info]    [timetick=840] planner returns
+[2026-07-14 02:05:17.841974] [0x0000741135bdc200] [info]    [timetick=850] planner returns
+[2026-07-14 02:05:17.842752] [0x0000741135bdc200] [info]    [timetick=856] Agent 9 finishes task 82
+[2026-07-14 02:05:17.842762] [0x0000741135bdc200] [info]    Task 136 is revealed
+[2026-07-14 02:05:17.857044] [0x0000741135bdc200] [info]    [timetick=860] planner returns
+[2026-07-14 02:05:17.857747] [0x0000741135bdc200] [info]    [timetick=865] Agent 13 finishes task 115
+[2026-07-14 02:05:17.857756] [0x0000741135bdc200] [info]    Task 137 is revealed
+[2026-07-14 02:05:17.858193] [0x0000741135bdc200] [info]    [timetick=870] Agent 32 finishes task 52
+[2026-07-14 02:05:17.858197] [0x0000741135bdc200] [info]    Task 138 is revealed
+[2026-07-14 02:05:17.871631] [0x0000741135bdc200] [info]    [timetick=870] planner returns
+[2026-07-14 02:05:17.872625] [0x0000741135bdc200] [info]    [timetick=879] Agent 25 finishes task 111
+[2026-07-14 02:05:17.872654] [0x0000741135bdc200] [info]    Task 139 is revealed
+[2026-07-14 02:05:17.892872] [0x0000741135bdc200] [info]    [timetick=880] planner returns
+[2026-07-14 02:05:17.893399] [0x0000741135bdc200] [info]    [timetick=884] Agent 3 finishes task 109
+[2026-07-14 02:05:17.893408] [0x0000741135bdc200] [info]    Task 140 is revealed
+[2026-07-14 02:05:17.893592] [0x0000741135bdc200] [info]    [timetick=886] Agent 18 finishes task 24
+[2026-07-14 02:05:17.893598] [0x0000741135bdc200] [info]    Task 141 is revealed
+[2026-07-14 02:05:17.913204] [0x0000741135bdc200] [info]    [timetick=890] planner returns
+[2026-07-14 02:05:17.913589] [0x0000741135bdc200] [info]    [timetick=892] Agent 34 finishes task 95
+[2026-07-14 02:05:17.913598] [0x0000741135bdc200] [info]    Task 142 is revealed
+[2026-07-14 02:05:17.913690] [0x0000741135bdc200] [info]    [timetick=893] Agent 23 finishes task 107
+[2026-07-14 02:05:17.913695] [0x0000741135bdc200] [info]    Task 143 is revealed
+[2026-07-14 02:05:17.928725] [0x0000741135bdc200] [info]    [timetick=900] planner returns
+[2026-07-14 02:05:17.929234] [0x0000741135bdc200] [info]    [timetick=903] Agent 5 finishes task 119
+[2026-07-14 02:05:17.929243] [0x0000741135bdc200] [info]    Task 144 is revealed
+[2026-07-14 02:05:17.929750] [0x0000741135bdc200] [info]    [timetick=909] Agent 0 finishes task 97
+[2026-07-14 02:05:17.929755] [0x0000741135bdc200] [info]    Task 145 is revealed
+[2026-07-14 02:05:17.945564] [0x0000741135bdc200] [info]    [timetick=910] planner returns
+[2026-07-14 02:05:17.946099] [0x0000741135bdc200] [info]    [timetick=912] Agent 6 finishes task 1
+[2026-07-14 02:05:17.946108] [0x0000741135bdc200] [info]    Task 146 is revealed
+[2026-07-14 02:05:17.970083] [0x0000741135bdc200] [info]    [timetick=920] planner returns
+[2026-07-14 02:05:17.970581] [0x0000741135bdc200] [info]    [timetick=922] Agent 16 finishes task 71
+[2026-07-14 02:05:17.970590] [0x0000741135bdc200] [info]    Task 147 is revealed
+[2026-07-14 02:05:17.970877] [0x0000741135bdc200] [info]    [timetick=925] Agent 8 finishes task 90
+[2026-07-14 02:05:17.970882] [0x0000741135bdc200] [info]    Task 148 is revealed
+[2026-07-14 02:05:17.989627] [0x0000741135bdc200] [info]    [timetick=930] planner returns
+[2026-07-14 02:05:17.990193] [0x0000741135bdc200] [info]    [timetick=934] Agent 2 finishes task 110
+[2026-07-14 02:05:17.990202] [0x0000741135bdc200] [info]    Task 149 is revealed
+[2026-07-14 02:05:18.009818] [0x0000741135bdc200] [info]    [timetick=940] planner returns
+[ATLAS:PLAN] cycles=96 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=26731 astar_expansions=19397456 cache_hit=7878 cache_miss=18853 horizon_depth=4 horizon_avg=3.30 horizon_robots=3400 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=973 push_failures=26 nodes=12681 max_depth=4 certified_motions=11232 demoted_by_certificate=578 budget_hits=0 deadline_hits=0 rot_geometry=1012 rot_shape=957 rot_contention=276
+[ATLAS:HOLD] moved=9581 held_no_errand=854 held_at_errand=1035 held_contended=1211 held_no_better_cell=0 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=11129 rejected=2409 (order_cut=2340) staged=8720 completed=8650 superseded=49 in_queue=21 eq1=1 eq2=1 order_stops=1215 build_us=6048 gate_us=77
+[ATLAS:CUT] cut_motions=2340 eq3=1 residue=0 oversupply=1111 contended=1106 no_supply=84 turning_root=3 held_root=36 unknown=0 retainable=2340
+[ATLAS:WALL] budget_ms=1000 windows=96 sched_ms_max=86.0 sched_ms_mean=18.7 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=19.1 util_max=0.086 util_mean=0.019 headroom_ms_mean=980.9 exec_ms_max=0.118 exec_ms_mean=0.0518 exec_ticks=950 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=146 prio_urgency_mean=17.4 prio_urgency_max=76
+[ATLAS:STARVE_ORIGIN] starved=3475 eq4=1 residue=0 none=0 at_errand=0 no_prefix=40 cut_to_zero=1050 cut_then_drained=1085 staged_then_drained=1130 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=170 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=3475 eq5=1 residue=0 none=3475 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=38000 exclusive=1 productive=0.5276 no_errand=0.0548 no_route=0.0000 starved=0.0917 contended=0.0638 stopped_order=0.0216 stopped_cert=0.0368 delayed=0.0032 turning=0.1633 at_errand=0.0403
+[ATLAS:ROUTE] legs=165 shortest=4844 forwards=16313 detour=3.368 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=96 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=35547 moving=0.729 blocked_cert=0.050 blocked_order=0.034 starved=0.187 no_progress_max=0.000 delayed_ticks=123 idle_ticks=2330 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-14 02:05:18.027251] [0x0000741135bdc200] [info]    [timetick=950] planner returns
+[2026-07-14 02:05:18.041637] [0x0000741135bdc200] [info]    [timetick=960] planner returns
+[2026-07-14 02:05:18.052506] [0x0000741135bdc200] [info]    [timetick=970] planner returns
+[2026-07-14 02:05:18.059416] [0x0000741135bdc200] [info]    [timetick=980] planner returns
+[2026-07-14 02:05:18.068073] [0x0000741135bdc200] [info]    [timetick=990] planner returns
+[2026-07-14 02:05:18.068498] [0x0000741135bdc200] [info]    [timetick=992] Agent 18 finishes task 140
+[2026-07-14 02:05:18.068507] [0x0000741135bdc200] [info]    Task 150 is revealed
+[2026-07-14 02:05:18.076943] [0x0000741135bdc200] [info]    [timetick=1000] planner returns
+[2026-07-14 02:05:18.078091] [0x0000741135bdc200] [info]    [timetick=1009] Agent 37 finishes task 101
+[2026-07-14 02:05:18.078100] [0x0000741135bdc200] [info]    Task 151 is revealed
+[2026-07-14 02:05:18.089179] [0x0000741135bdc200] [info]    [timetick=1010] planner returns
+[2026-07-14 02:05:18.090180] [0x0000741135bdc200] [info]    [timetick=1018] Agent 22 finishes task 100
+[2026-07-14 02:05:18.090189] [0x0000741135bdc200] [info]    Task 152 is revealed
+[2026-07-14 02:05:18.102829] [0x0000741135bdc200] [info]    [timetick=1020] planner returns
+[2026-07-14 02:05:18.103179] [0x0000741135bdc200] [info]    [timetick=1021] Agent 7 finishes task 108
+[2026-07-14 02:05:18.103188] [0x0000741135bdc200] [info]    Task 153 is revealed
+[2026-07-14 02:05:18.117151] [0x0000741135bdc200] [info]    [timetick=1030] planner returns
+[2026-07-14 02:05:18.117480] [0x0000741135bdc200] [info]    [timetick=1031] Agent 14 finishes task 125
+[2026-07-14 02:05:18.117489] [0x0000741135bdc200] [info]    Task 154 is revealed
+[2026-07-14 02:05:18.117880] [0x0000741135bdc200] [info]    [timetick=1034] Agent 20 finishes task 117
+[2026-07-14 02:05:18.117893] [0x0000741135bdc200] [info]    Task 155 is revealed
+[2026-07-14 02:05:18.118489] [0x0000741135bdc200] [info]    [timetick=1040] Agent 1 finishes task 122
+[2026-07-14 02:05:18.118497] [0x0000741135bdc200] [info]    Task 156 is revealed
+[2026-07-14 02:05:18.134629] [0x0000741135bdc200] [info]    [timetick=1040] planner returns
+[2026-07-14 02:05:18.135268] [0x0000741135bdc200] [info]    [timetick=1044] Agent 11 finishes task 121
+[2026-07-14 02:05:18.135277] [0x0000741135bdc200] [info]    Task 157 is revealed
+[2026-07-14 02:05:18.155824] [0x0000741135bdc200] [info]    [timetick=1050] planner returns
+[2026-07-14 02:05:18.156892] [0x0000741135bdc200] [info]    [timetick=1059] Agent 4 finishes task 134
+[2026-07-14 02:05:18.156901] [0x0000741135bdc200] [info]    Task 158 is revealed
+[2026-07-14 02:05:18.172612] [0x0000741135bdc200] [info]    [timetick=1060] planner returns
+[2026-07-14 02:05:18.194978] [0x0000741135bdc200] [info]    [timetick=1070] planner returns
+[2026-07-14 02:05:18.206012] [0x0000741135bdc200] [info]    [timetick=1080] planner returns
+[2026-07-14 02:05:18.217747] [0x0000741135bdc200] [info]    [timetick=1090] planner returns
+[2026-07-14 02:05:18.234345] [0x0000741135bdc200] [info]    [timetick=1100] planner returns
+[2026-07-14 02:05:18.234960] [0x0000741135bdc200] [info]    [timetick=1103] Agent 31 finishes task 10
+[2026-07-14 02:05:18.234969] [0x0000741135bdc200] [info]    Task 159 is revealed
+[2026-07-14 02:05:18.235065] [0x0000741135bdc200] [info]    [timetick=1104] Agent 16 finishes task 146
+[2026-07-14 02:05:18.235071] [0x0000741135bdc200] [info]    Task 160 is revealed
+[2026-07-14 02:05:18.235572] [0x0000741135bdc200] [info]    [timetick=1110] Agent 30 finishes task 96
+[2026-07-14 02:05:18.235577] [0x0000741135bdc200] [info]    Task 161 is revealed
+[2026-07-14 02:05:18.247124] [0x0000741135bdc200] [info]    [timetick=1110] planner returns
+[2026-07-14 02:05:18.262256] [0x0000741135bdc200] [info]    [timetick=1120] planner returns
+[2026-07-14 02:05:18.263232] [0x0000741135bdc200] [info]    [timetick=1128] Agent 28 finishes task 103
+[2026-07-14 02:05:18.263241] [0x0000741135bdc200] [info]    Task 162 is revealed
+[2026-07-14 02:05:18.273321] [0x0000741135bdc200] [info]    [timetick=1130] planner returns
+[2026-07-14 02:05:18.273632] [0x0000741135bdc200] [info]    [timetick=1131] Agent 9 finishes task 113
+[2026-07-14 02:05:18.273641] [0x0000741135bdc200] [info]    Task 163 is revealed
+[2026-07-14 02:05:18.285227] [0x0000741135bdc200] [info]    [timetick=1140] planner returns
+[2026-07-14 02:05:18.286108] [0x0000741135bdc200] [info]    [timetick=1147] Agent 32 finishes task 106
+[2026-07-14 02:05:18.286116] [0x0000741135bdc200] [info]    Task 164 is revealed
+[2026-07-14 02:05:18.300249] [0x0000741135bdc200] [info]    [timetick=1150] planner returns
+[2026-07-14 02:05:18.300874] [0x0000741135bdc200] [info]    [timetick=1154] Agent 0 finishes task 151
+[2026-07-14 02:05:18.300883] [0x0000741135bdc200] [info]    Task 165 is revealed
+[2026-07-14 02:05:18.317089] [0x0000741135bdc200] [info]    [timetick=1160] planner returns
+[2026-07-14 02:05:18.317384] [0x0000741135bdc200] [info]    [timetick=1161] Agent 35 finishes task 112
+[2026-07-14 02:05:18.317392] [0x0000741135bdc200] [info]    Task 166 is revealed
+[2026-07-14 02:05:18.317661] [0x0000741135bdc200] [info]    [timetick=1164] Agent 25 finishes task 135
+[2026-07-14 02:05:18.317665] [0x0000741135bdc200] [info]    [timetick=1164] Agent 39 finishes task 120
+[2026-07-14 02:05:18.317669] [0x0000741135bdc200] [info]    Task 167 is revealed
+[2026-07-14 02:05:18.317672] [0x0000741135bdc200] [info]    Task 168 is revealed
+[2026-07-14 02:05:18.333259] [0x0000741135bdc200] [info]    [timetick=1170] planner returns
+[2026-07-14 02:05:18.334408] [0x0000741135bdc200] [info]    [timetick=1180] Agent 15 finishes task 66
+[2026-07-14 02:05:18.334416] [0x0000741135bdc200] [info]    Task 169 is revealed
+[2026-07-14 02:05:18.347541] [0x0000741135bdc200] [info]    [timetick=1180] planner returns
+[2026-07-14 02:05:18.348402] [0x0000741135bdc200] [info]    [timetick=1186] Agent 8 finishes task 149
+[2026-07-14 02:05:18.348414] [0x0000741135bdc200] [info]    Task 170 is revealed
+[2026-07-14 02:05:18.348616] [0x0000741135bdc200] [info]    [timetick=1188] Agent 29 finishes task 61
+[2026-07-14 02:05:18.348625] [0x0000741135bdc200] [info]    Task 171 is revealed
+[2026-07-14 02:05:18.348733] [0x0000741135bdc200] [info]    [timetick=1189] Agent 2 finishes task 155
+[2026-07-14 02:05:18.348738] [0x0000741135bdc200] [info]    Task 172 is revealed
+[2026-07-14 02:05:18.363818] [0x0000741135bdc200] [info]    [timetick=1190] planner returns
+[2026-07-14 02:05:18.382133] [0x0000741135bdc200] [info]    [timetick=1200] planner returns
+[2026-07-14 02:05:18.382988] [0x0000741135bdc200] [info]    [timetick=1206] Agent 17 finishes task 114
+[2026-07-14 02:05:18.382997] [0x0000741135bdc200] [info]    Task 173 is revealed
+[2026-07-14 02:05:18.399404] [0x0000741135bdc200] [info]    [timetick=1210] planner returns
+[2026-07-14 02:05:18.417448] [0x0000741135bdc200] [info]    [timetick=1220] planner returns
+[2026-07-14 02:05:18.418552] [0x0000741135bdc200] [info]    [timetick=1229] Agent 10 finishes task 127
+[2026-07-14 02:05:18.418561] [0x0000741135bdc200] [info]    Task 174 is revealed
+[2026-07-14 02:05:18.439139] [0x0000741135bdc200] [info]    [timetick=1230] planner returns
+[2026-07-14 02:05:18.456149] [0x0000741135bdc200] [info]    [timetick=1240] planner returns
+[2026-07-14 02:05:18.456531] [0x0000741135bdc200] [info]    [timetick=1241] Agent 5 finishes task 145
+[2026-07-14 02:05:18.456539] [0x0000741135bdc200] [info]    Task 175 is revealed
+[2026-07-14 02:05:18.473652] [0x0000741135bdc200] [info]    [timetick=1250] planner returns
+[2026-07-14 02:05:18.473979] [0x0000741135bdc200] [info]    [timetick=1251] Agent 13 finishes task 148
+[2026-07-14 02:05:18.473987] [0x0000741135bdc200] [info]    [timetick=1251] Agent 23 finishes task 137
+[2026-07-14 02:05:18.473991] [0x0000741135bdc200] [info]    Task 176 is revealed
+[2026-07-14 02:05:18.473995] [0x0000741135bdc200] [info]    Task 177 is revealed
+[2026-07-14 02:05:18.491582] [0x0000741135bdc200] [info]    [timetick=1260] planner returns
+[2026-07-14 02:05:18.492144] [0x0000741135bdc200] [info]    [timetick=1263] Agent 36 finishes task 131
+[2026-07-14 02:05:18.492156] [0x0000741135bdc200] [info]    Task 178 is revealed
+[ATLAS:PLAN] cycles=128 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=35994 astar_expansions=24353051 cache_hit=12437 cache_miss=23557 horizon_depth=4 horizon_avg=3.29 horizon_robots=4528 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=1352 push_failures=32 nodes=16910 max_depth=4 certified_motions=14906 demoted_by_certificate=766 budget_hits=0 deadline_hits=0 rot_geometry=1331 rot_shape=1255 rot_contention=372
+[ATLAS:HOLD] moved=12724 held_no_errand=1215 held_at_errand=1299 held_contended=1668 held_no_better_cell=4 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=14793 rejected=3185 (order_cut=3095) staged=11608 completed=11512 superseded=70 in_queue=26 eq1=1 eq2=1 order_stops=1690 build_us=7900 gate_us=92
+[ATLAS:CUT] cut_motions=3095 eq3=1 residue=0 oversupply=1508 contended=1445 no_supply=97 turning_root=3 held_root=42 unknown=0 retainable=3095
+[ATLAS:WALL] budget_ms=1000 windows=128 sched_ms_max=86.0 sched_ms_mean=17.6 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=18.0 util_max=0.086 util_mean=0.018 headroom_ms_mean=982.0 exec_ms_max=0.118 exec_ms_mean=0.0515 exec_ticks=1270 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=147 prio_urgency_mean=18.1 prio_urgency_max=79
+[ATLAS:STARVE_ORIGIN] starved=4551 eq4=1 residue=0 none=0 at_errand=0 no_prefix=40 cut_to_zero=1390 cut_then_drained=1352 staged_then_drained=1529 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=240 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=4551 eq5=1 residue=0 none=4551 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=50800 exclusive=1 productive=0.5267 no_errand=0.0581 no_route=0.0001 starved=0.0899 contended=0.0680 stopped_order=0.0224 stopped_cert=0.0356 delayed=0.0034 turning=0.1614 at_errand=0.0378
+[ATLAS:ROUTE] legs=223 shortest=6617 forwards=22473 detour=3.396 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=128 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=47271 moving=0.728 blocked_cert=0.050 blocked_order=0.036 starved=0.186 no_progress_max=0.000 delayed_ticks=173 idle_ticks=3356 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-14 02:05:18.509853] [0x0000741135bdc200] [info]    [timetick=1270] planner returns
+[2026-07-14 02:05:18.510876] [0x0000741135bdc200] [info]    [timetick=1277] Agent 37 finishes task 150
+[2026-07-14 02:05:18.510887] [0x0000741135bdc200] [info]    Task 179 is revealed
+[2026-07-14 02:05:18.529827] [0x0000741135bdc200] [info]    [timetick=1280] planner returns
+[2026-07-14 02:05:18.546547] [0x0000741135bdc200] [info]    [timetick=1290] planner returns
+[2026-07-14 02:05:18.567370] [0x0000741135bdc200] [info]    [timetick=1300] planner returns
+[2026-07-14 02:05:18.585998] [0x0000741135bdc200] [info]    [timetick=1310] planner returns
+[2026-07-14 02:05:18.587151] [0x0000741135bdc200] [info]    [timetick=1319] Agent 20 finishes task 153
+[2026-07-14 02:05:18.587161] [0x0000741135bdc200] [info]    Task 180 is revealed
+[2026-07-14 02:05:18.599461] [0x0000741135bdc200] [info]    [timetick=1320] planner returns
+[2026-07-14 02:05:18.599879] [0x0000741135bdc200] [info]    [timetick=1321] Agent 6 finishes task 156
+[2026-07-14 02:05:18.599891] [0x0000741135bdc200] [info]    Task 181 is revealed
+[2026-07-14 02:05:18.599990] [0x0000741135bdc200] [info]    [timetick=1322] Agent 4 finishes task 157
+[2026-07-14 02:05:18.599995] [0x0000741135bdc200] [info]    Task 182 is revealed
+[2026-07-14 02:05:18.609672] [0x0000741135bdc200] [info]    [timetick=1330] planner returns
+[2026-07-14 02:05:18.624756] [0x0000741135bdc200] [info]    [timetick=1340] planner returns
+[2026-07-14 02:05:18.635007] [0x0000741135bdc200] [info]    [timetick=1350] planner returns
+[2026-07-14 02:05:18.636176] [0x0000741135bdc200] [info]    [timetick=1359] Agent 32 finishes task 33
+[2026-07-14 02:05:18.636187] [0x0000741135bdc200] [info]    Task 183 is revealed
+[2026-07-14 02:05:18.646754] [0x0000741135bdc200] [info]    [timetick=1360] planner returns
+[2026-07-14 02:05:18.647444] [0x0000741135bdc200] [info]    [timetick=1364] Agent 8 finishes task 172
+[2026-07-14 02:05:18.647453] [0x0000741135bdc200] [info]    Task 184 is revealed
+[2026-07-14 02:05:18.655469] [0x0000741135bdc200] [info]    [timetick=1370] planner returns
+[2026-07-14 02:05:18.672658] [0x0000741135bdc200] [info]    [timetick=1380] planner returns
+[2026-07-14 02:05:18.673081] [0x0000741135bdc200] [info]    [timetick=1382] Agent 10 finishes task 165
+[2026-07-14 02:05:18.673089] [0x0000741135bdc200] [info]    [timetick=1382] Agent 30 finishes task 141
+[2026-07-14 02:05:18.673094] [0x0000741135bdc200] [info]    Task 185 is revealed
+[2026-07-14 02:05:18.673097] [0x0000741135bdc200] [info]    Task 186 is revealed
+[2026-07-14 02:05:18.673685] [0x0000741135bdc200] [info]    [timetick=1389] Agent 21 finishes task 102
+[2026-07-14 02:05:18.673690] [0x0000741135bdc200] [info]    Task 187 is revealed
+[2026-07-14 02:05:18.682511] [0x0000741135bdc200] [info]    [timetick=1390] planner returns
+[2026-07-14 02:05:18.705683] [0x0000741135bdc200] [info]    [timetick=1400] planner returns
+[2026-07-14 02:05:18.706593] [0x0000741135bdc200] [info]    [timetick=1406] Agent 3 finishes task 143
+[2026-07-14 02:05:18.706608] [0x0000741135bdc200] [info]    Task 188 is revealed
+[2026-07-14 02:05:18.723620] [0x0000741135bdc200] [info]    [timetick=1410] planner returns
+[2026-07-14 02:05:18.742264] [0x0000741135bdc200] [info]    [timetick=1420] planner returns
+[2026-07-14 02:05:18.743452] [0x0000741135bdc200] [info]    [timetick=1430] Agent 18 finishes task 142
+[2026-07-14 02:05:18.743462] [0x0000741135bdc200] [info]    Task 189 is revealed
+[2026-07-14 02:05:18.757000] [0x0000741135bdc200] [info]    [timetick=1430] planner returns
+[2026-07-14 02:05:18.757965] [0x0000741135bdc200] [info]    [timetick=1436] Agent 9 finishes task 32
+[2026-07-14 02:05:18.757975] [0x0000741135bdc200] [info]    Task 190 is revealed
+[2026-07-14 02:05:18.758068] [0x0000741135bdc200] [info]    [timetick=1437] Agent 1 finishes task 139
+[2026-07-14 02:05:18.758074] [0x0000741135bdc200] [info]    Task 191 is revealed
+[2026-07-14 02:05:18.775186] [0x0000741135bdc200] [info]    [timetick=1440] planner returns
+[2026-07-14 02:05:18.794673] [0x0000741135bdc200] [info]    [timetick=1450] planner returns
+[2026-07-14 02:05:18.802094] [0x0000741135bdc200] [info]    [timetick=1460] planner returns
+[2026-07-14 02:05:18.803009] [0x0000741135bdc200] [info]    [timetick=1466] Agent 27 finishes task 104
+[2026-07-14 02:05:18.803018] [0x0000741135bdc200] [info]    Task 192 is revealed
+[2026-07-14 02:05:18.811869] [0x0000741135bdc200] [info]    [timetick=1470] planner returns
+[2026-07-14 02:05:18.823960] [0x0000741135bdc200] [info]    [timetick=1480] planner returns
+[2026-07-14 02:05:18.824737] [0x0000741135bdc200] [info]    [timetick=1486] Agent 14 finishes task 174
+[2026-07-14 02:05:18.824746] [0x0000741135bdc200] [info]    Task 193 is revealed
+[2026-07-14 02:05:18.837134] [0x0000741135bdc200] [info]    [timetick=1490] planner returns
+[2026-07-14 02:05:18.852889] [0x0000741135bdc200] [info]    [timetick=1500] planner returns
+[2026-07-14 02:05:18.863721] [0x0000741135bdc200] [info]    [timetick=1510] planner returns
+[2026-07-14 02:05:18.864687] [0x0000741135bdc200] [info]    [timetick=1517] Agent 24 finishes task 79
+[2026-07-14 02:05:18.864700] [0x0000741135bdc200] [info]    Task 194 is revealed
+[2026-07-14 02:05:18.873402] [0x0000741135bdc200] [info]    [timetick=1520] planner returns
+[2026-07-14 02:05:18.885891] [0x0000741135bdc200] [info]    [timetick=1530] planner returns
+[2026-07-14 02:05:18.886490] [0x0000741135bdc200] [info]    [timetick=1534] Agent 31 finishes task 93
+[2026-07-14 02:05:18.886499] [0x0000741135bdc200] [info]    Task 195 is revealed
+[2026-07-14 02:05:18.897290] [0x0000741135bdc200] [info]    [timetick=1540] planner returns
+[2026-07-14 02:05:18.898236] [0x0000741135bdc200] [info]    [timetick=1548] Agent 28 finishes task 164
+[2026-07-14 02:05:18.898245] [0x0000741135bdc200] [info]    Task 196 is revealed
+[2026-07-14 02:05:18.910628] [0x0000741135bdc200] [info]    [timetick=1550] planner returns
+[2026-07-14 02:05:18.911960] [0x0000741135bdc200] [info]    [timetick=1559] Agent 34 finishes task 126
+[2026-07-14 02:05:18.911971] [0x0000741135bdc200] [info]    Task 197 is revealed
+[2026-07-14 02:05:18.928569] [0x0000741135bdc200] [info]    [timetick=1560] planner returns
+[2026-07-14 02:05:18.955794] [0x0000741135bdc200] [info]    [timetick=1570] planner returns
+[2026-07-14 02:05:18.957047] [0x0000741135bdc200] [info]    [timetick=1578] Agent 35 finishes task 166
+[2026-07-14 02:05:18.957060] [0x0000741135bdc200] [info]    Task 198 is revealed
+[2026-07-14 02:05:18.971811] [0x0000741135bdc200] [info]    [timetick=1580] planner returns
+[2026-07-14 02:05:18.973164] [0x0000741135bdc200] [info]    [timetick=1590] Agent 38 finishes task 105
+[2026-07-14 02:05:18.973182] [0x0000741135bdc200] [info]    Task 199 is revealed
+[ATLAS:PLAN] cycles=160 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=47354 astar_expansions=29192492 cache_hit=19556 cache_miss=27798 horizon_depth=4 horizon_avg=3.30 horizon_robots=5677 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=1665 push_failures=48 nodes=21164 max_depth=4 certified_motions=18756 demoted_by_certificate=936 budget_hits=0 deadline_hits=0 rot_geometry=1656 rot_shape=1557 rot_contention=469
+[ATLAS:HOLD] moved=16018 held_no_errand=1547 held_at_errand=1485 held_contended=2067 held_no_better_cell=47 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=18643 rejected=4154 (order_cut=3990) staged=14489 completed=14332 superseded=130 in_queue=27 eq1=1 eq2=1 order_stops=2337 build_us=9838 gate_us=124
+[ATLAS:CUT] cut_motions=3990 eq3=1 residue=0 oversupply=1916 contended=1896 no_supply=122 turning_root=7 held_root=49 unknown=0 retainable=3990
+[ATLAS:WALL] budget_ms=1000 windows=160 sched_ms_max=86.0 sched_ms_mean=16.9 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=17.3 util_max=0.086 util_mean=0.017 headroom_ms_mean=982.7 exec_ms_max=0.120 exec_ms_mean=0.0521 exec_ticks=1590 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=148 prio_urgency_mean=19.7 prio_urgency_max=86
+[ATLAS:STARVE_ORIGIN] starved=5818 eq4=1 residue=0 none=0 at_errand=0 no_prefix=50 cut_to_zero=1850 cut_then_drained=1658 staged_then_drained=1820 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=440 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=5818 eq5=1 residue=0 none=5818 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=63600 exclusive=1 productive=0.5213 no_errand=0.0595 no_route=0.0005 starved=0.0918 contended=0.0659 stopped_order=0.0251 stopped_cert=0.0395 delayed=0.0030 turning=0.1618 at_errand=0.0347
+[ATLAS:ROUTE] legs=263 shortest=8089 forwards=27704 detour=3.425 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=160 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=59075 moving=0.724 blocked_cert=0.054 blocked_order=0.039 starved=0.183 no_progress_max=0.000 delayed_ticks=189 idle_ticks=4336 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-14 02:05:18.989275] [0x0000741135bdc200] [info]    [timetick=1590] planner returns
+[2026-07-14 02:05:18.989989] [0x0000741135bdc200] [info]    [timetick=1595] Agent 4 finishes task 180
+[2026-07-14 02:05:18.989998] [0x0000741135bdc200] [info]    Task 200 is revealed
+[2026-07-14 02:05:19.007071] [0x0000741135bdc200] [info]    [timetick=1600] planner returns
+[2026-07-14 02:05:19.007404] [0x0000741135bdc200] [info]    [timetick=1601] Agent 13 finishes task 182
+[2026-07-14 02:05:19.007413] [0x0000741135bdc200] [info]    Task 201 is revealed
+[2026-07-14 02:05:19.007519] [0x0000741135bdc200] [info]    [timetick=1602] Agent 33 finishes task 124
+[2026-07-14 02:05:19.007523] [0x0000741135bdc200] [info]    Task 202 is revealed
+[2026-07-14 02:05:19.024950] [0x0000741135bdc200] [info]    [timetick=1610] planner returns
+[2026-07-14 02:05:19.044727] [0x0000741135bdc200] [info]    [timetick=1620] planner returns
+[2026-07-14 02:05:19.071800] [0x0000741135bdc200] [info]    [timetick=1630] planner returns
+[2026-07-14 02:05:19.073007] [0x0000741135bdc200] [info]    [timetick=1640] Agent 22 finishes task 144
+[2026-07-14 02:05:19.073019] [0x0000741135bdc200] [info]    Task 203 is revealed
+[2026-07-14 02:05:19.089676] [0x0000741135bdc200] [info]    [timetick=1640] planner returns
+[2026-07-14 02:05:19.110678] [0x0000741135bdc200] [info]    [timetick=1650] planner returns
+[2026-07-14 02:05:19.111912] [0x0000741135bdc200] [info]    [timetick=1659] Agent 16 finishes task 161
+[2026-07-14 02:05:19.111924] [0x0000741135bdc200] [info]    Task 204 is revealed
+[2026-07-14 02:05:19.124713] [0x0000741135bdc200] [info]    [timetick=1660] planner returns
+[2026-07-14 02:05:19.137439] [0x0000741135bdc200] [info]    [timetick=1670] planner returns
+[2026-07-14 02:05:19.157627] [0x0000741135bdc200] [info]    [timetick=1680] planner returns
+[2026-07-14 02:05:19.172218] [0x0000741135bdc200] [info]    [timetick=1690] planner returns
+[2026-07-14 02:05:19.172806] [0x0000741135bdc200] [info]    [timetick=1693] Agent 26 finishes task 116
+[2026-07-14 02:05:19.172815] [0x0000741135bdc200] [info]    Task 205 is revealed
+[2026-07-14 02:05:19.183607] [0x0000741135bdc200] [info]    [timetick=1700] planner returns
+[2026-07-14 02:05:19.184492] [0x0000741135bdc200] [info]    [timetick=1706] Agent 2 finishes task 160
+[2026-07-14 02:05:19.184504] [0x0000741135bdc200] [info]    Task 206 is revealed
+[2026-07-14 02:05:19.202388] [0x0000741135bdc200] [info]    [timetick=1710] planner returns
+[2026-07-14 02:05:19.219342] [0x0000741135bdc200] [info]    [timetick=1720] planner returns
+[2026-07-14 02:05:19.219873] [0x0000741135bdc200] [info]    [timetick=1722] Agent 20 finishes task 163
+[2026-07-14 02:05:19.219885] [0x0000741135bdc200] [info]    Task 207 is revealed
+[2026-07-14 02:05:19.233959] [0x0000741135bdc200] [info]    [timetick=1730] planner returns
+[2026-07-14 02:05:19.252765] [0x0000741135bdc200] [info]    [timetick=1740] planner returns
+[2026-07-14 02:05:19.253395] [0x0000741135bdc200] [info]    [timetick=1744] Agent 33 finishes task 199
+[2026-07-14 02:05:19.253404] [0x0000741135bdc200] [info]    Task 208 is revealed
+[2026-07-14 02:05:19.253502] [0x0000741135bdc200] [info]    [timetick=1745] Agent 19 finishes task 133
+[2026-07-14 02:05:19.253507] [0x0000741135bdc200] [info]    Task 209 is revealed
+[2026-07-14 02:05:19.266504] [0x0000741135bdc200] [info]    [timetick=1750] planner returns
+[2026-07-14 02:05:19.267096] [0x0000741135bdc200] [info]    [timetick=1753] Agent 23 finishes task 158
+[2026-07-14 02:05:19.267105] [0x0000741135bdc200] [info]    Task 210 is revealed
+[2026-07-14 02:05:19.283311] [0x0000741135bdc200] [info]    [timetick=1760] planner returns
+[2026-07-14 02:05:19.284237] [0x0000741135bdc200] [info]    [timetick=1768] Agent 24 finishes task 94
+[2026-07-14 02:05:19.284249] [0x0000741135bdc200] [info]    Task 211 is revealed
+[2026-07-14 02:05:19.294527] [0x0000741135bdc200] [info]    [timetick=1770] planner returns
+[2026-07-14 02:05:19.307647] [0x0000741135bdc200] [info]    [timetick=1780] planner returns
+[2026-07-14 02:05:19.308123] [0x0000741135bdc200] [info]    [timetick=1782] Agent 6 finishes task 185
+[2026-07-14 02:05:19.308139] [0x0000741135bdc200] [info]    Task 212 is revealed
+[2026-07-14 02:05:19.318531] [0x0000741135bdc200] [info]    [timetick=1790] planner returns
+[2026-07-14 02:05:19.319231] [0x0000741135bdc200] [info]    [timetick=1795] Agent 36 finishes task 29
+[2026-07-14 02:05:19.319239] [0x0000741135bdc200] [info]    Task 213 is revealed
+[2026-07-14 02:05:19.329107] [0x0000741135bdc200] [info]    [timetick=1800] planner returns
+[2026-07-14 02:05:19.330272] [0x0000741135bdc200] [info]    [timetick=1810] Agent 7 finishes task 130
+[2026-07-14 02:05:19.330282] [0x0000741135bdc200] [info]    Task 214 is revealed
+[2026-07-14 02:05:19.353830] [0x0000741135bdc200] [info]    [timetick=1810] planner returns
+[2026-07-14 02:05:19.354628] [0x0000741135bdc200] [info]    [timetick=1816] Agent 11 finishes task 128
+[2026-07-14 02:05:19.354637] [0x0000741135bdc200] [info]    Task 215 is revealed
+[2026-07-14 02:05:19.377476] [0x0000741135bdc200] [info]    [timetick=1820] planner returns
+[2026-07-14 02:05:19.396346] [0x0000741135bdc200] [info]    [timetick=1830] planner returns
+[2026-07-14 02:05:19.396768] [0x0000741135bdc200] [info]    [timetick=1831] Agent 0 finishes task 183
+[2026-07-14 02:05:19.396778] [0x0000741135bdc200] [info]    Task 216 is revealed
+[2026-07-14 02:05:19.397342] [0x0000741135bdc200] [info]    [timetick=1837] Agent 15 finishes task 147
+[2026-07-14 02:05:19.397348] [0x0000741135bdc200] [info]    Task 217 is revealed
+[2026-07-14 02:05:19.408050] [0x0000741135bdc200] [info]    [timetick=1840] planner returns
+[2026-07-14 02:05:19.409044] [0x0000741135bdc200] [info]    [timetick=1847] Agent 10 finishes task 168
+[2026-07-14 02:05:19.409054] [0x0000741135bdc200] [info]    Task 218 is revealed
+[2026-07-14 02:05:19.433081] [0x0000741135bdc200] [info]    [timetick=1850] planner returns
+[2026-07-14 02:05:19.448176] [0x0000741135bdc200] [info]    [timetick=1860] planner returns
+[2026-07-14 02:05:19.462711] [0x0000741135bdc200] [info]    [timetick=1870] planner returns
+[2026-07-14 02:05:19.463583] [0x0000741135bdc200] [info]    [timetick=1877] Agent 39 finishes task 75
+[2026-07-14 02:05:19.463591] [0x0000741135bdc200] [info]    Task 219 is revealed
+[2026-07-14 02:05:19.475482] [0x0000741135bdc200] [info]    [timetick=1880] planner returns
+[2026-07-14 02:05:19.476354] [0x0000741135bdc200] [info]    [timetick=1886] Agent 29 finishes task 21
+[2026-07-14 02:05:19.476375] [0x0000741135bdc200] [info]    Task 220 is revealed
+[2026-07-14 02:05:19.488082] [0x0000741135bdc200] [info]    [timetick=1890] planner returns
+[2026-07-14 02:05:19.496421] [0x0000741135bdc200] [info]    [timetick=1900] planner returns
+[2026-07-14 02:05:19.497375] [0x0000741135bdc200] [info]    [timetick=1907] Agent 27 finishes task 178
+[2026-07-14 02:05:19.497384] [0x0000741135bdc200] [info]    Task 221 is revealed
+[2026-07-14 02:05:19.497569] [0x0000741135bdc200] [info]    [timetick=1909] Agent 37 finishes task 175
+[2026-07-14 02:05:19.497574] [0x0000741135bdc200] [info]    Task 222 is revealed
+[ATLAS:PLAN] cycles=192 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=63514 astar_expansions=34487491 cache_hit=30435 cache_miss=33079 horizon_depth=4 horizon_avg=3.30 horizon_robots=6812 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=2001 push_failures=94 nodes=25400 max_depth=7 certified_motions=22492 demoted_by_certificate=1088 budget_hits=0 deadline_hits=0 rot_geometry=2007 rot_shape=1844 rot_contention=557
+[ATLAS:HOLD] moved=19159 held_no_errand=1877 held_at_errand=1675 held_contended=2593 held_no_better_cell=96 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=22383 rejected=5087 (order_cut=4822) staged=17296 completed=17070 superseded=197 in_queue=29 eq1=1 eq2=1 order_stops=3137 build_us=11796 gate_us=151
+[ATLAS:CUT] cut_motions=4822 eq3=1 residue=0 oversupply=2318 contended=2298 no_supply=145 turning_root=12 held_root=49 unknown=0 retainable=4822
+[ATLAS:WALL] budget_ms=1000 windows=192 sched_ms_max=86.0 sched_ms_mean=16.7 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=17.1 util_max=0.086 util_mean=0.017 headroom_ms_mean=982.9 exec_ms_max=0.120 exec_ms_mean=0.0523 exec_ticks=1910 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=150 prio_urgency_mean=21.3 prio_urgency_max=118
+[ATLAS:STARVE_ORIGIN] starved=6999 eq4=1 residue=0 none=0 at_errand=0 no_prefix=50 cut_to_zero=2220 cut_then_drained=1932 staged_then_drained=2157 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=640 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=6999 eq5=1 residue=0 none=6999 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=76400 exclusive=1 productive=0.5144 no_errand=0.0596 no_route=0.0009 starved=0.0919 contended=0.0727 stopped_order=0.0261 stopped_cert=0.0400 delayed=0.0027 turning=0.1622 at_errand=0.0323
+[ATLAS:ROUTE] legs=305 shortest=9981 forwards=34210 detour=3.428 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=192 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=70925 moving=0.717 blocked_cert=0.054 blocked_order=0.044 starved=0.185 no_progress_max=0.088 delayed_ticks=209 idle_ticks=5266 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-14 02:05:19.507699] [0x0000741135bdc200] [info]    [timetick=1910] planner returns
+[2026-07-14 02:05:19.522679] [0x0000741135bdc200] [info]    [timetick=1920] planner returns
+[2026-07-14 02:05:19.539741] [0x0000741135bdc200] [info]    [timetick=1930] planner returns
+[2026-07-14 02:05:19.551940] [0x0000741135bdc200] [info]    [timetick=1940] planner returns
+[2026-07-14 02:05:19.563226] [0x0000741135bdc200] [info]    [timetick=1950] planner returns
+[2026-07-14 02:05:19.576248] [0x0000741135bdc200] [info]    [timetick=1960] planner returns
+[2026-07-14 02:05:19.586727] [0x0000741135bdc200] [info]    [timetick=1970] planner returns
+[2026-07-14 02:05:19.599777] [0x0000741135bdc200] [info]    [timetick=1980] planner returns
+[2026-07-14 02:05:19.608603] [0x0000741135bdc200] [info]    [timetick=1990] planner returns
+[2026-07-14 02:05:19.619751] [0x0000741135bdc200] [info]    [timetick=2000] planner returns
+[2026-07-14 02:05:19.629171] [0x0000741135bdc200] [info]    [timetick=2010] planner returns
+[2026-07-14 02:05:19.638387] [0x0000741135bdc200] [info]    [timetick=2020] planner returns
+[2026-07-14 02:05:19.649994] [0x0000741135bdc200] [info]    [timetick=2030] planner returns
+[2026-07-14 02:05:19.663017] [0x0000741135bdc200] [info]    [timetick=2040] planner returns
+[2026-07-14 02:05:19.663791] [0x0000741135bdc200] [info]    [timetick=2045] Agent 15 finishes task 220
+[2026-07-14 02:05:19.663800] [0x0000741135bdc200] [info]    Task 223 is revealed
+[2026-07-14 02:05:19.667698] [0x0000741135bdc200] [info]    [timetick=2050] planner returns
+[2026-07-14 02:05:19.668187] [0x0000741135bdc200] [info]    [timetick=2052] Agent 18 finishes task 152
+[2026-07-14 02:05:19.668203] [0x0000741135bdc200] [info]    Task 224 is revealed
+[2026-07-14 02:05:19.668303] [0x0000741135bdc200] [info]    [timetick=2053] Agent 8 finishes task 162
+[2026-07-14 02:05:19.668308] [0x0000741135bdc200] [info]    Task 225 is revealed
+[2026-07-14 02:05:19.672809] [0x0000741135bdc200] [info]    [timetick=2060] planner returns
+[2026-07-14 02:05:19.673501] [0x0000741135bdc200] [info]    [timetick=2064] Agent 30 finishes task 186
+[2026-07-14 02:05:19.673512] [0x0000741135bdc200] [info]    Task 226 is revealed
+[2026-07-14 02:05:19.681249] [0x0000741135bdc200] [info]    [timetick=2070] planner returns
+[2026-07-14 02:05:19.682215] [0x0000741135bdc200] [info]    [timetick=2077] Agent 6 finishes task 210
+[2026-07-14 02:05:19.682224] [0x0000741135bdc200] [info]    [timetick=2077] Agent 22 finishes task 118
+[2026-07-14 02:05:19.682228] [0x0000741135bdc200] [info]    Task 227 is revealed
+[2026-07-14 02:05:19.682231] [0x0000741135bdc200] [info]    Task 228 is revealed
+[2026-07-14 02:05:19.690400] [0x0000741135bdc200] [info]    [timetick=2080] planner returns
+[2026-07-14 02:05:19.701834] [0x0000741135bdc200] [info]    [timetick=2090] planner returns
+[2026-07-14 02:05:19.702162] [0x0000741135bdc200] [info]    [timetick=2091] Agent 16 finishes task 200
+[2026-07-14 02:05:19.702171] [0x0000741135bdc200] [info]    Task 229 is revealed
+[2026-07-14 02:05:19.712814] [0x0000741135bdc200] [info]    [timetick=2100] planner returns
+[2026-07-14 02:05:19.713151] [0x0000741135bdc200] [info]    [timetick=2101] Agent 32 finishes task 159
+[2026-07-14 02:05:19.713159] [0x0000741135bdc200] [info]    Task 230 is revealed
+[2026-07-14 02:05:19.713621] [0x0000741135bdc200] [info]    [timetick=2106] Agent 4 finishes task 197
+[2026-07-14 02:05:19.713626] [0x0000741135bdc200] [info]    Task 231 is revealed
+[2026-07-14 02:05:19.713808] [0x0000741135bdc200] [info]    [timetick=2108] Agent 25 finishes task 30
+[2026-07-14 02:05:19.713813] [0x0000741135bdc200] [info]    Task 232 is revealed
+[2026-07-14 02:05:19.727792] [0x0000741135bdc200] [info]    [timetick=2110] planner returns
+[2026-07-14 02:05:19.728755] [0x0000741135bdc200] [info]    [timetick=2117] Agent 2 finishes task 191
+[2026-07-14 02:05:19.728767] [0x0000741135bdc200] [info]    Task 233 is revealed
+[2026-07-14 02:05:19.729031] [0x0000741135bdc200] [info]    [timetick=2120] Agent 29 finishes task 222
+[2026-07-14 02:05:19.729036] [0x0000741135bdc200] [info]    Task 234 is revealed
+[2026-07-14 02:05:19.743795] [0x0000741135bdc200] [info]    [timetick=2120] planner returns
+[2026-07-14 02:05:19.758268] [0x0000741135bdc200] [info]    [timetick=2130] planner returns
+[2026-07-14 02:05:19.758602] [0x0000741135bdc200] [info]    [timetick=2131] Agent 28 finishes task 176
+[2026-07-14 02:05:19.758611] [0x0000741135bdc200] [info]    Task 235 is revealed
+[2026-07-14 02:05:19.773429] [0x0000741135bdc200] [info]    [timetick=2140] planner returns
+[2026-07-14 02:05:19.793321] [0x0000741135bdc200] [info]    [timetick=2150] planner returns
+[2026-07-14 02:05:19.793705] [0x0000741135bdc200] [info]    [timetick=2151] Agent 13 finishes task 201
+[2026-07-14 02:05:19.793714] [0x0000741135bdc200] [info]    Task 236 is revealed
+[2026-07-14 02:05:19.801521] [0x0000741135bdc200] [info]    [timetick=2160] planner returns
+[2026-07-14 02:05:19.807802] [0x0000741135bdc200] [info]    [timetick=2170] planner returns
+[2026-07-14 02:05:19.818200] [0x0000741135bdc200] [info]    [timetick=2180] planner returns
+[2026-07-14 02:05:19.826729] [0x0000741135bdc200] [info]    [timetick=2190] planner returns
+[2026-07-14 02:05:19.833850] [0x0000741135bdc200] [info]    [timetick=2200] planner returns
+[2026-07-14 02:05:19.841027] [0x0000741135bdc200] [info]    [timetick=2210] planner returns
+[2026-07-14 02:05:19.841525] [0x0000741135bdc200] [info]    [timetick=2213] Agent 36 finishes task 213
+[2026-07-14 02:05:19.841534] [0x0000741135bdc200] [info]    Task 237 is revealed
+[2026-07-14 02:05:19.851035] [0x0000741135bdc200] [info]    [timetick=2220] planner returns
+[ATLAS:PLAN] cycles=224 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=75902 astar_expansions=37889742 cache_hit=39345 cache_miss=36557 horizon_depth=4 horizon_avg=3.31 horizon_robots=7967 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=2300 push_failures=109 nodes=29669 max_depth=7 certified_motions=26350 demoted_by_certificate=1216 budget_hits=0 deadline_hits=0 rot_geometry=2375 rot_shape=2124 rot_contention=644
+[ATLAS:HOLD] moved=22440 held_no_errand=2217 held_at_errand=1860 held_contended=3006 held_no_better_cell=146 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=26231 rejected=6081 (order_cut=5708) staged=20150 completed=19847 superseded=275 in_queue=28 eq1=1 eq2=1 order_stops=3941 build_us=13969 gate_us=163
+[ATLAS:CUT] cut_motions=5708 eq3=1 residue=0 oversupply=2758 contended=2719 no_supply=167 turning_root=15 held_root=49 unknown=0 retainable=5708
+[ATLAS:WALL] budget_ms=1000 windows=224 sched_ms_max=86.0 sched_ms_mean=15.8 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=16.1 util_max=0.086 util_mean=0.016 headroom_ms_mean=983.9 exec_ms_max=0.120 exec_ms_mean=0.0526 exec_ticks=2230 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=150 prio_urgency_mean=23.3 prio_urgency_max=150
+[ATLAS:STARVE_ORIGIN] starved=8169 eq4=1 residue=0 none=0 at_errand=0 no_prefix=50 cut_to_zero=2640 cut_then_drained=2167 staged_then_drained=2432 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=880 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=8169 eq5=1 residue=0 none=8169 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=89200 exclusive=1 productive=0.5121 no_errand=0.0609 no_route=0.0012 starved=0.0918 contended=0.0738 stopped_order=0.0266 stopped_cert=0.0412 delayed=0.0026 turning=0.1617 at_errand=0.0307
+[ATLAS:ROUTE] legs=341 shortest=11146 forwards=38537 detour=3.457 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=224 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=82720 moving=0.715 blocked_cert=0.055 blocked_order=0.047 starved=0.183 no_progress_max=0.088 delayed_ticks=234 idle_ticks=6246 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-14 02:05:19.856306] [0x0000741135bdc200] [info]    [timetick=2230] planner returns
+[2026-07-14 02:05:19.856721] [0x0000741135bdc200] [info]    [timetick=2231] Agent 35 finishes task 190
+[2026-07-14 02:05:19.856730] [0x0000741135bdc200] [info]    Task 238 is revealed
+[2026-07-14 02:05:19.861021] [0x0000741135bdc200] [info]    [timetick=2240] planner returns
+[2026-07-14 02:05:19.861651] [0x0000741135bdc200] [info]    [timetick=2244] Agent 33 finishes task 203
+[2026-07-14 02:05:19.861660] [0x0000741135bdc200] [info]    Task 239 is revealed
+[2026-07-14 02:05:19.861927] [0x0000741135bdc200] [info]    [timetick=2247] Agent 15 finishes task 204
+[2026-07-14 02:05:19.861931] [0x0000741135bdc200] [info]    Task 240 is revealed
+[2026-07-14 02:05:19.862107] [0x0000741135bdc200] [info]    [timetick=2249] Agent 7 finishes task 173
+[2026-07-14 02:05:19.862112] [0x0000741135bdc200] [info]    Task 241 is revealed
+[2026-07-14 02:05:19.869853] [0x0000741135bdc200] [info]    [timetick=2250] planner returns
+[2026-07-14 02:05:19.870145] [0x0000741135bdc200] [info]    [timetick=2251] Agent 23 finishes task 205
+[2026-07-14 02:05:19.870154] [0x0000741135bdc200] [info]    Task 242 is revealed
+[2026-07-14 02:05:19.884521] [0x0000741135bdc200] [info]    [timetick=2260] planner returns
+[2026-07-14 02:05:19.885689] [0x0000741135bdc200] [info]    [timetick=2269] Agent 34 finishes task 184
+[2026-07-14 02:05:19.885698] [0x0000741135bdc200] [info]    Task 243 is revealed
+[2026-07-14 02:05:19.895344] [0x0000741135bdc200] [info]    [timetick=2270] planner returns
+[2026-07-14 02:05:19.895813] [0x0000741135bdc200] [info]    [timetick=2272] Agent 22 finishes task 217
+[2026-07-14 02:05:19.895822] [0x0000741135bdc200] [info]    Task 244 is revealed
+[2026-07-14 02:05:19.895971] [0x0000741135bdc200] [info]    [timetick=2273] Agent 26 finishes task 202
+[2026-07-14 02:05:19.895983] [0x0000741135bdc200] [info]    Task 245 is revealed
+[2026-07-14 02:05:19.915977] [0x0000741135bdc200] [info]    [timetick=2280] planner returns
+[2026-07-14 02:05:19.916804] [0x0000741135bdc200] [info]    [timetick=2287] Agent 10 finishes task 224
+[2026-07-14 02:05:19.916812] [0x0000741135bdc200] [info]    [timetick=2287] Agent 32 finishes task 225
+[2026-07-14 02:05:19.916816] [0x0000741135bdc200] [info]    Task 246 is revealed
+[2026-07-14 02:05:19.916821] [0x0000741135bdc200] [info]    Task 247 is revealed
+[2026-07-14 02:05:19.928887] [0x0000741135bdc200] [info]    [timetick=2290] planner returns
+[2026-07-14 02:05:19.937261] [0x0000741135bdc200] [info]    [timetick=2300] planner returns
+[2026-07-14 02:05:19.938026] [0x0000741135bdc200] [info]    [timetick=2306] Agent 9 finishes task 194
+[2026-07-14 02:05:19.938035] [0x0000741135bdc200] [info]    Task 248 is revealed
+[2026-07-14 02:05:19.950467] [0x0000741135bdc200] [info]    [timetick=2310] planner returns
+[2026-07-14 02:05:19.951634] [0x0000741135bdc200] [info]    [timetick=2320] Agent 6 finishes task 233
+[2026-07-14 02:05:19.951643] [0x0000741135bdc200] [info]    Task 249 is revealed
+[2026-07-14 02:05:19.966971] [0x0000741135bdc200] [info]    [timetick=2320] planner returns
+[2026-07-14 02:05:19.967381] [0x0000741135bdc200] [info]    [timetick=2321] Agent 7 finishes task 227
+[2026-07-14 02:05:19.967390] [0x0000741135bdc200] [info]    Task 250 is revealed
+[2026-07-14 02:05:19.975938] [0x0000741135bdc200] [info]    [timetick=2330] planner returns
+[2026-07-14 02:05:19.981515] [0x0000741135bdc200] [info]    [timetick=2340] planner returns
+[2026-07-14 02:05:19.989624] [0x0000741135bdc200] [info]    [timetick=2350] planner returns
+[2026-07-14 02:05:19.990082] [0x0000741135bdc200] [info]    [timetick=2352] Agent 38 finishes task 171
+[2026-07-14 02:05:19.990094] [0x0000741135bdc200] [info]    Task 251 is revealed
+[2026-07-14 02:05:19.990887] [0x0000741135bdc200] [info]    [timetick=2359] Agent 13 finishes task 238
+[2026-07-14 02:05:19.990893] [0x0000741135bdc200] [info]    Task 252 is revealed
+[2026-07-14 02:05:19.995913] [0x0000741135bdc200] [info]    [timetick=2360] planner returns
+[2026-07-14 02:05:19.996610] [0x0000741135bdc200] [info]    [timetick=2366] Agent 24 finishes task 211
+[2026-07-14 02:05:19.996620] [0x0000741135bdc200] [info]    Task 253 is revealed
+[2026-07-14 02:05:20.004150] [0x0000741135bdc200] [info]    [timetick=2370] planner returns
+[2026-07-14 02:05:20.004648] [0x0000741135bdc200] [info]    [timetick=2373] Agent 4 finishes task 230
+[2026-07-14 02:05:20.004657] [0x0000741135bdc200] [info]    Task 254 is revealed
+[2026-07-14 02:05:20.004940] [0x0000741135bdc200] [info]    [timetick=2376] Agent 2 finishes task 234
+[2026-07-14 02:05:20.004945] [0x0000741135bdc200] [info]    Task 255 is revealed
+[2026-07-14 02:05:20.005172] [0x0000741135bdc200] [info]    [timetick=2378] Agent 19 finishes task 209
+[2026-07-14 02:05:20.005180] [0x0000741135bdc200] [info]    Task 256 is revealed
+[2026-07-14 02:05:20.005364] [0x0000741135bdc200] [info]    [timetick=2380] Agent 37 finishes task 215
+[2026-07-14 02:05:20.005369] [0x0000741135bdc200] [info]    Task 257 is revealed
+[2026-07-14 02:05:20.013620] [0x0000741135bdc200] [info]    [timetick=2380] planner returns
+[2026-07-14 02:05:20.030630] [0x0000741135bdc200] [info]    [timetick=2390] planner returns
+[2026-07-14 02:05:20.031269] [0x0000741135bdc200] [info]    [timetick=2394] Agent 21 finishes task 132
+[2026-07-14 02:05:20.031279] [0x0000741135bdc200] [info]    Task 258 is revealed
+[2026-07-14 02:05:20.041879] [0x0000741135bdc200] [info]    [timetick=2400] planner returns
+[2026-07-14 02:05:20.056005] [0x0000741135bdc200] [info]    [timetick=2410] planner returns
+[2026-07-14 02:05:20.056737] [0x0000741135bdc200] [info]    [timetick=2415] Agent 9 finishes task 216
+[2026-07-14 02:05:20.056746] [0x0000741135bdc200] [info]    Task 259 is revealed
+[2026-07-14 02:05:20.073933] [0x0000741135bdc200] [info]    [timetick=2420] planner returns
+[2026-07-14 02:05:20.096403] [0x0000741135bdc200] [info]    [timetick=2430] planner returns
+[2026-07-14 02:05:20.097460] [0x0000741135bdc200] [info]    [timetick=2439] Agent 22 finishes task 236
+[2026-07-14 02:05:20.097469] [0x0000741135bdc200] [info]    Task 260 is revealed
+[2026-07-14 02:05:20.111430] [0x0000741135bdc200] [info]    [timetick=2440] planner returns
+[2026-07-14 02:05:20.121566] [0x0000741135bdc200] [info]    [timetick=2450] planner returns
+[2026-07-14 02:05:20.122448] [0x0000741135bdc200] [info]    [timetick=2458] Agent 15 finishes task 232
+[2026-07-14 02:05:20.122456] [0x0000741135bdc200] [info]    [timetick=2458] Agent 16 finishes task 240
+[2026-07-14 02:05:20.122460] [0x0000741135bdc200] [info]    Task 261 is revealed
+[2026-07-14 02:05:20.122464] [0x0000741135bdc200] [info]    Task 262 is revealed
+[2026-07-14 02:05:20.130663] [0x0000741135bdc200] [info]    [timetick=2460] planner returns
+[2026-07-14 02:05:20.131447] [0x0000741135bdc200] [info]    [timetick=2466] Agent 30 finishes task 212
+[2026-07-14 02:05:20.131456] [0x0000741135bdc200] [info]    Task 263 is revealed
+[2026-07-14 02:05:20.142908] [0x0000741135bdc200] [info]    [timetick=2470] planner returns
+[2026-07-14 02:05:20.143981] [0x0000741135bdc200] [info]    [timetick=2477] Agent 27 finishes task 221
+[2026-07-14 02:05:20.143992] [0x0000741135bdc200] [info]    Task 264 is revealed
+[2026-07-14 02:05:20.157830] [0x0000741135bdc200] [info]    [timetick=2480] planner returns
+[2026-07-14 02:05:20.158524] [0x0000741135bdc200] [info]    [timetick=2485] Agent 31 finishes task 169
+[2026-07-14 02:05:20.158533] [0x0000741135bdc200] [info]    Task 265 is revealed
+[2026-07-14 02:05:20.177160] [0x0000741135bdc200] [info]    [timetick=2490] planner returns
+[2026-07-14 02:05:20.194067] [0x0000741135bdc200] [info]    [timetick=2500] planner returns
+[2026-07-14 02:05:20.194715] [0x0000741135bdc200] [info]    [timetick=2504] Agent 26 finishes task 244
+[2026-07-14 02:05:20.194723] [0x0000741135bdc200] [info]    Task 266 is revealed
+[2026-07-14 02:05:20.208088] [0x0000741135bdc200] [info]    [timetick=2510] planner returns
+[2026-07-14 02:05:20.208757] [0x0000741135bdc200] [info]    [timetick=2514] Agent 23 finishes task 242
+[2026-07-14 02:05:20.208765] [0x0000741135bdc200] [info]    Task 267 is revealed
+[2026-07-14 02:05:20.222612] [0x0000741135bdc200] [info]    [timetick=2520] planner returns
+[2026-07-14 02:05:20.236685] [0x0000741135bdc200] [info]    [timetick=2530] planner returns
+[2026-07-14 02:05:20.237766] [0x0000741135bdc200] [info]    [timetick=2538] Agent 7 finishes task 246
+[2026-07-14 02:05:20.237783] [0x0000741135bdc200] [info]    [timetick=2538] Agent 13 finishes task 257
+[2026-07-14 02:05:20.237788] [0x0000741135bdc200] [info]    Task 268 is revealed
+[2026-07-14 02:05:20.237792] [0x0000741135bdc200] [info]    Task 269 is revealed
+[2026-07-14 02:05:20.251453] [0x0000741135bdc200] [info]    [timetick=2540] planner returns
+[2026-07-14 02:05:20.252387] [0x0000741135bdc200] [info]    [timetick=2547] Agent 29 finishes task 229
+[2026-07-14 02:05:20.252399] [0x0000741135bdc200] [info]    Task 270 is revealed
+[2026-07-14 02:05:20.252674] [0x0000741135bdc200] [info]    [timetick=2550] Agent 8 finishes task 181
+[2026-07-14 02:05:20.252680] [0x0000741135bdc200] [info]    Task 271 is revealed
+[ATLAS:SCHED] cycles=256 patch_entries=245 applied=245 skipped_stale=0 skipped_live_dup=0 skipped_build=3107 conserved=1
+[ATLAS:PLAN] cycles=256 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=91006 astar_expansions=41933100 cache_hit=50467 cache_miss=40539 horizon_depth=4 horizon_avg=3.29 horizon_robots=9052 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=2620 push_failures=113 nodes=34007 max_depth=7 certified_motions=29809 demoted_by_certificate=1365 budget_hits=0 deadline_hits=0 rot_geometry=2729 rot_shape=2362 rot_contention=738
+[ATLAS:HOLD] moved=25399 held_no_errand=2812 held_at_errand=2123 held_contended=3479 held_no_better_cell=194 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=29699 rejected=6887 (order_cut=6431) staged=22812 completed=22428 superseded=354 in_queue=30 eq1=1 eq2=1 order_stops=4578 build_us=15802 gate_us=180
+[ATLAS:CUT] cut_motions=6431 eq3=1 residue=0 oversupply=3121 contended=3038 no_supply=208 turning_root=15 held_root=49 unknown=0 retainable=6431
+[ATLAS:WALL] budget_ms=1000 windows=256 sched_ms_max=86.0 sched_ms_mean=15.3 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=15.7 util_max=0.086 util_mean=0.016 headroom_ms_mean=984.3 exec_ms_max=0.120 exec_ms_mean=0.0524 exec_ticks=2550 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=159 prio_urgency_mean=24.7 prio_urgency_max=182
+[ATLAS:STARVE_ORIGIN] starved=9345 eq4=1 residue=0 none=0 at_errand=0 no_prefix=50 cut_to_zero=3090 cut_then_drained=2347 staged_then_drained=2748 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=1110 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=9345 eq5=1 residue=0 none=9345 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=102000 exclusive=1 productive=0.5054 no_errand=0.0674 no_route=0.0014 starved=0.0919 contended=0.0755 stopped_order=0.0260 stopped_cert=0.0420 delayed=0.0026 turning=0.1599 at_errand=0.0304
+[ATLAS:ROUTE] legs=406 shortest=13129 forwards=45455 detour=3.462 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=256 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=93825 moving=0.710 blocked_cert=0.057 blocked_order=0.048 starved=0.185 no_progress_max=0.152 delayed_ticks=268 idle_ticks=7907 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=FAIL
+[2026-07-14 02:05:20.261899] [0x0000741135bdc200] [info]    [timetick=2550] planner returns
+[ATLAS:EXEC] cycle=256 staged=22541 completed=22434 in_queue=107 superseded=354 rejected=6914 published=29809 independent=29809 ind_ok=1 closes=1 mismatch=0 degraded=0 identity_rejects=0 stall_releases=146 order_cut=6458 order_stops=4578
+[ATLAS:PERF] plan_calls=256 plan_p50_us=500 plan_p95_us=500 plan_p99_us=1000 plan_max_us=657 exec_calls=2550 exec_p50_us=50 exec_p95_us=100 exec_p99_us=100 exec_max_us=114 busy_after_deadline=0 cache_invalidations=0 ledger_cycles=256 ledger_closed=256 all_closed=1 ever_open=0 sched_conserved=1 ind_ok_all=1
+[2026-07-14 02:05:20.274063] [0x0000741135bdc200] [info]    [timetick=2560] planner returns
+[2026-07-14 02:05:20.281860] [0x0000741135bdc200] [info]    [timetick=2570] planner returns
+[2026-07-14 02:05:20.282533] [0x0000741135bdc200] [info]    [timetick=2575] Agent 37 finishes task 248
+[2026-07-14 02:05:20.282542] [0x0000741135bdc200] [info]    Task 272 is revealed
+[2026-07-14 02:05:20.282900] [0x0000741135bdc200] [info]    [timetick=2579] Agent 2 finishes task 243
+[2026-07-14 02:05:20.282905] [0x0000741135bdc200] [info]    Task 273 is revealed
+[2026-07-14 02:05:20.290834] [0x0000741135bdc200] [info]    [timetick=2580] planner returns
+[2026-07-14 02:05:20.305079] [0x0000741135bdc200] [info]    [timetick=2590] planner returns
+[2026-07-14 02:05:20.305509] [0x0000741135bdc200] [info]    [timetick=2592] Agent 39 finishes task 219
+[2026-07-14 02:05:20.305519] [0x0000741135bdc200] [info]    Task 274 is revealed
+[2026-07-14 02:05:20.305620] [0x0000741135bdc200] [info]    [timetick=2593] Agent 33 finishes task 241
+[2026-07-14 02:05:20.305624] [0x0000741135bdc200] [info]    Task 275 is revealed
+[2026-07-14 02:05:20.325780] [0x0000741135bdc200] [info]    [timetick=2600] planner returns
+[2026-07-14 02:05:20.326220] [0x0000741135bdc200] [info]    [timetick=2603] Agent 9 finishes task 245
+[2026-07-14 02:05:20.326230] [0x0000741135bdc200] [info]    Task 276 is revealed
+[2026-07-14 02:05:20.344771] [0x0000741135bdc200] [info]    [timetick=2610] planner returns
+[2026-07-14 02:05:20.345310] [0x0000741135bdc200] [info]    [timetick=2612] Agent 11 finishes task 214
+[2026-07-14 02:05:20.345320] [0x0000741135bdc200] [info]    Task 277 is revealed
+[2026-07-14 02:05:20.345538] [0x0000741135bdc200] [info]    [timetick=2615] Agent 12 finishes task 47
+[2026-07-14 02:05:20.345543] [0x0000741135bdc200] [info]    Task 278 is revealed
+[2026-07-14 02:05:20.359377] [0x0000741135bdc200] [info]    [timetick=2620] planner returns
+[2026-07-14 02:05:20.379781] [0x0000741135bdc200] [info]    [timetick=2630] planner returns
+[2026-07-14 02:05:20.380380] [0x0000741135bdc200] [info]    [timetick=2633] Agent 20 finishes task 206
+[2026-07-14 02:05:20.380392] [0x0000741135bdc200] [info]    Task 279 is revealed
+[2026-07-14 02:05:20.398055] [0x0000741135bdc200] [info]    [timetick=2640] planner returns
+[2026-07-14 02:05:20.406266] [0x0000741135bdc200] [info]    [timetick=2650] planner returns
+[2026-07-14 02:05:20.424618] [0x0000741135bdc200] [info]    [timetick=2660] planner returns
+[2026-07-14 02:05:20.425278] [0x0000741135bdc200] [info]    [timetick=2663] Agent 0 finishes task 207
+[2026-07-14 02:05:20.425287] [0x0000741135bdc200] [info]    Task 280 is revealed
+[2026-07-14 02:05:20.425386] [0x0000741135bdc200] [info]    [timetick=2664] Agent 6 finishes task 269
+[2026-07-14 02:05:20.425391] [0x0000741135bdc200] [info]    Task 281 is revealed
+[2026-07-14 02:05:20.425806] [0x0000741135bdc200] [info]    [timetick=2669] Agent 38 finishes task 228
+[2026-07-14 02:05:20.425811] [0x0000741135bdc200] [info]    Task 282 is revealed
+[2026-07-14 02:05:20.430115] [0x0000741135bdc200] [info]    [timetick=2670] planner returns
+[2026-07-14 02:05:20.430677] [0x0000741135bdc200] [info]    [timetick=2673] Agent 10 finishes task 247
+[2026-07-14 02:05:20.430686] [0x0000741135bdc200] [info]    Task 283 is revealed
+[2026-07-14 02:05:20.439171] [0x0000741135bdc200] [info]    [timetick=2680] planner returns
+[2026-07-14 02:05:20.449719] [0x0000741135bdc200] [info]    [timetick=2690] planner returns
+[2026-07-14 02:05:20.450652] [0x0000741135bdc200] [info]    [timetick=2697] Agent 8 finishes task 271
+[2026-07-14 02:05:20.450661] [0x0000741135bdc200] [info]    Task 284 is revealed
+[2026-07-14 02:05:20.460208] [0x0000741135bdc200] [info]    [timetick=2700] planner returns
+[2026-07-14 02:05:20.472298] [0x0000741135bdc200] [info]    [timetick=2710] planner returns
+[2026-07-14 02:05:20.484023] [0x0000741135bdc200] [info]    [timetick=2720] planner returns
+[2026-07-14 02:05:20.491001] [0x0000741135bdc200] [info]    [timetick=2730] planner returns
+[2026-07-14 02:05:20.492109] [0x0000741135bdc200] [info]    [timetick=2740] Agent 26 finishes task 260
+[2026-07-14 02:05:20.492121] [0x0000741135bdc200] [info]    Task 285 is revealed
+[2026-07-14 02:05:20.499046] [0x0000741135bdc200] [info]    [timetick=2740] planner returns
+[2026-07-14 02:05:20.499813] [0x0000741135bdc200] [info]    [timetick=2746] Agent 36 finishes task 154
+[2026-07-14 02:05:20.499822] [0x0000741135bdc200] [info]    Task 286 is revealed
+[2026-07-14 02:05:20.506604] [0x0000741135bdc200] [info]    [timetick=2750] planner returns
+[2026-07-14 02:05:20.514814] [0x0000741135bdc200] [info]    [timetick=2760] planner returns
+[2026-07-14 02:05:20.519274] [0x0000741135bdc200] [info]    [timetick=2770] planner returns
+[2026-07-14 02:05:20.523110] [0x0000741135bdc200] [info]    [timetick=2780] planner returns
+[2026-07-14 02:05:20.523580] [0x0000741135bdc200] [info]    [timetick=2782] Agent 31 finishes task 252
+[2026-07-14 02:05:20.523588] [0x0000741135bdc200] [info]    Task 287 is revealed
+[2026-07-14 02:05:20.533299] [0x0000741135bdc200] [info]    [timetick=2790] planner returns
+[2026-07-14 02:05:20.533894] [0x0000741135bdc200] [info]    [timetick=2794] Agent 2 finishes task 270
+[2026-07-14 02:05:20.533903] [0x0000741135bdc200] [info]    Task 288 is revealed
+[2026-07-14 02:05:20.534003] [0x0000741135bdc200] [info]    [timetick=2795] Agent 0 finishes task 267
+[2026-07-14 02:05:20.534007] [0x0000741135bdc200] [info]    Task 289 is revealed
+[2026-07-14 02:05:20.534429] [0x0000741135bdc200] [info]    [timetick=2800] Agent 24 finishes task 258
+[2026-07-14 02:05:20.534434] [0x0000741135bdc200] [info]    Task 290 is revealed
+[2026-07-14 02:05:20.539617] [0x0000741135bdc200] [info]    [timetick=2800] planner returns
+[2026-07-14 02:05:20.540401] [0x0000741135bdc200] [info]    [timetick=2805] Agent 16 finishes task 249
+[2026-07-14 02:05:20.540413] [0x0000741135bdc200] [info]    Task 291 is revealed
+[2026-07-14 02:05:20.540597] [0x0000741135bdc200] [info]    [timetick=2807] Agent 28 finishes task 255
+[2026-07-14 02:05:20.540602] [0x0000741135bdc200] [info]    [timetick=2807] Agent 34 finishes task 188
+[2026-07-14 02:05:20.540606] [0x0000741135bdc200] [info]    Task 292 is revealed
+[2026-07-14 02:05:20.540609] [0x0000741135bdc200] [info]    Task 293 is revealed
+[2026-07-14 02:05:20.554020] [0x0000741135bdc200] [info]    [timetick=2810] planner returns
+[2026-07-14 02:05:20.554935] [0x0000741135bdc200] [info]    [timetick=2817] Agent 3 finishes task 187
+[2026-07-14 02:05:20.554944] [0x0000741135bdc200] [info]    Task 294 is revealed
+[2026-07-14 02:05:20.555127] [0x0000741135bdc200] [info]    [timetick=2819] Agent 22 finishes task 253
+[2026-07-14 02:05:20.555131] [0x0000741135bdc200] [info]    Task 295 is revealed
+[2026-07-14 02:05:20.568894] [0x0000741135bdc200] [info]    [timetick=2820] planner returns
+[2026-07-14 02:05:20.581650] [0x0000741135bdc200] [info]    [timetick=2830] planner returns
+[2026-07-14 02:05:20.591778] [0x0000741135bdc200] [info]    [timetick=2840] planner returns
+[2026-07-14 02:05:20.592447] [0x0000741135bdc200] [info]    [timetick=2845] Agent 39 finishes task 256
+[2026-07-14 02:05:20.592458] [0x0000741135bdc200] [info]    Task 296 is revealed
+[2026-07-14 02:05:20.599769] [0x0000741135bdc200] [info]    [timetick=2850] planner returns
+[2026-07-14 02:05:20.614731] [0x0000741135bdc200] [info]    [timetick=2860] planner returns
+[2026-07-14 02:05:20.615464] [0x0000741135bdc200] [info]    [timetick=2864] Agent 9 finishes task 237
+[2026-07-14 02:05:20.615474] [0x0000741135bdc200] [info]    Task 297 is revealed
+[ATLAS:PLAN] cycles=288 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=105662 astar_expansions=45515112 cache_hit=61773 cache_miss=43889 horizon_depth=4 horizon_avg=3.30 horizon_robots=10114 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=2919 push_failures=124 nodes=38323 max_depth=7 certified_motions=33402 demoted_by_certificate=1493 budget_hits=0 deadline_hits=0 rot_geometry=3081 rot_shape=2638 rot_contention=811
+[ATLAS:HOLD] moved=28464 held_no_errand=3465 held_at_errand=2347 held_contended=3731 held_no_better_cell=316 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=33288 rejected=7582 (order_cut=7101) staged=25706 completed=25301 superseded=376 in_queue=29 eq1=1 eq2=1 order_stops=4884 build_us=17996 gate_us=210
+[ATLAS:CUT] cut_motions=7101 eq3=1 residue=0 oversupply=3522 contended=3282 no_supply=215 turning_root=19 held_root=63 unknown=0 retainable=7101
+[ATLAS:WALL] budget_ms=1000 windows=288 sched_ms_max=86.0 sched_ms_mean=14.8 plan_ms_mean=0.4 window_ms_max=86.3 window_ms_mean=15.1 util_max=0.086 util_mean=0.015 headroom_ms_mean=984.9 exec_ms_max=0.120 exec_ms_mean=0.0521 exec_ticks=2870 threads=1 depth_mean=4.00 depth_max=4 drain_permille_mean=162 prio_urgency_mean=25.6 prio_urgency_max=188
+[ATLAS:STARVE_ORIGIN] starved=10284 eq4=1 residue=0 none=0 at_errand=0 no_prefix=50 cut_to_zero=3360 cut_then_drained=2600 staged_then_drained=3094 not_adopted_stale=0 not_adopted_digest=0 not_adopted_residual=0 not_adopted_diverged=1180 stall_released=0 superseded=0 reconcile_divergence=0 unknown=0
+[ATLAS:STARVE_OPP] probe=0 starved=10284 eq5=1 residue=0 none=10284 would_go=0 blocked_by_order=0 blocked_by_certificate=0 no_legal_front=0
+[ATLAS:RESEARCH] cut_lookups=0 cut_misses=0 cut_expansions=0 cut_us=0 other_lookups=0 other_misses=0 other_expansions=0 other_us=0 cut_miss_rate=0.0000 other_miss_rate=0.0000
+[ATLAS:M0] ticks=114800 exclusive=1 productive=0.5065 no_errand=0.0740 no_route=0.0031 starved=0.0898 contended=0.0709 stopped_order=0.0251 stopped_cert=0.0410 delayed=0.0026 turning=0.1600 at_errand=0.0296
+[ATLAS:ROUTE] legs=455 shortest=14795 forwards=51011 detour=3.448 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=288 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=104897 moving=0.717 blocked_cert=0.055 blocked_order=0.046 starved=0.182 no_progress_max=0.152 delayed_ticks=299 idle_ticks=9604 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=FAIL
+[2026-07-14 02:05:20.624808] [0x0000741135bdc200] [info]    [timetick=2870] planner returns
+[2026-07-14 02:05:20.625120] [0x0000741135bdc200] [info]    [timetick=2871] Agent 13 finishes task 223
+[2026-07-14 02:05:20.625130] [0x0000741135bdc200] [info]    Task 298 is revealed
+[2026-07-14 02:05:20.631602] [0x0000741135bdc200] [info]    [timetick=2880] planner returns
+[2026-07-14 02:05:20.632124] [0x0000741135bdc200] [info]    [timetick=2883] Agent 35 finishes task 250
+[2026-07-14 02:05:20.632135] [0x0000741135bdc200] [info]    Task 299 is revealed
+[2026-07-14 02:05:20.640832] [0x0000741135bdc200] [info]    [timetick=2890] planner returns
+[2026-07-14 02:05:20.650491] [0x0000741135bdc200] [info]    [timetick=2900] planner returns
+[2026-07-14 02:05:20.657653] [0x0000741135bdc200] [info]    [timetick=2910] planner returns
+[2026-07-14 02:05:20.658528] [0x0000741135bdc200] [info]    [timetick=2919] Agent 1 finishes task 195
+[2026-07-14 02:05:20.658539] [0x0000741135bdc200] [info]    Task 300 is revealed
+[2026-07-14 02:05:20.662694] [0x0000741135bdc200] [info]    [timetick=2920] planner returns
+[2026-07-14 02:05:20.679218] [0x0000741135bdc200] [info]    [timetick=2930] planner returns
+[2026-07-14 02:05:20.680398] [0x0000741135bdc200] [info]    [timetick=2940] Agent 4 finishes task 273
+[2026-07-14 02:05:20.680410] [0x0000741135bdc200] [info]    Task 301 is revealed
+[2026-07-14 02:05:20.694427] [0x0000741135bdc200] [info]    [timetick=2940] planner returns
+[2026-07-14 02:05:20.695376] [0x0000741135bdc200] [info]    [timetick=2948] Agent 8 finishes task 295
+[2026-07-14 02:05:20.695395] [0x0000741135bdc200] [info]    Task 302 is revealed
+[2026-07-14 02:05:20.700803] [0x0000741135bdc200] [info]    [timetick=2950] planner returns
+[2026-07-14 02:05:20.720277] [0x0000741135bdc200] [info]    [timetick=2960] planner returns
+[2026-07-14 02:05:20.732177] [0x0000741135bdc200] [info]    [timetick=2970] planner returns
+[2026-07-14 02:05:20.732993] [0x0000741135bdc200] [info]    [timetick=2976] Agent 15 finishes task 208
+[2026-07-14 02:05:20.733003] [0x0000741135bdc200] [info]    Task 303 is revealed
+[2026-07-14 02:05:20.739258] [0x0000741135bdc200] [info]    [timetick=2980] planner returns
+[2026-07-14 02:05:20.740343] [0x0000741135bdc200] [info]    [timetick=2988] Agent 25 finishes task 266
+[2026-07-14 02:05:20.740355] [0x0000741135bdc200] [info]    Task 304 is revealed
+[2026-07-14 02:05:20.742350] [0x0000741135bdc200] [info]    [timetick=2990] planner returns
+[PROV] key=maze path=example_problems/maze.domain/maze-example_40.json inst_sha=2ca71497af37 map_sha=5c549328775c task_sha=4cb3f55e72d3 agent_sha=166a95a58517 dims=32x32 agents=40 seed=0 horizon=3000 build=490d679-20260713T170440Z bin_sha=7e8979496b19 src_commit=490d679 src_dirty=0 tasks=245 timeouts=0 arm=controller=atlas,agent_size=1.000,src=owner_pinned:2026-07-11,robots=40,map=32x32,trace=0,trace_sample=100,atlas_cand_cap=32,atlas_repair=on,atlas_reroute=2,atlas_horizon=4,atlas_stall_release=24,atlas_order=on,atlas_starve_probe=off,atlas_adaptive=off,atlas_claim=on,atlas_prio=on,atlas_window=4,unsafe_combo=0,atlas_policy=joint,atlas_guide_all=off,atlas_reassign=0,reassign_pin=0,atlas_price=0,atlas_price_mode=head,atlas_price_shadow=off,atlas_price_publish=on,atlas_price_period=8,atlas_turn_cost=0,atlas_cheap_price=off,atlas_lanes=0,lanes_pin=0,lane_cells=0/1024,lane_ok=1,lane_alt=1,lane_runs=11,free_cells=666

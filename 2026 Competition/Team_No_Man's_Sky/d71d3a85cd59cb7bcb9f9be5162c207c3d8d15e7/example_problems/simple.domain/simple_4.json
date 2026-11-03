@@ -1,0 +1,21 @@
+{
+    "mapFile": "maps/simple.map",
+    "taskFile": "tasks/simple.tasks",
+    "numTasksReveal": 2.0,
+    "agentCounter": 10,
+    "version": "2026 LoRR",
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 0,
+        "minDelay": 1,
+        "maxDelay": 5,
+        "eventModel": "bernoulli",
+        "pDelay": 0.01,
+        "poissonLambda": 1.0,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.25
+    },
+    "agentFile": "agents/simple_4.agents",
+    "teamSize": 4
+}

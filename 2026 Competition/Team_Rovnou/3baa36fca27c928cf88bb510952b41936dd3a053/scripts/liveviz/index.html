@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LORR26 Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root { --bg:#f7f8fa; --surface:#fff; --text:#0f172a; --muted:#94a3b8; --border:#e2e8f0; --blue:#3b82f6; --green:#16a34a; --red:#ef4444; --orange:#f97316; --radius:8px; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);padding:24px;max-width:1200px;margin:0 auto}
+h1{font-size:24px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.subtitle{font-size:13px;color:var(--muted);margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.card h2{font-size:14px;font-weight:600;margin-bottom:12px;color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-family:'JetBrains Mono',monospace}
+th{text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);font-weight:600;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:0.5px}
+td{padding:6px 10px;border-bottom:1px solid var(--border)}
+tr:hover{background:hsl(221 83% 53%/0.03)}
+.tasks{font-weight:600;color:var(--blue)}
+.git{font-family:'JetBrains Mono',monospace;font-size:11px}
+.suite-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:600;text-transform:uppercase}
+.suite-quick{background:hsl(221 83% 53%/0.1);color:var(--blue)}
+.suite-smoke{background:hsl(142 76% 36%/0.1);color:var(--green)}
+.suite-medium{background:hsl(25 95% 53%/0.1);color:var(--orange)}
+.suite-full{background:hsl(0 84% 60%/0.1);color:var(--red)}
+.suite-tickdump{background:hsl(262 83% 58%/0.1);color:#7c3aed}
+.dirty{color:var(--orange);font-size:9px;font-weight:600}
+.clean{color:var(--green);font-size:9px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.viz-link{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;background:hsl(221 83% 53%/0.08);font-size:10px;font-weight:500}
+.viz-link:hover{background:hsl(221 83% 53%/0.15)}
+.comment-cell{max-width:200px}
+.comment-text{font-size:10px;color:var(--muted);cursor:pointer;padding:2px 4px;border-radius:4px;min-height:18px;word-break:break-word}
+.comment-text:hover{background:hsl(0 0% 0%/0.03)}
+.comment-text:empty::before{content:'+ comment';color:var(--border);font-style:italic}
+.comment-input{font-family:'JetBrains Mono',monospace;font-size:10px;width:100%;padding:3px 6px;border:1px solid var(--blue);border-radius:4px;outline:none;background:var(--bg)}
+.env-badge{display:inline-block;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:500;margin-right:4px}
+.env-remote{background:hsl(262 83% 58%/0.1);color:#7c3aed}
+.env-local{background:hsl(142 76% 36%/0.1);color:var(--green)}
+.env-prod{background:hsl(0 84% 60%/0.1);color:var(--red)}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.summary-card .num{font-size:28px;font-weight:700;color:var(--blue)}
+.summary-card .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px}
+.problem-row{display:flex;gap:8px;flex-wrap:wrap}
+.problem-chip{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:500;background:hsl(0 0% 0%/0.04)}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+</style>
+</head>
+<body>
+<h1>LORR26 Dashboard</h1>
+<div class="subtitle">Benchmark history · Commit scores · LiveViz links</div>
+
+<div class="summary" id="summary">
+  <div class="summary-card"><div class="num" id="s-runs">-</div><div class="label">Total Runs</div></div>
+  <div class="summary-card"><div class="num" id="s-best">-</div><div class="label">Best Tasks (quick)</div></div>
+  <div class="summary-card"><div class="num" id="s-latest">-</div><div class="label">Latest Tasks</div></div>
+  <div class="summary-card"><div class="num" id="s-maps">-</div><div class="label">Maps Tested</div></div>
+</div>
+
+<div class="card">
+  <h2>Run History</h2>
+  <div id="table-wrap"><div class="loading">Loading runs...</div></div>
+</div>
+
+<script>
+async function load() {
+  try {
+    const [runsR, mapsR] = await Promise.all([
+      fetch('/api/runs'),
+      fetch('/api/maps')
+    ]);
+    const runs = await runsR.json();
+    const maps = await mapsR.json();
+
+    // Load analysis for each run
+    const analyses = {};
+    await Promise.all(runs.slice(0, 20).map(async r => {
+      try {
+        const ar = await fetch(`/api/run/${r.id}/analysis`);
+        if (ar.ok) analyses[r.id] = await ar.json();
+      } catch(e) {}
+    }));
+
+    // Summary
+    document.getElementById('s-runs').textContent = runs.length;
+    document.getElementById('s-maps').textContent = maps.length;
+    const quickRuns = runs.filter(r => r.suite === 'quick' && r.tasks > 0);
+    const best = quickRuns.reduce((max, r) => r.tasks > max ? r.tasks : max, 0);
+    document.getElementById('s-best').textContent = best || '-';
+    document.getElementById('s-latest').textContent = runs[0]?.tasks || '-';
+
+    // Table
+    if (!runs.length) {
+      document.getElementById('table-wrap').innerHTML = '<div class="loading">No runs yet. Run <code>make remote-quick</code> to start.</div>';
+      return;
+    }
+
+    // Detect environment from run id
+    function getEnv(r) {
+      if (r.id?.includes('dirty_')) return 'remote';
+      if (r.id?.includes('local_')) return 'local';
+      if (r.id?.includes('prod_')) return 'prod';
+      return r.dirty ? 'remote' : 'local';
+    }
+
+    // Format timestamp
+    function fmtTs(ts) {
+      if (!ts || ts.length < 15) return ts || '';
+      return `${ts.slice(0,4)}-${ts.slice(4,6)}-${ts.slice(6,8)} ${ts.slice(9,11)}:${ts.slice(11,13)}:${ts.slice(13,15)}`;
+    }
+
+    let html = `<table>
+      <thead><tr>
+        <th>Env</th><th>Commit</th><th>Suite</th><th>Tasks</th><th>Ticks</th><th>GO%</th><th>Eff%</th><th>Sched</th><th>Branch</th><th>Date</th><th>Viz</th>
+      </tr></thead><tbody>`;
+
+    for (const r of runs) {
+      const env = getEnv(r);
+      const envClass = `env-${env}`;
+      const suiteClass = `suite-${r.suite || 'unknown'}`;
+      const tasksClass = r.tasks > 0 ? 'tasks' : '';
+      const dirtyStr = r.dirty ? '<span class="dirty">DIRTY</span>' : '<span class="clean">CLEAN</span>';
+
+      // KPI from analysis
+      const an = analyses[r.id];
+      let goStr='-', effStr='-', schedStr='-';
+      if(an && an.problems){
+        const probs = Object.values(an.problems);
+        if(probs.length){
+          const avgGo = probs.reduce((s,p)=>s+(p.go_rate_avg||0),0)/probs.length;
+          const avgEff = probs.reduce((s,p)=>s+(p.efficiency||0),0)/probs.length;
+          const avgLat = probs.reduce((s,p)=>s+(p.assign_latency_avg||0),0)/probs.length;
+          goStr = avgGo>0 ? avgGo.toFixed(0)+'%' : '-';
+          effStr = avgEff>0 ? avgEff.toFixed(0)+'%' : '-';
+          schedStr = avgLat>0 ? avgLat.toFixed(0)+'t' : '-';
+        }
+      }
+
+      html += `<tr>
+        <td><span class="env-badge ${envClass}">${env}</span>${dirtyStr}</td>
+        <td class="git">${r.git || '?'}</td>
+        <td><span class="suite-badge ${suiteClass}">${r.suite || '?'}</span></td>
+        <td class="${tasksClass}">${r.tasks || 0}</td>
+        <td>${r.ticks || 0}</td>
+        <td style="font-size:11px;color:var(--blue)">${goStr}</td>
+        <td style="font-size:11px;color:var(--green)">${effStr}</td>
+        <td style="font-size:11px;color:var(--orange)">${schedStr}</td>
+        <td style="font-size:11px">${r.branch || '-'}</td>
+        <td style="font-size:10px;color:var(--muted)">${fmtTs(r.timestamp)}</td>
+        <td><a class="viz-link" href="liveviz.html#run=${r.id}" target="_blank">▶ LiveViz</a></td>
+      </tr>`;
+    }
+
+    html += '</tbody></table>';
+    document.getElementById('table-wrap').innerHTML = html;
+
+  } catch (e) {
+    document.getElementById('table-wrap').innerHTML =
+      `<div class="loading">Error loading data: ${e.message}<br>Make sure server.py is running.</div>`;
+  }
+}
+
+function editComment(el, runId) {
+  const current = el.textContent;
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'comment-input';
+  input.value = current;
+  input.placeholder = 'Add comment...';
+
+  const save = async () => {
+    const comment = input.value.trim();
+    try {
+      await fetch(`/api/run/${runId}/comment`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ comment })
+      });
+    } catch(e) { console.error(e); }
+    el.textContent = comment;
+    el.style.display = '';
+    input.remove();
+  };
+
+  input.addEventListener('blur', save);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') save();
+    if (e.key === 'Escape') { el.style.display = ''; input.remove(); }
+  });
+
+  el.style.display = 'none';
+  el.parentNode.insertBefore(input, el);
+  input.focus();
+  input.select();
+}
+
+load();
+</script>
+</body>
+</html>

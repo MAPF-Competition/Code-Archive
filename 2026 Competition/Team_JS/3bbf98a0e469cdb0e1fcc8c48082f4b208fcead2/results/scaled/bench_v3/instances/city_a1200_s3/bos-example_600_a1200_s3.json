@@ -1,0 +1,20 @@
+{
+  "mapFile": "../../../../../example_problems/city.domain/maps/Boston_0_256.map",
+  "agentFile": "bos-example_600_a1200_s3.agents",
+  "teamSize": 1200,
+  "taskFile": "../../../../../example_problems/city.domain/tasks/bos-example_600.tasks",
+  "numTasksReveal": 1.5,
+  "version": "2026 LoRR",
+  "agentCounter": 3,
+  "agentSize": 1.0,
+  "delayConfig": {
+    "seed": 3,
+    "minDelay": 10,
+    "maxDelay": 25,
+    "eventModel": "poisson",
+    "pDelay": 0.01,
+    "durationModel": "gaussian",
+    "gaussMeanRatio": 0.5,
+    "gaussStdRatio": 0.22
+  }
+}

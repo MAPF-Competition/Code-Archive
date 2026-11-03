@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/ht_mansion_n.map",
+    "agentFile": "agents/ht_mansion_n_t280.agents",
+    "teamSize": 280,
+    "taskFile": "tasks/ht_mansion_n_t280.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 3,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 870322,
+        "minDelay": 2,
+        "maxDelay": 7,
+        "eventModel": "poisson",
+        "pDelay": 0.00042,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.77,
+        "gaussStdRatio": 0.19
+    }
+}

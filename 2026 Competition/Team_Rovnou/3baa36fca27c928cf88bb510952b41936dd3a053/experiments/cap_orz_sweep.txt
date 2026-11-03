@@ -1,0 +1,3 @@
+# orz cap dose-response (regress batch, non-blocking; ship value already 1200).
+cap_orz900 | LORR_CAP=900 | LORR_CAP=1200 | --problem game --ticks 3000 --time-scale 4 --seeds 6
+cap_orz1500 | LORR_CAP=1500 | LORR_CAP=1200 | --problem game --ticks 3000 --time-scale 4 --seeds 6

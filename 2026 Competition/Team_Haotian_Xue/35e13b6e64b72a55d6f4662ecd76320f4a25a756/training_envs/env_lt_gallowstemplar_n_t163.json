@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/lt_gallowstemplar_n.map",
+    "agentFile": "agents/lt_gallowstemplar_n_t163.agents",
+    "teamSize": 163,
+    "taskFile": "tasks/lt_gallowstemplar_n_t163.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 7,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 466645,
+        "minDelay": 4,
+        "maxDelay": 12,
+        "eventModel": "bernoulli",
+        "pDelay": 0.00024,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.71,
+        "gaussStdRatio": 0.32
+    }
+}

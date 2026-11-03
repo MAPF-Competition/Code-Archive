@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LiveViz — LORR26</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+:root {
+  --bg: hsl(210 40% 98%);
+  --surface: hsl(0 0% 100% / 0.85);
+  --surface-solid: hsl(0 0% 100%);
+  --text: hsl(222 84% 5%);
+  --text-muted: hsl(215 20% 55%);
+  --border: hsl(214 32% 91%);
+  --blue: hsl(221 83% 53%);
+  --green: hsl(142 76% 36%);
+  --orange: hsl(25 95% 53%);
+  --red: hsl(0 84% 60%);
+  --yellow: hsl(45 93% 47%);
+  --cyan: hsl(173 80% 40%);
+  --purple: hsl(262 83% 58%);
+  --pink: hsl(330 81% 60%);
+  --obstacle: hsl(217 33% 18%);
+  --grid-line: hsl(0 0% 50% / 0.12);
+  --radius: 8px;
+  --shadow: 0 1px 3px hsl(221 83% 53% / 0.08), 0 1px 2px hsl(0 0% 0% / 0.04);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); display:flex; height:100vh; overflow:hidden; }
+
+/* Sidebar */
+#side { width:280px; background:var(--surface-solid); border-right:1px solid var(--border); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; backdrop-filter:blur(16px); }
+.logo { font-size:13px; font-weight:600; color:var(--blue); letter-spacing:0.5px; }
+.section { font-size:10px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px; margin-top:8px; }
+
+/* Controls */
+.row { display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+.btn { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:4px 10px; cursor:pointer; font-family:inherit; font-size:10px; border-radius:var(--radius); font-weight:500; transition:all 0.15s; }
+.btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); }
+.btn.active { background:var(--blue); color:#fff; border-color:var(--blue); }
+.play-btn { width:36px; height:28px; font-size:14px; display:flex; align-items:center; justify-content:center; }
+
+/* Inputs */
+input[type=range] { -webkit-appearance:none; height:4px; background:var(--border); border-radius:2px; outline:none; flex:1; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:14px; background:var(--blue); border-radius:50%; cursor:pointer; border:2px solid #fff; box-shadow:var(--shadow); }
+input[type=number] { background:var(--bg); color:var(--text); border:1px solid var(--border); padding:3px 6px; font-family:'JetBrains Mono',monospace; font-size:10px; width:48px; border-radius:var(--radius); outline:none; }
+input[type=number]:focus { border-color:var(--blue); }
+
+/* Stats */
+.stat { font-family:'JetBrains Mono',monospace; font-size:10px; line-height:1.7; }
+.stat .v { font-weight:600; }
+.stat .go { color:var(--blue); }
+.stat .stop { color:var(--red); }
+.stat .del { color:var(--yellow); }
+
+/* Agent panel */
+#panel { font-family:'JetBrains Mono',monospace; font-size:10px; line-height:1.6; }
+#panel .f { display:flex; justify-content:space-between; padding:1px 0; border-bottom:1px solid hsl(0 0% 0%/0.03); }
+#panel .f .val { font-weight:600; }
+.hist-entry { font-size:9px; color:var(--text-muted); padding:1px 0; }
+
+/* Overlays legend */
+.legend { display:flex; gap:6px; flex-wrap:wrap; margin:4px 0; }
+.legend-item { display:flex; align-items:center; gap:3px; font-size:9px; font-weight:500; }
+.dot { width:8px; height:8px; border-radius:50%; }
+.sq { width:8px; height:8px; border-radius:2px; }
+
+/* Canvas area */
+#wrap { flex:1; position:relative; overflow:hidden; cursor:grab; background:var(--bg); }
+#wrap:active { cursor:grabbing; }
+canvas { display:block; }
+
+/* Status bar */
+#bar { position:absolute; top:8px; left:8px; background:var(--surface); padding:4px 10px; font-size:10px; font-weight:500; border-radius:var(--radius); box-shadow:var(--shadow); pointer-events:none; backdrop-filter:blur(8px); }
+#badge { position:absolute; top:8px; right:8px; padding:4px 10px; font-size:10px; font-weight:600; border-radius:var(--radius); display:none; }
+.badge-live { background:var(--green); color:#fff; }
+.badge-debug { background:var(--purple); color:#fff; }
+.badge-off { background:var(--border); color:var(--text-muted); }
+
+/* File select */
+.file-area { border:1.5px dashed var(--border); border-radius:var(--radius); padding:8px; text-align:center; font-size:10px; color:var(--text-muted); cursor:pointer; transition:all 0.15s; }
+.file-area:hover { border-color:var(--blue); color:var(--blue); }
+.file-area.over { border-color:var(--blue); background:hsl(221 83% 53%/0.05); }
+
+/* Run history list */
+.run-list { max-height:180px; overflow-y:auto; display:flex; flex-direction:column; gap:2px; }
+.run-item { padding:5px 8px; border-radius:6px; cursor:pointer; font-size:9px; font-family:'JetBrains Mono',monospace; border:1px solid transparent; transition:all 0.12s; line-height:1.4; }
+.run-item:hover { background:hsl(221 83% 53%/0.06); border-color:var(--border); }
+.run-item.active { background:hsl(221 83% 53%/0.1); border-color:var(--blue); }
+.run-item .run-head { display:flex; justify-content:space-between; font-weight:600; }
+.run-item .run-head .tasks { color:var(--blue); }
+.run-item .run-sub { color:var(--text-muted); font-size:8px; }
+.run-item .dirty-badge { color:var(--orange); font-size:8px; font-weight:600; }
+.no-runs { font-size:10px; color:var(--text-muted); padding:8px; text-align:center; }
+
+/* Toggle */
+.toggle { display:flex; align-items:center; gap:6px; font-size:10px; cursor:pointer; padding:2px 0; }
+.toggle input { display:none; }
+.toggle .sw { width:28px; height:16px; background:var(--border); border-radius:8px; position:relative; transition:0.2s; }
+.toggle input:checked+.sw { background:var(--blue); }
+.toggle .sw::after { content:''; position:absolute; width:12px; height:12px; background:#fff; border-radius:50%; top:2px; left:2px; transition:0.2s; box-shadow:0 1px 2px hsl(0 0% 0%/0.1); }
+.toggle input:checked+.sw::after { left:14px; }
+</style>
+</head>
+<body>
+<div id="side">
+  <div class="logo">LiveViz</div>
+
+  <!-- File drop area -->
+  <div class="file-area" id="drop" onclick="$('f-ticks').click()"
+       ondragover="event.preventDefault();this.classList.add('over')"
+       ondragleave="this.classList.remove('over')"
+       ondrop="event.preventDefault();this.classList.remove('over');handleDrop(event)">
+    Drop <b>.map</b> + <b>.ndjson</b> here<br>or click to browse
+  </div>
+  <input type="file" id="f-ticks" accept=".ndjson,.jsonl,.map,.json" hidden multiple onchange="handleFiles(this.files)">
+
+  <!-- History -->
+  <div class="section">History</div>
+  <div id="run-list" class="run-list"><div class="no-runs">Loading runs...</div></div>
+
+  <!-- Problem selector (shown when run has multiple problems) -->
+  <div id="problem-sel" style="display:none">
+    <div class="section">Problem</div>
+    <select id="prob-select" style="width:100%;padding:4px 8px;border:1px solid var(--border);border-radius:var(--radius);font-family:inherit;font-size:10px;background:var(--bg);color:var(--text);cursor:pointer" onchange="loadProblem(this.value)"></select>
+  </div>
+
+  <!-- Share -->
+  <button class="btn" id="share-btn" onclick="shareURL()" style="width:100%">Share link</button>
+
+  <!-- Playback -->
+  <div class="section">Playback</div>
+  <div class="row">
+    <button class="btn" onclick="stepN(-1)">&#9664;</button>
+    <button class="btn play-btn" id="play-btn" onclick="togglePlay()">&#9654;</button>
+    <button class="btn" onclick="stepN(1)">&#9654;</button>
+  </div>
+  <div class="row" style="gap:6px">
+    <input type="range" id="scrub" min="0" max="0" value="0" oninput="goTick(+this.value)">
+    <input type="number" id="tick-in" value="0" min="0" onchange="goTick(+this.value)">
+  </div>
+  <div class="row" style="gap:6px">
+    <span style="font-size:10px;color:var(--text-muted);width:35px">Speed</span>
+    <input type="range" id="speed-r" min="-10" max="40" value="0" oninput="updSpd()">
+    <span id="spd-v" style="font-size:10px;font-weight:600;width:35px;text-align:right">1.0x</span>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="dot" style="background:var(--blue)"></div>GO</div>
+    <div class="legend-item"><div class="dot" style="background:var(--red)"></div>STOP</div>
+    <div class="legend-item"><div class="dot" style="background:var(--yellow)"></div>Delay</div>
+    <div class="legend-item"><div class="sq" style="background:var(--green)"></div>Goal</div>
+    <div class="legend-item"><div class="sq" style="background:var(--orange);opacity:0.5"></div>Congest</div>
+    <div class="legend-item"><div class="sq" style="background:#0891b2"></div>Pickup</div>
+    <div class="legend-item"><div class="sq" style="background:#dc2626"></div>Delivery</div>
+    <div class="legend-item"><div class="sq" style="background:var(--pink)"></div>Queue</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="section">Stats</div>
+  <div id="stats" class="stat"></div>
+
+  <!-- Overlays -->
+  <div class="section">Overlays</div>
+  <label class="toggle"><input type="checkbox" id="ov-goals" checked><span class="sw"></span>Goals</label>
+  <label class="toggle"><input type="checkbox" id="ov-heat"><span class="sw"></span>Congestion</label>
+  <label class="toggle"><input type="checkbox" id="ov-stuck" checked><span class="sw"></span>Stuck highlight</label>
+  <label class="toggle"><input type="checkbox" id="ov-tpg"><span class="sw"></span>TPG chains</label>
+  <label class="toggle"><input type="checkbox" id="ov-trail"><span class="sw"></span>Agent trail</label>
+  <label class="toggle"><input type="checkbox" id="ov-dist"><span class="sw"></span>Goal distance</label>
+  <label class="toggle"><input type="checkbox" id="ov-queued" checked><span class="sw"></span>Queued tasks</label>
+
+  <!-- Agent -->
+  <div class="section">Agent</div>
+  <div class="row">
+    <input type="number" id="ag-in" value="-1" min="-1" style="width:42px" onchange="selAgent(+this.value)">
+    <button class="btn" onclick="selAgent(-1)" style="font-size:9px">Clear</button>
+  </div>
+  <div id="panel"></div>
+</div>
+
+<div id="wrap">
+  <canvas id="cv"></canvas>
+  <div id="bar">Drop files to start</div>
+  <div id="badge"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'), ctx=cv.getContext('2d'), wrap=$('wrap');
+
+// Colors (toioswarm2 palette)
+const C = {
+  bg:'#f7f8fa', obstacle:'#1e2a3a', free:'#ffffff', emitter:'#e8f5e9', service:'#fff8e1',
+  grid:'rgba(0,0,0,0.06)',
+  go:'#3b82f6', stop:'#ef4444', delayed:'#eab308', stuck:'#dc2626',
+  goal:'#16a34a', goalFill:'rgba(22,163,74,0.15)', goalLine:'rgba(22,163,74,0.3)',
+  trail:'rgba(139,92,246,0.5)', trailDot:'rgba(139,92,246,0.3)',
+  heat0:'rgba(249,115,22,0.08)', heat1:'rgba(239,68,68,0.4)',
+  tpg:'rgba(239,68,68,0.35)',
+  selected:'#3b82f6', text:'#0f172a', textLight:'#94a3b8',
+};
+
+// State
+let map=null, mapBmp=null, ticks=[], cur=0, sub=0, selAg=-1;
+let playing=false, animId=null, lastT=0;
+let hist={};
+let vpX=0, vpY=0, vpS=1, drag=null;
+const T=20; // tile size (increased from 16 for better visibility)
+const DX=[1,0,-1,0], DY=[0,1,0,-1], DN=['E','S','W','N'];
+
+// Speed
+function spd(){return Math.pow(2,+$('speed-r').value/10);}
+function updSpd(){const s=spd();$('spd-v').textContent=(s<1?s.toFixed(2):s.toFixed(1))+'x';}
+
+// === Map ===
+function parseMap(t){
+  const L=t.split('\n');let r=0,c=0,gs=0;
+  for(let i=0;i<L.length;i++){if(L[i].startsWith('height'))r=+L[i].split(' ')[1];if(L[i].startsWith('width'))c=+L[i].split(' ')[1];if(L[i].trim()==='map'){gs=i+1;break;}}
+  const g=new Uint8Array(r*c);
+  for(let y=0;y<r;y++){const ln=L[gs+y]||'';for(let x=0;x<c;x++){const ch=ln[x]||'.';g[y*c+x]=(ch==='@'||ch==='T')?0:(ch==='E'?2:(ch==='S'?3:1));}}
+  return{rows:r,cols:c,grid:g};
+}
+function mkBmp(){
+  if(!map)return;const{rows:r,cols:c,grid:g}=map;
+  const oc=new OffscreenCanvas(c*T,r*T),ox=oc.getContext('2d');
+  for(let y=0;y<r;y++)for(let x=0;x<c;x++){
+    const v=g[y*c+x];
+    ox.fillStyle=v===0?C.obstacle:v===2?C.emitter:v===3?C.service:C.free;
+    ox.fillRect(x*T,y*T,T,T);
+    if(v>0){ox.strokeStyle=C.grid;ox.lineWidth=0.5;ox.strokeRect(x*T,y*T,T,T);}
+  }
+  mapBmp=oc;
+}
+
+// === File handling ===
+function handleFiles(files){for(const f of files){if(f.name.endsWith('.map')){f.text().then(t=>{map=parseMap(t);mkBmp();fitV();render();bar(`Map: ${map.cols}×${map.rows}`);});}else{loadTickFile(f);}}}
+function handleDrop(e){const files=e.dataTransfer.files;handleFiles(files);}
+function loadTickFile(f){bar('Loading...');f.text().then(t=>{
+  ticks=[];hist={};
+  for(const ln of t.split('\n')){if(!ln.trim())continue;try{const d=JSON.parse(ln);if(d._td===1)ticks.push(d);}catch(e){}}
+  if(!ticks.length){bar('No tick data found');return;}
+  if(!map){map={rows:ticks[0].r,cols:ticks[0].c,grid:new Uint8Array(ticks[0].r*ticks[0].c).fill(1)};mkBmp();fitV();}
+  cur=0;sub=0;$('scrub').max=ticks.length-1;
+  bar(`${ticks.length} ticks · ${ticks[0].a.length} agents`);render();
+});}
+
+// === Smooth Interpolation ===
+//
+// MAPF_T action model (maxCounter=10):
+//   FW:  agent moves 1 cell forward over 10 ticks. counter goes 1→2→...→9→0.
+//        Position in TickDump stays at origin cell until counter wraps to 0.
+//   CR:  clockwise rotate over 10 ticks. orientation changes when counter=0.
+//   CCR: counter-clockwise rotate over 10 ticks.
+//   W:   wait. counter stays 0.
+//
+// Strategy: when counter > 0 and cmd=GO, the agent is mid-action.
+//   - Detect action type: if next tick with counter=0 has different position → FW
+//     If different orientation → rotation. We determine this by looking at
+//     what CHANGES when the action completes.
+//   - For FW: draw at (row + dy*progress, col + dx*progress) where progress = (counter+frac)/MC
+//     dx/dy determined by current orientation (the direction the agent faces)
+//   - For rotation: smoothly interpolate the orientation angle
+//
+// This is stable because it only uses current tick data + orientation direction,
+// no fragile look-ahead.
+
+const MC = 10;
+const DROW = [0, 1, 0, -1]; // E=0, S=1, W=2, N=3 → row delta
+const DCOL = [1, 0, -1, 0]; // E=0, S=1, W=2, N=3 → col delta
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+// Detect what action is happening: 'fw', 'cw', 'ccw', 'wait', 'unknown'
+function detectAction(agentIdx, fromTick) {
+  const a0 = ticks[fromTick]?.a?.[agentIdx];
+  if (!a0 || a0[4] === 0) return 'wait'; // counter=0 means no ongoing action
+  const [r0, c0, o0, cmd0, ctr0] = a0;
+  if (cmd0 === 0) return 'wait'; // STOP
+
+  // Look ahead to find the tick where counter resets to 0 or position/ori changes
+  for (let t = fromTick + 1; t < Math.min(fromTick + MC + 2, ticks.length); t++) {
+    const a = ticks[t]?.a?.[agentIdx];
+    if (!a) break;
+    // Position changed → was FW
+    if (a[0] !== r0 || a[1] !== c0) return 'fw';
+    // Orientation changed → was rotation
+    if (a[2] !== o0) {
+      const d = ((a[2] - o0) % 4 + 4) % 4;
+      return d === 1 ? 'ccw' : 'cw'; // 1=CCR(+1), 3=CR(-1 mod 4 = +3)
+    }
+    // Counter went to 0 without any change → was WAIT
+    if (a[4] === 0) return 'wait';
+  }
+  // Couldn't determine — assume FW based on GO command
+  return cmd0 === 1 ? 'fw' : 'wait';
+}
+
+function iAgents(frac) {
+  const f0 = ticks[cur];
+  if (!f0) return [];
+
+  return f0.a.map((a, i) => {
+    const [r0, c0, o0, cmd0, ctr0, del0, g0, tid0, dist0, trev0, phase0] = a;
+    let vRow = r0, vCol = c0, vOri = o0;
+
+    if (ctr0 > 0 && cmd0 === 1) {
+      // Mid-action: compute smooth position based on counter progress
+      const progress = (ctr0 + frac) / MC; // 0.1 to ~1.0
+      const action = detectAction(i, cur);
+
+      if (action === 'fw') {
+        // Move in the direction the agent faces
+        vRow = r0 + DROW[o0] * progress;
+        vCol = c0 + DCOL[o0] * progress;
+      } else if (action === 'cw') {
+        // Clockwise: orientation decreases (E→N = 0→3, or visually -90°)
+        vOri = o0 - progress;
+      } else if (action === 'ccw') {
+        // Counter-clockwise: orientation increases (E→S = 0→1, or visually +90°)
+        vOri = o0 + progress;
+      }
+      // 'wait': stay in place
+    } else if (ctr0 === 0 && cmd0 === 1) {
+      // Action just completed or about to start.
+      // Peek at next tick for micro-transition
+      const f1 = ticks[Math.min(cur + 1, ticks.length - 1)];
+      if (f1 && i < f1.a.length) {
+        const [r1, c1, o1] = f1.a[i];
+        if (r1 !== r0 || c1 !== c0) {
+          // Next tick has new position — start easing toward it
+          vRow = lerp(r0, r1, frac * 0.15);
+          vCol = lerp(c0, c1, frac * 0.15);
+        }
+      }
+    }
+    // STOP: stay in place
+
+    return {
+      row: vRow, col: vCol, ori: vOri,
+      cmd: cmd0, del: del0, goal: g0, id: i,
+      dr: r0, dc: c0, dori: o0, ctr: ctr0,
+      tid: tid0 !== undefined ? tid0 : -1,
+      dist: dist0 !== undefined ? dist0 : -1,
+      trev: trev0 !== undefined ? trev0 : -1,
+      phase: phase0 !== undefined ? phase0 : -1,
+    };
+  });
+}
+
+// === Render ===
+function render(){
+  const w=wrap.clientWidth,h=wrap.clientHeight;
+  cv.width=w;cv.height=h;
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,w,h);
+  ctx.save();ctx.translate(vpX,vpY);ctx.scale(vpS,vpS);
+  if(mapBmp)ctx.drawImage(mapBmp,0,0);
+  const ag=iAgents(sub),fr=ticks[cur];
+  if($('ov-heat').checked&&fr)drawHeat(fr);
+  if($('ov-goals').checked)drawGoals(ag);
+  if($('ov-trail').checked&&selAg>=0)drawTrail();
+  if($('ov-tpg').checked)drawTPG(ag);
+  if($('ov-dist').checked)drawDistLabels(ag);
+  if($('ov-queued').checked)drawQueuedTasks();
+  drawAgents(ag);
+  ctx.restore();
+  updStats(ag);updPanel(ag);
+}
+
+function drawAgents(ag){
+  const showId=vpS>1.4,stuckOn=$('ov-stuck').checked;
+  for(const a of ag){
+    const x=a.col*T+T/2,y=a.row*T+T/2,r=T*0.38;
+    let fill=a.cmd===1?C.go:C.stop;
+    if(a.del)fill=C.delayed;
+    // Stuck detection
+    let stk=0;const h=hist[a.id];if(h)for(let j=h.length-1;j>=0;j--){if(h[j].cmd===0)stk++;else break;}
+    const isStuck = stuckOn && stk >= 30;
+
+    // Shadow
+    ctx.beginPath();ctx.arc(x+0.5,y+0.5,r,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,0,0,0.08)';ctx.fill();
+    // Body
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle=fill;ctx.fill();
+    // White ring for selected
+    if(a.id===selAg){ctx.lineWidth=2.5/vpS;ctx.strokeStyle='#fff';ctx.stroke();ctx.lineWidth=1/vpS;ctx.strokeStyle=C.selected;ctx.stroke();}
+
+    // Direction arrow
+    const rad=-a.ori*Math.PI/2;
+    const ax=x+Math.cos(rad)*r*0.85,ay=y-Math.sin(rad)*r*0.85;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ax,ay);
+    ctx.strokeStyle='rgba(255,255,255,0.85)';ctx.lineWidth=Math.max(1.2,2/vpS);ctx.lineCap='round';ctx.stroke();
+    // Arrowhead
+    const hl=r*0.35;
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax-hl*Math.cos(rad-0.5),ay+hl*Math.sin(rad-0.5));ctx.moveTo(ax,ay);ctx.lineTo(ax-hl*Math.cos(rad+0.5),ay+hl*Math.sin(rad+0.5));ctx.stroke();
+    ctx.lineCap='butt';
+
+    // ID
+    if(showId){ctx.fillStyle='rgba(255,255,255,0.9)';ctx.font=`600 ${Math.max(6,T*0.28)}px 'JetBrains Mono',monospace`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(a.id,x,y);}
+    // Stuck indicator: large red ! badge
+    if(isStuck){
+      const bx=x+r*0.55, by=y-r*0.55, br=T*0.28;
+      ctx.beginPath();ctx.arc(bx,by,br,0,Math.PI*2);
+      ctx.fillStyle='#dc2626';ctx.fill();
+      ctx.strokeStyle='#fff';ctx.lineWidth=1.5/vpS;ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font=`800 ${br*1.4}px 'Inter',sans-serif`;
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('!',bx,by+0.5);
+    }
+
+    // Action cost indicator: show counter progress arc (FW or rotation in progress)
+    if(a.ctr > 0 && a.cmd === 1){
+      const progress = a.ctr / MC;
+      ctx.beginPath();
+      ctx.arc(x, y, r + 2/vpS, -Math.PI/2, -Math.PI/2 + Math.PI*2*progress);
+      ctx.strokeStyle='rgba(255,255,255,0.6)';
+      ctx.lineWidth = 2.5/vpS;
+      ctx.stroke();
+    }
+  }
+}
+
+function drawGoals(ag){
+  if(!map)return;const c=map.cols;
+  const fr=ticks[cur];
+  const wpData=fr?.wps||{};
+
+  for(const a of ag){
+    if(a.goal<0)continue;
+
+    // Draw ALL task waypoints if available
+    const allWps=wpData[String(a.id)];
+    if(allWps&&allWps.length>0){
+      // Draw each waypoint: wp[0]=pickup(cyan), wp[1+]=delivery(red)
+      for(let wi=0;wi<allWps.length;wi++){
+        const wloc=allWps[wi];
+        const wr=Math.floor(wloc/c),wc=wloc%c;
+        const isPk=wi===0;
+        const isActive=wi===a.phase;
+        const fC=isPk?'rgba(8,145,178,0.2)':'rgba(220,38,38,0.2)';
+        const sC=isPk?'#0891b2':'#dc2626';
+        // Highlight active waypoint more strongly
+        ctx.fillStyle=isActive?fC.replace('0.2','0.35'):fC;
+        ctx.fillRect(wc*T+0.5,wr*T+0.5,T-1,T-1);
+        ctx.strokeStyle=sC;ctx.lineWidth=(isActive?1.5:0.5)/vpS;
+        ctx.strokeRect(wc*T+0.5,wr*T+0.5,T-1,T-1);
+        // Label: P for pickup, D1/D2/D3 for deliveries
+        if(vpS>0.6){
+          ctx.fillStyle=sC;
+          ctx.font=`600 ${Math.max(5,T*0.35)}px 'JetBrains Mono',monospace`;
+          ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.fillText(isPk?'P':`D${wi}`,wc*T+T/2,wr*T+T/2);
+        }
+      }
+      // Draw waypoint route: P → D1 → D2 → D3 (dashed)
+      ctx.setLineDash([3/vpS,2/vpS]);
+      ctx.strokeStyle='rgba(150,150,150,0.3)';ctx.lineWidth=0.7/vpS;
+      for(let wi=0;wi<allWps.length-1;wi++){
+        const r1=Math.floor(allWps[wi]/c),c1=allWps[wi]%c;
+        const r2=Math.floor(allWps[wi+1]/c),c2=allWps[wi+1]%c;
+        ctx.beginPath();ctx.moveTo(c1*T+T/2,r1*T+T/2);ctx.lineTo(c2*T+T/2,r2*T+T/2);ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      // Draw solid line from agent to CURRENT target waypoint
+      const gr=Math.floor(a.goal/c),gc=a.goal%c;
+      if(a.phase===0){
+        // Pickup: thick bright cyan line
+        ctx.beginPath();ctx.moveTo(a.col*T+T/2,a.row*T+T/2);ctx.lineTo(gc*T+T/2,gr*T+T/2);
+        ctx.strokeStyle='#0891b2';ctx.lineWidth=2/vpS;ctx.globalAlpha=0.85;ctx.stroke();ctx.globalAlpha=1;
+      } else {
+        // Delivery: red line
+        ctx.beginPath();ctx.moveTo(a.col*T+T/2,a.row*T+T/2);ctx.lineTo(gc*T+T/2,gr*T+T/2);
+        ctx.strokeStyle='#dc2626';ctx.lineWidth=1.5/vpS;ctx.globalAlpha=0.7;ctx.stroke();ctx.globalAlpha=1;
+      }
+    } else {
+      // Fallback: single goal display
+      const gr=Math.floor(a.goal/c),gc=a.goal%c;
+      let fillC,strokeC,lineC;
+      if(a.phase===0){fillC='rgba(8,145,178,0.2)';strokeC='#0891b2';}
+      else if(a.phase>=1){fillC='rgba(220,38,38,0.2)';strokeC='#dc2626';}
+      else{fillC=C.goalFill;strokeC=C.goal;}
+      ctx.fillStyle=fillC;ctx.fillRect(gc*T+0.5,gr*T+0.5,T-1,T-1);
+      ctx.strokeStyle=strokeC;ctx.lineWidth=1/vpS;ctx.strokeRect(gc*T+0.5,gr*T+0.5,T-1,T-1);
+      ctx.beginPath();ctx.moveTo(a.col*T+T/2,a.row*T+T/2);ctx.lineTo(gc*T+T/2,gr*T+T/2);
+      if(a.phase===0){ctx.strokeStyle='#0891b2';ctx.lineWidth=2/vpS;ctx.globalAlpha=0.85;}
+      else{ctx.strokeStyle='#dc2626';ctx.lineWidth=1.5/vpS;ctx.globalAlpha=0.7;}
+      ctx.stroke();ctx.globalAlpha=1;
+    }
+    // Thicker line for selected agent
+    if(a.id===selAg){
+      const gr=Math.floor(a.goal/c),gc=a.goal%c;
+      ctx.beginPath();ctx.moveTo(a.col*T+T/2,a.row*T+T/2);ctx.lineTo(gc*T+T/2,gr*T+T/2);
+      ctx.strokeStyle=C.goalLine;ctx.lineWidth=2.5/vpS;ctx.setLineDash([4/vpS,3/vpS]);ctx.stroke();ctx.setLineDash([]);
+    }
+  }
+}
+
+function drawTrail(){
+  const h=hist[selAg];if(!h||h.length<2)return;
+  ctx.beginPath();ctx.moveTo(h[0].col*T+T/2,h[0].row*T+T/2);
+  for(let i=1;i<h.length;i++)ctx.lineTo(h[i].col*T+T/2,h[i].row*T+T/2);
+  ctx.strokeStyle=C.trail;ctx.lineWidth=2.5/vpS;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+  for(const p of h){ctx.beginPath();ctx.arc(p.col*T+T/2,p.row*T+T/2,2/vpS,0,Math.PI*2);ctx.fillStyle=p.cmd===1?C.go:C.stop;ctx.fill();}
+}
+
+function drawHeat(fr){
+  if(!map)return;const{rows:r,cols:c}=map;
+  const cnt=new Float32Array(r*c);let mx=1;
+  for(const[row,col,,cmd]of fr.a){if(cmd===0&&row>=0&&col>=0){const i=row*c+col;cnt[i]++;if(cnt[i]>mx)mx=cnt[i];}}
+  for(let y=0;y<r;y++)for(let x=0;x<c;x++){
+    const v=cnt[y*c+x];if(v<=0)continue;
+    const t=v/mx;
+    ctx.fillStyle=`rgba(249,${Math.floor(115-80*t)},${Math.floor(22+20*(1-t))},${0.08+0.35*t})`;
+    ctx.fillRect(x*T,y*T,T,T);
+  }
+}
+
+function drawQueuedTasks(){
+  if(!map)return;
+  const fr=ticks[cur];if(!fr||!fr.qg||!fr.qg.length)return;
+  const c=map.cols;
+  ctx.fillStyle='rgba(236,72,153,0.45)';
+  ctx.strokeStyle='rgba(236,72,153,0.9)';
+  ctx.lineWidth=1/vpS;
+  const size=T*0.6, off=(T-size)/2;
+  for(const loc of fr.qg){
+    const r=Math.floor(loc/c), cc=loc%c;
+    const x=cc*T+off, y=r*T+off;
+    ctx.fillRect(x,y,size,size);
+    ctx.strokeRect(x,y,size,size);
+  }
+}
+
+function drawDistLabels(ag){
+  if(!map)return;const c=map.cols;
+  for(const a of ag){
+    if(a.goal<0||a.dist<0)continue;
+    const gr=Math.floor(a.goal/c),gc=a.goal%c;
+    // Color by phase: pickup=cyan, delivery=red
+    let color;
+    if(a.phase===0)color='#0891b2';        // cyan: pickup leg
+    else if(a.phase>=1)color='#dc2626';    // red: delivery leg
+    else color=a.dist<20?C.goal:a.dist<50?C.delayed:C.stop;
+    // Line from agent to goal
+    ctx.beginPath();
+    ctx.moveTo(a.col*T+T/2,a.row*T+T/2);
+    ctx.lineTo(gc*T+T/2,gr*T+T/2);
+    ctx.strokeStyle=color;ctx.lineWidth=1.5/vpS;
+    ctx.globalAlpha=0.4;ctx.stroke();ctx.globalAlpha=1.0;
+    // Distance label at goal cell
+    if(vpS>0.8){
+      ctx.fillStyle=color;
+      ctx.font=`600 ${Math.max(6,T*0.3)}px 'JetBrains Mono',monospace`;
+      ctx.textAlign='center';ctx.textBaseline='bottom';
+      ctx.fillText(String(a.dist),gc*T+T/2,gr*T-1);
+    }
+  }
+}
+
+function drawTPG(ag){
+  if(!map)return;
+  ctx.strokeStyle=C.tpg;ctx.lineWidth=1.5/vpS;ctx.setLineDash([3/vpS,2/vpS]);
+  for(const a of ag){
+    if(a.cmd!==0)continue;
+    const o=Math.round(a.dori)%4,fr=a.dr+DY[o],fc=a.dc+DX[o];
+    const fwd=ag.find(b=>Math.round(b.dr)===fr&&Math.round(b.dc)===fc);
+    if(fwd){ctx.beginPath();ctx.moveTo(a.col*T+T/2,a.row*T+T/2);ctx.lineTo(fwd.col*T+T/2,fwd.row*T+T/2);ctx.stroke();}
+  }
+  ctx.setLineDash([]);
+}
+
+// === Animation ===
+function animLoop(ts){
+  if(!playing)return;
+  if(!lastT)lastT=ts;
+  const dt=(ts-lastT)/1000;lastT=ts;
+  sub+=dt*spd();
+  while(sub>=1){sub-=1;if(cur<ticks.length-1){recHist(cur);cur++;}else{sub=0;togglePlay();break;}}
+  $('scrub').value=cur;$('tick-in').value=cur;
+  render();
+  if(playing)animId=requestAnimationFrame(animLoop);
+}
+function togglePlay(){
+  playing=!playing;
+  $('play-btn').textContent=playing?'⏸':'▶';
+  if(playing){lastT=0;animId=requestAnimationFrame(animLoop);}
+  else if(animId){cancelAnimationFrame(animId);animId=null;}
+}
+function goTick(t){t=Math.max(0,Math.min(t,ticks.length-1));cur=t;sub=0;$('scrub').value=t;$('tick-in').value=t;recHist(t);render();}
+function stepN(n){goTick(cur+n);}
+function recHist(t){const f=ticks[t];if(!f)return;for(let i=0;i<f.a.length;i++){if(!hist[i])hist[i]=[];const[r,c,o,cmd]=f.a[i];hist[i].push({t,row:r,col:c,ori:o,cmd});if(hist[i].length>100)hist[i].shift();}}
+
+// === Agent panel ===
+function selAgent(id){selAg=id;$('ag-in').value=id;if(id>=0&&ticks[cur]&&id<ticks[cur].a.length){const[r,c]=ticks[cur].a[id];vpX=wrap.clientWidth/2-(c*T+T/2)*vpS;vpY=wrap.clientHeight/2-(r*T+T/2)*vpS;}render();}
+
+function updPanel(ag){
+  const p=$('panel');
+  if(selAg<0||!ag.length||selAg>=ag.length){p.innerHTML='<span style="color:var(--text-muted)">Click an agent</span>';return;}
+  const a=ag[selAg],dn=DN[Math.round(a.dori)%4]||'?';
+  const cmdH=a.cmd===1?'<span style="color:var(--blue)">GO</span>':'<span style="color:var(--red)">STOP</span>';
+  const delH=a.del?'<span style="color:var(--yellow)">YES</span>':'NO';
+  let goalH='—';
+  if(a.goal>=0&&map)goalH=`(${Math.floor(a.goal/map.cols)},${a.goal%map.cols})`;
+  let stk=0;const h=hist[selAg];if(h)for(let j=h.length-1;j>=0;j--){if(h[j].cmd===0)stk++;else break;}
+  const stkH=stk>=30?`<span style="color:var(--red)">${stk}t</span>`:stk+'t';
+
+  const tidH = a.tid >= 0 ? `<span style="color:var(--purple)">#${a.tid}</span>` : '—';
+  const distH = a.dist >= 0 ? `<span style="color:var(--cyan)">${a.dist}</span>` : '—';
+  const trevH = a.trev >= 0 ? `t${a.trev}` : '—';
+  const curT = (ticks[cur] && ticks[cur].t !== undefined) ? ticks[cur].t : cur;
+  const ageH = a.trev >= 0 ? `<span style="color:var(--orange)">${curT - a.trev}t</span>` : '—';
+  // Nearest queued task distance (Manhattan) — helps verify scheduler optimality
+  let nearestQH = '—';
+  const fr = ticks[cur];
+  if (fr && fr.qg && fr.qg.length && map) {
+    const mc = map.cols;
+    let best = Infinity;
+    for (const loc of fr.qg) {
+      const qr = Math.floor(loc/mc), qc = loc%mc;
+      const d = Math.abs(a.dr - qr) + Math.abs(a.dc - qc);
+      if (d < best) best = d;
+    }
+    if (best !== Infinity) {
+      const suboptimal = a.dist >= 0 && best < a.dist;
+      nearestQH = `<span style="color:var(--pink)">${best}</span>` + (suboptimal ? ` <span style="color:var(--red)">(&lt;${a.dist}!)</span>` : '');
+    }
+  }
+  p.innerHTML=`
+    <div class="f"><span>#${selAg}</span><span class="val">${cmdH}</span></div>
+    <div class="f"><span>Pos</span><span class="val">(${a.dr},${a.dc})</span></div>
+    <div class="f"><span>Dir</span><span class="val">${dn}</span></div>
+    <div class="f"><span>Counter</span><span class="val">${a.ctr}/10</span></div>
+    <div class="f"><span>Delay</span><span class="val">${delH}</span></div>
+    <div class="f"><span>Task</span><span class="val">${tidH}</span></div>
+    <div class="f"><span>Goal</span><span class="val">${goalH}</span></div>
+    <div class="f"><span>Dist</span><span class="val">${distH}</span></div>
+    <div class="f"><span>Phase</span><span class="val">${a.phase===0?'<span style="color:#0891b2">pickup</span>':a.phase>=1?`<span style="color:#dc2626">delivery (${a.phase})</span>`:'—'}</span></div>
+    <div class="f"><span>Nearest Q</span><span class="val">${nearestQH}</span></div>
+    <div class="f"><span>Revealed</span><span class="val">${trevH} (age ${ageH})</span></div>
+    <div class="f"><span>Stuck</span><span class="val">${stkH}</span></div>
+    ${h?h.slice(-6).reverse().map(x=>`<div class="hist-entry">t${x.t} (${x.row},${x.col}) ${DN[x.ori]} ${x.cmd?'<span style="color:var(--blue)">GO</span>':'<span style="color:var(--red)">STOP</span>'}</div>`).join(''):''}`;
+}
+
+function updStats(ag){
+  const el=$('stats');if(!ag.length){el.textContent='—';return;}
+  let go=0,stop=0,del=0,pick=0,deliv=0,pickD=0,delivD=0;
+  for(const a of ag){
+    if(a.cmd===1)go++;else stop++;
+    if(a.del)del++;
+    if(a.phase===0){pick++; if(a.dist>=0)pickD+=a.dist;}
+    else if(a.phase>=1){deliv++; if(a.dist>=0)delivD+=a.dist;}
+  }
+  const n=ag.length;
+  const fr=ticks[cur]||{};
+  let queueH='';
+  if(fr.tq!==undefined||fr.ta!==undefined){
+    const tq=fr.tq||0, ta=fr.ta||0, td=fr.td||0;
+    const eta=ta>0?Math.round(td*10/ta):0;
+    queueH=`<br><span style="color:var(--orange)" class="v">${tq}</span> queued · <span style="color:var(--purple)" class="v">${ta}</span> assigned`+
+           `<br>Work: <span class="v">${td}</span>c · ETA <span style="color:var(--cyan)" class="v">~${eta}t</span>`;
+  }
+  let phaseH='';
+  if(pick+deliv>0){
+    const pAvg=pick>0?(pickD/pick).toFixed(0):'-';
+    const dAvg=deliv>0?(delivD/deliv).toFixed(0):'-';
+    phaseH=`<br><span style="color:#0891b2" class="v">${pick}</span>pk (avg ${pAvg}c) · <span style="color:#dc2626" class="v">${deliv}</span>dl (avg ${dAvg}c)`;
+  }
+  el.innerHTML=`<span class="v">${cur}</span> / ${ticks.length-1}<br>
+    <span class="v">${n}</span> agents · <span class="go v">${go} GO</span> · <span class="stop v">${stop} STOP</span> · <span class="del v">${del} Del</span><br>
+    GO: <span class="go v">${(100*go/n).toFixed(1)}%</span>${queueH}${phaseH}`;
+}
+
+// === Viewport ===
+function fitV(){if(!map)return;const mw=map.cols*T,mh=map.rows*T,cw=wrap.clientWidth,ch=wrap.clientHeight;vpS=Math.min(cw/mw,ch/mh)*0.95;vpX=(cw-mw*vpS)/2;vpY=(ch-mh*vpS)/2;}
+wrap.addEventListener('mousedown',e=>{if(e.button===0)drag={x:e.clientX-vpX,y:e.clientY-vpY,m:false};});
+wrap.addEventListener('mousemove',e=>{if(drag){vpX=e.clientX-drag.x;vpY=e.clientY-drag.y;drag.m=true;render();}});
+wrap.addEventListener('mouseup',e=>{if(drag&&!drag.m){const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left-vpX)/vpS,my=(e.clientY-r.top-vpY)/vpS;const ag=iAgents(sub);let b=-1,bd=T;for(const a of ag){const d=Math.hypot(mx-a.col*T-T/2,my-a.row*T-T/2);if(d<bd){bd=d;b=a.id;}}selAgent(b);}drag=null;});
+wrap.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;const z=e.deltaY<0?1.12:1/1.12,ns=Math.max(0.1,Math.min(80,vpS*z));vpX=mx-(mx-vpX)*(ns/vpS);vpY=my-(my-vpY)*(ns/vpS);vpS=ns;render();},{passive:false});
+
+// Drop on canvas
+wrap.addEventListener('dragover',e=>{e.preventDefault();});
+wrap.addEventListener('drop',e=>{e.preventDefault();handleFiles(e.dataTransfer.files);});
+window.addEventListener('resize',()=>render());
+
+function bar(s){$('bar').textContent=s;}
+
+// === Auto WebSocket (try on load, silent fail) ===
+let ws=null;
+function tryWS(url){
+  try{
+    ws=new WebSocket(url);
+    ws.onopen=()=>{const b=$('badge');b.style.display='block';b.className=url.includes('8004')?'badge-debug':'badge-live';b.textContent=url.includes('8004')?'DEBUGGER':'LIVE';bar('Connected: '+url);};
+    ws.onmessage=e=>{try{const d=JSON.parse(e.data);if(d._td===1){ticks.push(d);if(!map&&d.r&&d.c){map={rows:d.r,cols:d.c,grid:new Uint8Array(d.r*d.c).fill(1)};mkBmp();fitV();}cur=ticks.length-1;sub=0;$('scrub').max=ticks.length-1;render();}}catch(err){}};
+    ws.onclose=()=>{ws=null;$('badge').style.display='none';};
+    ws.onerror=()=>{ws.close();ws=null;};
+  }catch(e){}
+}
+// Try common ports silently
+setTimeout(()=>tryWS('ws://localhost:8003'),500);
+setTimeout(()=>{if(!ws)tryWS('ws://localhost:8004');},1500);
+
+// === History: load runs from server API ===
+let runsList = [];
+let activeRunId = null;
+
+// loadProblem must be defined before selectRun (which calls it)
+async function loadProblem(problemName) {
+  if (!activeRunId) return;
+  const url = problemName
+    ? `/api/run/${activeRunId}/ticks/${problemName}`
+    : `/api/run/${activeRunId}/ticks`;
+  bar(`Loading ${problemName || 'ticks'}...`);
+  try {
+    const r = await fetch(url);
+    if (!r.ok) { bar('No tick data'); return; }
+    // Parse ndjson stream (one JSON per line)
+    const text = await r.text();
+    const data = [];
+    for (const line of text.split('\n')) {
+      if (!line.trim()) continue;
+      try { const d = JSON.parse(line); if (d._td === 1) data.push(d); } catch(e) {}
+    }
+    if (!data.length) { bar('No tick data'); return; }
+    ticks = data;
+    hist = {};
+    // Load correct map for this problem
+    const ML = {
+      'random_32_32_20': 'example_problems/random.domain/maps/random-32-32-20.map',
+      'random_64_64_10': 'example_problems/random.domain/maps/random-64-64-10.map',
+      'random': 'example_problems/random.domain/maps/random-64-64-10.map',
+      'warehouse_small': 'example_problems/warehouse.domain/maps/warehouse_small.map',
+      'warehouse_large': 'example_problems/warehouse.domain/maps/warehouse_large.map',
+      'warehouse': 'example_problems/warehouse.domain/maps/warehouse_long_corridor_large.map',
+      'paris_1_256': 'example_problems/city.domain/maps/Paris_1_256.map',
+      'brc202d': 'example_problems/game.domain/maps/brc202d.map',
+      'sortation_large': 'example_problems/warehouse.domain/maps/sortation_large.map',
+    };
+    map = null;
+    let mapPath = '';
+    // Try exact match first, then substring match (longer keys first)
+    if (problemName && ML[problemName]) { mapPath = ML[problemName]; }
+    else { const sorted = Object.entries(ML).sort((a,b) => b[0].length - a[0].length);
+      for (const [key, path] of sorted) {
+        if (problemName && problemName.includes(key)) { mapPath = path; break; }
+      }
+    }
+    if (mapPath) {
+      try {
+        const mr = await fetch(`/api/map/${mapPath}`);
+        if (mr.ok) { map = parseMap(await mr.text()); mkBmp(); fitV(); }
+      } catch(e) {}
+    }
+    if (!map && ticks[0]) {
+      map = {rows:ticks[0].r, cols:ticks[0].c, grid:new Uint8Array(ticks[0].r*ticks[0].c).fill(1)};
+      mkBmp(); fitV();
+    }
+    cur=0; sub=0; $('scrub').max=ticks.length-1;
+    bar(`${problemName||'all'}: ${ticks.length} ticks · ${ticks[0].a.length} agents`);
+    render();
+  } catch(e) {
+    bar('Error: ' + e.message);
+  }
+}
+
+async function loadRuns() {
+  const el = $('run-list');
+  try {
+    const r = await fetch('/api/runs');
+    if (!r.ok) throw new Error(r.status);
+    runsList = await r.json();
+    renderRunList();
+  } catch(e) {
+    // Fallback: try filesystem listing
+    el.innerHTML = '<div class="no-runs">No server API — drop files</div>';
+  }
+}
+
+function renderRunList() {
+  const el = $('run-list');
+  if (!runsList.length) { el.innerHTML = '<div class="no-runs">No runs yet</div>'; return; }
+  el.innerHTML = runsList.map(r => {
+    const ts = r.timestamp || '';
+    const date = ts.length >= 8 ? `${ts.slice(0,4)}-${ts.slice(4,6)}-${ts.slice(6,8)}` : ts;
+    const time = ts.length >= 15 ? `${ts.slice(9,11)}:${ts.slice(11,13)}` : '';
+    const isActive = r.id === activeRunId;
+    return `<div class="run-item${isActive?' active':''}" onclick="selectRun('${r.id}')">
+      <div class="run-head">
+        <span>${r.git || '?'} ${r.suite || ''}</span>
+        <span class="tasks">${r.tasks || 0} tasks</span>
+      </div>
+      <div class="run-sub">${date} ${time} · ${r.ticks||0}t · ${r.branch||''}${r.dirty?' <span class="dirty-badge">DIRTY</span>':''}</div>
+    </div>`;
+  }).join('');
+}
+
+async function selectRun(runId, preferProblem) {
+  activeRunId = runId;
+  renderRunList();
+  bar('Loading run ' + runId + '...');
+
+  // Load map for this run (detect from meta)
+  try {
+    const metaR = await fetch(`/api/run/${runId}/meta`);
+    if (metaR.ok) {
+      const meta = await metaR.json();
+      // Load map: prefer map_file from meta, fallback to name-based lookup
+      const MAP_LOOKUP = {
+        'random_32_32_20': 'example_problems/random.domain/maps/random-32-32-20.map',
+        'warehouse_small': 'example_problems/warehouse.domain/maps/warehouse_small.map',
+        'warehouse_large': 'example_problems/warehouse.domain/maps/warehouse_large.map',
+        'paris_1_256': 'example_problems/city.domain/maps/Paris_1_256.map',
+        'brc202d': 'example_problems/game.domain/maps/brc202d.map',
+        'sortation_large': 'example_problems/warehouse.domain/maps/sortation_large.map',
+      };
+      map = null; // Reset before loading
+      const problems = meta.problems || [];
+      for (const p of problems) {
+        // 1st: use map_file from meta.json (set by bench.sh)
+        let mapPath = p.map_file || '';
+        // 2nd: fallback to name-based lookup
+        if (!mapPath) {
+          const name = p.name || '';
+          for (const [key, path] of Object.entries(MAP_LOOKUP)) {
+            if (name.includes(key)) { mapPath = path; break; }
+          }
+        }
+        if (mapPath) {
+          try {
+            const mapR = await fetch(`/api/map/${mapPath}`);
+            if (mapR.ok) { map = parseMap(await mapR.text()); mkBmp(); fitV(); }
+          } catch(e) { console.warn('Map load failed:', mapPath, e); }
+        }
+        if (map) break; // Use first problem's map
+      }
+    }
+  } catch(e) { console.warn('Meta/map load:', e); }
+
+  // Check which problems have tick data
+  try {
+    const probR = await fetch(`/api/run/${runId}/problems`);
+    if (probR.ok) {
+      const problems = await probR.json();
+      const withTicks = problems.filter(p => p.has_ticks);
+      if (withTicks.length > 1) {
+        // Show problem selector
+        const sel = $('prob-select');
+        sel.innerHTML = withTicks.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+        $('problem-sel').style.display = 'block';
+        // Use preferProblem from URL hash if provided, else priority-based default
+        let best;
+        if (preferProblem) {
+          best = withTicks.find(p => p.name.includes(preferProblem));
+        }
+        if (!best) {
+          const priority = ['warehouse','sortation','paris','brc','random'];
+          best = withTicks.sort((a,b) => {
+            const pa = priority.findIndex(p => a.name.includes(p));
+            const pb = priority.findIndex(p => b.name.includes(p));
+            return (pa===-1?99:pa) - (pb===-1?99:pb);
+          })[0];
+        }
+        sel.value = best.name;
+        await loadProblem(best.name);
+      } else if (withTicks.length === 1) {
+        $('problem-sel').style.display = 'none';
+        await loadProblem(withTicks[0].name);
+      } else {
+        $('problem-sel').style.display = 'none';
+        bar('No tick data for this run');
+      }
+    } else {
+      // Fallback: try loading all ticks
+      await loadProblem('');
+    }
+  } catch(e) {
+    bar('Load error: ' + e.message);
+  }
+}
+
+// Share current state as URL
+function shareURL() {
+  const parts = [];
+  if (activeRunId) parts.push('run=' + encodeURIComponent(activeRunId));
+  const prob = $('prob-select').value;
+  if (prob) parts.push('problem=' + encodeURIComponent(prob));
+  const tickNum = (ticks[cur] && ticks[cur].t !== undefined) ? ticks[cur].t : cur;
+  if (tickNum > 0) parts.push('tick=' + tickNum);
+  const url = location.origin + location.pathname + '#' + parts.join('&');
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = $('share-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Share link'; }, 1500);
+  }).catch(() => {
+    prompt('Copy this URL:', url);
+  });
+}
+
+// Parse URL hash parameters: #run=xxx&problem=yyy&tick=NNN
+function parseHash() {
+  const hash = location.hash.slice(1); // remove '#'
+  const params = {};
+  for (const part of hash.split('&')) {
+    const eq = part.indexOf('=');
+    if (eq > 0) params[part.slice(0, eq)] = decodeURIComponent(part.slice(eq + 1));
+  }
+  return params;
+}
+
+// Apply hash parameters: load run/problem, jump to tick
+async function applyHash() {
+  const p = parseHash();
+  if (!p.run) return;
+  // Skip if already on the same run+problem (just handle tick)
+  const curProblem = $('prob-select').value;
+  const sameRun = activeRunId === p.run;
+  const sameProblem = !p.problem || curProblem === p.problem || curProblem.includes(p.problem);
+  if (!sameRun || !sameProblem) {
+    await selectRun(p.run, p.problem || null);
+  }
+  if (p.tick) {
+    const target = +p.tick;
+    // Find array index matching the tick number (ticks[i].t >= target)
+    let idx = ticks.findIndex(t => t.t >= target);
+    if (idx < 0) idx = ticks.length - 1;
+    goTick(idx);
+  }
+}
+
+// Load runs on startup, then check URL hash for auto-select
+loadRuns().then(applyHash);
+
+// Re-apply hash when it changes (e.g., user pastes a share URL while page is open)
+window.addEventListener('hashchange', applyHash);
+
+updSpd();render();
+</script>
+</body>
+</html>

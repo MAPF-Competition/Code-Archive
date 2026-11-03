@@ -1,0 +1,59 @@
+// Tests for weighted-A* heuristic scaling (h_weight.h, FWRB26).
+//
+// Identity at/below weight 100 (so the ship default is byte-identical), linear
+// scaling above it, and no scaling of non-positive h (start==goal / unreachable
+// sentinels must pass through unchanged so admissibility handling upstream is
+// preserved).
+
+#include <cassert>
+
+#include "../../src/dp_fork/h_weight.h"
+
+namespace {
+
+using DPFork::HWeight::apply_weight;
+using DPFork::HWeight::kIdentity;
+using DPFork::HWeight::parse_weight;
+
+void test_identity_weight_is_noop() {
+    assert(apply_weight(500, 100) == 500);
+    assert(apply_weight(500, 100) == 500);
+    // weights below identity are clamped to no-op (never shrink h)
+    assert(apply_weight(500, 50) == 500);
+    assert(apply_weight(500, 0) == 500);
+}
+
+void test_weight_scales_h_linearly() {
+    assert(apply_weight(100, 150) == 150);
+    assert(apply_weight(100, 200) == 200);
+    assert(apply_weight(300, 200) == 600);
+    // truncation toward zero
+    assert(apply_weight(3, 150) == 4);   // 3*150/100 = 4.5 -> 4
+}
+
+void test_nonpositive_h_passes_through() {
+    // h<=0 marks start==goal (0) or unreachable (<0); must not be scaled.
+    assert(apply_weight(0, 300) == 0);
+    assert(apply_weight(-1, 300) == -1);
+}
+
+void test_parse_weight_bounds() {
+    assert(parse_weight(nullptr, 100) == 100);
+    assert(parse_weight("", 100) == 100);
+    assert(parse_weight("150", 100) == 150);
+    assert(parse_weight("99", 100) == 100);      // below identity -> fallback
+    assert(parse_weight("2000", 100) == 100);    // above max -> fallback
+    assert(parse_weight("abc", 100) == 100);     // malformed -> fallback
+    assert(parse_weight("150x", 100) == 100);    // trailing garbage -> fallback
+    assert(kIdentity == 100);
+}
+
+}  // namespace
+
+int main() {
+    test_identity_weight_is_noop();
+    test_weight_scales_h_linearly();
+    test_nonpositive_h_passes_through();
+    test_parse_weight_bounds();
+    return 0;
+}

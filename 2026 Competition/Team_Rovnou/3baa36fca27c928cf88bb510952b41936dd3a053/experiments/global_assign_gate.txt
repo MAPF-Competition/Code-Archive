@@ -1,0 +1,5 @@
+# W2 global heap-greedy assignment vs default-routed scheduler. Dual budget
+# (250ms + 1000ms) per the regime-flip shipping rule. B arm = OFF = today's
+# production (warehouse routes DEFAULT). L5 pre-gate verdict: BUILD.
+ga_wh_1000 | LORR_GLOBAL_ASSIGN=on | | --problem warehouse --ticks 3000 --time-scale 4 --seeds 8
+ga_wh_250 | LORR_GLOBAL_ASSIGN=on | | --problem warehouse --ticks 3000 --time-scale 4 --seeds 8 --plan-comm 250

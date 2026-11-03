@@ -1,0 +1,205 @@
+[hb] phase=init elapsed=0.0s
+[test-system] 8 сценарий(ев) с per-scenario -s/-t из solution/readme/test_system.md:
+  maze-A: input=example_problems/maze.domain/maze-A.json sim_ticks=10000 (--steps override) plan_budget_ms=3000
+  maze-B: input=example_problems/maze.domain/maze-B.json sim_ticks=10000 (--steps override) plan_budget_ms=500
+  room-A: input=example_problems/room.domain/room-A.json sim_ticks=10000 (--steps override) plan_budget_ms=600
+  room-B: input=example_problems/room.domain/room-B.json sim_ticks=10000 (--steps override) plan_budget_ms=3000
+  rand-A: input=example_problems/random64.domain/rand-A.json sim_ticks=10000 (--steps override) plan_budget_ms=250
+  rand-C: input=example_problems/random64.domain/rand-C.json sim_ticks=10000 (--steps override) plan_budget_ms=900
+  rand-B: input=example_problems/random64.domain/rand-B.json sim_ticks=10000 (--steps override) plan_budget_ms=3000
+  rand-D: input=example_problems/random64.domain/rand-D.json sim_ticks=10000 (--steps override) plan_budget_ms=5000
+scenarios=29 planners=1 schedulers=1 guidances=1 executors=1 micro_planners=1 env_combos=4 cells_per_scenario=4 total=116
+[phase 1/2] building lifelong (jobs=16, mode=full)
+[hb] phase=build elapsed=10.0s jobs=16
+[phase 1/2] done in 11.8s (configure=0.7s, build=11.1s, log: /home/evyukhnevich/LORR26_Straple/logs/build.log)
+[phase 2/2] simulating 116 cell(s) with parallel=16
+[phase 2/2] simulated 1/116 (simple-2 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.120s)
+[phase 2/2] simulated 2/116 (simple-3 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.141s)
+[phase 2/2] simulated 3/116 (simple-4 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.323s)
+[phase 2/2] simulated 4/116 (simple-3 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.326s)
+[phase 2/2] simulated 5/116 (simple-4 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.412s)
+[phase 2/2] simulated 6/116 (simple-3 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.388s)
+[phase 2/2] simulated 7/116 (simple-4 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.497s)
+[phase 2/2] simulated 8/116 (simple-2 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.556s)
+[phase 2/2] simulated 9/116 (simple-2 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.555s)
+[phase 2/2] simulated 10/116 (simple-1 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.571s)
+[phase 2/2] simulated 11/116 (simple-1 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.572s)
+[phase 2/2] simulated 12/116 (simple-1 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.574s)
+[phase 2/2] simulated 13/116 (simple-2 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.588s)
+[phase 2/2] simulated 14/116 (simple-1 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.599s)
+[phase 2/2] simulated 15/116 (simple-3 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.675s)
+[phase 2/2] simulated 16/116 (simple-4 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.699s)
+[hb] phase=sim elapsed=20.0s 16/116 parallel=16
+[phase 2/2] simulated 17/116 (simple-5 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.899s)
+[phase 2/2] simulated 18/116 (simple-5 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.933s)
+[phase 2/2] simulated 19/116 (simple-6 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.732s)
+[phase 2/2] simulated 20/116 (simple-5 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.831s)
+[phase 2/2] simulated 21/116 (simple-6 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.731s)
+[phase 2/2] simulated 22/116 (simple-7 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.681s)
+[phase 2/2] simulated 23/116 (simple-6 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.900s)
+[phase 2/2] simulated 24/116 (simple-5 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.101s)
+[phase 2/2] simulated 25/116 (simple-8 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.816s)
+[phase 2/2] simulated 26/116 (simple-6 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.878s)
+[phase 2/2] simulated 27/116 (simple-7 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.881s)
+[phase 2/2] simulated 28/116 (simple-7 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.908s)
+[phase 2/2] simulated 29/116 (simple-7 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.902s)
+[phase 2/2] simulated 30/116 (simple-8 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.936s)
+[phase 2/2] simulated 31/116 (simple-8 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.920s)
+[phase 2/2] simulated 32/116 (simple-8 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.974s)
+[phase 2/2] simulated 33/116 (tunnel-2 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.967s)
+[phase 2/2] simulated 34/116 (tunnel-2 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.100s)
+[phase 2/2] simulated 35/116 (tunnel-2 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.167s)
+[phase 2/2] simulated 36/116 (tunnel-2 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.380s)
+[phase 2/2] simulated 37/116 (tunnel-4 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.260s)
+[phase 2/2] simulated 38/116 (tunnel-4 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.344s)
+[phase 2/2] simulated 39/116 (tunnel-4 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.445s)
+[phase 2/2] simulated 40/116 (tunnel-4 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.570s)
+[phase 2/2] simulated 41/116 (tunnel-8 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.588s)
+[phase 2/2] simulated 42/116 (tunnel-8 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.673s)
+[phase 2/2] simulated 43/116 (tunnel-8 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.710s)
+[phase 2/2] simulated 44/116 (tunnel-10 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.686s)
+[phase 2/2] simulated 45/116 (tunnel-8 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.778s)
+[phase 2/2] simulated 46/116 (tunnel-10 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.791s)
+[phase 2/2] simulated 47/116 (tunnel-10 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.796s)
+[phase 2/2] simulated 48/116 (tunnel-10 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.959s)
+[hb] phase=sim elapsed=30.0s 48/116 parallel=16
+[phase 2/2] simulated 49/116 (tunnel-12 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.251s)
+[phase 2/2] simulated 50/116 (tunnel-12 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.287s)
+[phase 2/2] simulated 51/116 (tunnel-12 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.243s)
+[phase 2/2] simulated 52/116 (tunnel-12 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.246s)
+[phase 2/2] simulated 53/116 (tunnel-16 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.741s)
+[phase 2/2] simulated 54/116 (tunnel-14 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.453s)
+[phase 2/2] simulated 55/116 (tunnel-14 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.531s)
+[phase 2/2] simulated 56/116 (tunnel-14 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.666s)
+[phase 2/2] simulated 57/116 (tunnel-14 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.553s)
+[phase 2/2] simulated 58/116 (tunnel-16 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.602s)
+[phase 2/2] simulated 59/116 (tunnel-16 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.625s)
+[phase 2/2] simulated 60/116 (tunnel-18 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.552s)
+[phase 2/2] simulated 61/116 (tunnel-16 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.685s)
+[phase 2/2] simulated 62/116 (tunnel-18 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.779s)
+[phase 2/2] simulated 63/116 (tunnel-18 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.770s)
+[phase 2/2] simulated 64/116 (tunnel-18 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.991s)
+[hb] phase=sim elapsed=40.0s 64/116 parallel=16
+[phase 2/2] simulated 65/116 (tunnel-20 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.590s)
+[phase 2/2] simulated 66/116 (tunnel-20 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.695s)
+[phase 2/2] simulated 67/116 (tunnel-20 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=6.900s)
+[phase 2/2] simulated 68/116 (tunnel-20 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=7.085s)
+[phase 2/2] simulated 69/116 (tunnel-22 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=7.245s)
+[phase 2/2] simulated 70/116 (tunnel-22 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=7.370s)
+[phase 2/2] simulated 71/116 (tunnel-22 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=7.434s)
+[phase 2/2] simulated 72/116 (tunnel-22 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=7.791s)
+[phase 2/2] simulated 73/116 (tunnel-24 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=7.808s)
+[phase 2/2] simulated 74/116 (tunnel-24 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=7.920s)
+[phase 2/2] simulated 75/116 (tunnel-24 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=7.984s)
+[phase 2/2] simulated 76/116 (tunnel-24 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=8.145s)
+[phase 2/2] simulated 77/116 (tunnel-26 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=9.025s)
+[phase 2/2] simulated 78/116 (tunnel-26 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=8.891s)
+[phase 2/2] simulated 79/116 (tunnel-26 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=9.438s)
+[phase 2/2] simulated 80/116 (tunnel-26 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=9.422s)
+[phase 2/2] simulated 81/116 (maze-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=3.762s)
+[hb] phase=sim elapsed=50.0s 81/116 parallel=16
+[phase 2/2] simulated 82/116 (maze-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.919s)
+[phase 2/2] simulated 83/116 (maze-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.905s)
+[phase 2/2] simulated 84/116 (maze-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.125s)
+[phase 2/2] simulated 85/116 (maze-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.387s)
+[phase 2/2] simulated 86/116 (maze-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=4.203s)
+[phase 2/2] simulated 87/116 (maze-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.921s)
+[phase 2/2] simulated 88/116 (maze-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=5.666s)
+[phase 2/2] simulated 89/116 (tunnel-28 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=8.926s)
+[phase 2/2] simulated 90/116 (tunnel-28 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=10.416s)
+[phase 2/2] simulated 91/116 (tunnel-28 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=10.567s)
+[phase 2/2] simulated 92/116 (tunnel-28 EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=10.317s)
+[hb] phase=sim elapsed=61.0s 92/116 parallel=16
+[hb] phase=sim elapsed=71.0s 92/116 parallel=16
+[phase 2/2] simulated 93/116 (room-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=29.529s)
+[hb] phase=sim elapsed=81.0s 93/116 parallel=16
+[phase 2/2] simulated 94/116 (room-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=30.475s)
+[phase 2/2] simulated 95/116 (room-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=30.856s)
+[phase 2/2] simulated 96/116 (room-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=32.177s)
+[hb] phase=sim elapsed=91.2s 96/116 parallel=16
+[hb] phase=sim elapsed=101.2s 96/116 parallel=16
+[hb] phase=sim elapsed=111.2s 96/116 parallel=16
+[phase 2/2] simulated 97/116 (room-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=70.762s)
+[phase 2/2] simulated 98/116 (room-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=71.754s)
+[hb] phase=sim elapsed=121.2s 98/116 parallel=16
+[phase 2/2] simulated 99/116 (room-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=74.727s)
+[phase 2/2] simulated 100/116 (room-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=76.536s)
+[hb] phase=sim elapsed=131.2s 100/116 parallel=16
+[hb] phase=sim elapsed=141.2s 100/116 parallel=16
+[hb] phase=sim elapsed=152.2s 100/116 parallel=16
+[hb] phase=sim elapsed=162.2s 100/116 parallel=16
+[hb] phase=sim elapsed=172.2s 100/116 parallel=16
+[hb] phase=sim elapsed=182.2s 100/116 parallel=16
+[hb] phase=sim elapsed=192.2s 100/116 parallel=16
+[hb] phase=sim elapsed=202.2s 100/116 parallel=16
+[hb] phase=sim elapsed=213.5s 100/116 parallel=16
+[hb] phase=sim elapsed=223.5s 100/116 parallel=16
+[hb] phase=sim elapsed=233.5s 100/116 parallel=16
+[phase 2/2] simulated 101/116 (rand-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=175.605s)
+[phase 2/2] simulated 102/116 (rand-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=175.714s)
+[phase 2/2] simulated 103/116 (rand-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=156.338s)
+[hb] phase=sim elapsed=243.8s 103/116 parallel=16
+[phase 2/2] simulated 104/116 (rand-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=159.477s)
+[phase 2/2] simulated 105/116 (rand-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=190.989s)
+[hb] phase=sim elapsed=253.8s 105/116 parallel=16
+[phase 2/2] simulated 106/116 (rand-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=166.225s)
+[hb] phase=sim elapsed=263.8s 106/116 parallel=16
+[phase 2/2] simulated 107/116 (rand-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=199.732s)
+[phase 2/2] simulated 108/116 (rand-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=178.204s)
+[hb] phase=sim elapsed=273.8s 108/116 parallel=16
+[phase 2/2] simulated 109/116 (rand-D EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=157.137s)
+[hb] phase=sim elapsed=283.8s 109/116 parallel=16
+[phase 2/2] simulated 110/116 (rand-D EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=162.925s)
+[hb] phase=sim elapsed=293.8s 110/116 parallel=16
+[phase 2/2] simulated 111/116 (rand-D EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=167.645s)
+[hb] phase=sim elapsed=303.8s 111/116 parallel=16
+[phase 2/2] simulated 112/116 (rand-D EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=184.934s)
+[hb] phase=sim elapsed=313.8s 112/116 parallel=16
+[hb] phase=sim elapsed=323.8s 112/116 parallel=16
+[hb] phase=sim elapsed=333.8s 112/116 parallel=16
+[hb] phase=sim elapsed=343.8s 112/116 parallel=16
+[hb] phase=sim elapsed=353.8s 112/116 parallel=16
+[hb] phase=sim elapsed=363.8s 112/116 parallel=16
+[hb] phase=sim elapsed=373.8s 112/116 parallel=16
+[hb] phase=sim elapsed=383.8s 112/116 parallel=16
+[phase 2/2] simulated 113/116 (rand-C EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=334.614s)
+[phase 2/2] simulated 114/116 (rand-C EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=336.798s)
+[hb] phase=sim elapsed=393.8s 114/116 parallel=16
+[hb] phase=sim elapsed=403.8s 114/116 parallel=16
+[hb] phase=sim elapsed=413.8s 114/116 parallel=16
+[hb] phase=sim elapsed=423.8s 114/116 parallel=16
+[phase 2/2] simulated 115/116 (rand-C EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=369.349s)
+[hb] phase=sim elapsed=433.8s 115/116 parallel=16
+[phase 2/2] simulated 116/116 (rand-C EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=381.726s)
+[phase 2/2] done in 424.7s | sim wall: sum=4461.9s median=6.2s min=3.8s max=381.7s | parallelism ≈ 10.5x
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results.csv (116 rows) in 0.01s; scenarios=29 cells_per_scenario=4
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_maze-A.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_maze-B.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_rand-A.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_rand-B.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_rand-C.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_rand-D.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_room-A.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_room-B.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-1.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-2.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-3.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-4.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-5.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-6.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-7.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-8.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-10.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-12.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-14.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-16.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-18.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-2.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-20.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-22.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-24.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-26.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-28.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-4.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-8.csv
+[total] benchmark.py wall time: 437.7s

@@ -1,0 +1,64 @@
+#pragma once
+
+// Weighted A* for the flow-augmented FW/guide search (FWRB26).
+//
+// C0b showed orz FW A* expands ~22,000 nodes/search: the heuristic is already
+// exact distance, but the search minimizes distance + a large congestion term
+// (op_flow = (out+1)*in, ~420 at contested edges), and the distance h is blind
+// to that flow component, so congestion-avoiding detours look cheap and A*
+// keeps a broad frontier. Inflating h by w>1 makes the search greedier toward
+// the goal, pruning that detour fan, so FW routes the full 1200-agent fleet in
+// its window instead of ~100 -> a fuller flow field -> more throughput.
+//
+// The weight applies ONLY to h (search order). Path cost g is untouched, so
+// returned trajectories remain valid; the search is bounded w-suboptimal on the
+// flow-augmented objective. Weight is in hundredths; 100 = 1.0x = identity =
+// byte-identical (default OFF). Env LORR_FW_HWEIGHT overrides the per-map
+// default; both are clamped to [100, 1000].
+
+#include <cstdlib>
+#include <cstring>
+
+namespace DPFork {
+namespace HWeight {
+
+constexpr int kIdentity = 100;
+constexpr int kMaxWeight = 1000;
+
+// Pure: scale h by weight_num/100, no-op at or below identity, saturating.
+inline int apply_weight(int h, int weight_num) {
+    if (h <= 0 || weight_num <= kIdentity) return h;
+    const long long scaled = static_cast<long long>(h) * weight_num / 100;
+    return scaled > 2147483647LL ? 2147483647 : static_cast<int>(scaled);
+}
+
+// Per-map pin default (set at planner init from MapConfig); env overrides it.
+inline int& weight_map_default() {
+    static int value = kIdentity;
+    return value;
+}
+
+inline int parse_weight(const char* raw, int fallback) {
+    if (raw == nullptr || *raw == '\0') return fallback;
+    char* end = nullptr;
+    const long v = std::strtol(raw, &end, 10);
+    if (end == raw || *end != '\0' || v < kIdentity || v > kMaxWeight) {
+        return fallback;
+    }
+    return static_cast<int>(v);
+}
+
+inline int weight_num() {
+    static const int env_val = [] {
+        const char* p = std::getenv("LORR_FW_HWEIGHT");
+        return parse_weight(p, -1);
+    }();
+    return env_val >= 0 ? env_val : weight_map_default();
+}
+
+inline bool enabled() { return weight_num() > kIdentity; }
+
+inline int apply(int h) { return apply_weight(h, weight_num()); }
+
+}  // namespace HWeight
+}  // namespace DPFork

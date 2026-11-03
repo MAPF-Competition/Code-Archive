@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/scene_mp_2p_01.map",
+    "agentFile": "agents/IRON-06.agents",
+    "teamSize": 8844,
+    "taskFile": "tasks/IRON-06.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR",
+    "agentCounter": 7,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 1095013395,
+        "minDelay": 59,
+        "maxDelay": 176,
+        "eventModel": "poisson",
+        "pDelay": 0.00221,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

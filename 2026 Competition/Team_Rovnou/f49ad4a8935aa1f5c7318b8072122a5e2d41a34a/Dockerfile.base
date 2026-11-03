@@ -1,0 +1,11 @@
+FROM ubuntu:jammy
+
+# Install system dependencies
+RUN apt-get update && apt-get install --yes --no-install-recommends     build-essential cmake libboost-all-dev  cmake build-essential libboost-all-dev python3-pip     && rm -rf /var/lib/apt/lists/*
+
+# Create working directory
+RUN mkdir -p /MAPF/codes /MAPF/results
+WORKDIR /MAPF/codes
+
+# Pre-create build directory
+RUN mkdir -p build

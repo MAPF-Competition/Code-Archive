@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<!--
+  GG editor — объединённый редактор потоков (.flow) и весов Graph-Guidance (.txt).
+
+  Два режима (переключение — кнопка «Режим» или клавиша G):
+    • flow — ручная раскраска полос/стрелок (.flow): направления E/S/W/N,
+      нейтраль, danger-зоны. Как раньше. Сохраняется в .flow (Ctrl+S → сервер,
+      «Скачать» → браузер).
+    • GG   — веса Graph-Guidance напрямую (16 планов = dir×action). Веса либо
+      считаются live из текущей раскраски потоков (тот же алгоритм, что
+      scripts/lane_gg_dump.py — веса FW along/cross/against, повороты
+      rotate/rotate_against, danger-блоки, wait), либо грузятся из .txt
+      (LORR_LOAD_GG-дамп). Инструменты paint/rect/pick + op set/add/mul/block,
+      distance/HM-хитмап (forward/backward = C++ HeuristicMatrix), Save .txt.
+
+  Workflow: экспорт поля python3 scripts/lane_gg2.py → раскраска в режиме flow →
+  переключиться в GG (G) и сразу увидеть distance-хитмап результирующего GG,
+  без конвертации lane_gg_dump.py и отдельного viewer'а. Save .txt кладёт дамп
+  для LORR_LOAD_GG=<path>.
+
+  Управление (общее): WASD / (в flow) стрелки — pan; колесо — зум к курсору;
+  +/- — зум к центру; R — сброс вида; ПКМ/средняя — панорама мышью; G — режим.
+  flow: 1=E→ 2=S↓ 3=W← 4=N↑ 0=нейтраль, X=danger C=снять danger, B — границы,
+    F — раскраска, V — валидация over-block, Ctrl+S — сохранить .flow на сервер.
+  GG: стрелки — dir/action (←→ dir, ↑↓ action), Ctrl+S — Save .txt, Ctrl+Z — undo.
+    ЛКМ drag = rect-fill весом; Shift+ЛКМ = кисть; Alt+ЛКМ = пипетка; в tool
+    distance ЛКМ (клик/рамка) — источник(и) хитмапа.
+    Чекбокс «все dir×action» — op применяется сразу ко ВСЕМ 16 планам (4 dir ×
+    4 action) в клетке/рамке (например block/set/mul всей клетки целиком, а не
+    только текущего направления и действия).
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GG editor — flow + weights</title>
+<style>
+  body { margin: 0; background: #1c1c1a; color: #eee; font: 13px/1.4 system-ui, sans-serif;
+         overflow: hidden; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: #262623;
+         position: sticky; top: 0; flex-wrap: wrap; }
+  .bar button { background: #3a3a36; color: #eee; border: 1px solid #555; border-radius: 4px;
+                padding: 4px 10px; cursor: pointer; font-size: 13px; }
+  .bar button.active { outline: 2px solid #FFE45C; }
+  .bar button.mode { background: #2b4a6b; border-color: #3d6ea5; }
+  .bar select, .bar input { font-size: 13px; padding: 3px 5px; background: #333; color: #eee;
+                            border: 1px solid #555; border-radius: 3px; }
+  .bar label { display: inline-flex; align-items: center; gap: 4px; }
+  .bar .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px;
+                 margin-right: 4px; vertical-align: -1px; }
+  #status { margin-left: auto; opacity: .85; }
+  #ggStatus { margin-left: auto; opacity: .85; }
+  canvas { display: block; cursor: crosshair; }
+  canvas.panning { cursor: grabbing; }
+</style>
+</head>
+<body>
+<div id="bar" class="bar">
+  <input type="file" id="fileInput" accept=".flow,.txt">
+  <button data-tool=">"><span class="swatch" style="background:#D85A30"></span>E → (1)</button>
+  <button data-tool="v"><span class="swatch" style="background:#639922"></span>S ↓ (2)</button>
+  <button data-tool="<"><span class="swatch" style="background:#185FA5"></span>W ← (3)</button>
+  <button data-tool="^"><span class="swatch" style="background:#7F77DD"></span>N ↑ (4)</button>
+  <button data-tool="."><span class="swatch" style="background:#B4B2A9"></span>нейтраль (0)</button>
+  <button data-tool="danger"><span class="swatch" style="background:#E24B4A"></span>danger (X)</button>
+  <button data-tool="safe"><span class="swatch" style="background:#3F3F3B;border:1px solid #E24B4A"></span>снять danger (C)</button>
+  <button id="undoBtn">Undo (Ctrl+Z)</button>
+  <button id="serverSaveBtn">Сохранить (Ctrl+S)</button>
+  <button id="saveBtn">Скачать</button>
+  <button id="boundaryBtn">Границы: выкл (B)</button>
+  <button id="colorModeBtn">Цвет: направления (F)</button>
+  <button id="validateBtn">Валидация (V)</button>
+  <button id="modeBtn" class="mode">Режим: flow → GG (G)</button>
+  <span id="status">загрузите .flow</span>
+</div>
+<div id="ggbar" class="bar" style="display:none">
+  <button id="modeBtn2" class="mode">Режим: GG → flow (G)</button>
+  <label>dir:
+    <select id="ggDir">
+      <option value="0">E &gt;</option><option value="1">S v</option>
+      <option value="2">W &lt;</option><option value="3">N ^</option>
+    </select>
+  </label>
+  <label>action:
+    <select id="ggAction">
+      <option value="0">FW</option><option value="1">CR</option>
+      <option value="2">CCR</option><option value="3">WAIT</option>
+    </select>
+  </label>
+  <label>tool:
+    <select id="ggTool">
+      <option value="rect">rect (drag → fill)</option>
+      <option value="paint">paint (Shift-drag)</option>
+      <option value="pick">pick (eyedropper)</option>
+      <option value="distance">distance (HM heatmap)</option>
+      <option value="pan">pan</option>
+    </select>
+  </label>
+  <label>op:
+    <select id="ggOp">
+      <option value="set">= set</option><option value="add">+ add</option>
+      <option value="mul">* mul</option><option value="block">✕ block</option>
+    </select>
+  </label>
+  <label>weight: <input id="ggBrush" type="number" value="8" min="0" max="65535" step="1" style="width:70px"></label>
+  <label title="Применять op сразу ко ВСЕМ 16 планам (4 dir × 4 action) в клетке — меняет клетку целиком, а не только текущий dir/action">
+    <input type="checkbox" id="ggAllPlanes"> все dir×action</label>
+  <label>dist:
+    <select id="ggDistMode">
+      <option value="backward" selected>backward (TO src = HM)</option>
+      <option value="forward">forward (FROM src)</option>
+      <option value="both">both (max)</option>
+    </select>
+  </label>
+  <button id="ggRebuildBtn" title="Пересчитать 16 планов весов из текущей раскраски потоков (.flow) по логике lane_gg_dump.py">↻ из flow</button>
+  <button id="ggNumBtn" title="Показать числа весов на клетках (N)">Числа (N)</button>
+  <button id="ggUndoBtn">Undo (Ctrl+Z)</button>
+  <button id="ggLoadBtn" title="Загрузить веса из GG .txt (LORR_LOAD_GG-дамп)">Load .txt</button>
+  <button id="ggSaveBtn">Save .txt (Ctrl+S)</button>
+  <span id="ggStatus">GG режим</span>
+</div>
+<canvas id="cv"></canvas>
+<script>
+"use strict";
+/* ─────────────────────────── Общее состояние ─────────────────────────── */
+const COLORS = { "#": "#2C2C2A", ".": "#B4B2A9", ">": "#D85A30", "v": "#639922",
+                 "<": "#185FA5", "^": "#7F77DD" };
+const ARROWS = { ">": [[-.3,-.28],[.34,0],[-.3,.28]], "<": [[.3,-.28],[-.34,0],[.3,.28]],
+                 "v": [[-.28,-.3],[0,.34],[.28,-.3]], "^": [[-.28,.3],[0,-.34],[.28,.3]] };
+const OPPOSITE = { ">": "<", "<": ">", "v": "^", "^": "v" };
+const HORIZONTAL_FLOW = { ">": true, "<": true };
+const BOUNDARY_LABELS = ["Границы: выкл (B)", "Границы: встречные (B)", "Границы: все (B)"];
+const COLOR_MODE_LABELS = ["Цвет: направления (F)", "Цвет: потоки (F)", "Цвет: 2 полосы (F)",
+                           "Цвет: у стен (F)"];
+const OFF_WALL_GREY = "#3F3F3B";
+const STREAM_BASE_HUE = { ">": 16, "v": 95, "<": 210, "^": 262 };
+const TWO_FLOW_COLORS = { "v": "#1F6FA8", "<": "#1F6FA8", "^": "#C9622F", ">": "#C9622F" };
+const ARROW_TO_DIR = { ">": 0, "v": 1, "<": 2, "^": 3 };
+const DIR_VECTORS = [[0, 1], [1, 0], [0, -1], [-1, 0]];  // E S W N (dy,dx as [dx,dy] на сетке [row,col])
+const DIR_GLYPHS = ["E >", "S v", "W <", "N ^"];
+const ACTION_GLYPHS = ["FORWARD", "ROTATE", "COUNTER_ROTATE", "WAIT"];
+const BLOCK_VALUE = 65535;
+
+let rows = 0, cols = 0, grid = null, dangerGrid = null, fileName = "field.flow";
+let savePath = "gg_viz/manual_edit.flow";
+let scale = 14, offX = 0, offY = 0;
+let boundaryMode = 0;
+let colorMode = 2, streamIds = null, streamPalette = [], streamsDirty = true;
+let tool = "v", panning = false, painting = false, rectStart = null, rectCur = null;
+let overblockSet = null;
+let lastPan = null, dirty = 0;
+let undoStack = [], currentStroke = null;
+
+let viewMode = "flow";                 // "flow" | "gg"
+
+/* ─────────────────────────── GG-слой (веса) ──────────────────────────── */
+const GG_PARAMS = { along: 1, cross: 1, against: 8, neutral: 1,
+                    rotate: 1, rotateAgainst: 8, wait: 1 };
+let ggWeights = null;                  // [4][4] Uint16Array(rows*cols) — [dir][action]
+let ggWallMask = null;                 // Uint8Array(rows*cols)
+let ggSource = "flow";                 // "flow" (live из раскраски) | "file" (загружен .txt)
+let ggForceNumbers = false;
+let ggUndoStack = [];
+// distance-режим
+let distMatrix = null, distSrc = null, distJobId = 0;
+
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+const status = document.getElementById("status");
+const ggStatus = document.getElementById("ggStatus");
+const ggDirSel = document.getElementById("ggDir");
+const ggActionSel = document.getElementById("ggAction");
+const ggToolSel = document.getElementById("ggTool");
+const ggOpSel = document.getElementById("ggOp");
+const ggBrushInp = document.getElementById("ggBrush");
+const ggDistModeSel = document.getElementById("ggDistMode");
+const ggAllPlanesChk = document.getElementById("ggAllPlanes");
+
+function resize() {
+  cv.width = window.innerWidth;
+  const bar = viewMode === "gg" ? document.getElementById("ggbar")
+                                : document.getElementById("bar");
+  cv.height = window.innerHeight - bar.offsetHeight;
+  draw();
+}
+window.addEventListener("resize", resize);
+
+/* ─────────────────────────── Загрузка .flow ──────────────────────────── */
+function parseFlow(text, name) {
+  const lines = text.split("\n");
+  const header = lines[0].trim().split(/\s+/);
+  rows = parseInt(header[0]); cols = parseInt(header[1]);
+  grid = new Array(rows);
+  for (let x = 0; x < rows; x++) {
+    grid[x] = (lines[1 + x] || "").padEnd(cols, "#").split("");
+  }
+  dangerGrid = new Array(rows);
+  for (let x = 0; x < rows; x++) {
+    dangerGrid[x] = new Uint8Array(cols);
+  }
+  if ((lines[1 + rows] || "").trim() === "DANGER") {
+    for (let x = 0; x < rows; x++) {
+      const maskRow = lines[2 + rows + x] || "";
+      for (let y = 0; y < cols; y++) {
+        const ch = maskRow[y];
+        dangerGrid[x][y] = (ch && ch !== "." && ch !== "#" && ch !== " ") ? 1 : 0;
+      }
+    }
+  }
+  fileName = name || fileName;
+  dirty = 0; undoStack = [];
+  streamsDirty = true;
+  ggWeights = null; ggSource = "flow"; distMatrix = null; distSrc = null; ggUndoStack = [];
+  fitView();
+  status.textContent = `${fileName}: ${rows}x${cols}`;
+  draw();
+}
+
+function fitView() {
+  scale = Math.max(2, Math.min(cv.width / cols, cv.height / rows));
+  offX = 0; offY = 0;
+}
+
+/* ─────────────── GG: построение весов из раскраски потоков ──────────────
+   Точный порт scripts/lane_gg_dump.py (build_costs + build_rotate_costs).
+   FW[dir]: нейтраль=neutral; на стрелке along/cross/against по знаку dot;
+   danger: FW против/поперёк и нейтральная-в-danger → блок ('x'=BLOCK_VALUE).
+   CR/CCR[orient]: rotate; поворот, УВОДЯЩИЙ от along, стоит rotateAgainst.
+   WAIT: wait. Стена → все 0 (пишется '0'). Значение 0 на free-клетке = блок
+   ('x'), как plane_tokens (value==BLOCKED→'x') в python.                    */
+function angularDistance(a, b) {
+  const diff = Math.abs(a - b) % 4;
+  return Math.min(diff, 4 - diff);
+}
+function buildGgFromFlow() {
+  const N = rows * cols;
+  ggWeights = [[null,null,null,null],[null,null,null,null],
+               [null,null,null,null],[null,null,null,null]];
+  for (let d = 0; d < 4; d++) {
+    for (let a = 0; a < 4; a++) { ggWeights[d][a] = new Uint16Array(N); }
+  }
+  ggWallMask = new Uint8Array(N);
+  const P = GG_PARAMS;
+  const enc = (v) => (v === 0 ? BLOCK_VALUE : v);   // 0 на free-клетке = блок
+  for (let x = 0; x < rows; x++) {
+    for (let y = 0; y < cols; y++) {
+      const idx = x * cols + y;
+      const ch = grid[x][y];
+      if (ch === "#") { ggWallMask[idx] = 1; continue; }   // веса остаются 0
+      const danger = dangerGrid[x][y];
+      const arrowDir = (ch in ARROW_TO_DIR) ? ARROW_TO_DIR[ch] : -1;
+      const av = arrowDir >= 0 ? DIR_VECTORS[arrowDir] : null;
+      // FORWARD (action 0) по каждому направлению агента d.
+      for (let d = 0; d < 4; d++) {
+        const dv = DIR_VECTORS[d];
+        let cost;
+        if (arrowDir < 0) {
+          cost = P.neutral;
+        } else {
+          const dot = av[0] * dv[0] + av[1] * dv[1];
+          cost = dot > 0 ? P.along : (dot < 0 ? P.against : P.cross);
+        }
+        if (danger) {
+          if (arrowDir < 0) {
+            cost = 0;                                  // нейтраль в danger → блок всех FW
+          } else {
+            const dot = av[0] * dv[0] + av[1] * dv[1];
+            if (dot <= 0) { cost = 0; }                // против/поперёк → блок
+          }
+        }
+        ggWeights[d][0][idx] = enc(cost);
+      }
+      // ROTATE (1) / COUNTER_ROTATE (2) по ориентации агента d.
+      for (let d = 0; d < 4; d++) {
+        let cr = P.rotate, ccr = P.rotate;
+        if (arrowDir >= 0) {
+          const now = angularDistance(d, arrowDir);
+          if (angularDistance((d + 1) % 4, arrowDir) > now) { cr = P.rotateAgainst; }
+          if (angularDistance((d + 3) % 4, arrowDir) > now) { ccr = P.rotateAgainst; }
+        }
+        ggWeights[d][1][idx] = enc(cr);
+        ggWeights[d][2][idx] = enc(ccr);
+      }
+      // WAIT (3) — одинаков для всех dir.
+      for (let d = 0; d < 4; d++) { ggWeights[d][3][idx] = enc(P.wait); }
+    }
+  }
+}
+
+// Гарантирует, что ggWeights актуальны при входе в GG-режим.
+function ensureGg(forceRebuild) {
+  if (!grid) { return; }
+  if (forceRebuild || ggSource === "flow" || !ggWeights) {
+    buildGgFromFlow();
+    ggSource = "flow";
+    ggUndoStack = [];
+  }
+  if (!ggWallMask) {
+    ggWallMask = new Uint8Array(rows * cols);
+    for (let x = 0; x < rows; x++) {
+      for (let y = 0; y < cols; y++) {
+        if (grid[x][y] === "#") { ggWallMask[x * cols + y] = 1; }
+      }
+    }
+  }
+}
+
+/* ─────────────────── GG: distance/HM Dijkstra (порт) ───────────────────
+   heap — бинарная min-куча на плоском массиве пар [dist, node]. node =
+   cell*4 + dir. Веса ggWeights[dir][action][cell]; BLOCK_VALUE = нет ребра. */
+function heapPush(h, dist, node) {
+  h.push(dist); h.push(node);
+  let i = (h.length >> 1) - 1;
+  while (i > 0) {
+    const p = (i - 1) >> 1;
+    if (h[p << 1] <= h[i << 1]) { break; }
+    const a = h[p << 1], b = h[(p << 1) | 1];
+    h[p << 1] = h[i << 1]; h[(p << 1) | 1] = h[(i << 1) | 1];
+    h[i << 1] = a; h[(i << 1) | 1] = b;
+    i = p;
+  }
+}
+function heapPop(h) {
+  const topD = h[0], topN = h[1];
+  const lastN = h.pop(), lastD = h.pop();
+  const n = h.length >> 1;
+  if (n > 0) {
+    h[0] = lastD; h[1] = lastN;
+    let i = 0;
+    while (true) {
+      const l = 2 * i + 1, r = l + 1;
+      let s = i;
+      if (l < n && h[l << 1] < h[s << 1]) { s = l; }
+      if (r < n && h[r << 1] < h[s << 1]) { s = r; }
+      if (s === i) { break; }
+      const a = h[s << 1], b = h[(s << 1) | 1];
+      h[s << 1] = h[i << 1]; h[(s << 1) | 1] = h[(i << 1) | 1];
+      h[i << 1] = a; h[(i << 1) | 1] = b;
+      i = s;
+    }
+  }
+  return [topD, topN];
+}
+function computeDistancesForward(srcX, srcY, srcDir) {
+  const N = rows * cols, totalNodes = N * 4;
+  const dist = new Float64Array(totalNodes).fill(Infinity);
+  const srcIdx = srcX * cols + srcY;
+  if (ggWallMask[srcIdx]) { return null; }
+  dist[srcIdx * 4 + srcDir] = 0;
+  const heap = [];
+  heapPush(heap, 0, srcIdx * 4 + srcDir);
+  while (heap.length > 0) {
+    const [d, u] = heapPop(heap);
+    if (d > dist[u]) { continue; }
+    const cell = (u >>> 2), dir = u & 3;
+    const x = (cell / cols) | 0, y = cell - x * cols;
+    { // FORWARD
+      const w = ggWeights[dir][0][cell];
+      if (w !== BLOCK_VALUE) {
+        let toX = x, toY = y;
+        if (dir === 0) { toY = y + 1; } else if (dir === 1) { toX = x + 1; }
+        else if (dir === 2) { toY = y - 1; } else { toX = x - 1; }
+        if (toX >= 0 && toX < rows && toY >= 0 && toY < cols) {
+          const toIdx = toX * cols + toY;
+          if (!ggWallMask[toIdx]) {
+            const v = u + (toIdx - cell) * 4, nd = d + w;
+            if (nd < dist[v]) { dist[v] = nd; heapPush(heap, nd, v); }
+          }
+        }
+      }
+    }
+    { // ROTATE CW
+      const w = ggWeights[dir][1][cell];
+      if (w !== BLOCK_VALUE) {
+        const v = (cell << 2) | ((dir + 1) & 3), nd = d + w;
+        if (nd < dist[v]) { dist[v] = nd; heapPush(heap, nd, v); }
+      }
+    }
+    { // COUNTER_ROTATE CCW
+      const w = ggWeights[dir][2][cell];
+      if (w !== BLOCK_VALUE) {
+        const v = (cell << 2) | ((dir + 3) & 3), nd = d + w;
+        if (nd < dist[v]) { dist[v] = nd; heapPush(heap, nd, v); }
+      }
+    }
+  }
+  const cellDist = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    let m = Infinity; const base = i * 4;
+    for (let dr = 0; dr < 4; dr++) { if (dist[base + dr] < m) { m = dist[base + dr]; } }
+    cellDist[i] = m;
+  }
+  return cellDist;
+}
+function computeDistancesBackward(srcX, srcY, srcDir) {
+  const N = rows * cols, totalNodes = N * 4;
+  const dist = new Float64Array(totalNodes).fill(Infinity);
+  const srcIdx = srcX * cols + srcY;
+  if (ggWallMask[srcIdx]) { return null; }
+  const heap = [];
+  for (let dr = 0; dr < 4; dr++) { dist[srcIdx * 4 + dr] = 0; heapPush(heap, 0, srcIdx * 4 + dr); }
+  while (heap.length > 0) {
+    const [d, u] = heapPop(heap);
+    if (d > dist[u]) { continue; }
+    const cell = (u >>> 2), dir = u & 3;
+    const x = (cell / cols) | 0, y = cell - x * cols;
+    { // reverse ROTATE: v.dir = (u.dir+3)&3, ту же клетку
+      const vDir = (dir + 3) & 3, w = ggWeights[vDir][1][cell];
+      if (w !== BLOCK_VALUE) {
+        const v = (cell << 2) | vDir, nd = d + w;
+        if (nd < dist[v]) { dist[v] = nd; heapPush(heap, nd, v); }
+      }
+    }
+    { // reverse COUNTER_ROTATE: v.dir = (u.dir+1)&3
+      const vDir = (dir + 1) & 3, w = ggWeights[vDir][2][cell];
+      if (w !== BLOCK_VALUE) {
+        const v = (cell << 2) | vDir, nd = d + w;
+        if (nd < dist[v]) { dist[v] = nd; heapPush(heap, nd, v); }
+      }
+    }
+    { // reverse FORWARD: v.cell — сосед против u.dir, v.dir = u.dir
+      let vX = x, vY = y;
+      if (dir === 0) { vY = y - 1; } else if (dir === 1) { vX = x - 1; }
+      else if (dir === 2) { vY = y + 1; } else { vX = x + 1; }
+      if (vX >= 0 && vX < rows && vY >= 0 && vY < cols) {
+        const vCell = vX * cols + vY;
+        if (!ggWallMask[vCell]) {
+          const w = ggWeights[dir][0][vCell];
+          if (w !== BLOCK_VALUE) {
+            const v = (vCell << 2) | dir, nd = d + w;
+            if (nd < dist[v]) { dist[v] = nd; heapPush(heap, nd, v); }
+          }
+        }
+      }
+    }
+  }
+  const cellDist = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    let m = Infinity; const base = i * 4;
+    for (let dr = 0; dr < 4; dr++) { if (dist[base + dr] < m) { m = dist[base + dr]; } }
+    cellDist[i] = m;
+  }
+  return cellDist;
+}
+function computeDistances(srcX, srcY, srcDir) {
+  const mode = ggDistModeSel.value;
+  if (mode === "forward") { return computeDistancesForward(srcX, srcY, srcDir); }
+  if (mode === "backward") { return computeDistancesBackward(srcX, srcY, srcDir); }
+  const fwd = computeDistancesForward(srcX, srcY, srcDir);
+  const bwd = computeDistancesBackward(srcX, srcY, srcDir);
+  if (!fwd || !bwd) { return null; }
+  const N = rows * cols, out = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    out[i] = (!isFinite(fwd[i]) || !isFinite(bwd[i])) ? Infinity : Math.max(fwd[i], bwd[i]);
+  }
+  return out;
+}
+function runZoneDistance(sources, dir, rect) {
+  const myJob = ++distJobId;
+  const N = rows * cols, result = new Float64Array(N);
+  const total = sources.length;
+  let i = 0;
+  const PROGRESS_EVERY = 8;
+  function stepFn() {
+    if (myJob !== distJobId) { return; }
+    const batchEnd = Math.min(total, i + PROGRESS_EVERY);
+    for (; i < batchEnd; i++) {
+      const s = sources[i];
+      const d = computeDistances(s.x, s.y, dir);
+      if (!d) { continue; }
+      if (i === 0) { for (let j = 0; j < N; j++) { result[j] = d[j]; } }
+      else {
+        for (let j = 0; j < N; j++) {
+          if (!isFinite(d[j])) { result[j] = Infinity; }
+          else if (isFinite(result[j]) && d[j] > result[j]) { result[j] = d[j]; }
+        }
+      }
+    }
+    if (i < total) { ggStatus.textContent = `distance ${i}/${total}…`; setTimeout(stepFn, 0); return; }
+    if (myJob !== distJobId) { return; }
+    distSrc = { sources, dir, rect: rect || null };
+    distMatrix = result;
+    let unreachable = 0;
+    for (let j = 0; j < N; j++) { if (!ggWallMask[j] && !isFinite(result[j])) { unreachable++; } }
+    ggStatus.textContent = `distance ${distLabel()} — `
+        + (unreachable > 0 ? `UNREACHABLE ${unreachable} клеток` : "все достижимы");
+    draw();
+  }
+  stepFn();
+}
+function distLabel() {
+  const dirGlyph = DIR_GLYPHS[distSrc.dir], mode = ggDistModeSel.value;
+  let body;
+  if (distSrc.sources.length === 1) {
+    const s = distSrc.sources[0]; body = `(${s.x},${s.y}) dir=${dirGlyph}`;
+  } else if (distSrc.rect) {
+    const r = distSrc.rect;
+    body = `zone (${r.x0},${r.y0})-(${r.x1},${r.y1}) [${distSrc.sources.length}] dir=${dirGlyph}`;
+  } else { body = `${distSrc.sources.length} cells dir=${dirGlyph}`; }
+  return `${body} [${mode}]`;
+}
+function recomputeDistanceIfActive() {
+  if (viewMode !== "gg" || ggToolSel.value !== "distance" || !distSrc) { return; }
+  runZoneDistance(distSrc.sources, parseInt(ggDirSel.value), distSrc.rect);
+}
+
+/* ─────────────────── GG: цвет весов / distance ─────────────────── */
+function colorForWeight(w, wmin, wmax) {
+  if (w === BLOCK_VALUE) { return "rgb(147,51,234)"; }
+  if (wmax <= wmin) { return "rgb(221,221,221)"; }
+  let t = Math.max(0, Math.min(1, (w - wmin) / (wmax - wmin)));
+  let r, g, b;
+  if (t < 0.5) { const u = t * 2; r = Math.round(46 + (255-46)*u); g = Math.round(160 + (220-160)*u); b = 60; }
+  else { const u = (t - 0.5) * 2; r = Math.round(255 + (200-255)*u); g = Math.round(220 + (40-220)*u); b = Math.round(60 + (40-60)*u); }
+  return `rgb(${r},${g},${b})`;
+}
+function planeRange(plane) {
+  let mn = Infinity, mx = -Infinity;
+  for (let i = 0; i < plane.length; i++) {
+    if (ggWallMask[i] || plane[i] === BLOCK_VALUE) { continue; }
+    if (plane[i] < mn) { mn = plane[i]; }
+    if (plane[i] > mx) { mx = plane[i]; }
+  }
+  return isFinite(mn) ? [mn, mx] : [0, 1];
+}
+function distRange() {
+  let mn = Infinity, mx = -Infinity;
+  for (let i = 0; i < distMatrix.length; i++) {
+    if (ggWallMask[i] || !isFinite(distMatrix[i])) { continue; }
+    if (distMatrix[i] < mn) { mn = distMatrix[i]; }
+    if (distMatrix[i] > mx) { mx = distMatrix[i]; }
+  }
+  return isFinite(mn) ? [mn, mx] : [0, 1];
+}
+
+/* ─────────────────────────── Streams (flow) ──────────────────────────── */
+function rebuildStreams() {
+  streamIds = new Int32Array(rows * cols).fill(-1);
+  streamPalette = [];
+  const queue = new Int32Array(rows * cols);
+  for (let sx = 0; sx < rows; sx++) {
+    for (let sy = 0; sy < cols; sy++) {
+      const ch = grid[sx][sy];
+      if (!ARROWS[ch] || streamIds[sx * cols + sy] >= 0) { continue; }
+      const id = streamPalette.length;
+      let head = 0, tail = 0;
+      queue[tail++] = sx * cols + sy;
+      streamIds[sx * cols + sy] = id;
+      while (head < tail) {
+        const cur = queue[head++];
+        const cx = (cur / cols) | 0, cy = cur % cols;
+        if (cx > 0 && grid[cx - 1][cy] === ch && streamIds[cur - cols] < 0) { streamIds[cur - cols] = id; queue[tail++] = cur - cols; }
+        if (cx + 1 < rows && grid[cx + 1][cy] === ch && streamIds[cur + cols] < 0) { streamIds[cur + cols] = id; queue[tail++] = cur + cols; }
+        if (cy > 0 && grid[cx][cy - 1] === ch && streamIds[cur - 1] < 0) { streamIds[cur - 1] = id; queue[tail++] = cur - 1; }
+        if (cy + 1 < cols && grid[cx][cy + 1] === ch && streamIds[cur + 1] < 0) { streamIds[cur + 1] = id; queue[tail++] = cur + 1; }
+      }
+      const hueJitter = ((id * 47) % 29) - 14;
+      const light = 34 + ((id * 31) % 5) * 7;
+      const sat = 52 + ((id * 17) % 3) * 14;
+      streamPalette.push(`hsl(${STREAM_BASE_HUE[ch] + hueJitter},${sat}%,${light}%)`);
+    }
+  }
+  streamsDirty = false;
+}
+
+function validateOverblock() {
+  if (!grid) { return []; }
+  const N = rows * cols;
+  const DV = DIR_VECTORS;
+  let start = -1;
+  for (let i = 0; i < N; i++) { if (grid[(i / cols) | 0][i % cols] !== "#") { start = i; break; } }
+  if (start < 0) { return []; }
+  const seen = new Uint8Array(N * 4), reached = new Uint8Array(N);
+  const stack = [start * 4];
+  seen[start * 4] = 1;
+  while (stack.length) {
+    const s = stack.pop();
+    const d = s % 4, cell = (s / 4) | 0, x = (cell / cols) | 0, y = cell % cols;
+    reached[cell] = 1;
+    for (const nd of [(d + 1) % 4, (d + 3) % 4]) {
+      const ns = cell * 4 + nd;
+      if (!seen[ns]) { seen[ns] = 1; stack.push(ns); }
+    }
+    const nx = x + DV[d][0], ny = y + DV[d][1];
+    if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && grid[nx][ny] !== "#") {
+      const arrow = grid[x][y];
+      const allow = dangerGrid[x][y] ? (ARROW_TO_DIR[arrow] === d) : true;
+      if (allow) {
+        const ns = (nx * cols + ny) * 4 + d;
+        if (!seen[ns]) { seen[ns] = 1; stack.push(ns); }
+      }
+    }
+  }
+  const phys = new Uint8Array(N);
+  phys[start] = 1;
+  const pst = [start];
+  while (pst.length) {
+    const c = pst.pop(), x = (c / cols) | 0, y = c % cols;
+    for (const [dx, dy] of DV) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && grid[nx][ny] !== "#") {
+        const nc = nx * cols + ny;
+        if (!phys[nc]) { phys[nc] = 1; pst.push(nc); }
+      }
+    }
+  }
+  const over = [];
+  for (let i = 0; i < N; i++) { if (phys[i] && !reached[i]) { over.push(i); } }
+  return over;
+}
+function runValidation() {
+  if (!grid) { return; }
+  const over = validateOverblock();
+  overblockSet = new Set(over);
+  if (over.length === 0) {
+    status.textContent = "✓ валидация OK — over-block клеток нет, GG безопасен";
+  } else {
+    const first = over[0];
+    const fx = (first / cols) | 0, fy = first % cols;
+    scale = Math.max(scale, 14);
+    offX = cv.width / 2 - (fy + .5) * scale;
+    offY = cv.height / 2 - (fx + .5) * scale;
+    status.textContent = `⚠ over-block: ${over.length} клеток (краш HM). `
+        + `Первая (${fx},${fy}) — вид центрирован. Сними danger/разблокируй.`;
+  }
+  draw();
+}
+
+/* ─────────────────────────── Отрисовка ──────────────────────────── */
+function visibleBounds() {
+  return {
+    x0: Math.max(0, Math.floor(-offY / scale)),
+    y0: Math.max(0, Math.floor(-offX / scale)),
+    x1: Math.min(rows, Math.ceil((cv.height - offY) / scale)),
+    y1: Math.min(cols, Math.ceil((cv.width - offX) / scale)),
+  };
+}
+
+function draw() {
+  ctx.fillStyle = "#141412";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  if (!grid) { return; }
+  if (viewMode === "gg") { drawGg(); } else { drawFlow(); }
+}
+
+function drawFlow() {
+  if (colorMode === 1 && (streamsDirty || !streamIds)) { rebuildStreams(); }
+  const { x0, y0, x1, y1 } = visibleBounds();
+  for (let x = x0; x < x1; x++) {
+    for (let y = y0; y < y1; y++) {
+      const ch = grid[x][y];
+      if (colorMode === 1 && ARROWS[ch]) {
+        ctx.fillStyle = streamPalette[streamIds[x * cols + y]] || "#f0f";
+      } else if (colorMode === 2 && ARROWS[ch]) {
+        ctx.fillStyle = TWO_FLOW_COLORS[ch];
+      } else if (colorMode === 3 && ARROWS[ch]) {
+        const wallAdjacent = x === 0 || x === rows - 1 || y === 0 || y === cols - 1
+            || grid[x - 1][y] === "#" || grid[x + 1][y] === "#"
+            || grid[x][y - 1] === "#" || grid[x][y + 1] === "#";
+        ctx.fillStyle = wallAdjacent ? COLORS[ch] : OFF_WALL_GREY;
+      } else {
+        ctx.fillStyle = COLORS[ch] || "#f0f";
+      }
+      ctx.fillRect(offX + y * scale, offY + x * scale, scale, scale);
+      if (dangerGrid && dangerGrid[x][y]) {
+        ctx.fillStyle = "rgba(226,75,74,.5)";
+        ctx.fillRect(offX + y * scale, offY + x * scale, scale, scale);
+        if (scale >= 5) {
+          ctx.strokeStyle = "#E24B4A"; ctx.lineWidth = Math.max(1, scale * 0.12);
+          ctx.strokeRect(offX + y * scale + 1, offY + x * scale + 1, scale - 2, scale - 2);
+        }
+      }
+      if (overblockSet && overblockSet.has(x * cols + y)) {
+        ctx.fillStyle = "rgba(255,0,255,.65)";
+        ctx.fillRect(offX + y * scale, offY + x * scale, scale, scale);
+        ctx.strokeStyle = "#FF00FF"; ctx.lineWidth = Math.max(1.5, scale * 0.2);
+        ctx.strokeRect(offX + y * scale + 1, offY + x * scale + 1, scale - 2, scale - 2);
+      }
+      if (scale >= 11 && colorMode === 0 && ARROWS[ch]) {
+        const cxp = offX + (y + .5) * scale, cyp = offY + (x + .5) * scale;
+        ctx.fillStyle = "rgba(255,255,255,.92)";
+        ctx.beginPath();
+        ARROWS[ch].forEach(([ax, ay], i) => {
+          const px = cxp + ax * scale, py = cyp + ay * scale;
+          if (i === 0) { ctx.moveTo(px, py); } else { ctx.lineTo(px, py); }
+        });
+        ctx.closePath(); ctx.fill();
+      }
+    }
+  }
+  drawGrid(x0, y0, x1, y1);
+  drawBoundaries(x0, y0, x1, y1);
+  drawRect();
+}
+
+function drawGrid(x0, y0, x1, y1) {
+  if (scale < 7) { return; }
+  ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = x0; x <= x1; x++) { ctx.moveTo(offX + y0 * scale, offY + x * scale); ctx.lineTo(offX + y1 * scale, offY + x * scale); }
+  for (let y = y0; y <= y1; y++) { ctx.moveTo(offX + y * scale, offY + x0 * scale); ctx.lineTo(offX + y * scale, offY + x1 * scale); }
+  ctx.stroke();
+}
+function drawBoundaries(x0, y0, x1, y1) {
+  if (boundaryMode <= 0) { return; }
+  const seamPath = new Path2D(), crossPath = new Path2D();
+  let seamAny = false, crossAny = false;
+  for (let x = x0; x < x1; x++) {
+    for (let y = y0; y < y1; y++) {
+      const ch = grid[x][y];
+      if (!ARROWS[ch]) { continue; }
+      if (y + 1 < cols && ARROWS[grid[x][y + 1]]) {
+        const other = grid[x][y + 1], ex = offX + (y + 1) * scale;
+        if (other === OPPOSITE[ch]) { seamPath.moveTo(ex, offY + x * scale); seamPath.lineTo(ex, offY + (x + 1) * scale); seamAny = true; }
+        else if (boundaryMode === 2 && HORIZONTAL_FLOW[other] !== HORIZONTAL_FLOW[ch]) { crossPath.moveTo(ex, offY + x * scale); crossPath.lineTo(ex, offY + (x + 1) * scale); crossAny = true; }
+      }
+      if (x + 1 < rows && ARROWS[grid[x + 1][y]]) {
+        const other = grid[x + 1][y], ey = offY + (x + 1) * scale;
+        if (other === OPPOSITE[ch]) { seamPath.moveTo(offX + y * scale, ey); seamPath.lineTo(offX + (y + 1) * scale, ey); seamAny = true; }
+        else if (boundaryMode === 2 && HORIZONTAL_FLOW[other] !== HORIZONTAL_FLOW[ch]) { crossPath.moveTo(offX + y * scale, ey); crossPath.lineTo(offX + (y + 1) * scale, ey); crossAny = true; }
+      }
+    }
+  }
+  if (crossAny) { ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = Math.max(1, scale * 0.08); ctx.stroke(crossPath); }
+  if (seamAny) { ctx.strokeStyle = "#FFE45C"; ctx.lineWidth = Math.max(1.5, scale * 0.16); ctx.stroke(seamPath); }
+}
+function drawRect() {
+  if (!rectStart || !rectCur) { return; }
+  ctx.strokeStyle = "#FFE45C"; ctx.lineWidth = 2;
+  const rx = Math.min(rectStart[1], rectCur[1]), ry = Math.min(rectStart[0], rectCur[0]);
+  const rw = Math.abs(rectStart[1] - rectCur[1]) + 1, rh = Math.abs(rectStart[0] - rectCur[0]) + 1;
+  ctx.strokeRect(offX + rx * scale, offY + ry * scale, rw * scale, rh * scale);
+}
+
+function drawGg() {
+  const d = parseInt(ggDirSel.value), a = parseInt(ggActionSel.value);
+  const plane = ggWeights[d][a];
+  const distanceMode = (ggToolSel.value === "distance" && distMatrix);
+  const [wmin, wmax] = distanceMode ? distRange() : planeRange(plane);
+  const { x0, y0, x1, y1 } = visibleBounds();
+  const visibleCells = Math.max(0, x1 - x0) * Math.max(0, y1 - y0);
+  const showNumbers = (ggForceNumbers || scale >= 22) && visibleCells <= 4000;
+  if (showNumbers) {
+    ctx.font = `${Math.max(7, Math.floor(scale * 0.4))}px monospace`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  }
+  for (let x = x0; x < x1; x++) {
+    for (let y = y0; y < y1; y++) {
+      const idx = x * cols + y;
+      const cx = offX + y * scale, cy = offY + x * scale;
+      let color;
+      if (ggWallMask[idx]) { color = "#222222"; }
+      else if (distanceMode) { const dv = distMatrix[idx]; color = isFinite(dv) ? colorForWeight(dv, wmin, wmax) : "rgb(147,51,234)"; }
+      else { color = colorForWeight(plane[idx], wmin, wmax); }
+      ctx.fillStyle = color;
+      ctx.fillRect(cx, cy, scale, scale);
+      if (scale >= 4 && !ggWallMask[idx]) { ctx.strokeStyle = "rgba(0,0,0,0.15)"; ctx.lineWidth = 0.5; ctx.strokeRect(cx, cy, scale, scale); }
+      if (dangerGrid[x][y]) { ctx.strokeStyle = "rgba(226,75,74,.9)"; ctx.lineWidth = Math.max(1, scale * 0.1); ctx.strokeRect(cx + 1, cy + 1, scale - 2, scale - 2); }
+      if (showNumbers && !ggWallMask[idx]) {
+        ctx.fillStyle = "black";
+        let txt;
+        if (distanceMode) { const dv = distMatrix[idx]; txt = isFinite(dv) ? String(dv) : "✕"; }
+        else { txt = (plane[idx] === BLOCK_VALUE) ? "✕" : String(plane[idx]); }
+        ctx.fillText(txt, cx + scale / 2, cy + scale / 2);
+      }
+    }
+  }
+  drawRect();
+  // Источник(и) distance — жёлтая рамка.
+  if (distanceMode && distSrc) {
+    const r = distSrc.rect || (distSrc.sources.length === 1
+      ? { x0: distSrc.sources[0].x, y0: distSrc.sources[0].y, x1: distSrc.sources[0].x, y1: distSrc.sources[0].y } : null);
+    if (r) {
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = Math.max(2, scale * 0.18);
+      ctx.strokeRect(offX + r.y0 * scale, offY + r.x0 * scale, (r.y1 - r.y0 + 1) * scale, (r.x1 - r.x0 + 1) * scale);
+    }
+  }
+  let blocked = 0;
+  for (let i = 0; i < plane.length; i++) { if (!ggWallMask[i] && plane[i] === BLOCK_VALUE) { blocked++; } }
+  if (!distanceMode) {
+    ggStatus.textContent = `dir=${DIR_GLYPHS[d]} action=${ACTION_GLYPHS[a]} | range [${wmin},${wmax}]`
+        + (blocked > 0 ? ` | blocked ${blocked}` : "") + ` | src=${ggSource} | tool=${ggToolSel.value}`;
+  }
+}
+
+/* ─────────────────────────── Мышь ──────────────────────────── */
+function cellAt(evt) {
+  const rect = cv.getBoundingClientRect();
+  const y = Math.floor((evt.clientX - rect.left - offX) / scale);
+  const x = Math.floor((evt.clientY - rect.top - offY) / scale);
+  if (x < 0 || x >= rows || y < 0 || y >= cols) { return null; }
+  return [x, y];
+}
+
+/* ── flow-режим: покраска клетки ── */
+function paintCell(cell, ch) {
+  const [x, y] = cell;
+  if (grid[x][y] === "#") { return; }
+  if (ch === "danger" || ch === "safe") {
+    const val = ch === "danger" ? 1 : 0;
+    if (dangerGrid[x][y] === val) { return; }
+    if (currentStroke) { currentStroke.push([x, y, dangerGrid[x][y], "danger"]); }
+    dangerGrid[x][y] = val; dirty++; overblockSet = null;
+    return;
+  }
+  if (grid[x][y] === ch) { return; }
+  if (currentStroke) { currentStroke.push([x, y, grid[x][y], "dir"]); }
+  grid[x][y] = ch; dirty++; streamsDirty = true; overblockSet = null;
+}
+
+/* ── GG-режим: применение brush к весу ── */
+function applyOp(oldVal, brushNum, op) {
+  if (op === "block") { return BLOCK_VALUE; }
+  let v;
+  if (op === "add") { v = oldVal + brushNum; }
+  else if (op === "mul") { v = Math.round(oldVal * brushNum); }
+  else { v = brushNum | 0; }
+  if (v < 0) { v = 0; }
+  if (v > 65535) { v = 65535; }
+  return v | 0;
+}
+function ggBrushValue() {
+  const op = ggOpSel.value;
+  return (op === "mul") ? (parseFloat(ggBrushInp.value) || 0) : (parseInt(ggBrushInp.value) || 0);
+}
+// Список планов (dir,action), на которые действует brush: либо текущий
+// dir×action, либо ВСЕ 16 (чекбокс «все dir×action»).
+function ggTargetPlanes() {
+  if (ggAllPlanesChk && ggAllPlanesChk.checked) {
+    const list = [];
+    for (let d = 0; d < 4; d++) { for (let a = 0; a < 4; a++) { list.push([d, a]); } }
+    return list;
+  }
+  return [[parseInt(ggDirSel.value), parseInt(ggActionSel.value)]];
+}
+function ggPushUndo(subs) {
+  if (subs.length === 0) { return; }
+  ggUndoStack.push({ planes: subs });
+  if (ggUndoStack.length > 200) { ggUndoStack.shift(); }
+}
+function ggPaintCell(x, y) {
+  const idx = x * cols + y;
+  if (ggWallMask[idx]) { return; }
+  const brush = ggBrushValue(), op = ggOpSel.value, subs = [];
+  for (const [d, a] of ggTargetPlanes()) {
+    const plane = ggWeights[d][a];
+    const newVal = applyOp(plane[idx], brush, op);
+    if (plane[idx] === newVal) { continue; }
+    subs.push({ d, a, indices: new Uint32Array([idx]), oldVals: new Uint16Array([plane[idx]]) });
+    plane[idx] = newVal;
+  }
+  if (subs.length === 0) { return; }
+  ggPushUndo(subs);
+  ggSource = "file";  // ручная правка — больше не «чистый flow»
+  recomputeDistanceIfActive();
+}
+function ggFillRect(x0, y0, x1, y1) {
+  const op = ggOpSel.value, brush = ggBrushValue(), planes = ggTargetPlanes(), subs = [];
+  let cellCount = 0;
+  for (const [d, a] of planes) {
+    const plane = ggWeights[d][a];
+    const indices = [], oldVals = [];
+    for (let x = x0; x <= x1; x++) {
+      for (let y = y0; y <= y1; y++) {
+        const idx = x * cols + y;
+        if (ggWallMask[idx]) { continue; }
+        const newVal = applyOp(plane[idx], brush, op);
+        if (plane[idx] === newVal) { continue; }
+        indices.push(idx); oldVals.push(plane[idx]); plane[idx] = newVal;
+      }
+    }
+    if (indices.length > 0) { subs.push({ d, a, indices: new Uint32Array(indices), oldVals: new Uint16Array(oldVals) }); cellCount += indices.length; }
+  }
+  if (subs.length === 0) { return; }
+  ggPushUndo(subs);
+  ggSource = "file";
+  ggStatus.textContent = planes.length > 1
+      ? `${cellCount} правок в ${planes.length} планах (все dir×action): ${op} ${brush}`
+      : `${cellCount} клеток: ${op} ${brush}`;
+  recomputeDistanceIfActive();
+}
+function ggUndo() {
+  const act = ggUndoStack.pop();
+  if (!act) { return; }
+  const subs = act.planes || [act];   // обратная совместимость со старым форматом
+  let last = null;
+  for (const s of subs) {
+    const plane = ggWeights[s.d][s.a];
+    for (let i = 0; i < s.indices.length; i++) { plane[s.indices[i]] = s.oldVals[i]; }
+    last = s;
+  }
+  if (last) { ggDirSel.value = String(last.d); ggActionSel.value = String(last.a); }
+  recomputeDistanceIfActive(); draw();
+}
+
+cv.addEventListener("mousedown", evt => {
+  if (evt.button === 1 || evt.button === 2) { panning = true; lastPan = [evt.clientX, evt.clientY]; return; }
+  const cell = cellAt(evt);
+  if (!cell || !grid) { return; }
+  if (viewMode === "gg") {
+    const t = ggToolSel.value;
+    if (t === "pan") { panning = true; lastPan = [evt.clientX, evt.clientY]; return; }
+    const idx = cell[0] * cols + cell[1];
+    if (evt.altKey || t === "pick") {
+      if (ggWallMask[idx]) { return; }
+      const d = parseInt(ggDirSel.value), a = parseInt(ggActionSel.value);
+      ggBrushInp.value = String(ggWeights[d][a][idx]);
+      ggStatus.textContent = `pick ${ggWeights[d][a][idx]} @ (${cell[0]},${cell[1]})`;
+      return;
+    }
+    if (t === "distance") { if (ggWallMask[idx]) { return; } rectStart = cell; rectCur = cell; draw(); return; }
+    if (t === "paint" && evt.shiftKey) { painting = true; ggPaintCell(cell[0], cell[1]); draw(); return; }
+    rectStart = cell; rectCur = cell; draw();   // rect-fill (rect или paint без Shift)
+    return;
+  }
+  // flow-режим
+  if (evt.altKey) {
+    const ch = grid[cell[0]][cell[1]];
+    if (COLORS[ch] && ch !== "#") { setTool(ch); }
+    return;
+  }
+  if (evt.shiftKey) {
+    painting = true; currentStroke = [];
+    paintCell(cell, tool); draw(); updateStatus(cell);
+    return;
+  }
+  rectStart = cell; rectCur = cell; draw();
+});
+
+cv.addEventListener("mousemove", evt => {
+  const cell = cellAt(evt);
+  if (panning && lastPan) {
+    offX += evt.clientX - lastPan[0]; offY += evt.clientY - lastPan[1];
+    lastPan = [evt.clientX, evt.clientY]; draw(); return;
+  }
+  if (rectStart && cell) { rectCur = cell; draw(); if (viewMode !== "gg") { updateStatus(cell); } return; }
+  if (painting && cell) {
+    if (viewMode === "gg") { ggPaintCell(cell[0], cell[1]); } else { paintCell(cell, tool); updateStatus(cell); }
+    draw();
+  } else if (cell && viewMode !== "gg") { updateStatus(cell); }
+});
+
+window.addEventListener("mouseup", () => {
+  if (viewMode === "gg") {
+    if (rectStart && rectCur) {
+      const x0 = Math.min(rectStart[0], rectCur[0]), x1 = Math.max(rectStart[0], rectCur[0]);
+      const y0 = Math.min(rectStart[1], rectCur[1]), y1 = Math.max(rectStart[1], rectCur[1]);
+      if (ggToolSel.value === "distance") {
+        const sources = [];
+        for (let x = x0; x <= x1; x++) { for (let y = y0; y <= y1; y++) { if (!ggWallMask[x * cols + y]) { sources.push({ x, y }); } } }
+        rectStart = null; rectCur = null;
+        if (sources.length > 0) {
+          ggStatus.textContent = `distance от ${sources.length} src…`;
+          const dir = parseInt(ggDirSel.value);
+          setTimeout(() => runZoneDistance(sources, dir, { x0, y0, x1, y1 }), 0);
+        }
+      } else if (!painting) {
+        ggFillRect(x0, y0, x1, y1);
+        rectStart = null; rectCur = null;
+      }
+    }
+    rectStart = null; rectCur = null; painting = false; panning = false; lastPan = null;
+    draw();
+    return;
+  }
+  // flow-режим
+  if (rectStart && rectCur) {
+    currentStroke = [];
+    const [ax, ay] = rectStart, [bx, by] = rectCur;
+    for (let x = Math.min(ax, bx); x <= Math.max(ax, bx); x++) {
+      for (let y = Math.min(ay, by); y <= Math.max(ay, by); y++) { paintCell([x, y], tool); }
+    }
+  }
+  if (currentStroke && currentStroke.length > 0) { undoStack.push(currentStroke); }
+  currentStroke = null;
+  rectStart = null; rectCur = null; painting = false; panning = false; lastPan = null;
+  draw();
+});
+
+cv.addEventListener("contextmenu", evt => evt.preventDefault());
+cv.addEventListener("wheel", evt => {
+  evt.preventDefault();
+  const rect = cv.getBoundingClientRect();
+  zoomAt(evt.clientX - rect.left, evt.clientY - rect.top, evt.deltaY < 0 ? 1.15 : 1 / 1.15);
+}, { passive: false });
+
+function zoomAt(px, py, factor) {
+  const newScale = Math.max(1.5, Math.min(120, scale * factor));
+  offX = px - (px - offX) * (newScale / scale);
+  offY = py - (py - offY) * (newScale / scale);
+  scale = newScale;
+  draw();
+}
+
+function undo() {
+  const stroke = undoStack.pop();
+  if (!stroke) { return; }
+  for (let i = stroke.length - 1; i >= 0; i--) {
+    const [x, y, prev, kind] = stroke[i];
+    if (kind === "danger") { dangerGrid[x][y] = prev; } else { grid[x][y] = prev; }
+  }
+  dirty = Math.max(0, dirty - stroke.length);
+  streamsDirty = true;
+  draw();
+}
+
+/* ─────────────────────────── Сохранение .flow ──────────────────────────── */
+function flowText() {
+  const out = [`${rows} ${cols}`];
+  for (let x = 0; x < rows; x++) { out.push(grid[x].join("")); }
+  let anyDanger = false;
+  for (let x = 0; x < rows && !anyDanger; x++) {
+    for (let y = 0; y < cols; y++) { if (dangerGrid[x][y]) { anyDanger = true; break; } }
+  }
+  if (anyDanger) {
+    out.push("DANGER");
+    for (let x = 0; x < rows; x++) {
+      let row = "";
+      for (let y = 0; y < cols; y++) { row += dangerGrid[x][y] ? "x" : "."; }
+      out.push(row);
+    }
+  }
+  return out.join("\n") + "\n";
+}
+function saveFlow() {
+  if (!grid) { return; }
+  const blob = new Blob([flowText()], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName.replace(/(_edited)?\.flow$/, "") + "_edited.flow";
+  a.click();
+}
+async function saveToServer() {
+  if (!grid) { return; }
+  try {
+    const response = await fetch("/save?path=" + encodeURIComponent(savePath),
+                                 { method: "POST", body: flowText() });
+    if (response.ok) { status.textContent = `сохранено: ${savePath} (правок было: ${dirty})`; dirty = 0; }
+    else { status.textContent = `ошибка сохранения (${response.status}): ` + await response.text(); }
+  } catch (error) { status.textContent = "сервер недоступен: " + error; }
+}
+
+/* ─────────────────────────── GG .txt load/save ──────────────────────────
+   Формат как GraphGuidance::operator<< и scripts/lane_gg_dump.py:
+   заголовок → "GG" → "rows cols" → 16 строк (dir внешний, action внутренний,
+   0=FW 1=CR 2=CCR 3=WAIT), стена → '0', блок → 'x'.                          */
+function ggTxt() {
+  const lines = [];
+  lines.push("MAP_TYPE AUTO");
+  lines.push("MAP_NAME " + fileName.replace(/\.[^.]+$/, ""));
+  lines.push("GUIDANCE_ENABLED 1");
+  lines.push("GG");
+  lines.push(`${rows} ${cols}`);
+  const N = rows * cols;
+  for (let d = 0; d < 4; d++) {
+    for (let a = 0; a < 4; a++) {
+      const plane = ggWeights[d][a];
+      const parts = new Array(N);
+      for (let i = 0; i < N; i++) {
+        parts[i] = ggWallMask[i] ? "0" : (plane[i] === BLOCK_VALUE ? "x" : String(plane[i]));
+      }
+      lines.push(parts.join(" "));
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+function ggDefaultTxtName() {
+  return fileName.replace(/(_manual|_edited|_sides)?\.(flow|txt)$/, "") + "_gg.txt";
+}
+async function ggSaveTxt() {
+  ensureGg(false);
+  const text = ggTxt(), name = ggDefaultTxtName();
+  // Пробуем на сервер (тот же POST /save, что и .flow) — кладём рядом с flow.
+  const path = savePath.replace(/(_manual)?\.flow$/, "") + "_gg.txt";
+  try {
+    const response = await fetch("/save?path=" + encodeURIComponent(path),
+                                 { method: "POST", body: text });
+    if (response.ok) { ggStatus.textContent = `сохранено: ${path} (LORR_LOAD_GG=${path})`; return; }
+  } catch (error) { /* fallthrough → download */ }
+  const blob = new Blob([text], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  URL.revokeObjectURL(a.href);
+  ggStatus.textContent = `скачан ${name} — положи и грузи через LORR_LOAD_GG`;
+}
+function parseGgTxt(text) {
+  const lines = text.split(/\r?\n/);
+  let i = lines.findIndex(l => l.trim() === "GG");
+  if (i < 0) { throw new Error("'GG' marker not found"); }
+  i++;
+  const header = (lines[i] || "").trim().split(/\s+/).filter(Boolean);
+  if (header.length !== 2) { throw new Error("malformed 'GG <rows> <cols>' header"); }
+  const rs = parseInt(header[0]), cs = parseInt(header[1]);
+  if (rs !== rows || cs !== cols) { throw new Error(`size ${rs}x${cs} ≠ карта ${rows}x${cols}`); }
+  i++;
+  const N = rows * cols;
+  const w = [[null,null,null,null],[null,null,null,null],[null,null,null,null],[null,null,null,null]];
+  for (let d = 0; d < 4; d++) {
+    for (let a = 0; a < 4; a++) {
+      const tokens = (lines[i] || "").trim().split(/\s+/).filter(Boolean);
+      if (tokens.length !== N) { throw new Error(`dir=${d} action=${a}: ${tokens.length} токенов, ждём ${N}`); }
+      const arr = new Uint16Array(N);
+      for (let k = 0; k < N; k++) {
+        const t = tokens[k];
+        if (t === "x" || t === "X") { arr[k] = BLOCK_VALUE; }
+        else { let v = parseInt(t); if (!Number.isFinite(v)) { v = 0; } arr[k] = Math.max(0, Math.min(65535, v)); }
+      }
+      w[d][a] = arr;
+      i++;
+    }
+  }
+  ggWeights = w;
+  ggWallMask = new Uint8Array(N);
+  for (let x = 0; x < rows; x++) { for (let y = 0; y < cols; y++) { if (grid[x][y] === "#") { ggWallMask[x * cols + y] = 1; } } }
+  ggSource = "file"; ggUndoStack = []; distMatrix = null; distSrc = null;
+  ggStatus.textContent = "GG загружен из .txt (веса заменены)";
+  draw();
+}
+async function ggLoadTxt() {
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = ".txt";
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0];
+    if (!f) { return; }
+    const r = new FileReader();
+    r.onload = () => { try { parseGgTxt(String(r.result)); } catch (e) { ggStatus.textContent = "ошибка: " + e.message; } };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+/* ─────────────────────────── UI: инструменты flow ──────────────────────────── */
+function updateStatus(cell) {
+  const danger = dangerGrid && dangerGrid[cell[0]][cell[1]] ? "  ⚠ DANGER" : "";
+  status.textContent = `${fileName}  |  клетка (${cell[0]},${cell[1]}) = '${grid[cell[0]][cell[1]]}'`
+      + danger + `  |  правок: ${dirty}  |  инструмент: ${tool}`;
+}
+function setTool(t) {
+  tool = t;
+  document.querySelectorAll("#bar button[data-tool]").forEach(b => b.classList.toggle("active", b.dataset.tool === t));
+}
+document.querySelectorAll("#bar button[data-tool]").forEach(b => b.addEventListener("click", () => setTool(b.dataset.tool)));
+document.getElementById("saveBtn").addEventListener("click", saveFlow);
+document.getElementById("serverSaveBtn").addEventListener("click", saveToServer);
+document.getElementById("undoBtn").addEventListener("click", undo);
+
+function cycleBoundaryMode() {
+  boundaryMode = (boundaryMode + 1) % BOUNDARY_LABELS.length;
+  document.getElementById("boundaryBtn").textContent = BOUNDARY_LABELS[boundaryMode];
+  draw();
+}
+document.getElementById("boundaryBtn").addEventListener("click", cycleBoundaryMode);
+function cycleColorMode() { setColorMode((colorMode + 1) % COLOR_MODE_LABELS.length); }
+function setColorMode(mode) {
+  colorMode = mode % COLOR_MODE_LABELS.length;
+  document.getElementById("colorModeBtn").textContent = COLOR_MODE_LABELS[colorMode];
+  draw();
+}
+document.getElementById("colorModeBtn").addEventListener("click", cycleColorMode);
+document.getElementById("validateBtn").addEventListener("click", runValidation);
+
+/* ─────────────────────────── UI: режим flow ↔ GG ──────────────────────────── */
+function setViewMode(mode) {
+  if (mode === viewMode) { return; }
+  if (mode === "gg") {
+    if (!grid) { status.textContent = "сначала загрузи .flow"; return; }
+    ensureGg(false);
+  }
+  viewMode = mode;
+  document.getElementById("bar").style.display = mode === "gg" ? "none" : "flex";
+  document.getElementById("ggbar").style.display = mode === "gg" ? "flex" : "none";
+  rectStart = null; rectCur = null; painting = false; panning = false;
+  resize();
+}
+document.getElementById("modeBtn").addEventListener("click", () => setViewMode("gg"));
+document.getElementById("modeBtn2").addEventListener("click", () => setViewMode("flow"));
+document.getElementById("ggRebuildBtn").addEventListener("click", () => { ensureGg(true); ggStatus.textContent = "веса пересчитаны из flow"; draw(); });
+document.getElementById("ggNumBtn").addEventListener("click", () => { ggForceNumbers = !ggForceNumbers; draw(); });
+document.getElementById("ggUndoBtn").addEventListener("click", ggUndo);
+document.getElementById("ggLoadBtn").addEventListener("click", ggLoadTxt);
+document.getElementById("ggSaveBtn").addEventListener("click", ggSaveTxt);
+ggDirSel.addEventListener("change", () => { recomputeDistanceIfActive(); draw(); });
+ggActionSel.addEventListener("change", draw);
+ggToolSel.addEventListener("change", () => { if (ggToolSel.value !== "distance") { distMatrix = null; distSrc = null; } draw(); });
+ggOpSel.addEventListener("change", () => {
+  const blocking = ggOpSel.value === "block";
+  ggBrushInp.disabled = blocking; ggBrushInp.style.opacity = blocking ? "0.4" : "1";
+});
+ggDistModeSel.addEventListener("change", () => { recomputeDistanceIfActive(); draw(); });
+
+/* ─────────────────────────── Плавный WASD pan ──────────────────────────── */
+const PAN_CODES = { KeyW: "up", KeyS: "down", KeyA: "left", KeyD: "right" };
+const PAN_ARROWS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+const heldKeys = new Map();
+let panRafId = null, lastPanT = 0;
+const PAN_BOOST_TIME_MS = 2000, PAN_MAX_BOOST = 15.0;
+function panBaseSpeed() { return Math.max(400, Math.min(1500, scale * 12)); }
+function panBoost(now) {
+  let oldest = now;
+  for (const t of heldKeys.values()) { if (t < oldest) { oldest = t; } }
+  return 1.0 + (PAN_MAX_BOOST - 1.0) * Math.min(1.0, (now - oldest) / PAN_BOOST_TIME_MS);
+}
+function heldDirection(direction) {
+  for (const code of heldKeys.keys()) {
+    if ((PAN_CODES[code] || PAN_ARROWS[code]) === direction) { return true; }
+  }
+  return false;
+}
+function panTick(t) {
+  if (heldKeys.size === 0) { panRafId = null; return; }
+  if (lastPanT === 0) { lastPanT = t; }
+  const dt = (t - lastPanT) / 1000.0;
+  lastPanT = t;
+  const step = panBaseSpeed() * panBoost(performance.now()) * dt;
+  let dx = 0, dy = 0;
+  if (heldDirection("up")) { dy += step; }
+  if (heldDirection("down")) { dy -= step; }
+  if (heldDirection("left")) { dx += step; }
+  if (heldDirection("right")) { dx -= step; }
+  if (dx !== 0 || dy !== 0) { offX += dx; offY += dy; draw(); }
+  panRafId = requestAnimationFrame(panTick);
+}
+function ensurePanRaf() { if (panRafId === null && heldKeys.size > 0) { lastPanT = 0; panRafId = requestAnimationFrame(panTick); } }
+
+window.addEventListener("keydown", evt => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(evt.target.tagName)) { return; }
+  if ((evt.ctrlKey || evt.metaKey) && evt.key === "s") {
+    evt.preventDefault();
+    if (viewMode === "gg") { ggSaveTxt(); } else { saveToServer(); }
+    return;
+  }
+  if ((evt.ctrlKey || evt.metaKey) && evt.key === "z") {
+    evt.preventDefault();
+    if (viewMode === "gg") { ggUndo(); } else { undo(); }
+    return;
+  }
+  if (evt.code === "KeyG") { setViewMode(viewMode === "gg" ? "flow" : "gg"); evt.preventDefault(); return; }
+  // WASD — pan в обоих режимах.
+  if (PAN_CODES[evt.code]) {
+    if (!heldKeys.has(evt.code)) { heldKeys.set(evt.code, performance.now()); }
+    ensurePanRaf(); evt.preventDefault(); return;
+  }
+  if (viewMode === "gg") {
+    // Стрелки — dir/action.
+    if (evt.key === "ArrowRight") { ggDirSel.selectedIndex = (ggDirSel.selectedIndex + 1) % 4; recomputeDistanceIfActive(); draw(); evt.preventDefault(); return; }
+    if (evt.key === "ArrowLeft") { ggDirSel.selectedIndex = (ggDirSel.selectedIndex + 3) % 4; recomputeDistanceIfActive(); draw(); evt.preventDefault(); return; }
+    if (evt.key === "ArrowDown") { ggActionSel.selectedIndex = (ggActionSel.selectedIndex + 1) % 4; draw(); evt.preventDefault(); return; }
+    if (evt.key === "ArrowUp") { ggActionSel.selectedIndex = (ggActionSel.selectedIndex + 3) % 4; draw(); evt.preventDefault(); return; }
+    if (evt.code === "KeyN") { ggForceNumbers = !ggForceNumbers; draw(); return; }
+    if (evt.code === "KeyR") { fitView(); draw(); return; }
+    if (evt.key === "+" || evt.key === "=") { zoomAt(cv.width / 2, cv.height / 2, 1.25); return; }
+    if (evt.key === "-") { zoomAt(cv.width / 2, cv.height / 2, 1 / 1.25); return; }
+    return;
+  }
+  // flow-режим: стрелки — pan.
+  if (PAN_ARROWS[evt.code]) {
+    if (!heldKeys.has(evt.code)) { heldKeys.set(evt.code, performance.now()); }
+    ensurePanRaf(); evt.preventDefault(); return;
+  }
+  const toolMap = { "1": ">", "2": "v", "3": "<", "4": "^", "0": ".", "x": "danger", "c": "safe" };
+  if (toolMap[evt.key]) { setTool(toolMap[evt.key]); return; }
+  if (evt.code === "KeyB") { cycleBoundaryMode(); return; }
+  if (evt.code === "KeyF") { cycleColorMode(); return; }
+  if (evt.code === "KeyV") { runValidation(); return; }
+  if (evt.code === "KeyR") { fitView(); draw(); return; }
+  if (evt.key === "+" || evt.key === "=") { zoomAt(cv.width / 2, cv.height / 2, 1.25); return; }
+  if (evt.key === "-") { zoomAt(cv.width / 2, cv.height / 2, 1 / 1.25); return; }
+});
+window.addEventListener("keyup", evt => {
+  if (heldKeys.delete(evt.code) && heldKeys.size === 0 && panRafId !== null) {
+    cancelAnimationFrame(panRafId); panRafId = null;
+  }
+});
+window.addEventListener("blur", () => { heldKeys.clear(); if (panRafId !== null) { cancelAnimationFrame(panRafId); panRafId = null; } });
+
+/* ─────────────────────────── Загрузка файла ──────────────────────────── */
+document.getElementById("fileInput").addEventListener("change", evt => {
+  const file = evt.target.files[0];
+  if (!file) { return; }
+  const reader = new FileReader();
+  reader.onload = () => parseFlow(reader.result, file.name);
+  reader.readAsText(file);
+});
+
+setTool("v");
+setColorMode(0);
+resize();
+const params = new URLSearchParams(location.search);
+if (params.get("cmode") !== null) { setColorMode(parseInt(params.get("cmode")) || 0); }
+if (params.get("flow")) {
+  const flowPath = params.get("flow").replace(/^\//, "");
+  savePath = flowPath.endsWith("_manual.flow") ? flowPath : flowPath.replace(/\.flow$/, "_manual.flow");
+  fetch(params.get("flow")).then(r => r.text())
+    .then(t => {
+      parseFlow(t, params.get("flow").split("/").pop());
+      const showGg = () => { if (params.get("mode") === "gg" || params.get("gg")) { setViewMode("gg"); } };
+      if (params.get("gg")) {
+        fetch(params.get("gg")).then(r => r.text())
+          .then(gt => { try { parseGgTxt(gt); } catch (e) { ggStatus.textContent = "GG .txt: " + e.message; } showGg(); })
+          .catch(() => { ggStatus.textContent = "не смог загрузить GG " + params.get("gg"); showGg(); });
+      } else { showGg(); }
+    })
+    .catch(() => { status.textContent = "не смог загрузить " + params.get("flow"); });
+}
+</script>
+</body>
+</html>

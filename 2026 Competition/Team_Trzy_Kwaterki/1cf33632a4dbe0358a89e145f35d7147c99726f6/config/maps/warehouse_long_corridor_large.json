@@ -1,0 +1,12 @@
+// warehouse_long_corridor_large (fulfill A/B/C) — 140x500 shelf aisles, ~38
+// single-file vertical lanes. Only the OVERSATURATED configs (>=7500 agents:
+// fulfill-A/C = 10000) get the directional contraflow lanes (OPW=6) + stuck-jam
+// detour field (DENSW=4 + DENSSTUCK=1). fulfill-B (5000) stays at baseline: the
+// detour cost dominates below saturation. MEDIUM activation cap is intentionally
+// OFF (medcapoff). Planner-side levers, so combined track only.
+{
+  "LORR_TFOG_TURNW": 1,
+  "LORR_TFOG_OPW":       { "value": 6, "when_agents_gte": 7500, "else": 1 },
+  "LORR_TFOG_DENSW":     { "value": 4, "when_agents_gte": 7500, "else": 0 },
+  "LORR_TFOG_DENSSTUCK": { "value": 1, "when_agents_gte": 7500, "else": 0 }
+}

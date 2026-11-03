@@ -1,0 +1,25 @@
+{
+  "description": "Pessimistic local-to-online residual calibration. Values are added to local ratios only when negative; positive values are ignored by tools/gate.py.",
+  "default_residual": 0.0,
+  "manual_update": "After each online postmortem, add or update domain:<name> or case:<id> residuals from online_ratio - local_expected_ratio. Keep one hypothesis per submission.",
+  "buckets": [
+    {
+      "key": "domain:maze",
+      "domain": "maze",
+      "residual": 0.0,
+      "notes": "Seed bucket; replace with measured online-local residual after a maze online calibration."
+    },
+    {
+      "key": "domain:warehouse",
+      "domain": "warehouse",
+      "residual": 0.0,
+      "notes": "Seed bucket; replace with measured online-local residual after a warehouse online calibration."
+    },
+    {
+      "key": "domain:unknown",
+      "domain": "unknown",
+      "residual": 0.0,
+      "notes": "Unknown buckets should normally fall back to parity unless local and online evidence exists."
+    }
+  ]
+}

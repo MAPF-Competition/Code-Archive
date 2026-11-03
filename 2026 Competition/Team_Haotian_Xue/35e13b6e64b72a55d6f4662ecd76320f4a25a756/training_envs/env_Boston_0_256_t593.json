@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/Boston_0_256.map",
+    "agentFile": "agents/Boston_0_256_t593.agents",
+    "teamSize": 593,
+    "taskFile": "tasks/Boston_0_256_t593.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 9,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 930872,
+        "minDelay": 3,
+        "maxDelay": 12,
+        "eventModel": "poisson",
+        "pDelay": 0.00025,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

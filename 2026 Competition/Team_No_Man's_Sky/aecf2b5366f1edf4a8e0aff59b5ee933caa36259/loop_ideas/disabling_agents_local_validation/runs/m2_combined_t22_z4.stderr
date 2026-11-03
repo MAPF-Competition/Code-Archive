@@ -1,0 +1,418 @@
+BRIDGE debug  [straple_bridge] map_type initialized: SIMPLE (source=map_basename_inference, map_name="tunnel.map", rows=5, cols=8)
+GENERAL info  [straple_config] LORR_PLANNER resolved to EPIBTX_LNS (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PLANNER_MODE resolved to STEP (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER resolved to TOPK_HUNGARIAN_GREEDY (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_MODE resolved to BACKGROUND (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_GUIDANCE resolved to ENABLE (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_FIELD resolved to DISABLE (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EXECUTOR resolved to PRIORITY_TPG (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBT_DEPTH resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBT_REVISIT resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_OP_WEIGHT_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_OP_WEIGHT_AGG resolved to SUM (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_OP_WEIGHT_GAMMA resolved to 0.5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TRAFFIC_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TRAFFIC_DECAY resolved to 0.99 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TRAFFIC_MODE resolved to HEADON (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_PREFIX resolved to 600 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_ITER_MULTIPLIER resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_CONGESTION_WEIGHT resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_EDGE_CONGESTION_WEIGHT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_USE_HM_HEURISTIC resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_MULTIPLICATIVE_COST resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_DEADLINE_MS resolved to 2000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_RECOMPUTE_EVERY resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_OFF_PATH_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_OFF_PATH_CAP resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MSEPIBTX_TFLOW_REPLACE_HM resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_GUIDE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_GUIDE_LAMBDA resolved to 0.5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_GUIDE_MODE resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_REWARD_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_PENALTY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FREE_RADIUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW_PENALTY_CAP resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW_LOOKAHEAD resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW_USE_DHM resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_FOLLOW_BG_MIN_PERIOD_MS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_PENALTY_CONNECTIVITY_SCALE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_TRACE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_CONNECTIVITY_RADIUS resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TFLOW_CONGESTION_PENALTY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_MULTI_CONFLICT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_MULTI_MAX_DEPS resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_MULTI_MAX_ATTEMPTS resolved to 32 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PEPIBTX_LNS2_THREADS resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DELAY_HANDLING resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIST_COMPRESS_MODE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIST_COMPRESS_SCALE resolved to 12 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIST_COMPRESS_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_EARLY_HIT_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_IDLE_TAIL_PENALTY resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_F_STREAK_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_CONGESTION_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_CONGESTION_DECAY resolved to 0.99 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_LAMBDA resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_DECAY resolved to 0.99 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_WAIT_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_NOPROGRESS_WEIGHT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_COLLECT_MODE resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_THRESHOLD resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_APPLY_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_SIGNAL_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_DECAY_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_ADD_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_CAP resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_RADIUS resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_RADIUS_FALLOFF resolved to 0.5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_STREAK_SCALE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_STREAK_CAP resolved to 20 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_NORM_MODE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_NORM_REF resolved to 1000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_PATH_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_POST_COMPRESS resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_SPREAD_MODE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_SPREAD_SIGMA resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_SPREAD_MASS_NORMALIZE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_LAMBDA resolved to 6 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_SCALE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_RECOMPUTE_EVERY resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_MAX_TARGETS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_BUDGET_MS resolved to 40 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_RECOMPUTE_AFTER_SOLVE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_APPLY_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_EXCESS_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_WAREHOUSE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_PARTITION resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_PARTITION_SIZE resolved to 16 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_THRESHOLD resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_PENALTY_CAP resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_ANTICIPATORY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_ANTICIPATORY_SCALE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_ANTICIPATORY_RADIUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_ANTICIPATORY_RANDOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CONGESTION_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CONGESTION_SCALE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CONGESTION_CAP resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CONGESTION_DUMP_EVERY resolved to 200 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_USAGE_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_CONTRA_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_ANTICIPATORY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_SCALE resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_DECAY resolved to 0.98 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_CAP resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_RECOMPUTE_EVERY resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DYN_GG_WAREHOUSE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIJKSTRA_USE_DYN_GG resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_HEAT_PRIORITY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_HEAT_PRIORITY_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PEPIBTX_ST_CONSTRUCT resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_ROBOT_POWER_EXPONENT resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_SOLVE_PASSES resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_SINGLE_PASS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_BARGAINING_MODE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_GAIT_TIEBREAK resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OP_INHERIT resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_INHERIT_BONUS resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_RESERVATION_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_F_EDGE_MASK resolved to 51 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_FREEZE_COMMITTED resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_WAIT_RETRY resolved to 2147483647 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_WAIT_RETRY_PASSES resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_WAIT_RETRY_PUSH resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_WAIT_RETRY_STUCK_SORT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_THROTTLE_FRACTION resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_THROTTLE_POWER_SCALE resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_THROTTLE_RETREAT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_BLOCK_PENALTY_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_BLOCK_PENALTY_MIN_MY_PRI resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_BLOCK_PENALTY_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_PATH_PROGRESS_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_PATH_PROGRESS_RANDOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_FOLLOW_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_FOLLOW_SAMEDIR resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_FOLLOW_ROOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_ARRIVE_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_UNIFORM_POWER resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_UNIFORM_POWER_RANDOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_POWER_FLOOR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_LNS_ANNEAL_TOL_CFG resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_LNS_ANNEAL_TOL_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_STUCK_FLATTEN_THR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_OBJ_STUCK_FLATTEN_RANDOM_ONLY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_NEARGOAL_DEPRIO_DIST resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_NEARGOAL_DEPRIO_FACTOR resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_GAMMA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_ALPHA resolved to 0.2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_BASE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_CAP_LO resolved to 0.25 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_AWM_CAP_HI resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_SCORE_GATE_WAREHOUSE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_SCORE_GATE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_CHAIN_DEAD_END resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_CHAIN_DEPTH_LIMIT resolved to 4294967295 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_PUSH_THR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_TIEBREAK resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_STUCK_TIEBREAK_THR resolved to 50 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_FORCE_ROTATE_PER_AGENT_THR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_FORCE_ROTATE_TIGHT_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_HIGH_PRI_PREPASS_TOPK resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TWO_PHASE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TWO_PHASE_REVERSE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_W_REASONS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_W_REASONS_TICK_FROM resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_W_REASONS_TICK_TO resolved to 2000000000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_W_REASONS_MAX resolved to 30 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TRACE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TRACE_TICK_FROM resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_TRACE_TICK_TO resolved to 2000000000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_DIAG_STATS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_STRAPLE_OP_SELECT_STATS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX_INHERIT_LOG resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_FROM_DEPTH resolved to 4294967295 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_PENALTY resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_EDGES resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_EMIT_SAFE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_PREFER_FREE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_VERTICES resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_WAIT_STRICT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_SCORE_GATE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EPIBTX2_COLLIDE_STUCK_THR resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_GREEDY_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MULTI_GREEDY_QUEUE_DEPTH resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_MULTI_GREEDY_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HUNGARIAN_GREEDY_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HUNGARIAN_GREEDY_THRESHOLD resolved to 300 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HUNGARIAN_GREEDY_STABILITY_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_SOURCE_WEIGHT resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_THRESHOLD resolved to 2000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_K resolved to 100 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_LOOKAHEAD_K resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_LOOKAHEAD_PCT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_LOOKAHEAD_BASE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_QUEUE_DEPTH resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_LOOKAHEAD_OFFSET_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_STABILITY_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_LAMBDA resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_SCALE resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_RECOMPUTE_EVERY resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_MAX_TARGETS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_BUDGET_MS resolved to 40 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_DHM_RANDOM_ONLY resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_REFINE_ITERS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_REFINE_K resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_GREEDY_REGRET_ORDER resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_TASK_METRIC_MIN_DIRS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_TASK_METRIC_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_SCHED_CONG_WEIGHT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_SCHED_CONG_ZONE resolved to 16 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_GREEDY_ZONE_WEIGHT resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_GREEDY_ZONE_SIZE resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TOPK_HUNGARIAN_GREEDY_ZONE_STEP_CAP resolved to 64 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_REASSIGN resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_BG_REASSIGN_GUARD resolved to 6 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_BG_REASSIGN_GUARD_RANDOM resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_REASSIGN_CAP resolved to 3000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_BACKGROUND_TL_MS resolved to 1000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_STEP_STRETCH resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_PERSIST_DP resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_PERSIST_DP_REBUILD_BUDGET_MS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_ACTIVE_FRACTION resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_ACTIVE_NEAREST_FRACTION resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_THROTTLE_STUCK_ZONE resolved to 4 (source=LORR_SCHEDULER_THROTTLE_STUCK_ZONE)
+GENERAL info  [straple_config] LORR_SCHEDULER_THROTTLE_STUCK_TICKS resolved to 4 (source=LORR_SCHEDULER_THROTTLE_STUCK_TICKS)
+GENERAL info  [straple_config] LORR_SCHEDULER_THROTTLE_STUCK_MIN resolved to 2 (source=LORR_SCHEDULER_THROTTLE_STUCK_MIN)
+GENERAL info  [straple_config] LORR_SCHEDULER_THROTTLE_STUCK_PARK_OWNERS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SCHEDULER_STRACK_PROFILE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SSP_GREEDY_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SSP_GREEDY_THRESHOLD resolved to 2000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_SSP_GREEDY_K resolved to 20 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_MAX_ITERS resolved to 100000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_SWAP_FRACTION resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_INITIAL_SOLVER resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_INITIAL_HUNGARIAN_THRESHOLD resolved to 300 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_OBJECTIVE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_DESTROY_MAX_ITERS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS_FULL_BUDGET resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_SOURCE_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_MAX_ITERS resolved to 100000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_SWAP_FRACTION resolved to 20 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_INITIAL_SOLVER resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_INITIAL_HUNGARIAN_THRESHOLD resolved to 300 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_OBJECTIVE resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_MODE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_LNS2_DESTROY_MAX_ITERS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DIST_WEIGHT resolved to 100 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_STAGED_WEIGHT resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_AGE_WEIGHT resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DELAY_WEIGHT resolved to 50 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_SWAP_CHECK resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_MAX_PASSES resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_USE_HM resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_CHAIN_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_RANDOM_TIE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_FLOW_GATE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_FLOW_DEGREE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_FLOW_RADIUS resolved to 1 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_FLOW_OCC_CAP resolved to 4 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_COND_FLOW resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_BLOCKED_CAP resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_ORIENT_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_COND_DELAY resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_ADAPTIVE_PASSES resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_ADAPTIVE_THRESH resolved to 40 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_SWAP_DEGREE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_NEAR_GOAL_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_NEAR_GOAL_DIST resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_REPROMOTE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_CONGESTION_WINDOW resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DENSITY_SOFTEN resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DENSITY_THRESH resolved to 100 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_MOMENTUM_BONUS resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_JAM_AVOID resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_JAM_THRESH resolved to 5 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_DEADEND resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_LOOKAHEAD_PEN resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_LOOKAHEAD_CELLS resolved to 3 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_COND_FLOW_DEGREE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_OSC_PENALTY resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_PARK_STUCK_ZONE resolved to 0 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_PARK_STUCK_TICKS resolved to 8 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_PRIORITY_TPG_PARK_STUCK_MIN resolved to 6 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_EXEC_DIAG_ASSERTS resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_THROTTLE_PARKING_MIN_SCORE resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_THROTTLE_PARKING_RETREAT resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_THRESHOLD_GIB resolved to 2 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_MANHATTAN_FALLBACK_CELLS resolved to 500000 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_ALT_LANDMARKS resolved to 20 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_BLOCKPDB_ROTATION_AWARE resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_BLOCKPDB_ROTATION_BLOCK_SIZE resolved to 12 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CLUSTER_PDB resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CLUSTER_SIZE resolved to 10 (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_HM_CLUSTER_COMPACT_GROW resolved to false (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_FULFILL_A resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_FULFILL_B resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_FULFILL_C resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_ROOM_A resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_ROOM_B resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_ROOM resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_RAND resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_MAZE_A resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_MAZE_B resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_MAZE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_SIMPLE resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_TUNNEL resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_IRON resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_ORZ resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_BOS resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_TEST_UNDEFINED resolved to true (source=default (kDefaults))
+GENERAL info  [straple_config] LORR_THREADS resolved to 1 (source=LORR_THREADS)
+BRIDGE debug  [straple_bridge] test_override: planner.mode STEP -> SYNC_STEP for test_type=TUNNEL
+BRIDGE debug  [straple_bridge] test_type initialized: TUNNEL (map_type=SIMPLE, agents=22, action_cost=5)
+GENERAL info  ──────── Straple config ────────
+GENERAL info    test      = TUNNEL   threads = 1
+GENERAL info    planner   = EPIBTX_LNS  (mode SYNC_STEP)
+GENERAL info    scheduler = TOPK_HUNGARIAN_GREEDY  (mode BACKGROUND)
+GENERAL info    executor  = PRIORITY_TPG
+GENERAL info    guidance  = ENABLE   priority_field = DISABLE
+GENERAL info    epibt     : depth=3 revisit=10 op_weight{lambda=0 agg=SUM gamma=0.5} multi_conflict=0
+GENERAL info    epibtx    : delay=0 op_inherit=1 inherit_bonus=4 solve_passes=4 single_pass=0 bargaining=0 gait_tiebreak=0 robot_power_exp=3 resv_mode=0
+GENERAL info    scheduler : reassign=1 cap=3000 bg_guard=6 bg_tl_ms=1000 step_stretch=0
+GENERAL info    exec.tpg  : dist=100 staged=1 age=10 delay=50 swap_check=0 max_passes=2 flow_gate{str=0 deg=2 r=1 cap=4} cond_flow=0 blocked_cap=0 orient_bonus=0 cond_delay=0 adaptive_passes{bonus=0 thr=40} swap_degree=0 near_goal{bonus=0 dist=3} repromote=0 congestion_window=0 density{soften=0 thr=100} momentum=0 jam_avoid{pen=0 thr=5} deadend=0 lookahead{pen=0 cells=3} cond_flow_degree=0 osc_penalty=0
+GENERAL info    hm        : threshold_gib=2 manhattan_fallback=500000 alt_landmarks=20 cluster_pdb=1 cluster_size=10 blockpdb_rot=0
+GENERAL info    epibtx.stuck   : lambda=3 decay=0.99 threshold=0 cap=0 radius=2 random_only=1
+GENERAL info    epibtx.dijkstra: lambda=6 scale=4 recompute_every=5 budget_ms=40 warehouse=1 partition=0 random_only=1
+GENERAL info    epibt.tflow    : lambda=0 guide=0 replace_hm=0 deadline_ms=2000 recompute_every=1
+GENERAL info    sched.greedy   : source_weight=1
+GENERAL info    sched.topk     : lookahead_k=0 lookahead_pct=0 dhm_lambda=0 dhm_budget_ms=40
+GENERAL info    tests          : fulfill[A=1 B=1 C=1] room[A=1 B=1 gen=1] rand=1 maze[A=1 B=1 gen=1] simple=1 tunnel=1 iron=1 orz=1 bos=1 undef=1
+GENERAL debug  [HM] Precomputed backend: map_type=SIMPLE (~0 MiB, F=28)
+GENERAL debug  [HM] largest physical component at (r=0, c=0) covers 28 free cells
+SCHED debug  [sched] tick=0 type=TOPK_HUNGARIAN_GREEDY budget_ms=490 R=22/22 T=33/33 taken=0 assigned=22 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=0 kept_own=0 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=33 hun_real/dummy=22/0 topk_ms=0.008458 hun_ms=0.016583 | upd=0.008875ms rdp=0.048333ms slv=0.019417ms tot=0.076625ms
+SCHED debug  [sched] tick=0 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=22/22 T=33/33 taken=0 assigned=22 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=0 kept_own=0 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=33 hun_real/dummy=22/0 topk_ms=0.004958 hun_ms=0.012834 | upd=0.01075ms rdp=0.055375ms slv=0.014916ms tot=0.081041ms
+SCHED debug  [sched] tick=10 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=1/22 T=12/33 taken=21 assigned=1 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=3 kept_own=1 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=12 hun_real/dummy=1/0 topk_ms=0.001625 hun_ms=0.003666 | upd=0.003583ms rdp=0.03475ms slv=0.00575ms tot=0.044083ms
+SCHED debug  [sched] tick=20 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=2/22 T=13/33 taken=20 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=13 hun_real/dummy=2/0 topk_ms=0.001792 hun_ms=0.006625 | upd=0.00375ms rdp=0.044291ms slv=0.008708ms tot=0.056749ms
+SCHED debug  [sched] tick=30 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=2/22 T=13/33 taken=20 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=13 hun_real/dummy=2/0 topk_ms=0.001375 hun_ms=0.003167 | upd=0.003417ms rdp=0.024292ms slv=0.005042ms tot=0.032751ms
+SCHED debug  [sched] tick=40 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=2/22 T=13/33 taken=20 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=13 hun_real/dummy=2/0 topk_ms=0.001542 hun_ms=0.007042 | upd=0.003375ms rdp=0.026708ms slv=0.008791ms tot=0.038874ms
+SCHED debug  [sched] tick=50 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=4/0 topk_ms=0.002125 hun_ms=0.004375 | upd=0.003833ms rdp=0.026083ms slv=0.006ms tot=0.035916ms
+SCHED debug  [sched] tick=60 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=4 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=3/0 topk_ms=0.002708 hun_ms=0.005209 | upd=0.009167ms rdp=0.084458ms slv=0.007834ms tot=0.101459ms
+SCHED debug  [sched] tick=70 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=4 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=4/0 topk_ms=0.001917 hun_ms=0.004167 | upd=0.003209ms rdp=0.02825ms slv=0.006125ms tot=0.037584ms
+SCHED debug  [sched] tick=80 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=2/22 T=13/33 taken=20 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=13 hun_real/dummy=2/0 topk_ms=0.001625 hun_ms=0.003417 | upd=0.003833ms rdp=0.027875ms slv=0.005667ms tot=0.037375ms
+SCHED debug  [sched] tick=90 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=3/22 T=14/33 taken=19 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=14 hun_real/dummy=3/0 topk_ms=0.002333 hun_ms=0.004375 | upd=0.004042ms rdp=0.035084ms slv=0.007041ms tot=0.046167ms
+SCHED debug  [sched] tick=100 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=5/22 T=16/33 taken=17 assigned=5 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=5 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=16 hun_real/dummy=5/0 topk_ms=0.002625 hun_ms=0.0045 | upd=0.004375ms rdp=0.039542ms slv=0.006834ms tot=0.050751ms
+SCHED debug  [sched] tick=110 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=5/22 T=16/33 taken=17 assigned=5 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=5 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=16 hun_real/dummy=5/0 topk_ms=0.006333 hun_ms=0.008208 | upd=0.003958ms rdp=0.033584ms slv=0.010291ms tot=0.047833ms
+SCHED debug  [sched] tick=120 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=6/22 T=17/33 taken=16 assigned=5 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=3 kept_own=5 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=17 hun_real/dummy=5/0 topk_ms=0.002959 hun_ms=0.004834 | upd=0.003667ms rdp=0.032375ms slv=0.007292ms tot=0.043334ms
+SCHED debug  [sched] tick=130 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=3/0 topk_ms=0.002291 hun_ms=0.004208 | upd=0.004ms rdp=0.030125ms slv=0.007292ms tot=0.041417ms
+SCHED debug  [sched] tick=140 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=6/22 T=17/33 taken=16 assigned=6 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=5 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=17 hun_real/dummy=6/0 topk_ms=0.00225 hun_ms=0.004625 | upd=0.004792ms rdp=0.035209ms slv=0.00625ms tot=0.046251ms
+SCHED debug  [sched] tick=150 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=5/22 T=16/33 taken=17 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=16 hun_real/dummy=4/0 topk_ms=0.002 hun_ms=0.004666 | upd=0.003375ms rdp=0.025459ms slv=0.006667ms tot=0.035501ms
+SCHED debug  [sched] tick=160 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=1 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=4/0 topk_ms=0.002 hun_ms=0.003833 | upd=0.003917ms rdp=0.0325ms slv=0.005542ms tot=0.041959ms
+SCHED debug  [sched] tick=170 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=4/0 topk_ms=0.002 hun_ms=0.003458 | upd=0.003458ms rdp=0.025583ms slv=0.005334ms tot=0.034375ms
+SCHED debug  [sched] tick=180 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=3/22 T=14/33 taken=19 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=14 hun_real/dummy=3/0 topk_ms=0.002041 hun_ms=0.0045 | upd=0.004291ms rdp=0.032708ms slv=0.006459ms tot=0.043458ms
+SCHED debug  [sched] tick=190 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=3/0 topk_ms=0.002417 hun_ms=0.005 | upd=0.007667ms rdp=0.031167ms slv=0.007625ms tot=0.046459ms
+SCHED debug  [sched] tick=200 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=3/22 T=14/33 taken=19 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=14 hun_real/dummy=2/0 topk_ms=0.001542 hun_ms=0.003042 | upd=0.003667ms rdp=0.025625ms slv=0.00525ms tot=0.034542ms
+SCHED debug  [sched] tick=210 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=4/0 topk_ms=0.002625 hun_ms=0.004833 | upd=0.0045ms rdp=0.036583ms slv=0.007375ms tot=0.048458ms
+SCHED debug  [sched] tick=220 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=6/22 T=17/33 taken=16 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=3 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=17 hun_real/dummy=3/0 topk_ms=0.00225 hun_ms=0.004458 | upd=0.005542ms rdp=0.037625ms slv=0.0065ms tot=0.049667ms
+SCHED debug  [sched] tick=230 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=2 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=2/0 topk_ms=0.002333 hun_ms=0.004458 | upd=0.010209ms rdp=0.108ms slv=0.00775ms tot=0.125959ms
+SCHED debug  [sched] tick=240 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=5/22 T=16/33 taken=17 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=3 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=16 hun_real/dummy=2/0 topk_ms=0.003 hun_ms=0.005542 | upd=0.006167ms rdp=0.30075ms slv=0.043958ms tot=0.350875ms
+SCHED debug  [sched] tick=250 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=6/22 T=17/33 taken=16 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=17 hun_real/dummy=2/0 topk_ms=0.0025 hun_ms=0.005209 | upd=0.006792ms rdp=0.071834ms slv=0.008041ms tot=0.086667ms
+SCHED debug  [sched] tick=260 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=3/0 topk_ms=0.006959 hun_ms=0.034417 | upd=0.004459ms rdp=0.050125ms slv=0.039875ms tot=0.094459ms
+SCHED debug  [sched] tick=270 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=5 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=3 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=5/0 topk_ms=0.002541 hun_ms=0.004583 | upd=0.00375ms rdp=0.027666ms slv=0.006875ms tot=0.038291ms
+SCHED debug  [sched] tick=280 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=4/0 topk_ms=0.002375 hun_ms=0.004334 | upd=0.004875ms rdp=0.046584ms slv=0.007042ms tot=0.058501ms
+SCHED debug  [sched] tick=290 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=5 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=5/0 topk_ms=0.002708 hun_ms=0.004916 | upd=0.003792ms rdp=0.025709ms slv=0.007541ms tot=0.037042ms
+SCHED debug  [sched] tick=300 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=10/22 T=21/33 taken=12 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=7 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=21 hun_real/dummy=3/0 topk_ms=0.003125 hun_ms=0.008416 | upd=0.00475ms rdp=0.0675ms slv=0.012875ms tot=0.085125ms
+SCHED debug  [sched] tick=310 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=3/0 topk_ms=0.002375 hun_ms=0.004291 | upd=0.004083ms rdp=0.0595ms slv=0.006333ms tot=0.069916ms
+SCHED debug  [sched] tick=320 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=3/0 topk_ms=0.002458 hun_ms=0.00425 | upd=0.00375ms rdp=0.026875ms slv=0.006333ms tot=0.036958ms
+SCHED debug  [sched] tick=330 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=6 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=3/0 topk_ms=0.002625 hun_ms=0.004375 | upd=0.004459ms rdp=0.03325ms slv=0.006625ms tot=0.044334ms
+SCHED debug  [sched] tick=340 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=10/22 T=21/33 taken=12 assigned=5 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=21 hun_real/dummy=5/0 topk_ms=0.002708 hun_ms=0.004708 | upd=0.004417ms rdp=0.03525ms slv=0.011083ms tot=0.05075ms
+SCHED debug  [sched] tick=350 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=11/22 T=22/33 taken=11 assigned=6 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=22 hun_real/dummy=6/0 topk_ms=0.002958 hun_ms=0.005709 | upd=0.003708ms rdp=0.02975ms slv=0.00775ms tot=0.041208ms
+SCHED debug  [sched] tick=360 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=10/22 T=21/33 taken=12 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=7 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=21 hun_real/dummy=3/0 topk_ms=0.002792 hun_ms=0.004542 | upd=0.003709ms rdp=0.03475ms slv=0.006875ms tot=0.045334ms
+SCHED debug  [sched] tick=370 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=3/0 topk_ms=0.002416 hun_ms=0.003708 | upd=0.003833ms rdp=0.027791ms slv=0.005708ms tot=0.037332ms
+SCHED debug  [sched] tick=380 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=3/0 topk_ms=0.002458 hun_ms=0.004167 | upd=0.004208ms rdp=0.028334ms slv=0.006166ms tot=0.038708ms
+SCHED debug  [sched] tick=390 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=3/0 topk_ms=0.002542 hun_ms=0.004584 | upd=0.004125ms rdp=0.031791ms slv=0.006708ms tot=0.042624ms
+SCHED debug  [sched] tick=400 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=10/22 T=21/33 taken=12 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=6 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=21 hun_real/dummy=4/0 topk_ms=0.002417 hun_ms=0.003875 | upd=0.008667ms rdp=0.032167ms slv=0.005959ms tot=0.046793ms
+SCHED debug  [sched] tick=410 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=4/0 topk_ms=0.002458 hun_ms=0.004875 | upd=0.003958ms rdp=0.029542ms slv=0.007666ms tot=0.041166ms
+SCHED debug  [sched] tick=420 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=6 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=2/0 topk_ms=0.001875 hun_ms=0.003584 | upd=0.003125ms rdp=0.026958ms slv=0.005917ms tot=0.036ms
+SCHED debug  [sched] tick=430 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=6 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=3/0 topk_ms=0.002458 hun_ms=0.004458 | upd=0.004625ms rdp=0.028084ms slv=0.00675ms tot=0.039459ms
+SCHED debug  [sched] tick=440 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=3/0 topk_ms=0.002583 hun_ms=0.004334 | upd=0.0035ms rdp=0.028292ms slv=0.00675ms tot=0.038542ms
+SCHED debug  [sched] tick=450 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=2 kept_own=1 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=2/0 topk_ms=0.001959 hun_ms=0.006625 | upd=0.00375ms rdp=0.027417ms slv=0.008625ms tot=0.039792ms
+SCHED debug  [sched] tick=460 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=2 kept_own=1 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=4/0 topk_ms=0.001917 hun_ms=0.003542 | upd=0.003917ms rdp=0.029458ms slv=0.005625ms tot=0.039ms
+SCHED debug  [sched] tick=470 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=4/0 topk_ms=0.00175 hun_ms=0.003292 | upd=0.003125ms rdp=0.029375ms slv=0.00525ms tot=0.03775ms
+SCHED debug  [sched] tick=480 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=4/0 topk_ms=0.002083 hun_ms=0.004 | upd=0.004209ms rdp=0.029917ms slv=0.0065ms tot=0.040626ms
+SCHED debug  [sched] tick=490 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=3/0 topk_ms=0.001958 hun_ms=0.003166 | upd=0.002958ms rdp=0.0265ms slv=0.004708ms tot=0.034166ms
+SCHED debug  [sched] tick=500 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=7 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=7/0 topk_ms=0.003417 hun_ms=0.007166 | upd=0.003417ms rdp=0.027959ms slv=0.00925ms tot=0.040626ms
+SCHED debug  [sched] tick=510 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=4/0 topk_ms=0.002208 hun_ms=0.003958 | upd=0.003791ms rdp=0.032375ms slv=0.005417ms tot=0.041583ms
+SCHED debug  [sched] tick=520 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=3/0 topk_ms=0.0025 hun_ms=0.003583 | upd=0.003292ms rdp=0.027792ms slv=0.005166ms tot=0.03625ms
+SCHED debug  [sched] tick=530 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=4/0 topk_ms=0.002083 hun_ms=0.003958 | upd=0.004333ms rdp=0.02875ms slv=0.005917ms tot=0.039ms
+SCHED debug  [sched] tick=540 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=10/22 T=21/33 taken=12 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=7 bad_zones=4 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=21 hun_real/dummy=3/0 topk_ms=0.002333 hun_ms=0.004333 | upd=0.004208ms rdp=0.026875ms slv=0.006375ms tot=0.037458ms
+SCHED debug  [sched] tick=550 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=6 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=3 bad_zones=1 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=6/0 topk_ms=0.003125 hun_ms=0.004958 | upd=0.003542ms rdp=0.030875ms slv=0.007333ms tot=0.04175ms
+SCHED debug  [sched] tick=560 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=10/22 T=21/33 taken=12 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=6 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=21 hun_real/dummy=4/0 topk_ms=0.003333 hun_ms=0.005417 | upd=0.005ms rdp=0.038833ms slv=0.008125ms tot=0.051958ms
+SCHED debug  [sched] tick=570 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=9/22 T=20/33 taken=13 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=5 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=20 hun_real/dummy=4/0 topk_ms=0.001917 hun_ms=0.003333 | upd=0.003417ms rdp=0.033417ms slv=0.005459ms tot=0.042293ms
+SCHED debug  [sched] tick=580 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=3 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=4/0 topk_ms=0.002291 hun_ms=0.004041 | upd=0.003542ms rdp=0.029292ms slv=0.005708ms tot=0.038542ms
+SCHED debug  [sched] tick=590 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=3/0 topk_ms=0.002333 hun_ms=0.003875 | upd=0.003792ms rdp=0.032333ms slv=0.006ms tot=0.042125ms
+SCHED debug  [sched] tick=600 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=4/0 topk_ms=0.002042 hun_ms=0.004 | upd=0.003125ms rdp=0.0345ms slv=0.005875ms tot=0.0435ms
+SCHED debug  [sched] tick=610 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=8/22 T=19/33 taken=14 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=19 hun_real/dummy=4/0 topk_ms=0.001792 hun_ms=0.00325 | upd=0.002834ms rdp=0.026667ms slv=0.005ms tot=0.034501ms
+SCHED debug  [sched] tick=620 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=3/0 topk_ms=0.001625 hun_ms=0.002583 | upd=0.003125ms rdp=0.042417ms slv=0.004041ms tot=0.049583ms
+SCHED debug  [sched] tick=630 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=6/22 T=17/33 taken=16 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=2 bad_zones=1 kept_own=1 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=17 hun_real/dummy=4/0 topk_ms=0.002209 hun_ms=0.003667 | upd=0.003541ms rdp=0.025583ms slv=0.005708ms tot=0.034832ms
+SCHED debug  [sched] tick=640 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=6/22 T=17/33 taken=16 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=2 kept_own=1 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=17 hun_real/dummy=2/0 topk_ms=0.0015 hun_ms=0.002917 | upd=0.002834ms rdp=0.025834ms slv=0.004834ms tot=0.033502ms
+SCHED debug  [sched] tick=650 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=3/22 T=14/33 taken=19 assigned=1 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=2 bad_zones=1 kept_own=0 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=14 hun_real/dummy=1/0 topk_ms=0.00125 hun_ms=0.003459 | upd=0.003542ms rdp=0.024292ms slv=0.005416ms tot=0.03325ms
+SCHED debug  [sched] tick=660 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=0 fb=0 mode=GREEDY k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=4 bad_zones=3 kept_own=0 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=0 hun_real/dummy=0/0 topk_ms=0 hun_ms=0 | upd=0.003417ms rdp=0.024458ms slv=0.001ms tot=0.028875ms
+SCHED debug  [sched] tick=670 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=3/22 T=14/33 taken=19 assigned=0 fb=0 mode=GREEDY k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=3 bad_zones=3 kept_own=0 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=0 hun_real/dummy=0/0 topk_ms=0 hun_ms=0 | upd=0.003917ms rdp=0.026459ms slv=0.001833ms tot=0.032209ms
+SCHED debug  [sched] tick=680 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=3/22 T=14/33 taken=19 assigned=1 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=2 bad_zones=3 kept_own=0 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=14 hun_real/dummy=1/0 topk_ms=0.001666 hun_ms=0.004375 | upd=0.004125ms rdp=0.027541ms slv=0.007292ms tot=0.038958ms
+SCHED debug  [sched] tick=690 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=3/22 T=14/33 taken=19 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=2 kept_own=0 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=14 hun_real/dummy=2/0 topk_ms=0.001791 hun_ms=0.004292 | upd=0.004125ms rdp=0.031042ms slv=0.006667ms tot=0.041834ms
+SCHED debug  [sched] tick=700 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=4/0 topk_ms=0.002291 hun_ms=0.004 | upd=0.00375ms rdp=0.027292ms slv=0.005791ms tot=0.036833ms
+SCHED debug  [sched] tick=710 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=2/22 T=13/33 taken=20 assigned=1 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=4 kept_own=1 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=13 hun_real/dummy=1/0 topk_ms=0.001667 hun_ms=0.003417 | upd=0.004583ms rdp=0.027792ms slv=0.00575ms tot=0.038125ms
+SCHED debug  [sched] tick=720 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=2/22 T=13/33 taken=20 assigned=1 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=3 kept_own=1 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=13 hun_real/dummy=1/0 topk_ms=0.001541 hun_ms=0.003083 | upd=0.003458ms rdp=0.025584ms slv=0.005291ms tot=0.034333ms
+SCHED debug  [sched] tick=730 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=3/22 T=14/33 taken=19 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=0 bad_zones=2 kept_own=1 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=14 hun_real/dummy=3/0 topk_ms=0.001583 hun_ms=0.0075 | upd=0.004459ms rdp=0.027667ms slv=0.009125ms tot=0.041251ms
+SCHED debug  [sched] tick=740 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=2 bad_zones=4 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=2/0 topk_ms=0.001917 hun_ms=0.003625 | upd=0.004167ms rdp=0.028541ms slv=0.00525ms tot=0.037958ms
+SCHED debug  [sched] tick=750 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=3 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=3/0 topk_ms=0.002042 hun_ms=0.004125 | upd=0.004416ms rdp=0.028416ms slv=0.006ms tot=0.038832ms
+SCHED debug  [sched] tick=760 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=5/22 T=16/33 taken=17 assigned=2 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=3 bad_zones=4 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=16 hun_real/dummy=2/0 topk_ms=0.002292 hun_ms=0.004209 | upd=0.004125ms rdp=0.029708ms slv=0.006ms tot=0.039833ms
+SCHED debug  [sched] tick=770 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=4/22 T=15/33 taken=18 assigned=3 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=2 kept_own=2 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=15 hun_real/dummy=3/0 topk_ms=0.002 hun_ms=0.003708 | upd=0.00375ms rdp=0.024ms slv=0.005834ms tot=0.033584ms
+SCHED debug  [sched] tick=780 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=6/22 T=17/33 taken=16 assigned=5 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=1 bad_zones=2 kept_own=3 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=17 hun_real/dummy=5/0 topk_ms=0.00625 hun_ms=0.008542 | upd=0.003542ms rdp=0.023542ms slv=0.010459ms tot=0.037543ms
+SCHED debug  [sched] tick=790 type=TOPK_HUNGARIAN_GREEDY budget_ms=1000 R=7/22 T=18/33 taken=15 assigned=4 fb=0 mode=TOPK_HUN k_cfg=100 thr_cfg=2000 sw=5 parked=0 stuck_parked=3 bad_zones=3 kept_own=4 la_k=0 la_pool=0 la_claim=0 la_qd=1 la_queued=0 M'=18 hun_real/dummy=4/0 topk_ms=0.002125 hun_ms=0.004458 | upd=0.003667ms rdp=0.027667ms slv=0.006333ms tot=0.037667ms
+[motion_metrics] n=22 makespan=800 planner=1 computed+written in 1 ms

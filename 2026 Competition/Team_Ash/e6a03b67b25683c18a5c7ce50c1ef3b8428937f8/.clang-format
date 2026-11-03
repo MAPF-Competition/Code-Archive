@@ -1,0 +1,108 @@
+---
+Language: Cpp
+BasedOnStyle: Google
+
+# Pointer and reference alignment: "char* line" (pointer with variable name)
+DerivePointerAlignment: false
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+# Const alignment: "const west"
+QualifierAlignment: Left
+
+# Basic indentation
+IndentWidth: 4
+AccessModifierOffset: -4
+TabWidth: 4
+ColumnLimit: 100
+
+# Namespace formatting
+CompactNamespaces: true
+NamespaceIndentation: None
+FixNamespaceComments: false
+
+# Brace style
+BreakBeforeBraces: Custom
+BraceWrapping: 
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: true
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: false
+  AfterStruct: true
+  AfterUnion: true
+  AfterExternBlock: true
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeLambdaBody: true
+  BeforeWhile: false
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+
+# Function and class formatting
+BinPackParameters: false
+BinPackArguments: false
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowAllArgumentsOnNextLine: false
+
+# Constructor initialization
+PackConstructorInitializers: CurrentLine
+BreakConstructorInitializers: BeforeComma
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+
+# Operators and alignment
+BreakBeforeBinaryOperators: NonAssignment
+AlignOperands: AlignAfterOperator
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+AlignTrailingComments: true
+AlwaysBreakAfterDefinitionReturnType: false
+IndentCaseBlocks: true
+InsertNewlineAtEOF: true
+
+# Control statements
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+
+# Spacing rules as per coding guidelines
+SpaceInEmptyParentheses: false
+SpacesInParentheses: false
+SpacesBeforeTrailingComments: 1
+SpacesInAngles: false
+SpacesInConditionalStatement: false
+SpacesInCStyleCastParentheses: false
+
+MacroBlockBegin: ''
+MacroBlockEnd: ''
+
+IncludeBlocks: Regroup
+IncludeCategories: 
+# 1. Standard library headers
+  - Regex: '^<[^/]*>$'
+    Priority: 1
+    SortPriority: 1
+# 2. Boost headers
+  - Regex: '^<boost/.*>$'
+    Priority: 2
+    SortPriority: 2
+# 4. Other modules of our project (angle brackets with product path)
+  - Regex: '^<ash/.*>$'
+    Priority: 4
+    SortPriority: 4
+# 3. 3rd party headers (angle brackets, excluding boost and product)
+  - Regex: '^<.*/.*>$'
+    Priority: 3
+    SortPriority: 3
+# 5. Relative
+  - Regex: '^".*"$'
+    Priority: 5
+    SortPriority: 5
+IncludeIsMainRegex: '([-_](test|unittest|\.hpp))?$'
+IncludeIsMainSourceRegex: '(\.cpp|\.ipp)$'  # Apply to .cpp or .ipp
+SortIncludes: CaseInsensitive
+...

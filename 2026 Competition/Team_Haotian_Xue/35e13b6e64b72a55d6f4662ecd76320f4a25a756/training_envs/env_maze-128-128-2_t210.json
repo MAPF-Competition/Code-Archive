@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/maze-128-128-2.map",
+    "agentFile": "agents/maze-128-128-2_t210.agents",
+    "teamSize": 210,
+    "taskFile": "tasks/maze-128-128-2_t210.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 3,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 160314,
+        "minDelay": 2,
+        "maxDelay": 9,
+        "eventModel": "bernoulli",
+        "pDelay": 0.00019,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

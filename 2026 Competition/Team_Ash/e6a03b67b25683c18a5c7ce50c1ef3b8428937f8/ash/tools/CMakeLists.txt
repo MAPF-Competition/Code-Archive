@@ -1,0 +1,13 @@
+set(TOOLS generate_roadmaps)
+
+foreach (TARGET ${TOOLS})
+    add_executable(${TARGET} ${TARGET}.cpp)
+    target_link_libraries(${TARGET} ash_path_planning)
+    if (WIN32)
+        vs_organize_sources(TARGET ${TARGET} VS_GROUP ash/tools)
+    endif()
+    if (ENABLE_CAIRO_DRAWING)
+        target_link_libraries(${TARGET} ash_viz)
+        target_compile_definitions(${TARGET} PRIVATE ENABLE_CAIRO_DRAWING)
+    endif ()
+endforeach ()

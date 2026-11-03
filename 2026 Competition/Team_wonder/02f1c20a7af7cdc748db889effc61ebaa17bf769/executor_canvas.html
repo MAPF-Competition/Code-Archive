@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executor · Canvas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #07090f;
+  --panel: #0d1117;
+  --panel2: #161b22;
+  --panel3: #1c2128;
+  --border: rgba(88,166,255,0.12);
+  --cyan: #58a6ff;
+  --cyan-dim: rgba(88,166,255,0.15);
+  --green: #3fb950;
+  --green-dim: rgba(63,185,80,0.15);
+  --red: #f85149;
+  --red-dim: rgba(248,81,73,0.15);
+  --purple: #d2a8ff;
+  --purple-dim: rgba(210,168,255,0.15);
+  --orange: #ffa657;
+  --orange-dim: rgba(255,166,87,0.15);
+  --yellow: #e3b341;
+  --text: #c9d1d9;
+  --text-dim: #8b949e;
+  --text-muted: #484f58;
+  --glow-cyan: rgba(88,166,255,0.35);
+  --glow-green: rgba(63,185,80,0.35);
+  --glow-red: rgba(248,81,73,0.35);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans SC', 'Segoe UI', sans-serif;
+  font-size: 13px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(88,166,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88,166,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── TOP BAR ── */
+#topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 52px;
+  background: rgba(7,9,15,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 12px;
+  z-index: 200;
+}
+
+#topbar .logo {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600; font-size: 12px;
+  color: var(--cyan); letter-spacing: 3px;
+}
+
+#topbar .sep { width: 1px; height: 20px; background: var(--border); }
+
+#topbar button {
+  height: 30px; padding: 0 14px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text-dim);
+  font-size: 12px; font-weight: 500;
+  border-radius: 6px; cursor: pointer;
+  font-family: 'Noto Sans SC', sans-serif;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 5px;
+}
+
+#topbar button:hover { border-color: var(--cyan); color: var(--cyan); }
+#topbar button.primary { background: var(--cyan); border-color: var(--cyan); color: #000; font-weight: 600; }
+#topbar button.primary:hover { background: #79b8ff; box-shadow: 0 0 16px var(--glow-cyan); }
+
+#speed-control { display: flex; align-items: center; gap: 8px; margin-left: 8px; }
+#speed-control label { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+#speed-slider { width: 80px; accent-color: var(--cyan); }
+
+#tick-counter {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; font-weight: 600;
+  color: var(--cyan); margin-left: auto;
+  background: var(--cyan-dim); border: 1px solid rgba(88,166,255,0.2);
+  padding: 4px 12px; border-radius: 6px;
+}
+
+/* ── MAIN LAYOUT ── */
+#app {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh; padding-top: 52px;
+}
+
+/* ── SECTION HEADERS ── */
+.sec-header {
+  grid-column: 1 / -1;
+  padding: 20px 24px 0;
+  display: flex; align-items: baseline; gap: 12px;
+}
+
+.sec-header h1 {
+  font-size: 1.05rem; font-weight: 600;
+  color: var(--cyan); letter-spacing: 0.5px;
+}
+
+.sec-header span {
+  font-size: 12px; color: var(--text-muted);
+}
+
+/* ── LEFT PANEL: Canvas Area ── */
+#canvas-area {
+  padding: 16px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.canvas-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.canvas-card .card-label {
+  padding: 8px 14px;
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.2);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.canvas-card .card-label .tag {
+  font-size: 9px; padding: 2px 6px;
+  border-radius: 3px; font-weight: 700;
+}
+
+canvas { display: block; width: 100%; }
+
+/* ── RIGHT PANEL: Data ── */
+#data-area {
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  overflow-y: auto; height: calc(100vh - 52px);
+}
+
+.data-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+}
+
+.data-card .card-header {
+  padding: 8px 12px;
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.2);
+}
+
+.data-card .card-body { padding: 10px 12px; }
+
+/* Agent row */
+.agent-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: 6px;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.agent-row.active { border-color: var(--cyan); background: var(--cyan-dim); }
+.agent-row.blocked { border-color: var(--red); background: var(--red-dim); }
+
+.agent-dot {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.agent-info { flex: 1; min-width: 0; }
+.agent-name { font-weight: 600; font-size: 12px; margin-bottom: 2px; }
+.agent-loc { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text-muted); }
+
+.agent-cmd {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.cmd-go { background: var(--green-dim); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+.cmd-stop { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+.cmd-wait { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(255,166,87,0.3); }
+
+/* Queue viz */
+.queue-viz {
+  display: flex; align-items: center; gap: 4px;
+  margin-top: 4px; flex-wrap: wrap;
+}
+
+.queue-item {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 6px; border-radius: 3px;
+}
+
+.queue-item.FW { background: var(--green-dim); color: var(--green); }
+.queue-item.CR { background: var(--purple-dim); color: var(--purple); }
+.queue-item.CCR { background: var(--orange-dim); color: var(--orange); }
+.queue-item.W { background: rgba(100,100,100,0.15); color: var(--text-muted); }
+.queue-item.done { opacity: 0.35; }
+
+.queue-arrow { color: var(--text-muted); font-size: 10px; }
+
+/* Counter bar */
+.counter-wrap { margin-top: 4px; }
+.counter-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--text-muted); margin-bottom: 2px; display: flex; justify-content: space-between; }
+.counter-bar { height: 4px; background: var(--panel3); border-radius: 2px; overflow: hidden; }
+.counter-fill { height: 100%; border-radius: 2px; transition: width 0.08s; background: linear-gradient(90deg, var(--cyan), var(--purple)); }
+.counter-fill.done { background: var(--green); }
+
+/* TPG display */
+.tpg-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0; border-bottom: 1px solid rgba(88,166,255,0.05);
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+}
+.tpg-row:last-child { border-bottom: none; }
+.tpg-key { min-width: 56px; color: var(--text-muted); font-size: 10px; }
+.tpg-queue { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.tpg-badge {
+  padding: 1px 6px; border-radius: 3px; font-size: 10px; font-weight: 700;
+}
+.badge-47 { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(88,166,255,0.25); }
+.badge-88 { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,81,73,0.25); }
+.tpg-empty { color: var(--text-muted); font-style: italic; }
+
+/* Tick log */
+.tick-log {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; line-height: 1.8;
+  color: var(--text-dim);
+  max-height: 200px; overflow-y: auto;
+}
+.tick-log .entry { padding: 1px 0; border-bottom: 1px solid rgba(88,166,255,0.04); }
+.tick-log .tick-num { color: var(--cyan); font-weight: 600; margin-right: 4px; }
+.tick-log .phase-exec { color: var(--green); }
+.tick-log .phase-mcp { color: var(--purple); }
+.tick-log .phase-sim { color: var(--orange); }
+.tick-log .phase-next { color: var(--yellow); }
+.tick-log .result-go { color: var(--green); font-weight: 600; }
+.tick-log .result-stop { color: var(--red); font-weight: 600; }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+/* Phase indicator */
+.phase-indicator {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px; border-radius: 6px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  margin-bottom: 2px;
+}
+
+.phase-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.phase-dot.p-idle { background: var(--text-muted); }
+.phase-dot.p-next { background: var(--yellow); box-shadow: 0 0 6px rgba(227,179,65,0.5); }
+.phase-dot.p-mcp { background: var(--purple); box-shadow: 0 0 6px var(--glow-cyan); }
+.phase-dot.p-step { background: var(--orange); box-shadow: 0 0 6px rgba(255,166,87,0.5); }
+.phase-dot.p-pop { background: var(--green); box-shadow: 0 0 6px var(--glow-green); }
+.phase-dot.p-sync { background: var(--cyan); box-shadow: 0 0 6px var(--glow-cyan); }
+
+.phase-label { font-size: 11px; font-weight: 500; }
+.phase-label .phase-name { font-weight: 600; }
+.phase-label .phase-detail { font-size: 10px; color: var(--text-muted); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--panel3); border-radius: 2px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  #app { grid-template-columns: 1fr; }
+  #data-area { height: auto; max-height: 50vh; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="logo">EXECUTOR</div>
+  <div class="sep"></div>
+  <button id="btn-start" class="primary" onclick="toggleSimulation()">&#9654; 开始</button>
+  <button onclick="stepSimulation()">&#9654;&#9654; 单步</button>
+  <button onclick="resetSimulation()">&#8635; 重置</button>
+  <div id="speed-control">
+    <label>speed</label>
+    <input type="range" id="speed-slider" min="1" max="60" value="8">
+  </div>
+  <div id="tick-counter">t = 0</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- LEFT: Canvas -->
+  <div id="canvas-area">
+
+    <!-- GRID CANVAS -->
+    <div class="canvas-card">
+      <div class="card-label">
+        <span>Grid · 7 Columns · Orientation: East (0)</span>
+        <span class="tag" style="background:var(--cyan-dim);color:var(--cyan)">agentSize=1.0</span>
+      </div>
+      <canvas id="canvas-grid" height="220"></canvas>
+    </div>
+
+    <!-- TRANSITION CANVAS -->
+    <div class="canvas-card">
+      <div class="card-label">
+        <span>Transition State · Counter Mechanic (maxCounter=10)</span>
+      </div>
+      <canvas id="canvas-transition" height="100"></canvas>
+    </div>
+
+    <!-- TICK SEQUENCE CANVAS -->
+    <div class="canvas-card">
+      <div class="card-label">
+        <span>Tick Sequence · 100ms per tick</span>
+      </div>
+      <canvas id="canvas-tick-seq" height="80"></canvas>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: Data -->
+  <div id="data-area">
+
+    <!-- Current Phase -->
+    <div class="data-card">
+      <div class="card-header">Current Phase</div>
+      <div class="card-body" id="phase-display">
+        <div class="phase-indicator">
+          <div class="phase-dot p-idle" id="phase-dot"></div>
+          <div class="phase-label">
+            <div class="phase-name" id="phase-name">IDLE</div>
+            <div class="phase-detail" id="phase-detail">等待开始...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 47 -->
+    <div class="data-card">
+      <div class="card-header">Agent 47</div>
+      <div class="card-body">
+        <div class="agent-row" id="row-47">
+          <div class="agent-dot" style="background:linear-gradient(135deg,#58a6ff,#1f6feb);color:#fff;">47</div>
+          <div class="agent-info">
+            <div class="agent-name">Agent 47</div>
+            <div class="agent-loc" id="loc-47">loc=100, ori=E(0)</div>
+            <div class="counter-wrap">
+              <div class="counter-label">
+                <span>counter</span>
+                <span id="cnt-47-val">0/10</span>
+              </div>
+              <div class="counter-bar">
+                <div class="counter-fill" id="cnt-47-bar" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="queue-viz" id="queue-47">
+              <span style="font-size:10px;color:var(--text-muted)">queue: </span>
+              <span class="queue-item FW">FW</span>
+              <span class="queue-item FW">FW</span>
+            </div>
+          </div>
+          <div class="agent-cmd cmd-go" id="cmd-47">GO</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent 88 -->
+    <div class="data-card">
+      <div class="card-header">Agent 88</div>
+      <div class="card-body">
+        <div class="agent-row" id="row-88">
+          <div class="agent-dot" style="background:linear-gradient(135deg,#f85149,#b62324);color:#fff;">88</div>
+          <div class="agent-info">
+            <div class="agent-name">Agent 88</div>
+            <div class="agent-loc" id="loc-88">loc=99, ori=E(0)</div>
+            <div class="counter-wrap">
+              <div class="counter-label">
+                <span>counter</span>
+                <span id="cnt-88-val">0/10</span>
+              </div>
+              <div class="counter-bar">
+                <div class="counter-fill" id="cnt-88-bar" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="queue-viz" id="queue-88">
+              <span style="font-size:10px;color:var(--text-muted)">queue: </span>
+              <span class="queue-item FW">FW</span>
+              <span class="queue-item CR">CR</span>
+            </div>
+          </div>
+          <div class="agent-cmd cmd-stop" id="cmd-88">STOP</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TPG State -->
+    <div class="data-card">
+      <div class="card-header">TPG (Temporal Priority Graph)</div>
+      <div class="card-body">
+        <div class="tpg-row">
+          <div class="tpg-key">loc 99</div>
+          <div class="tpg-queue"><span class="tpg-badge badge-88">88</span></div>
+        </div>
+        <div class="tpg-row">
+          <div class="tpg-key">loc 100</div>
+          <div class="tpg-queue"><span class="tpg-badge badge-47">47</span><span class="queue-arrow">→</span><span class="tpg-badge badge-88">88</span></div>
+        </div>
+        <div class="tpg-row">
+          <div class="tpg-key">loc 101</div>
+          <div class="tpg-queue"><span class="tpg-badge badge-47">47</span><span class="queue-arrow">→</span><span class="tpg-badge badge-88">88</span></div>
+        </div>
+        <div class="tpg-row">
+          <div class="tpg-key">loc 102</div>
+          <div class="tpg-queue"><span class="tpg-badge badge-47">47</span></div>
+        </div>
+        <div class="tpg-row">
+          <div class="tpg-key">loc 103</div>
+          <div class="tpg-queue"><span class="tpg-empty">empty</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tick Log -->
+    <div class="data-card">
+      <div class="card-header">Tick Event Log</div>
+      <div class="card-body">
+        <div class="tick-log" id="tick-log">
+          <div class="entry"><span class="tick-num">[---]</span><span class="phase-sync">等待开始...</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /data-area -->
+</div><!-- /app -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+// SIMULATION STATE
+// ═══════════════════════════════════════════════════════
+
+// Constants from code
+const MAX_COUNTER = 10;
+const TICK_MS = 100;
+
+// Initial conditions: 7-col grid (cols=7, rows irrelevant)
+// loc = row*cols + col
+// Agent 47: loc=100 => row=14, col=2 (we simplify to 1 row: loc=col, 0..6)
+// So use 1 row: loc=col. Let's map:
+//  loc 2 = col 2, loc 3 = col 3, etc.
+//  But we need 99..105. Since cols=7, we use a 1-row model:
+//  loc = col. So: loc99=loc(99%7)=99%7=1, loc100=2, loc101=3, loc102=4, loc103=5, loc104=6, loc105=0(wrap?)
+//  Better: use a simple 7-column, 2-row setup where we ignore row math
+//  and just show positions 99..105 as cells 0..6 (wrapping cols)
+//  Actually cols is the map's columns. If we say cols=7, then loc%cols gives column.
+//  For Paris 256 wide, let me just use cols=7 and show cells 99..105 as cells 1..6,0
+//  Actually the simplest: use a 1-row grid, cols=7, showing positions 99..105
+//  99 % 7 = 1, 100 % 7 = 2, 101 % 7 = 3, 102 % 7 = 4, 103 % 7 = 5, 104 % 7 = 6, 105 % 7 = 0
+
+const STATE = {
+  t: 0,
+  running: false,
+  speed: 8, // ticks per second
+  tickInterval: null,
+
+  // Two agents: each has
+  //   loc: integer location (the logical grid location)
+  //   realX: float position for canvas animation
+  //   orientation: 0=E,1=S,2=W,3=N
+  //   counter: current tick count (0..MAX_COUNTER-1)
+  //   stagedActions: array of action names
+  //   state: 'idle'|'transition'|'rotation'|'none'
+  agents: [
+    {
+      id: 47,
+      color: '#58a6ff',
+      colorDark: '#1f6feb',
+      startLoc: 100,    // logical loc
+      realX: 2,       // canvas col (loc % 7, with 99 as col 0)
+      prevRealX: 2,
+      rawX: 100.0,   // continuous pixel position for smooth animation
+      ori: 0,          // E
+      counter: 0,
+      prevCounter: 0, // for detecting completion
+      stagedActions: ['FW', 'FW'],
+      state: 'none',
+      inDelay: false,
+    },
+    {
+      id: 88,
+      color: '#f85149',
+      colorDark: '#b62324',
+      startLoc: 99,    // logical loc
+      realX: 1,       // canvas col
+      prevRealX: 1,
+      rawX: 99.0,    // continuous pixel position
+      ori: 0,          // E
+      counter: 0,
+      prevCounter: 0,
+      stagedActions: ['FW', 'CR'],
+      state: 'none',
+      inDelay: false,
+    }
+  ],
+
+  // TPG: map of location -> deque (as array) of agent ids
+  tpg: {
+    99: [88],
+    100: [47, 88],
+    101: [47, 88],
+    102: [47],
+    103: [],
+    104: [],
+    105: [],
+  },
+
+  // Previous locations (for TPG update)
+  prevLocs: [100, 99],
+
+  // GO/STOP commands
+  commands: ['GO', 'STOP'],
+
+  // Phase within a tick
+  phase: 'idle', // idle | next_cmd | mcp | step | pop | sync
+
+  // Log entries
+  log: [],
+};
+
+// Canvas contexts
+const gridCanvas = document.getElementById('canvas-grid');
+const ctxGrid = gridCanvas.getContext('2d');
+const transCanvas = document.getElementById('canvas-transition');
+const ctxTrans = transCanvas.getContext('2d');
+const seqCanvas = document.getElementById('canvas-tick-seq');
+const ctxSeq = seqCanvas.getContext('2d');
+
+// Layout constants
+const CELL = 36; // px per cell
+const COLS = 7;   // show 7 columns
+const AGENT_SZ = 24; // agent square size
+const GRID_W = COLS * CELL + 4;
+const TRANS_H = 100;
+const SEQ_H = 80;
+
+// ═══════════════════════════════════════════════════════
+// DRAW: GRID
+// ═══════════════════════════════════════════════════════
+
+function resizeCanvases() {
+  const container = document.getElementById('canvas-area');
+  const availW = container.clientWidth - 40;
+  const scale = Math.min(1, availW / GRID_W);
+
+  // Grid canvas
+  gridCanvas.width = availW;
+  gridCanvas.height = 220;
+  drawGrid();
+
+  // Transition canvas
+  transCanvas.width = availW;
+  transCanvas.height = TRANS_H;
+  drawTransition();
+
+  // Tick sequence
+  seqCanvas.width = availW;
+  seqCanvas.height = SEQ_H;
+  drawTickSeq();
+}
+
+function drawGrid() {
+  const W = gridCanvas.width, H = gridCanvas.height;
+  ctxGrid.clearRect(0, 0, W, H);
+
+  const cellW = W / COLS;
+  const gridH = H - 40;
+  const cellH = Math.min(cellW, gridH);
+  const offsetX = 0;
+  const offsetY = (H - cellH) / 2;
+
+  // Background cells
+  for (let c = 0; c < COLS; c++) {
+    const x = offsetX + c * cellW;
+    const y = offsetY;
+
+    // Cell background
+    ctxGrid.fillStyle = '#0d1117';
+    ctxGrid.strokeStyle = 'rgba(88,166,255,0.12)';
+    ctxGrid.lineWidth = 1;
+    ctxGrid.beginPath();
+    ctxGrid.roundRect(x + 2, y + 2, cellW - 4, cellH - 4, 4);
+    ctxGrid.fill();
+    ctxGrid.stroke();
+
+    // Column label: show actual location
+    const loc = 99 + c; // 99..105
+    ctxGrid.fillStyle = '#484f58';
+    ctxGrid.font = '9px IBM Plex Mono';
+    ctxGrid.textAlign = 'center';
+    ctxGrid.fillText(loc, x + cellW / 2, y + cellH + 12);
+  }
+
+  // Draw agents
+  STATE.agents.forEach((ag, idx) => {
+    const x = offsetX + ag.rawX * cellW + cellW / 2;
+    const y = offsetY + cellH / 2;
+
+    // Transition trail (during movement)
+    if (ag.state === 'transition') {
+      const prevX = offsetX + ag.prevRealX * cellW + cellW / 2;
+      ctxGrid.globalAlpha = 0.2;
+      ctxGrid.fillStyle = ag.color;
+      ctxGrid.beginPath();
+      ctxGrid.roundRect(prevX - AGENT_SZ / 2, y - AGENT_SZ / 2, AGENT_SZ, AGENT_SZ, 6);
+      ctxGrid.fill();
+      ctxGrid.globalAlpha = 1.0;
+    }
+
+    // Main agent
+    ctxGrid.globalAlpha = ag.inDelay ? 0.5 : 1.0;
+    drawAgent(ctxGrid, x, y, ag, ag.state);
+    ctxGrid.globalAlpha = 1.0;
+
+    // Command badge
+    const cmd = STATE.commands[idx];
+    const badgeX = x + AGENT_SZ / 2 + 2;
+    const badgeY = y - AGENT_SZ / 2 - 2;
+    drawCommandBadge(ctxGrid, badgeX, badgeY, cmd);
+  });
+}
+
+function drawAgent(ctx, x, y, ag, state) {
+  const sz = AGENT_SZ;
+
+  // Glow
+  const grad = ctx.createRadialGradient(x, y, sz / 4, x, y, sz);
+  grad.addColorStop(0, ag.color + '40');
+  grad.addColorStop(1, 'transparent');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(x, y, sz, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Body
+  const bodyX = x - sz / 2, bodyY = y - sz / 2;
+  ctx.fillStyle = ag.color;
+  ctx.shadowColor = ag.color;
+  ctx.shadowBlur = state === 'transition' ? 12 : 6;
+  ctx.beginPath();
+  ctx.roundRect(bodyX, bodyY, sz, sz, 6);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Inner lighter
+  ctx.fillStyle = ag.colorDark;
+  ctx.beginPath();
+  ctx.roundRect(bodyX + 3, bodyY + 3, sz - 6, sz - 6, 4);
+  ctx.fill();
+
+  // ID
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 10px IBM Plex Mono';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(ag.id, x, y + 0.5);
+
+  // Direction arrow (small triangle)
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  const arrowDist = sz / 2 + 6;
+  const angles = { 0: 0, 1: Math.PI / 2, 2: Math.PI, 3: -Math.PI / 2 };
+  const a = angles[ag.ori];
+  const ax = x + Math.cos(a) * arrowDist;
+  const ay = y + Math.sin(a) * arrowDist;
+  ctx.beginPath();
+  ctx.moveTo(ax + Math.cos(a) * 5, ay + Math.sin(a) * 5);
+  ctx.lineTo(ax + Math.cos(a + 2.5) * 5, ay + Math.sin(a + 2.5) * 5);
+  ctx.lineTo(ax + Math.cos(a - 2.5) * 5, ay + Math.sin(a - 2.5) * 5);
+  ctx.closePath();
+  ctx.fill();
+
+  // Transition state: progress ring
+  if (state === 'transition') {
+    const frac = ag.counter / MAX_COUNTER;
+    ctx.strokeStyle = '#3fb950';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(x, y, sz / 2 + 4, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2);
+    ctx.stroke();
+
+    // Counter text
+    ctx.fillStyle = '#3fb950';
+    ctx.font = 'bold 8px IBM Plex Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText(ag.counter + 1, x, y + sz / 2 + 14);
+  }
+
+  // Rotation state: spinning arc
+  if (state === 'rotation') {
+    const frac = ag.counter / MAX_COUNTER;
+    ctx.strokeStyle = '#d2a8ff';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(x, y, sz / 2 + 4, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#d2a8ff';
+    ctx.font = 'bold 8px IBM Plex Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText(ag.counter + 1, x, y + sz / 2 + 14);
+  }
+}
+
+function drawCommandBadge(ctx, x, y, cmd) {
+  const labels = { GO: 'GO', STOP: 'STOP', WAIT: 'WAIT' };
+  const colors = { GO: ['#3fb950', 'rgba(63,185,80,0.2)'], STOP: ['#f85149', 'rgba(248,81,73,0.2)'], WAIT: ['#ffa657', 'rgba(255,166,87,0.2)'] };
+  const c = colors[cmd] || colors.WAIT;
+  const w = 30, h = 14;
+  ctx.fillStyle = c[1];
+  ctx.strokeStyle = c[0];
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 3);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = c[0];
+  ctx.font = 'bold 8px IBM Plex Mono';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(cmd, x + w / 2, y + h / 2);
+}
+
+// ═══════════════════════════════════════════════════════
+// DRAW: TRANSITION
+// ═══════════════════════════════════════════════════════
+
+function drawTransition() {
+  const W = transCanvas.width, H = transCanvas.height;
+  ctxTrans.clearRect(0, 0, W, H);
+
+  const pad = 16;
+  const availW = W - pad * 2;
+  const cellW = availW / 5;
+
+  const labels = ['counter=0', 'counter=3', 'counter=6', 'counter=9', 'counter=10 (=0, loc++)'];
+  const fracs = [0, 3 / 10, 6 / 10, 9 / 10, 1];
+
+  labels.forEach((label, i) => {
+    const x = pad + i * cellW + cellW / 2;
+    const y = H / 2 - 8;
+
+    // Cell outline
+    ctxTrans.strokeStyle = 'rgba(88,166,255,0.12)';
+    ctxTrans.lineWidth = 1;
+    ctxTrans.strokeRect(x - cellW / 2 + 4, 8, cellW - 8, 50);
+
+    // Agent square (moving fractionally)
+    const frac = fracs[i];
+    const agentX = x - AGENT_SZ / 2 + frac * (cellW - AGENT_SZ - 8);
+    ctxTrans.fillStyle = '#58a6ff';
+    ctxTrans.shadowColor = '#58a6ff';
+    ctxTrans.shadowBlur = 6;
+    ctxTrans.beginPath();
+    ctxTrans.roundRect(agentX, y - AGENT_SZ / 2, AGENT_SZ, AGENT_SZ, 4);
+    ctxTrans.fill();
+    ctxTrans.shadowBlur = 0;
+
+    // Label
+    ctxTrans.fillStyle = i === 4 ? '#3fb950' : '#8b949e';
+    ctxTrans.font = '10px IBM Plex Mono';
+    ctxTrans.textAlign = 'center';
+    ctxTrans.fillText(label, x, H - 10);
+  });
+
+  // Arrow between cells
+  ctxTrans.strokeStyle = '#484f58';
+  ctxTrans.lineWidth = 1;
+  ctxTrans.setLineDash([3, 3]);
+  for (let i = 0; i < 4; i++) {
+    const ax = pad + (i + 1) * cellW - 6;
+    ctxTrans.beginPath();
+    ctxTrans.moveTo(ax, H / 2);
+    ctxTrans.lineTo(ax + 8, H / 2);
+    ctxTrans.stroke();
+  }
+  ctxTrans.setLineDash([]);
+}
+
+// ═══════════════════════════════════════════════════════
+// DRAW: TICK SEQUENCE
+// ═══════════════════════════════════════════════════════
+
+function drawTickSeq() {
+  const W = seqCanvas.width, H = seqCanvas.height;
+  ctxSeq.clearRect(0, 0, W, H);
+
+  const phases = [
+    { name: 'next_command()', color: '#e3b341', desc: 'Executor 决定 GO/STOP' },
+    { name: 'Simulator.step()', color: '#ffa657', desc: '推进 counter' },
+    { name: '位置改变?', color: '#d2a8ff', desc: '弹 staged_actions?' },
+    { name: 'sync_shared_env()', color: '#58a6ff', desc: '更新 system_states' },
+  ];
+
+  const phases2 = [
+    { name: 'mcp(47)', color: '#d2a8ff', desc: '查 TPG 决定' },
+  ];
+
+  const boxW = 140, boxH = 28, gap = 20;
+  const totalW = phases.length * boxW + (phases.length - 1) * gap;
+  const startX = (W - totalW) / 2;
+  const y = 14;
+
+  phases.forEach((ph, i) => {
+    const x = startX + i * (boxW + gap);
+    const active = STATE.phase === ph.name.replace('()','').replace('.','_') ||
+                   (STATE.phase === 'next_cmd' && i === 0) ||
+                   (STATE.phase === 'step' && i === 1) ||
+                   (STATE.phase === 'pop' && i === 2) ||
+                   (STATE.phase === 'sync' && i === 3) ||
+                   (STATE.phase === 'mcp47' && ph.name.includes('mcp(47)')) ||
+                   (STATE.phase === 'mcp88' && ph.name.includes('mcp(47)'));
+
+    // Box
+    ctxSeq.fillStyle = active ? ph.color + '30' : 'rgba(13,17,23,0.8)';
+    ctxSeq.strokeStyle = active ? ph.color : 'rgba(88,166,255,0.15)';
+    ctxSeq.lineWidth = active ? 2 : 1;
+    ctxSeq.shadowColor = active ? ph.color : 'transparent';
+    ctxSeq.shadowBlur = active ? 8 : 0;
+    ctxSeq.beginPath();
+    ctxSeq.roundRect(x, y, boxW, boxH, 5);
+    ctxSeq.fill();
+    ctxSeq.stroke();
+    ctxSeq.shadowBlur = 0;
+
+    // Text
+    ctxSeq.fillStyle = active ? ph.color : '#8b949e';
+    ctxSeq.font = '11px IBM Plex Mono';
+    ctxSeq.textAlign = 'center';
+    ctxSeq.textBaseline = 'middle';
+    ctxSeq.fillText(ph.name, x + boxW / 2, y + boxH / 2);
+
+    // Arrow
+    if (i < phases.length - 1) {
+      const ax = x + boxW + 2;
+      ctxSeq.fillStyle = '#484f58';
+      ctxSeq.beginPath();
+      ctxSeq.moveTo(ax, y + boxH / 2);
+      ctxSeq.lineTo(ax + gap - 4, y + boxH / 2 - 5);
+      ctxSeq.lineTo(ax + gap - 4, y + boxH / 2 + 5);
+      ctxSeq.closePath();
+      ctxSeq.fill();
+    }
+  });
+
+  // Tick label
+  ctxSeq.fillStyle = '#484f58';
+  ctxSeq.font = '10px IBM Plex Mono';
+  ctxSeq.textAlign = 'center';
+  ctxSeq.fillText('← 100ms per tick →', W / 2, H - 8);
+}
+
+// ═══════════════════════════════════════════════════════
+// UPDATE DOM
+// ═══════════════════════════════════════════════════════
+
+function updateDOM() {
+  document.getElementById('tick-counter').textContent = 't = ' + STATE.t;
+
+  STATE.agents.forEach((ag, idx) => {
+    const id = ag.id;
+    const locVal = document.getElementById('loc-' + id);
+    const oriStr = ['E', 'S', 'W', 'N'][ag.ori];
+    locVal.textContent = `loc=${ag.loc}, ori=${oriStr}(${ag.ori})`;
+
+    const cntVal = document.getElementById('cnt-' + id + '-val');
+    const cntBar = document.getElementById('cnt-' + id + '-bar');
+    const cnt = ag.counter;
+    const pct = (cnt / MAX_COUNTER) * 100;
+    cntVal.textContent = `${cnt}/${MAX_COUNTER}`;
+    cntBar.style.width = pct + '%';
+    cntBar.className = 'counter-fill' + (ag.state === 'none' && cnt === 0 ? '' : ag.state === 'none' ? '' : '');
+
+    // Queue display
+    const queueEl = document.getElementById('queue-' + id);
+    const queueItems = ag.stagedActions.map((a, qi) => {
+      return `<span class="queue-item ${a}" id="qi-${id}-${qi}">${a}</span>`;
+    }).join('<span class="queue-arrow">→</span>');
+    queueEl.innerHTML = `<span style="font-size:10px;color:var(--text-muted);margin-right:4px">queue:</span>${queueItems || '<span style="font-size:10px;color:var(--text-muted)">(empty)</span>'}`;
+
+    // Command
+    const cmdEl = document.getElementById('cmd-' + id);
+    const cmd = STATE.commands[idx];
+    cmdEl.textContent = cmd;
+    cmdEl.className = 'agent-cmd cmd-' + cmd.toLowerCase();
+
+    // Row highlight
+    const row = document.getElementById('row-' + id);
+    row.className = 'agent-row' + (cmd === 'GO' ? ' active' : cmd === 'STOP' ? ' blocked' : '');
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// CORE SIMULATION LOGIC (mirrors C++ code exactly)
+// ═══════════════════════════════════════════════════════
+
+function mcp(agentId) {
+  const ag = STATE.agents.find(a => a.id === agentId);
+  const idx = STATE.agents.indexOf(ag);
+
+  // Step 1: empty queue -> STOP
+  if (ag.stagedActions.length === 0) {
+    addLog(`mcp(${agentId}): <span class="result-stop">STOP</span> (queue empty)`);
+    return 'STOP';
+  }
+
+  const front = ag.stagedActions[0];
+
+  // Step 2: not FW -> GO (CR/CCR/W all get GO)
+  if (front !== 'FW') {
+    addLog(`mcp(${agentId}): front=${front} → <span class="result-go">GO</span> (non-FW)`);
+    return 'GO';
+  }
+
+  // Step 3: FW -> check TPG
+  const moves = [1, 7, -1, -7]; // E=0(+1), S=1(+7 cols), W=2(-1), N=3(-7 cols)
+  const currLoc = ag.loc;
+  const nextLoc = currLoc + moves[ag.ori];
+  const tpgLoc = STATE.tpg[nextLoc];
+
+  if (!tpgLoc || tpgLoc.length === 0) {
+    addLog(`mcp(${agentId}): FW, TPG[${nextLoc}] empty → <span class="result-go">GO</span>`);
+    return 'GO';
+  }
+
+  if (tpgLoc[0] === agentId) {
+    addLog(`mcp(${agentId}): FW, TPG[${nextLoc}].front()=${tpgLoc[0]} → <span class="result-go">GO</span> (it's me!)`);
+    return 'GO';
+  }
+
+  addLog(`mcp(${agentId}): FW, TPG[${nextLoc}].front()=${tpgLoc[0]} → <span class="result-stop">STOP</span> (blocked)`);
+  return 'STOP';
+}
+
+function next_command() {
+  STATE.phase = 'next_cmd';
+  updatePhase('next_command()', '更新 TPG · 逐 agent 调用 mcp()');
+
+  // Update TPG: remove agents that have moved from their previous location
+  for (let i = 0; i < STATE.agents.length; i++) {
+    const ag = STATE.agents[i];
+    const prevLoc = STATE.prevLocs[i];
+    if (prevLoc !== ag.loc && STATE.tpg[prevLoc] && STATE.tpg[prevLoc][0] === ag.id) {
+      STATE.tpg[prevLoc].shift(); // pop_front
+      addLog(`TPG[${prevLoc}].pop_front(${ag.id}) → [${STATE.tpg[prevLoc].join(',') || 'empty'}]`);
+    }
+    STATE.prevLocs[i] = ag.loc;
+  }
+
+  // Call mcp for each agent
+  for (const ag of STATE.agents) {
+    const idx = STATE.agents.indexOf(ag);
+    STATE.commands[idx] = mcp(ag.id);
+  }
+
+  updateDOM();
+  updateTPGDOM();
+  drawTickSeq();
+}
+
+function simulator_step() {
+  STATE.phase = 'step';
+  updatePhase('Simulator.step()', '构建动作 · 推进 ActionModel · counter.tick()');
+
+  // Build action list (Simulator.cpp L61-88)
+  const actions = STATE.agents.map((ag, idx) => {
+    const cmd = STATE.commands[idx];
+    if (cmd === 'STOP' || ag.inDelay) return 'W';
+    if (ag.stagedActions.length === 0) return 'W';
+    return ag.stagedActions[0];
+  });
+
+  addLog(`actions: 47=<b>${actions[0]}</b>, 88=<b>${actions[1]}</b>`);
+
+  // Advance each agent (ActionModel.cpp result_state logic)
+  for (let i = 0; i < STATE.agents.length; i++) {
+    const ag = STATE.agents[i];
+    const act = actions[i];
+
+    ag.prevCounter = ag.counter;
+
+    if (act === 'FW') {
+      ag.counter++;
+      ag.state = 'transition';
+      if (ag.counter >= MAX_COUNTER) {
+        ag.counter = 0;
+        ag.prevRealX = ag.rawX; // snapshot previous cell for trail
+        ag.loc += 1; // east = +1
+        ag.rawX = ag.loc;
+        ag.state = 'none';
+        addLog(`agent ${ag.id}: <b>FW DONE!</b> counter reset, loc → ${ag.loc}`);
+      }
+    } else if (act === 'CR') {
+      ag.counter++;
+      ag.state = ag.counter < MAX_COUNTER ? 'rotation' : 'none';
+      if (ag.counter >= MAX_COUNTER) {
+        ag.counter = 0;
+        ag.prevRealX = ag.rawX;
+        ag.ori = (ag.ori + 1) % 4;
+        ag.state = 'none';
+        addLog(`agent ${ag.id}: <b>CR DONE!</b> counter reset, ori → ${ag.ori}`);
+      }
+    } else if (act === 'CCR') {
+      ag.counter++;
+      ag.state = ag.counter < MAX_COUNTER ? 'rotation' : 'none';
+      if (ag.counter >= MAX_COUNTER) {
+        ag.counter = 0;
+        ag.prevRealX = ag.rawX;
+        ag.ori = (ag.ori - 1 + 4) % 4;
+        ag.state = 'none';
+        addLog(`agent ${ag.id}: <b>CCR DONE!</b> counter reset, ori → ${ag.ori}`);
+      }
+    } else {
+      // W: stay, counter reset
+      ag.counter = 0;
+      ag.state = 'none';
+    }
+  }
+
+  STATE.t++;
+  addLog(`<span style="color:var(--cyan)">tick t=${STATE.t} complete</span>`);
+
+  updateDOM();
+  drawGrid();
+  drawTickSeq();
+}
+
+function pop_staged_actions() {
+  STATE.phase = 'pop';
+  updatePhase('pop staged_actions', 'Simulator.cpp L119: 位置/朝向改变 → 弹队首');
+
+  // Simulator.cpp L119: pop staged_actions if location OR orientation changed this tick
+  // An action completes when counter was MAX_COUNTER-1 and just reset to 0
+  for (let i = 0; i < STATE.agents.length; i++) {
+    const ag = STATE.agents[i];
+    if (ag.stagedActions.length === 0) continue;
+
+    const completed = (ag.prevCounter === MAX_COUNTER - 1 && ag.counter === 0);
+    const front = ag.stagedActions[0];
+
+    if (completed) {
+      ag.stagedActions.shift();
+      addLog(`agent ${ag.id}: <b>pop(${front})</b> — counter ${MAX_COUNTER-1}→0 → queue: [${ag.stagedActions.join(',') || 'empty'}]`);
+    }
+  }
+
+  updateDOM();
+  updateTPGDOM();
+  drawTickSeq();
+}
+
+function sync_shared_env() {
+  STATE.phase = 'sync';
+  updatePhase('sync_shared_env()', ' env->system_states = curr_states · loop');
+
+  // The C++ code syncs env, then loop continues
+  // In our sim, we just continue
+  addLog(`sync: system_states updated. Next tick...`);
+  drawTickSeq();
+}
+
+function singleTick() {
+  next_command();
+  setTimeout(() => {
+    simulator_step();
+    setTimeout(() => {
+      pop_staged_actions();
+      setTimeout(() => {
+        sync_shared_env();
+        STATE.phase = 'idle';
+      }, 80);
+    }, 80);
+  }, 80);
+}
+
+// ═══════════════════════════════════════════════════════
+// CONTROLS
+// ═══════════════════════════════════════════════════════
+
+function toggleSimulation() {
+  if (STATE.running) {
+    clearInterval(STATE.tickInterval);
+    STATE.running = false;
+    document.getElementById('btn-start').textContent = '▶ 开始';
+    document.getElementById('btn-start').classList.add('primary');
+  } else {
+    STATE.running = true;
+    document.getElementById('btn-start').textContent = '⏸ 暂停';
+    document.getElementById('btn-start').classList.remove('primary');
+    const delay = Math.round(1000 / STATE.speed);
+    STATE.tickInterval = setInterval(() => {
+      singleTick();
+    }, delay);
+  }
+}
+
+function stepSimulation() {
+  if (STATE.running) {
+    clearInterval(STATE.tickInterval);
+    STATE.running = false;
+    document.getElementById('btn-start').textContent = '▶ 开始';
+    document.getElementById('btn-start').classList.add('primary');
+  }
+  singleTick();
+}
+
+function updateTPGDOM() {
+  const tpg = STATE.tpg;
+  const tpgRows = document.querySelectorAll('#data-area .data-card:nth-child(4) .tpg-row');
+  // Actually find by content - loc 99, 100, etc.
+  const allTRows = document.querySelectorAll('.tpg-row');
+  allTRows.forEach(row => {
+    const keyEl = row.querySelector('.tpg-key');
+    const queueEl = row.querySelector('.tpg-queue');
+    if (!keyEl || !queueEl) return;
+    const loc = parseInt(keyEl.textContent);
+    if (isNaN(loc)) return;
+    const queue = tpg[loc];
+    if (!queue || queue.length === 0) {
+      queueEl.innerHTML = '<span class="tpg-empty">empty</span>';
+    } else {
+      queueEl.innerHTML = queue.map(id => `<span class="tpg-badge badge-${id}">${id}</span>`).join('<span class="queue-arrow">→</span>');
+    }
+  });
+}
+
+function resetSimulation() {
+  if (STATE.running) {
+    clearInterval(STATE.tickInterval);
+    STATE.running = false;
+    document.getElementById('btn-start').textContent = '▶ 开始';
+    document.getElementById('btn-start').classList.add('primary');
+  }
+
+  STATE.t = 0;
+  STATE.phase = 'idle';
+  STATE.commands = ['GO', 'STOP'];
+  STATE.tpg = {
+    99: [88],
+    100: [47, 88],
+    101: [47, 88],
+    102: [47],
+    103: [], 104: [], 105: [],
+  };
+
+  // Agent 47
+  STATE.agents[0].loc = 100;
+  STATE.agents[0].ori = 0;
+  STATE.agents[0].counter = 0;
+  STATE.agents[0].prevCounter = 0;
+  STATE.agents[0].state = 'none';
+  STATE.agents[0].stagedActions = ['FW', 'FW'];
+  STATE.agents[0].realX = 1;     // loc 100 = col 1
+  STATE.agents[0].prevRealX = 1;
+  STATE.agents[0].rawX = 100.0; // continuous
+
+  // Agent 88
+  STATE.agents[1].loc = 99;
+  STATE.agents[1].ori = 0;
+  STATE.agents[1].counter = 0;
+  STATE.agents[1].prevCounter = 0;
+  STATE.agents[1].state = 'none';
+  STATE.agents[1].stagedActions = ['FW', 'CR'];
+  STATE.agents[1].realX = 0;     // loc 99 = col 0
+  STATE.agents[1].prevRealX = 0;
+  STATE.agents[1].rawX = 99.0;  // continuous
+
+  STATE.prevLocs = [100, 99];
+  STATE.log = [];
+
+  document.getElementById('tick-log').innerHTML = '<div class="entry"><span class="tick-num">[---]</span><span class="phase-sync">等待开始...</span></div>';
+  updatePhase('IDLE', '等待开始...');
+  updateDOM();
+  drawGrid();
+  drawTransition();
+  drawTickSeq();
+  updateTPGDOM();
+}
+
+// Speed slider
+document.getElementById('speed-slider').addEventListener('input', function() {
+  STATE.speed = parseInt(this.value);
+  if (STATE.running) {
+    clearInterval(STATE.tickInterval);
+    const delay = Math.round(1000 / STATE.speed);
+    STATE.tickInterval = setInterval(singleTick, delay);
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════
+
+function updatePhase(name, detail) {
+  const nameEl = document.getElementById('phase-name');
+  const detailEl = document.getElementById('phase-detail');
+  const dotEl = document.getElementById('phase-dot');
+
+  nameEl.textContent = name;
+  detailEl.textContent = detail;
+
+  const dotClass = {
+    'idle': 'p-idle',
+    'next_command()': 'p-next',
+    'Simulator.step()': 'p-step',
+    'pop staged_actions': 'p-pop',
+    'sync_shared_env()': 'p-sync',
+  };
+  dotEl.className = 'phase-dot ' + (dotClass[name] || 'p-idle');
+}
+
+function addLog(html) {
+  STATE.log.unshift(`<div class="entry"><span class="tick-num">[t=${STATE.t}]</span>${html}</div>`);
+  const logEl = document.getElementById('tick-log');
+  logEl.innerHTML = STATE.log.slice(0, 50).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+
+window.addEventListener('resize', resizeCanvases);
+resizeCanvases();
+resetSimulation();
+
+// Animate agent smooth position
+// rawX: continuous logical position (not pixel, matches loc units)
+// during FW: smoothly interpolate from startLoc to endLoc based on counter fraction
+// startLoc: where the FW started (prevRealX, integer)
+// endLoc: where FW will end (integer, = loc when counter resets)
+// prevRealX: the integer cell where FW started
+function animateRealX() {
+  STATE.agents.forEach(ag => {
+    if (ag.state === 'transition') {
+      // Interpolate: at counter c (0..9), frac = c/10, fractionally move toward ag.loc
+      const frac = ag.counter / MAX_COUNTER;
+      ag.rawX = ag.prevRealX + (ag.loc - ag.prevRealX) * frac;
+    }
+    // when ag.state === 'none' and counter=0, rawX stays at wherever it was
+    // (which is exactly ag.loc after completion)
+  });
+  drawGrid();
+  requestAnimationFrame(animateRealX);
+}
+animateRealX();
+</script>
+</body>
+</html>

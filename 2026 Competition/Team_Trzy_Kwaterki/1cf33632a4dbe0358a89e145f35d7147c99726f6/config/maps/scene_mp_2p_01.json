@@ -1,0 +1,16 @@
+// scene_mp_2p_01 — iron harvest, 1912x1800 (area >= 2M => GeoPIBT planner).
+// The GeoPIBT stack (ROTW=4 / INERTIA=2 / DIRW=8 / LANEWMAX=4) lives in
+// default.json since iron is the only GeoPIBT map. Iron-only extras:
+//   - GEO_PATCH=400: static repulsion bump at the clot chokepoint (1040,1600,r110)
+//     offloading transit to the open-west bypass (+10%). Geometry in default.json.
+//   - ONEWAY_FILE: the directed one-way field (forbidden moves) that makes the
+//     BlockOracle component graph + TFOG heuristics directional (+28% @60k).
+{
+  "LORR_GEO_PATCH": 0,
+  "LORR_SCHED_POCKET": 7,
+  "LORR_GEO_WAITW": 4,
+  "LORR_GEO_THREADW": 200,
+  "LORR_TAU_K": 12,
+  "LORR_EXEC_DELAYHOLD": 40,
+  "LORR_ONEWAY_FILE": "example_problems/iron_harvest.domain/maps/scene_mp_2p_01.oneway"
+}

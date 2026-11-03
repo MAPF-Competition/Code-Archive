@@ -1,0 +1,14 @@
+[straple_plan_stats] planner=MSEPIBTX_TICK n_robots=7 plan_steps=2 op_len=3 action_cost=10 steps_completed=2 timed_out=0 skipped_init=0 build_attempted=6 build_accepted=5 build_failed=1 build_accept_rate=0.833333 build_finished_skip=0 build_skipped_init=0 tail_off_graph=0 tail_task_done=0 tail_conflict_skip=0 tail_normal=7 stuck_agents=4 lns_iters=0 lns_accepted=0 cells_total=9 W_buckets=[0-5%:1,5-25%:0,25-50%:3,50-75%:0,75-100%:5] R_buckets=[0-5%:5,5-25%:2,25-50%:2,50-75%:0,75-100%:0] F_buckets=[0-5%:5,5-25%:2,25-50%:2,50-75%:0,75-100%:0]
+[straple_plan_stats] planner=MSEPIBTX_TICK n_robots=7 plan_steps=2 op_len=3 action_cost=10 steps_completed=2 timed_out=0 skipped_init=0 build_attempted=6 build_accepted=5 build_failed=1 build_accept_rate=0.833333 build_finished_skip=0 build_skipped_init=0 tail_off_graph=0 tail_task_done=0 tail_conflict_skip=0 tail_normal=7 stuck_agents=4 lns_iters=0 lns_accepted=0 cells_total=9 W_buckets=[0-5%:1,5-25%:0,25-50%:3,50-75%:0,75-100%:5] R_buckets=[0-5%:5,5-25%:2,25-50%:2,50-75%:0,75-100%:0] F_buckets=[0-5%:5,5-25%:2,25-50%:2,50-75%:0,75-100%:0]
+
+[FATAL] Signal 11; backtrace:
+/home/evyukhnevich/LORR26_Straple/bench_build/lifelong(+0x3e99ff)[0x5846f8ef49ff]
+/home/evyukhnevich/LORR26_Straple/bench_build/lifelong(+0x3e9bdc)[0x5846f8ef4bdc]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x74c010245330]
+/lib/x86_64-linux-gnu/libstdc++.so.6(_ZNSt8__detail15_List_node_base7_M_hookEPS0_+0x19)[0x74c0106cff59]
+/home/evyukhnevich/LORR26_Straple/bench_build/lifelong(_ZN9Simulator4moveEi+0x215)[0x5846f8c0ab15]
+/home/evyukhnevich/LORR26_Straple/bench_build/lifelong(_ZN10BaseSystem8simulateEii+0x6fb)[0x5846f8bd146b]
+/home/evyukhnevich/LORR26_Straple/bench_build/lifelong(main+0x2309)[0x5846f8ba5829]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x74c01022a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x74c01022a28b]
+/home/evyukhnevich/LORR26_Straple/bench_build/lifelong(_start+0x25)[0x5846f8ba7275]

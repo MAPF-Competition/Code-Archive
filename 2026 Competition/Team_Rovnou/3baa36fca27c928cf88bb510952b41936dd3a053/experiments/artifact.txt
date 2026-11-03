@@ -1,0 +1,3 @@
+# S1 measurement: shipped all-pairs artifact vs no oracle, at a horizon
+# that discriminates (orz needs >=3000 ticks; 1000t CI was sd~23 noise).
+artifact_orz | LORR_FSP=/home/ekusiadadus/lorr_artifacts | LORR_ORACLE=off | --problem game --ticks 3000 --seeds 4

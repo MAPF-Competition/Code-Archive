@@ -1,0 +1,4 @@
+# Winner-validated agent capping. Two independent gates (jobs=auto inside).
+# Ratios from the winner: random 57%, game 38% -> fulfill 64%, orz 67% first probe.
+cap_wh | LORR_CAP=1600 | | --problem warehouse --ticks 3000 --time-scale 4 --seeds 8
+cap_orz | LORR_CAP=1200 | | --problem game --ticks 3000 --time-scale 4 --seeds 6

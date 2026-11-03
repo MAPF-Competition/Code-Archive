@@ -1,0 +1,814 @@
+[hb] phase=init elapsed=0.0s
+[test-system] 8 сценарий(ев) с per-scenario -s/-t из solution/readme/test_system.md:
+  maze-A: input=example_problems/maze.domain/maze-A.json sim_ticks=10000 (--steps override) plan_budget_ms=3000
+  maze-B: input=example_problems/maze.domain/maze-B.json sim_ticks=10000 (--steps override) plan_budget_ms=500
+  room-A: input=example_problems/room.domain/room-A.json sim_ticks=10000 (--steps override) plan_budget_ms=600
+  room-B: input=example_problems/room.domain/room-B.json sim_ticks=10000 (--steps override) plan_budget_ms=3000
+  rand-A: input=example_problems/random64.domain/rand-A.json sim_ticks=10000 (--steps override) plan_budget_ms=250
+  rand-C: input=example_problems/random64.domain/rand-C.json sim_ticks=10000 (--steps override) plan_budget_ms=900
+  rand-B: input=example_problems/random64.domain/rand-B.json sim_ticks=10000 (--steps override) plan_budget_ms=3000
+  rand-D: input=example_problems/random64.domain/rand-D.json sim_ticks=10000 (--steps override) plan_budget_ms=5000
+scenarios=29 planners=4 schedulers=1 guidances=1 executors=1 micro_planners=1 env_combos=1 cells_per_scenario=4 total=116
+[phase 1/2] building lifelong (jobs=16, mode=full)
+[phase 1/2] done in 3.0s (configure=0.6s, build=2.3s, log: /home/evyukhnevich/LORR26_Straple/logs/build.log)
+[phase 2/2] simulating 116 cell(s) with parallel=16
+[hb] phase=sim elapsed=10.0s 0/116 parallel=16
+[hb] phase=sim elapsed=20.0s 0/116 parallel=16
+[hb] phase=sim elapsed=30.0s 0/116 parallel=16
+[hb] phase=sim elapsed=40.0s 0/116 parallel=16
+[hb] phase=sim elapsed=50.0s 0/116 parallel=16
+[hb] phase=sim elapsed=60.0s 0/116 parallel=16
+[hb] phase=sim elapsed=70.0s 0/116 parallel=16
+[hb] phase=sim elapsed=80.0s 0/116 parallel=16
+[hb] phase=sim elapsed=90.0s 0/116 parallel=16
+[hb] phase=sim elapsed=100.0s 0/116 parallel=16
+[hb] phase=sim elapsed=110.0s 0/116 parallel=16
+[hb] phase=sim elapsed=120.0s 0/116 parallel=16
+[hb] phase=sim elapsed=130.0s 0/116 parallel=16
+[hb] phase=sim elapsed=140.0s 0/116 parallel=16
+[hb] phase=sim elapsed=150.0s 0/116 parallel=16
+[hb] phase=sim elapsed=160.0s 0/116 parallel=16
+[hb] phase=sim elapsed=170.0s 0/116 parallel=16
+[hb] phase=sim elapsed=180.0s 0/116 parallel=16
+[hb] phase=sim elapsed=190.0s 0/116 parallel=16
+[hb] phase=sim elapsed=200.0s 0/116 parallel=16
+[hb] phase=sim elapsed=210.0s 0/116 parallel=16
+[hb] phase=sim elapsed=220.0s 0/116 parallel=16
+[hb] phase=sim elapsed=230.0s 0/116 parallel=16
+[hb] phase=sim elapsed=240.0s 0/116 parallel=16
+[hb] phase=sim elapsed=250.0s 0/116 parallel=16
+[hb] phase=sim elapsed=260.0s 0/116 parallel=16
+[hb] phase=sim elapsed=270.0s 0/116 parallel=16
+[hb] phase=sim elapsed=280.0s 0/116 parallel=16
+[hb] phase=sim elapsed=290.0s 0/116 parallel=16
+[hb] phase=sim elapsed=300.0s 0/116 parallel=16
+[hb] phase=sim elapsed=310.0s 0/116 parallel=16
+[hb] phase=sim elapsed=320.0s 0/116 parallel=16
+[hb] phase=sim elapsed=330.0s 0/116 parallel=16
+[hb] phase=sim elapsed=340.0s 0/116 parallel=16
+[hb] phase=sim elapsed=350.0s 0/116 parallel=16
+[hb] phase=sim elapsed=360.0s 0/116 parallel=16
+[hb] phase=sim elapsed=370.0s 0/116 parallel=16
+[hb] phase=sim elapsed=380.0s 0/116 parallel=16
+[hb] phase=sim elapsed=390.0s 0/116 parallel=16
+[hb] phase=sim elapsed=400.0s 0/116 parallel=16
+[hb] phase=sim elapsed=410.0s 0/116 parallel=16
+[hb] phase=sim elapsed=420.0s 0/116 parallel=16
+[hb] phase=sim elapsed=430.0s 0/116 parallel=16
+[hb] phase=sim elapsed=440.0s 0/116 parallel=16
+[hb] phase=sim elapsed=450.0s 0/116 parallel=16
+[hb] phase=sim elapsed=460.0s 0/116 parallel=16
+[hb] phase=sim elapsed=470.0s 0/116 parallel=16
+[hb] phase=sim elapsed=480.0s 0/116 parallel=16
+[hb] phase=sim elapsed=490.0s 0/116 parallel=16
+[hb] phase=sim elapsed=500.0s 0/116 parallel=16
+[hb] phase=sim elapsed=510.0s 0/116 parallel=16
+[hb] phase=sim elapsed=520.0s 0/116 parallel=16
+[hb] phase=sim elapsed=530.0s 0/116 parallel=16
+[hb] phase=sim elapsed=540.0s 0/116 parallel=16
+[hb] phase=sim elapsed=550.0s 0/116 parallel=16
+[hb] phase=sim elapsed=560.0s 0/116 parallel=16
+[hb] phase=sim elapsed=570.0s 0/116 parallel=16
+[hb] phase=sim elapsed=580.0s 0/116 parallel=16
+[hb] phase=sim elapsed=590.0s 0/116 parallel=16
+[hb] phase=sim elapsed=600.0s 0/116 parallel=16
+[hb] phase=sim elapsed=610.0s 0/116 parallel=16
+[hb] phase=sim elapsed=620.0s 0/116 parallel=16
+[hb] phase=sim elapsed=630.0s 0/116 parallel=16
+[hb] phase=sim elapsed=640.0s 0/116 parallel=16
+[hb] phase=sim elapsed=650.0s 0/116 parallel=16
+[hb] phase=sim elapsed=660.0s 0/116 parallel=16
+[hb] phase=sim elapsed=670.0s 0/116 parallel=16
+[hb] phase=sim elapsed=680.0s 0/116 parallel=16
+[hb] phase=sim elapsed=690.0s 0/116 parallel=16
+[hb] phase=sim elapsed=700.0s 0/116 parallel=16
+[hb] phase=sim elapsed=710.0s 0/116 parallel=16
+[hb] phase=sim elapsed=720.0s 0/116 parallel=16
+[hb] phase=sim elapsed=730.0s 0/116 parallel=16
+[hb] phase=sim elapsed=740.0s 0/116 parallel=16
+[hb] phase=sim elapsed=750.0s 0/116 parallel=16
+[hb] phase=sim elapsed=760.0s 0/116 parallel=16
+[hb] phase=sim elapsed=770.0s 0/116 parallel=16
+[hb] phase=sim elapsed=780.0s 0/116 parallel=16
+[hb] phase=sim elapsed=790.0s 0/116 parallel=16
+[hb] phase=sim elapsed=800.0s 0/116 parallel=16
+[hb] phase=sim elapsed=810.0s 0/116 parallel=16
+[hb] phase=sim elapsed=820.0s 0/116 parallel=16
+[hb] phase=sim elapsed=830.0s 0/116 parallel=16
+[hb] phase=sim elapsed=840.0s 0/116 parallel=16
+[hb] phase=sim elapsed=850.0s 0/116 parallel=16
+[hb] phase=sim elapsed=860.0s 0/116 parallel=16
+[hb] phase=sim elapsed=870.0s 0/116 parallel=16
+[hb] phase=sim elapsed=880.0s 0/116 parallel=16
+[hb] phase=sim elapsed=890.0s 0/116 parallel=16
+[phase 2/2] simulated 1/116 (simple-2 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.462s)
+[phase 2/2] simulated 2/116 (simple-1 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.511s)
+[phase 2/2] simulated 3/116 (simple-3 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.529s)
+[phase 2/2] simulated 4/116 (simple-4 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.608s)
+[phase 2/2] simulated 5/116 (simple-1 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.614s)
+[phase 2/2] simulated 6/116 (simple-2 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.641s)
+[phase 2/2] simulated 7/116 (simple-4 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.675s)
+[phase 2/2] simulated 8/116 (simple-3 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.664s)
+[phase 2/2] simulated 9/116 (simple-1 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.765s)
+[phase 2/2] simulated 10/116 (simple-3 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.753s)
+[phase 2/2] simulated 11/116 (simple-4 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.833s)
+[phase 2/2] simulated 12/116 (simple-3 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.850s)
+[phase 2/2] simulated 13/116 (simple-1 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.879s)
+[phase 2/2] simulated 14/116 (simple-2 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.897s)
+[phase 2/2] simulated 15/116 (simple-2 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.934s)
+[phase 2/2] simulated 16/116 (simple-4 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.931s)
+[hb] phase=sim elapsed=900.0s 16/116 parallel=16
+[hb] phase=sim elapsed=910.0s 16/116 parallel=16
+[hb] phase=sim elapsed=920.0s 16/116 parallel=16
+[hb] phase=sim elapsed=930.0s 16/116 parallel=16
+[hb] phase=sim elapsed=940.0s 16/116 parallel=16
+[hb] phase=sim elapsed=950.0s 16/116 parallel=16
+[hb] phase=sim elapsed=960.0s 16/116 parallel=16
+[hb] phase=sim elapsed=970.0s 16/116 parallel=16
+[hb] phase=sim elapsed=980.0s 16/116 parallel=16
+[hb] phase=sim elapsed=990.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1000.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1010.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1020.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1030.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1040.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1050.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1060.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1070.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1080.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1090.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1100.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1110.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1120.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1130.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1140.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1150.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1160.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1170.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1180.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1190.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1200.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1210.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1220.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1230.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1240.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1250.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1260.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1270.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1280.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1290.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1300.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1310.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1320.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1330.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1340.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1350.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1360.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1370.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1380.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1390.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1400.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1410.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1420.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1430.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1440.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1450.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1460.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1470.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1480.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1490.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1500.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1510.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1520.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1530.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1540.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1550.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1560.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1570.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1580.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1590.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1600.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1610.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1620.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1630.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1640.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1650.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1660.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1670.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1680.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1690.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1700.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1710.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1720.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1730.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1740.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1750.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1760.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1770.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1780.0s 16/116 parallel=16
+[hb] phase=sim elapsed=1790.0s 16/116 parallel=16
+[phase 2/2] simulated 17/116 (simple-5 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.448s)
+[phase 2/2] simulated 18/116 (simple-5 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.506s)
+[phase 2/2] simulated 19/116 (simple-5 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.560s)
+[phase 2/2] simulated 20/116 (simple-5 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.603s)
+[phase 2/2] simulated 21/116 (simple-6 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.532s)
+[phase 2/2] simulated 22/116 (simple-6 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.653s)
+[phase 2/2] simulated 23/116 (simple-7 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.561s)
+[phase 2/2] simulated 24/116 (simple-6 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.683s)
+[phase 2/2] simulated 25/116 (simple-7 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.628s)
+[phase 2/2] simulated 26/116 (simple-6 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.750s)
+[phase 2/2] simulated 27/116 (simple-7 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.603s)
+[phase 2/2] simulated 28/116 (simple-8 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.649s)
+[phase 2/2] simulated 29/116 (simple-7 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.770s)
+[phase 2/2] simulated 30/116 (simple-8 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.684s)
+[phase 2/2] simulated 31/116 (simple-8 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.827s)
+[phase 2/2] simulated 32/116 (simple-8 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.882s)
+[hb] phase=sim elapsed=1800.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1810.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1820.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1830.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1840.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1850.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1860.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1870.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1880.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1890.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1900.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1910.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1920.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1930.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1940.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1950.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1960.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1970.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1980.0s 32/116 parallel=16
+[hb] phase=sim elapsed=1990.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2000.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2010.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2020.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2030.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2040.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2050.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2060.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2070.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2080.0s 32/116 parallel=16
+[hb] phase=sim elapsed=2090.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2100.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2110.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2120.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2130.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2140.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2150.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2160.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2170.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2180.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2190.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2200.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2210.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2220.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2230.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2240.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2250.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2260.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2270.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2280.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2290.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2300.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2310.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2320.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2330.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2340.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2350.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2360.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2370.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2380.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2390.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2400.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2410.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2420.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2430.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2440.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2450.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2460.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2470.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2480.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2490.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2500.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2510.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2520.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2530.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2540.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2550.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2560.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2570.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2580.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2590.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2600.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2610.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2620.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2630.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2640.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2650.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2660.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2670.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2680.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2690.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2700.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2710.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2720.1s 32/116 parallel=16
+[hb] phase=sim elapsed=2730.1s 32/116 parallel=16
+[phase 2/2] simulated 33/116 (tunnel-2 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.473s)
+[phase 2/2] simulated 34/116 (tunnel-2 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.460s)
+[phase 2/2] simulated 35/116 (tunnel-2 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.472s)
+[phase 2/2] simulated 36/116 (tunnel-4 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.488s)
+[phase 2/2] simulated 37/116 (tunnel-2 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.516s)
+[phase 2/2] simulated 38/116 (tunnel-4 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.489s)
+[phase 2/2] simulated 39/116 (tunnel-4 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.519s)
+[phase 2/2] simulated 40/116 (tunnel-4 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.525s)
+[phase 2/2] simulated 41/116 (tunnel-8 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.577s)
+[phase 2/2] simulated 42/116 (tunnel-8 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.609s)
+[phase 2/2] simulated 43/116 (tunnel-8 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.596s)
+[phase 2/2] simulated 44/116 (tunnel-8 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.613s)
+[phase 2/2] simulated 45/116 (tunnel-10 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.609s)
+[phase 2/2] simulated 46/116 (tunnel-10 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.624s)
+[phase 2/2] simulated 47/116 (tunnel-10 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.639s)
+[phase 2/2] simulated 48/116 (tunnel-10 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.628s)
+[hb] phase=sim elapsed=2740.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2750.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2760.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2770.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2780.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2790.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2800.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2810.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2820.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2830.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2840.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2850.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2860.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2870.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2880.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2890.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2900.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2910.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2920.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2930.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2940.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2950.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2960.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2970.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2980.1s 48/116 parallel=16
+[hb] phase=sim elapsed=2990.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3000.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3010.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3020.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3030.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3040.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3050.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3060.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3070.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3080.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3090.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3100.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3110.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3120.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3130.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3140.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3150.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3160.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3170.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3180.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3190.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3200.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3210.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3220.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3230.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3240.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3250.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3260.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3270.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3280.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3290.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3300.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3310.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3320.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3330.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3340.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3350.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3360.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3370.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3380.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3390.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3400.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3410.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3420.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3430.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3440.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3450.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3460.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3470.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3480.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3490.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3500.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3510.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3520.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3530.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3540.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3550.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3560.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3570.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3580.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3590.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3600.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3610.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3620.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3630.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3640.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3650.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3660.1s 48/116 parallel=16
+[hb] phase=sim elapsed=3670.1s 48/116 parallel=16
+[phase 2/2] simulated 49/116 (tunnel-12 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.729s)
+[phase 2/2] simulated 50/116 (tunnel-12 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.738s)
+[phase 2/2] simulated 51/116 (tunnel-12 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.740s)
+[phase 2/2] simulated 52/116 (tunnel-12 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.717s)
+[phase 2/2] simulated 53/116 (tunnel-14 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.824s)
+[phase 2/2] simulated 54/116 (tunnel-14 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.763s)
+[phase 2/2] simulated 55/116 (tunnel-14 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.848s)
+[phase 2/2] simulated 56/116 (tunnel-14 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.751s)
+[phase 2/2] simulated 57/116 (tunnel-16 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.864s)
+[phase 2/2] simulated 58/116 (tunnel-16 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.842s)
+[phase 2/2] simulated 59/116 (tunnel-16 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.796s)
+[phase 2/2] simulated 60/116 (tunnel-16 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.880s)
+[phase 2/2] simulated 61/116 (tunnel-18 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.855s)
+[phase 2/2] simulated 62/116 (tunnel-18 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.874s)
+[phase 2/2] simulated 63/116 (tunnel-18 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.942s)
+[phase 2/2] simulated 64/116 (tunnel-18 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.924s)
+[hb] phase=sim elapsed=3680.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3690.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3700.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3710.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3720.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3730.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3740.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3750.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3760.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3770.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3780.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3790.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3800.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3810.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3820.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3830.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3840.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3850.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3860.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3870.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3880.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3890.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3900.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3910.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3920.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3930.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3940.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3950.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3960.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3970.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3980.1s 64/116 parallel=16
+[hb] phase=sim elapsed=3990.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4000.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4010.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4020.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4030.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4040.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4050.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4060.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4070.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4080.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4090.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4100.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4110.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4120.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4130.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4140.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4150.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4160.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4170.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4180.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4190.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4200.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4210.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4220.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4230.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4240.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4250.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4260.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4270.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4280.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4290.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4300.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4310.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4320.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4330.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4340.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4350.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4360.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4370.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4380.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4390.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4400.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4410.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4420.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4430.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4440.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4450.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4460.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4470.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4480.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4490.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4500.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4510.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4520.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4530.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4540.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4550.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4560.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4570.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4580.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4590.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4600.1s 64/116 parallel=16
+[hb] phase=sim elapsed=4610.1s 64/116 parallel=16
+[phase 2/2] simulated 65/116 (tunnel-20 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.927s)
+[phase 2/2] simulated 66/116 (tunnel-20 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.901s)
+[phase 2/2] simulated 67/116 (tunnel-20 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.918s)
+[phase 2/2] simulated 68/116 (tunnel-20 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.913s)
+[phase 2/2] simulated 69/116 (tunnel-22 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.935s)
+[phase 2/2] simulated 70/116 (tunnel-22 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.970s)
+[phase 2/2] simulated 71/116 (tunnel-22 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.940s)
+[phase 2/2] simulated 72/116 (tunnel-22 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.989s)
+[phase 2/2] simulated 73/116 (tunnel-24 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.980s)
+[phase 2/2] simulated 74/116 (tunnel-24 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.983s)
+[phase 2/2] simulated 75/116 (tunnel-24 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=939.019s)
+[phase 2/2] simulated 76/116 (tunnel-24 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=939.034s)
+[phase 2/2] simulated 77/116 (tunnel-26 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=939.064s)
+[phase 2/2] simulated 78/116 (tunnel-26 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=939.089s)
+[phase 2/2] simulated 79/116 (tunnel-26 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=939.145s)
+[phase 2/2] simulated 80/116 (tunnel-26 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=939.185s)
+[hb] phase=sim elapsed=4620.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4630.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4640.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4650.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4660.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4670.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4680.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4690.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4700.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4710.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4720.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4730.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4740.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4750.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4760.1s 80/116 parallel=16
+[hb] phase=sim elapsed=4770.1s 80/116 parallel=16
+[phase 2/2] simulated 81/116 (maze-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=161.364s)
+[phase 2/2] simulated 82/116 (maze-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=161.483s)
+[phase 2/2] simulated 83/116 (maze-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=161.603s)
+[phase 2/2] simulated 84/116 (maze-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=162.055s)
+[hb] phase=sim elapsed=4780.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4790.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4800.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4810.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4820.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4830.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4840.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4850.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4860.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4870.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4880.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4890.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4900.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4910.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4920.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4930.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4940.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4950.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4960.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4970.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4980.1s 84/116 parallel=16
+[hb] phase=sim elapsed=4990.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5000.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5010.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5020.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5030.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5040.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5050.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5060.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5070.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5080.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5090.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5100.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5110.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5120.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5130.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5140.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5150.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5160.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5170.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5180.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5190.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5200.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5210.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5220.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5230.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5240.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5250.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5260.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5270.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5280.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5290.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5300.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5310.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5320.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5330.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5340.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5350.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5360.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5370.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5380.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5390.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5400.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5410.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5420.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5430.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5440.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5450.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5460.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5470.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5480.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5490.1s 84/116 parallel=16
+[hb] phase=sim elapsed=5500.1s 84/116 parallel=16
+[phase 2/2] simulated 85/116 (maze-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.917s)
+[phase 2/2] simulated 86/116 (maze-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=895.972s)
+[phase 2/2] simulated 87/116 (maze-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=896.129s)
+[phase 2/2] simulated 88/116 (maze-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=896.536s)
+[hb] phase=sim elapsed=5510.1s 88/116 parallel=16
+[hb] phase=sim elapsed=5520.1s 88/116 parallel=16
+[hb] phase=sim elapsed=5530.1s 88/116 parallel=16
+[hb] phase=sim elapsed=5540.1s 88/116 parallel=16
+[phase 2/2] simulated 89/116 (tunnel-28 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.828s)
+[phase 2/2] simulated 90/116 (tunnel-28 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.922s)
+[phase 2/2] simulated 91/116 (tunnel-28 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.945s)
+[phase 2/2] simulated 92/116 (tunnel-28 EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.912s)
+[hb] phase=sim elapsed=5550.1s 92/116 parallel=16
+[phase 2/2] simulated 93/116 (room-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.093s)
+[phase 2/2] simulated 94/116 (room-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=938.065s)
+[phase 2/2] simulated 95/116 (room-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=939.023s)
+[phase 2/2] simulated 96/116 (room-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=940.584s)
+[hb] phase=sim elapsed=5560.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5570.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5580.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5590.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5600.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5610.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5620.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5630.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5640.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5650.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5660.1s 96/116 parallel=16
+[hb] phase=sim elapsed=5670.1s 96/116 parallel=16
+[phase 2/2] simulated 97/116 (room-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=904.724s)
+[phase 2/2] simulated 98/116 (room-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=905.929s)
+[phase 2/2] simulated 99/116 (room-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=905.893s)
+[hb] phase=sim elapsed=5680.1s 99/116 parallel=16
+[phase 2/2] simulated 100/116 (room-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=907.331s)
+[hb] phase=sim elapsed=5690.1s 100/116 parallel=16
+[hb] phase=sim elapsed=5700.1s 100/116 parallel=16
+[hb] phase=sim elapsed=5710.1s 100/116 parallel=16
+[hb] phase=sim elapsed=5720.1s 100/116 parallel=16
+[phase 2/2] simulated 101/116 (rand-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=215.384s)
+[phase 2/2] simulated 102/116 (rand-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=216.759s)
+[phase 2/2] simulated 103/116 (rand-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=217.764s)
+[hb] phase=sim elapsed=5730.1s 103/116 parallel=16
+[hb] phase=sim elapsed=5740.1s 103/116 parallel=16
+[hb] phase=sim elapsed=5750.1s 103/116 parallel=16
+[hb] phase=sim elapsed=5760.1s 103/116 parallel=16
+[hb] phase=sim elapsed=5770.1s 103/116 parallel=16
+[hb] phase=sim elapsed=5780.1s 103/116 parallel=16
+[hb] phase=sim elapsed=5790.1s 103/116 parallel=16
+[hb] phase=sim elapsed=5800.1s 103/116 parallel=16
+[hb] phase=sim elapsed=5810.1s 103/116 parallel=16
+[phase 2/2] simulated 104/116 (rand-A EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=306.086s)
+[hb] phase=sim elapsed=5820.1s 104/116 parallel=16
+[hb] phase=sim elapsed=5830.1s 104/116 parallel=16
+[hb] phase=sim elapsed=5840.1s 104/116 parallel=16
+[hb] phase=sim elapsed=5850.1s 104/116 parallel=16
+[hb] phase=sim elapsed=5860.1s 104/116 parallel=16
+[hb] phase=sim elapsed=5870.1s 104/116 parallel=16
+[hb] phase=sim elapsed=5880.1s 104/116 parallel=16
+[phase 2/2] simulated 105/116 (rand-D EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=202.425s)
+[phase 2/2] simulated 106/116 (rand-D EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=202.525s)
+[phase 2/2] simulated 107/116 (rand-D EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=203.102s)
+[hb] phase=sim elapsed=5890.1s 107/116 parallel=16
+[hb] phase=sim elapsed=5900.1s 107/116 parallel=16
+[hb] phase=sim elapsed=5910.1s 107/116 parallel=16
+[hb] phase=sim elapsed=5920.1s 107/116 parallel=16
+[hb] phase=sim elapsed=5930.1s 107/116 parallel=16
+[hb] phase=sim elapsed=5940.1s 107/116 parallel=16
+[hb] phase=sim elapsed=5950.1s 107/116 parallel=16
+[phase 2/2] simulated 108/116 (rand-D EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=267.814s)
+[hb] phase=sim elapsed=5960.1s 108/116 parallel=16
+[hb] phase=sim elapsed=5970.1s 108/116 parallel=16
+[hb] phase=sim elapsed=5980.1s 108/116 parallel=16
+[hb] phase=sim elapsed=5990.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6000.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6010.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6020.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6030.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6040.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6050.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6060.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6070.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6080.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6090.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6100.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6110.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6120.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6130.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6140.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6150.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6160.1s 108/116 parallel=16
+[hb] phase=sim elapsed=6170.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6180.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6190.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6200.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6210.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6220.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6230.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6240.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6250.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6260.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6270.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6280.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6290.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6300.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6310.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6320.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6330.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6340.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6350.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6360.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6370.2s 108/116 parallel=16
+[hb] phase=sim elapsed=6380.2s 108/116 parallel=16
+[phase 2/2] simulated 109/116 (rand-C EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=838.076s)
+[hb] phase=sim elapsed=6390.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6400.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6410.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6420.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6430.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6440.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6450.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6460.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6470.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6480.2s 109/116 parallel=16
+[hb] phase=sim elapsed=6490.2s 109/116 parallel=16
+[phase 2/2] simulated 110/116 (rand-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=941.586s)
+[phase 2/2] simulated 111/116 (rand-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=942.611s)
+[phase 2/2] simulated 112/116 (rand-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=943.774s)
+[hb] phase=sim elapsed=6500.2s 112/116 parallel=16
+[phase 2/2] simulated 113/116 (rand-B EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=948.146s)
+[hb] phase=sim elapsed=6510.2s 113/116 parallel=16
+[phase 2/2] simulated 114/116 (rand-C EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=959.511s)
+[phase 2/2] simulated 115/116 (rand-C EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=961.098s)
+[phase 2/2] simulated 116/116 (rand-C EPIBTX_LNS/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=965.103s)
+[hb] phase=sim elapsed=6520.2s 116/116 parallel=16
+[phase 2/2] done in 6517.2s | sim wall: sum=98421.9s median=938.5s min=161.4s max=965.1s | parallelism ≈ 15.1x
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results.csv (116 rows) in 0.01s; scenarios=29 cells_per_scenario=4
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_maze-A.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_maze-B.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_rand-A.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_rand-B.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_rand-C.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_rand-D.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_room-A.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_room-B.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-1.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-2.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-3.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-4.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-5.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-6.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-7.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_simple-8.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-10.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-12.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-14.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-16.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-18.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-2.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-20.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-22.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-24.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-26.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-28.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-4.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_tunnel-8.csv
+[total] benchmark.py wall time: 6520.2s

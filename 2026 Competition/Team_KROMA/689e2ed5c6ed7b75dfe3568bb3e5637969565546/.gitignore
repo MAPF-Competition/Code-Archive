@@ -1,0 +1,32 @@
+build
+.cache/
+.vscode
+Dockerfile
+local
+test.json
+test.txt
+.DS_Store
+python/tmp
+**/__pycache__/
+output.json
+*-build/
+cmake-build-*/
+build*
+proposal/
+viz_ticks.ndjson
+
+# Git worktrees (dashboard experiments)
+.worktrees/
+
+# Documentation (working docs)
+docs/
+
+# AI agent artifacts
+AGENTS.md
+.omc/
+.claude/
+CLAUDE.md
+
+# Codex/OMX agent artifacts
+.omx/
+.codex/

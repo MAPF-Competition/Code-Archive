@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "team_name": "S1mple",
+  "repository_name": "LORR26_BomBooooo",
+  "generated_at": "2026-04-27",
+  "source": {
+    "kind": "league_of_robot_runners_public_api",
+    "url": "https://www.leagueofrobotrunners.org/api/leader_board?track=Combined&comp_id=69ddc7598fc62aa3a2f634ad",
+    "competition": "Main",
+    "competition_id": "69ddc7598fc62aa3a2f634ad",
+    "latest_live_snapshot": "local/official_leaderboard_main_20260427_live.json",
+    "latest_s1mple_submission_utc": "2026-04-26T16:06:54.312Z",
+    "latest_s1mple_score": 7.440562216414921
+  },
+  "policy": {
+    "restore_mode": "candidate must be at least the S1mple historical best for every checked instance",
+    "promotion_mode": "candidate must be strictly greater than the S1mple historical best for every checked instance",
+    "promotion_min_improvement_tasks": 1,
+    "notes": [
+      "These gates use raw official task counts, not normalized scores.",
+      "Per-instance best rows come from different historical submissions and may not be mutually compatible in a single code state.",
+      "Use restore mode to validate that an algorithm has recovered the previous best behavior.",
+      "Use promotion mode before applying or submitting any new optimization."
+    ]
+  },
+  "instances": {
+    "bos": {
+      "history_best_tasks": 6872,
+      "promotion_min_tasks": 6873,
+      "source_utc": "2026-04-26T16:06:54.312Z",
+      "source_score": 7.440562216414921,
+      "latest_known_072576a_tasks": 6626,
+      "public_virtual_best_tasks": 8389,
+      "latest_official_tasks": 6872,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "fulfill-A": {
+      "history_best_tasks": 11474,
+      "promotion_min_tasks": 11475,
+      "source_utc": "2026-04-24T02:38:20.062Z",
+      "source_score": 7.6072643454922675,
+      "latest_known_072576a_tasks": 10568,
+      "public_virtual_best_tasks": 12637,
+      "latest_official_tasks": 10874,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "fulfill-B": {
+      "history_best_tasks": 21804,
+      "promotion_min_tasks": 21805,
+      "source_utc": "2026-04-25T19:39:56.796Z",
+      "source_score": 7.2058250428229425,
+      "latest_known_072576a_tasks": 21804,
+      "public_virtual_best_tasks": 28848,
+      "latest_official_tasks": 20803,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "fulfill-C": {
+      "history_best_tasks": 5855,
+      "promotion_min_tasks": 5856,
+      "source_utc": "2026-04-22T16:33:36.629Z",
+      "source_score": 7.277444033822574,
+      "latest_known_072576a_tasks": 5769,
+      "public_virtual_best_tasks": 8493,
+      "latest_official_tasks": 5421,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "iron": {
+      "history_best_tasks": 15344,
+      "promotion_min_tasks": 15345,
+      "source_utc": "2026-04-18T04:09:16.714Z",
+      "source_score": 6.734098292547154,
+      "latest_known_072576a_tasks": 11619,
+      "public_virtual_best_tasks": 55930,
+      "latest_official_tasks": 15337,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "maze-A": {
+      "history_best_tasks": 105,
+      "promotion_min_tasks": 106,
+      "source_utc": "2026-04-24T02:38:20.062Z",
+      "source_score": 7.6072643454922675,
+      "latest_known_072576a_tasks": 48,
+      "public_virtual_best_tasks": 165,
+      "latest_official_tasks": 72,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "maze-B": {
+      "history_best_tasks": 146,
+      "promotion_min_tasks": 147,
+      "source_utc": "2026-04-24T02:38:20.062Z",
+      "source_score": 7.6072643454922675,
+      "latest_known_072576a_tasks": 135,
+      "public_virtual_best_tasks": 226,
+      "latest_official_tasks": 131,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "orz": {
+      "history_best_tasks": 3614,
+      "promotion_min_tasks": 3615,
+      "source_utc": "2026-04-23T16:52:36.913Z",
+      "source_score": 7.380900484366259,
+      "latest_known_072576a_tasks": 2735,
+      "public_virtual_best_tasks": 3614,
+      "latest_official_tasks": 3033,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "rand-A": {
+      "history_best_tasks": 6803,
+      "promotion_min_tasks": 6804,
+      "source_utc": "2026-04-24T02:38:20.062Z",
+      "source_score": 7.6072643454922675,
+      "latest_known_072576a_tasks": 6274,
+      "public_virtual_best_tasks": 7575,
+      "latest_official_tasks": 6136,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "room-A": {
+      "history_best_tasks": 412,
+      "promotion_min_tasks": 413,
+      "source_utc": "2026-04-26T08:51:33.160Z",
+      "source_score": 7.501741464199904,
+      "latest_known_072576a_tasks": 274,
+      "public_virtual_best_tasks": 473,
+      "latest_official_tasks": 262,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    },
+    "room-B": {
+      "history_best_tasks": 573,
+      "promotion_min_tasks": 574,
+      "source_utc": "2026-04-26T16:06:54.312Z",
+      "source_score": 7.440562216414921,
+      "latest_known_072576a_tasks": 558,
+      "public_virtual_best_tasks": 631,
+      "latest_official_tasks": 573,
+      "latest_official_utc": "2026-04-26T16:06:54.312Z"
+    }
+  }
+}

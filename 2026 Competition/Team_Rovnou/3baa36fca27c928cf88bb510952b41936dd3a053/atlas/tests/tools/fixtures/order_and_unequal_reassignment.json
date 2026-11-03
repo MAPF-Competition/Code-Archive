@@ -1,0 +1,57 @@
+{
+  "_README": [
+    "L0a REGRESSION FIXTURE. Two agents, six ticks, both standing still, so that EVERY robot-tick",
+    "is classified by task OWNERSHIP alone -- the one thing actualSchedule decides.",
+    "",
+    "AGENT 0 CARRIES THE COLLISION. Its schedule is '741880117:7,0:3'. TaskManager writes the FIRST",
+    "assignment with an uninitialised curr_timestep (src/TaskManager.cpp:135), so entry one is",
+    "(garbage, task 7). The planner then reassigns at the first in-loop window, which IS tick 0, so",
+    "entry two is (0, task 3). Both entries are real; only the first STAMP is garbage.",
+    "The initial assignment is in force from the start of the run, so the garbage tick normalises to",
+    "0 -- and then TWO entries carry tick 0, and only their WRITE ORDER says which one is in force.",
+    "Task 3 was written last, so task 3 is the assignment. Task 7 is superseded at once.",
+    "",
+    "Task 7 COMPLETES at tick 3 (events), task 3 never does. So the two readings are separable:",
+    "  correct: agent 0 holds task 3 for all 6 ticks              -> active_wait 6, idle 0",
+    "  buggy  : agent 0 holds task 7, ownership cut at tick 3     -> active_wait 3, idle 3",
+    "A sort on (tick, task_id) picks the buggy one whenever the superseded task has the larger id.",
+    "",
+    "AGENT 1 CARRIES THE ASYMMETRY. It reassigns 6 times to agent 0's 2 -- the measured atlas 3.4 vs",
+    "incumbent 6.0 entries/agent, which is exactly why the original bug hurt the two arms unequally.",
+    "It also holds -1 (unassigned) for one tick, so the tid<0 path is exercised.",
+    "",
+    "agentMaxCounter is 1 so the counter replay is trivial; nothing here depends on it."
+  ],
+  "actionModel": "MAPF_T",
+  "version": "2026 LoRR",
+  "teamSize": 2,
+  "makespan": 6,
+  "agentMaxCounter": 1,
+  "numTaskFinished": 1,
+  "numPlannerErrors": 0,
+  "numScheduleErrors": 0,
+  "start": [[0, 0, "E"], [0, 1, "E"]],
+  "actualPaths": [
+    "[(0,0,0,0,0):(W 6)]",
+    "[(0,0,1,0,0):(W 6)]"
+  ],
+  "plannerPaths": [
+    "[(0,0,0,0,0):(W 6)]",
+    "[(0,0,1,0,0):(W 6)]"
+  ],
+  "actualSchedule": [
+    "741880117:7,0:3",
+    "741880117:10,1:-1,2:12,3:13,4:14,5:15"
+  ],
+  "tasks": [
+    [3, 0, [0, 0]],
+    [7, 0, [0, 0]],
+    [10, 0, [0, 1]],
+    [12, 0, [0, 1]],
+    [13, 0, [0, 1]],
+    [14, 0, [0, 1]],
+    [15, 0, [0, 1]]
+  ],
+  "events": [[3, 0, 7, 1]],
+  "delayIntervals": [[], []]
+}

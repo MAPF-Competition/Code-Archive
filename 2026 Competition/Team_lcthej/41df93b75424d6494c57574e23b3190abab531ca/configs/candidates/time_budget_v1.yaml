@@ -1,0 +1,82 @@
+{
+  "binary": "./build/lifelong",
+  "candidate": "time_budget_v1",
+  "description": "Opt-in time_budget_v1 candidate. It only caps the scheduler wrapper limit passed to the default scheduler; planner/executor internals and protected default constants remain unchanged.",
+  "variant_parameters": {
+    "default_half": {
+      "env": {
+        "LORR_CANDIDATE": "time_budget_v1",
+        "LORR_TIME_BUDGET_VARIANT": "default_half"
+      }
+    },
+    "2ms": {
+      "env": {
+        "LORR_CANDIDATE": "time_budget_v1",
+        "LORR_TIME_BUDGET_VARIANT": "2ms",
+        "LORR_TIME_BUDGET_SCHED_MS": "2",
+        "LORR_TIME_BUDGET_MS": "2"
+      }
+    },
+    "5ms": {
+      "env": {
+        "LORR_CANDIDATE": "time_budget_v1",
+        "LORR_TIME_BUDGET_VARIANT": "5ms",
+        "LORR_TIME_BUDGET_SCHED_MS": "5",
+        "LORR_TIME_BUDGET_MS": "5"
+      }
+    },
+    "10ms": {
+      "env": {
+        "LORR_CANDIDATE": "time_budget_v1",
+        "LORR_TIME_BUDGET_VARIANT": "10ms",
+        "LORR_TIME_BUDGET_SCHED_MS": "10",
+        "LORR_TIME_BUDGET_MS": "10"
+      }
+    }
+  },
+  "variants": {
+    "baseline": {
+      "env": {
+        "LORR_CANDIDATE": "baseline",
+        "LORR_SILLM_DISABLE": "1",
+        "LORR_SILLM_ENABLE": "0",
+        "LORR_SILLM_FORCE": "0",
+        "LORR_SILLM_REQUIRE_MODEL": "0",
+        "LORR_SOTA_DISABLE": "1",
+        "LORR_SOTA_ENABLE_LEARNED_RANKER": "0",
+        "LORR_SOTA_EXECUTOR_DISABLE": "1",
+        "LORR_SOTA_EXECUTOR_ENABLE": "0",
+        "LORR_SOTA_LEARNED_VALIDATED": "0",
+        "LORR_SOTA_MODE": "off",
+        "LORR_SOTA_PLANNER_DISABLE": "1",
+        "LORR_SOTA_PLANNER_ENABLE": "0",
+        "LORR_SOTA_SCHEDULER_DISABLE": "1",
+        "LORR_SOTA_SCHEDULER_ENABLE": "0",
+        "LORR_SOTA_TELEMETRY_PATH": ""
+      }
+    },
+    "candidate": {
+      "env": {
+        "LORR_CANDIDATE": "time_budget_v1",
+        "LORR_TIME_BUDGET_VARIANT": "2ms",
+        "LORR_TIME_BUDGET_SCHED_MS": "2",
+        "LORR_SILLM_DISABLE": "1",
+        "LORR_SILLM_ENABLE": "0",
+        "LORR_SILLM_FORCE": "0",
+        "LORR_SILLM_REQUIRE_MODEL": "0",
+        "LORR_SOTA_DISABLE": "1",
+        "LORR_SOTA_ENABLE_LEARNED_RANKER": "0",
+        "LORR_SOTA_EXECUTOR_DISABLE": "1",
+        "LORR_SOTA_EXECUTOR_ENABLE": "0",
+        "LORR_SOTA_LEARNED_VALIDATED": "0",
+        "LORR_SOTA_MODE": "off",
+        "LORR_SOTA_PLANNER_DISABLE": "1",
+        "LORR_SOTA_PLANNER_ENABLE": "0",
+        "LORR_SOTA_SCHEDULER_DISABLE": "1",
+        "LORR_SOTA_SCHEDULER_ENABLE": "0",
+        "LORR_SOTA_TELEMETRY_PATH": "",
+        "LORR_TIME_BUDGET_MS": "2"
+      }
+    }
+  }
+}

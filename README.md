@@ -13,6 +13,10 @@ The repository is organised by competition year. In the directory for a given ye
 
 Each team contributes one or more submissions, with each submission distinguished by a commit hash. We archive all submissions appearing on the final leaderboard of any challenge category. This includes any submission that contributed a virtual best solution by the end of the competition. A README file in the directory of each round provides a summary of all the teams and their submissions, with links to each commit, the achieved score of that entry, and the total errands finished on each evaluation instance.
 
+## Competition Archives
+
+- [2026 Competition](./2026%20Competition/): Main Round and Test Round implementations.
+
 ## Contact
 
 Visit [www.leagueofrobotrunners.org](https://www.leagueofrobotrunners.org/) for more details about the competition, and email the organisers at league-of-robot-runnners [at] googlegroups [dot] com for any questions or feedback.

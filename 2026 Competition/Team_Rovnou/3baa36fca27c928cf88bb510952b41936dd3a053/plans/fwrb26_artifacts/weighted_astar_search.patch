@@ -1,0 +1,78 @@
+diff --git a/src/dp_fork/search.cpp b/src/dp_fork/search.cpp
+index bc52d87..db8361c 100644
+--- a/src/dp_fork/search.cpp
++++ b/src/dp_fork/search.cpp
+@@ -5,6 +5,7 @@
+ #include <cstdint>
+ #include "delay_state.h"
+ #include "dist_oracle.h"
++#include "h_weight.h"
+ #include "guidance.h"
+ #include "lane_field.h"
+ #include "ltm_field.h"
+@@ -269,6 +270,17 @@ s_node astar(SharedEnvironment* env, std::vector<Int4>& flow,
+ 
+     int expanded=0;
+     int generated=0;
++    // FWRB26 C0b: flush this search's expansions to the per-thread accumulator
++    // on every main-path exit (deadline abort / no-path / success). The
++    // oriented early-return above is not covered and is reported separately as
++    // uncounted; on the FW-bound maps oriented guidance is off.
++    struct ExpansionFlush {
++        int& expanded_ref;
++        ~ExpansionFlush() {
++            astar_expansion_accumulator() +=
++                static_cast<std::uint64_t>(expanded_ref);
++        }
++    } expansion_flush{expanded};
+     int h;
+ 
+     //P0a: on large maps fetch the exact per-goal table once per search
+@@ -299,9 +311,10 @@ s_node astar(SharedEnvironment* env, std::vector<Int4>& flow,
+         else
+             h = get_heuristic(ht,env, start, ns);
+     }
+-    
++    // Weighted A* (LORR_FW_HWEIGHT, default identity): inflate the exact
++    // distance h so the flow-augmented search prunes congestion detours.
++    h = DPFork::HWeight::apply(h);
+ 
+-    
+     s_node* root = mem.generate_node(start,0, h,0,0,0);
+ 
+     if (start == goal){
+@@ -372,6 +385,7 @@ s_node astar(SharedEnvironment* env, std::vector<Int4>& flow,
+                 else
+                     h = get_heuristic(ht,env, next, ns);
+             }
++            h = DPFork::HWeight::apply(h);
+ 
+             diff = next - curr->id;
+             d = get_d(diff,env);
+@@ -427,13 +441,21 @@ s_node astar(SharedEnvironment* env, std::vector<Int4>& flow,
+                 }
+                 else{
+ 
+-                    if (re(temp_node,*existing)){ 
+-                        std::cout << "error in astar: re-expansion" << std::endl;
+-                        assert(false);
+-                        exit(1);
++                    if (re(temp_node,*existing)){
++                        // With the exact (consistent) heuristic a closed node
++                        // is never re-reached cheaper -- this is a real bug.
++                        // Weighted A* (LORR_FW_HWEIGHT) inflates h, which is
++                        // inconsistent, so a closed node CAN be re-reached with
++                        // lower f; run bounded-suboptimal WITHOUT reopening
++                        // (skip the closed node) rather than asserting.
++                        if (!DPFork::HWeight::enabled()) {
++                            std::cout << "error in astar: re-expansion" << std::endl;
++                            assert(false);
++                            exit(1);
++                        }
+                     }
+ 
+-                } 
++                }
+             }
+         }
+             

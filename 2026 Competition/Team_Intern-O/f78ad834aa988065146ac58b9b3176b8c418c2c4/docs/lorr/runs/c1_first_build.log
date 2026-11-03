@@ -1,0 +1,324 @@
++ echo '=== STAGE 1: image / platform ==='
+=== STAGE 1: image / platform ===
++ cat /etc/os-release
++ head -3
+PRETTY_NAME="Ubuntu 22.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
++ uname -a
+Linux 16128d4f8c1f 6.12.76-linuxkit #1 SMP Mon Mar 30 09:10:35 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
++ echo '=== STAGE 2: apt deps ==='
+=== STAGE 2: apt deps ===
++ apt-get update
++ tail -2
+Fetched 48.0 MB in 22s (2164 kB/s)
+Reading package lists...
++ xargs -a start-kit/apt.txt apt-get install -y --no-install-recommends
++ tail -5
+Setting up libboost-mpi-python1.74-dev (1.74.0-14ubuntu3) ...
+Setting up libboost-mpi-python-dev (1.74.0.3ubuntu7) ...
+Setting up libboost-mpi-dev (1.74.0.3ubuntu7) ...
+Setting up libboost-all-dev (1.74.0.3ubuntu7) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.4) ...
++ cmake --version
++ head -1
+cmake version 3.30.5
++ echo '=== STAGE 3: pip deps (skip torch — already in image) ==='
+=== STAGE 3: pip deps (skip torch — already in image) ===
++ pip install --no-cache-dir 'pybind11-global>=2.10.1' numpy
++ tail -3
+Installing collected packages: pybind11-global
+Successfully installed pybind11-global-3.0.4
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ python3 -c 'import pybind11; print("pybind11:", pybind11.__version__)'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pybind11'
++ echo '=== STAGE 4: rust toolchain ==='
+=== STAGE 4: rust toolchain ===
++ curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs
++ sh -s -- -y --default-toolchain stable --profile minimal -q
++ tail -3
+bash: line 14: curl: command not found
++ source /root/.cargo/env
+bash: line 15: /root/.cargo/env: No such file or directory
++ rustc --version
+bash: line 16: rustc: command not found
++ echo '=== STAGE 5: ./compile.sh ==='
+=== STAGE 5: ./compile.sh ===
++ source /root/.cargo/env
+bash: line 18: /root/.cargo/env: No such file or directory
++ echo '=== STAGE 6: --help ==='
+=== STAGE 6: --help ===
++ ./build/lifelong --help
++ head -50
+bash: line 20: ./build/lifelong: No such file or directory
++ echo '=== STAGE 7: smoke run on maze-example_40 ==='
+=== STAGE 7: smoke run on maze-example_40 ===
++ ./build/lifelong --inputFile start-kit/example_problems/maze.domain/maze-example_40.json -o /tmp/test.json --simulationTime 50 --prettyPrintJson 1
++ tail -25
+bash: line 22: ./build/lifelong: No such file or directory
++ echo '=== STAGE 8: result summary ==='
++ ls -lh /tmp/test.json
+=== STAGE 8: result summary ===
+ls: cannot access '/tmp/test.json': No such file or directory
++ python3 -c 'import json; d = json.load(open("/tmp/test.json")); keep = ["actionModel","teamSize","makespan","numTaskFinished","sumOfCost","numPlannerErrors","numScheduleErrors","numEntryTimeouts","agentMaxCounter"]; print({k: d[k] for k in keep if k in d})'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/test.json'
++ echo '=== STAGE 9: artifact sizes ==='
+=== STAGE 9: artifact sizes ===
++ ls -lh build/lifelong target/release/liblorr_adapter.so
++ tail -5
+ls: cannot access 'build/lifelong': No such file or directory
+ls: cannot access 'target/release/liblorr_adapter.so': No such file or directory
++ echo '=== DONE ==='
+=== DONE ===
++ echo '=== STAGE 4 retry: install curl + rust ==='
+=== STAGE 4 retry: install curl + rust ===
++ apt-get install -y --no-install-recommends curl ca-certificates
++ tail -3
+Preparing to unpack .../curl_7.81.0-1ubuntu1.23_amd64.deb ...
+Unpacking curl (7.81.0-1ubuntu1.23) ...
+Setting up curl (7.81.0-1ubuntu1.23) ...
++ curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs
++ sh -s -- -y --default-toolchain stable --profile minimal
++ tail -8
+
+This is usually done by running one of the following (note the leading DOT):
+. "$HOME/.cargo/env"            # For sh/bash/zsh/ash/dash/pdksh
+source "$HOME/.cargo/env.fish"  # For fish
+source "~/.cargo/env.nu"  # For nushell
+source "$HOME/.cargo/env.tcsh"  # For tcsh
+. "$HOME/.cargo/env.ps1"        # For pwsh
+source "$HOME/.cargo/env.xsh"   # For xonsh
++ source /root/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=/root/.cargo/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/root/.cargo/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ rustc --version
+rustc 1.95.0 (59807616e 2026-04-14)
++ cargo --version
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
++ echo '=== STAGE 5: ./compile.sh ==='
+=== STAGE 5: ./compile.sh ===
++ bash -c 'source $HOME/.cargo/env && ./compile.sh'
++ tail -50
+make[2]: *** [CMakeFiles/multi_step_plan_test.dir/build.make:90: CMakeFiles/multi_step_plan_test.dir/default_planner/default_executor.cpp.o] Error 1
+c++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+make[2]: *** [CMakeFiles/python_interface_test.dir/build.make:314: CMakeFiles/python_interface_test.dir/src/Evaluation.cpp.o] Error 1
+make[2]: Leaving directory '/workspace/start-kit/build'
+make[1]: *** [CMakeFiles/Makefile2:92: CMakeFiles/MAPF.dir/all] Error 2
+In file included from /workspace/start-kit/python/common/pyTaskScheduler.cpp:5:
+/workspace/start-kit/python/common/pyTaskScheduler.hpp:12:7: warning: 'pyTaskScheduler' declared with greater visibility than the type of its field 'pyTaskScheduler::py_scheduler' [-Wattributes]
+   12 | class pyTaskScheduler : public TaskScheduler
+      |       ^~~~~~~~~~~~~~~
+In file included from /workspace/start-kit/python/common/pyMAPFPlanner.cpp:5:
+/workspace/start-kit/python/common/pyMAPFPlanner.hpp:12:7: warning: 'pyMAPFPlanner' declared with greater visibility than the type of its field 'pyMAPFPlanner::py_planner' [-Wattributes]
+   12 | class pyMAPFPlanner : public MAPFPlanner
+      |       ^~~~~~~~~~~~~
+/workspace/start-kit/default_planner/pibt.cpp: In function 'Action DefaultPlanner::getAction(State&, int, SharedEnvironment*)':
+/workspace/start-kit/default_planner/pibt.cpp:182:1: warning: control reaches end of non-void function [-Wreturn-type]
+  182 | }
+      | ^
+In file included from /workspace/start-kit/python/common/pyTaskScheduler.cpp:5:
+/workspace/start-kit/python/common/pyTaskScheduler.hpp:12:7: warning: 'pyTaskScheduler' declared with greater visibility than the type of its field 'pyTaskScheduler::py_scheduler' [-Wattributes]
+   12 | class pyTaskScheduler : public TaskScheduler
+      |       ^~~~~~~~~~~~~~~
+c++: fatal error: Killed signal terminated program cc1plus
+compilation terminated.
+make[2]: *** [CMakeFiles/python_interface_test.dir/build.make:272: CMakeFiles/python_interface_test.dir/src/CompetitionSystem.cpp.o] Error 1
+make[2]: Leaving directory '/workspace/start-kit/build'
+make[1]: *** [CMakeFiles/Makefile2:170: CMakeFiles/multi_step_plan_test.dir/all] Error 2
+In file included from /workspace/start-kit/python/common/pyExecutor.cpp:5:
+/workspace/start-kit/python/common/pyExecutor.hpp:12:7: warning: 'pyExecutor' declared with greater visibility than the type of its field 'pyExecutor::py_executor' [-Wattributes]
+   12 | class pyExecutor : public Executor
+      |       ^~~~~~~~~~
+In file included from /workspace/start-kit/tests/python_interface_test.cpp:38:
+/workspace/start-kit/python/common/pyMAPFPlanner.hpp:12:7: warning: 'pyMAPFPlanner' declared with greater visibility than the type of its field 'pyMAPFPlanner::py_planner' [-Wattributes]
+   12 | class pyMAPFPlanner : public MAPFPlanner
+      |       ^~~~~~~~~~~~~
+In file included from /workspace/start-kit/tests/python_interface_test.cpp:39:
+/workspace/start-kit/python/common/pyTaskScheduler.hpp:12:7: warning: 'pyTaskScheduler' declared with greater visibility than the type of its field 'pyTaskScheduler::py_scheduler' [-Wattributes]
+   12 | class pyTaskScheduler : public TaskScheduler
+      |       ^~~~~~~~~~~~~~~
+In file included from /workspace/start-kit/tests/python_interface_test.cpp:40:
+/workspace/start-kit/python/common/pyExecutor.hpp:12:7: warning: 'pyExecutor' declared with greater visibility than the type of its field 'pyExecutor::py_executor' [-Wattributes]
+   12 | class pyExecutor : public Executor
+      |       ^~~~~~~~~~
+make[2]: Leaving directory '/workspace/start-kit/build'
+make[1]: *** [CMakeFiles/Makefile2:222: CMakeFiles/python_interface_test.dir/all] Error 2
+make[2]: Leaving directory '/workspace/start-kit/build'
+make[1]: *** [CMakeFiles/Makefile2:118: CMakeFiles/lifelong.dir/all] Error 2
+make[1]: Leaving directory '/workspace/start-kit/build'
+make: *** [Makefile:101: all] Error 2
+make: Leaving directory '/workspace/start-kit/build'
++ echo '=== STAGE 6: --help (first 40 lines) ==='
+=== STAGE 6: --help (first 40 lines) ===
++ head -40
++ ./build/lifelong --help
+bash: line 12: ./build/lifelong: No such file or directory
+=== STAGE 7: smoke run on maze-example_40 ===
++ echo '=== STAGE 7: smoke run on maze-example_40 ==='
++ tail -25
++ ./build/lifelong --inputFile start-kit/example_problems/maze.domain/maze-example_40.json -o /tmp/test.json --simulationTime 50 --prettyPrintJson 1
+bash: line 14: ./build/lifelong: No such file or directory
+=== STAGE 8: result summary ===
++ echo '=== STAGE 8: result summary ==='
++ ls -lh /tmp/test.json
+ls: cannot access '/tmp/test.json': No such file or directory
++ python3 -c 'import json; d = json.load(open("/tmp/test.json")); keep = ["actionModel","teamSize","makespan","numTaskFinished","sumOfCost","numPlannerErrors","numScheduleErrors","numEntryTimeouts","agentMaxCounter"]; print({k: d[k] for k in keep if k in d})'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/test.json'
+=== STAGE 9: artifact sizes ===
++ echo '=== STAGE 9: artifact sizes ==='
++ ls -lh build/lifelong start-kit/build/lifelong target/release/liblorr_adapter.so
+ls: cannot access 'build/lifelong': No such file or directory
+ls: cannot access 'start-kit/build/lifelong': No such file or directory
+-rwxr-xr-x 2 root root 394K Apr 25 16:01 target/release/liblorr_adapter.so
++ echo '=== DONE ==='
+=== DONE ===
++ source /root/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=/root/.cargo/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/root/.cargo/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ echo '=== STAGE 5b: clean reconfigure + serial build of just the lifelong target ==='
+=== STAGE 5b: clean reconfigure + serial build of just the lifelong target ===
++ rm -rf start-kit/build build
++ cd start-kit
++ cmake -B build ./ -DCMAKE_BUILD_TYPE=Release
++ tail -10
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found PythonInterp: /opt/conda/bin/python3 (found suitable version "3.11.10", minimum required is "3.8")
+-- Found PythonLibs: /opt/conda/lib/libpython3.11.so
+-- Performing Test HAS_FLTO_AUTO
+-- Performing Test HAS_FLTO_AUTO - Success
+-- Found pybind11: /opt/conda/include (found version "3.0.4")
+-- Configuring done (5.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/start-kit/build
++ echo '--- make lifelong (-j 1) ---'
+--- make lifelong (-j 1) ---
++ make -C build -j 1 lifelong
++ tail -25
+[ 85%] Building CXX object CMakeFiles/lifelong.dir/src/TaskManager.cpp.o
+[ 89%] Building CXX object CMakeFiles/lifelong.dir/src/TaskScheduler.cpp.o
+[ 92%] Building CXX object CMakeFiles/lifelong.dir/src/common.cpp.o
+[ 96%] Building CXX object CMakeFiles/lifelong.dir/src/driver.cpp.o
+In file included from /workspace/start-kit/python/common/pyEntry.hpp:15,
+                 from /workspace/start-kit/src/driver.cpp:14:
+/workspace/start-kit/python/common/pyMAPFPlanner.hpp:12:7: warning: 'pyMAPFPlanner' declared with greater visibility than the type of its field 'pyMAPFPlanner::py_planner' [-Wattributes]
+   12 | class pyMAPFPlanner : public MAPFPlanner
+      |       ^~~~~~~~~~~~~
+In file included from /workspace/start-kit/python/common/pyEntry.hpp:16,
+                 from /workspace/start-kit/src/driver.cpp:14:
+/workspace/start-kit/python/common/pyTaskScheduler.hpp:12:7: warning: 'pyTaskScheduler' declared with greater visibility than the type of its field 'pyTaskScheduler::py_scheduler' [-Wattributes]
+   12 | class pyTaskScheduler : public TaskScheduler
+      |       ^~~~~~~~~~~~~~~
+In file included from /workspace/start-kit/python/common/pyEntry.hpp:17,
+                 from /workspace/start-kit/src/driver.cpp:14:
+/workspace/start-kit/python/common/pyExecutor.hpp:12:7: warning: 'pyExecutor' declared with greater visibility than the type of its field 'pyExecutor::py_executor' [-Wattributes]
+   12 | class pyExecutor : public Executor
+      |       ^~~~~~~~~~
+[100%] Linking CXX executable lifelong
+make[3]: Leaving directory '/workspace/start-kit/build'
+[100%] Built target lifelong
+make[2]: Leaving directory '/workspace/start-kit/build'
+make[1]: Leaving directory '/workspace/start-kit/build'
+make: Leaving directory '/workspace/start-kit/build'
++ echo '--- ls build ---'
++ ls -lh build/lifelong
+--- ls build ---
+-rwxr-xr-x 1 root root 2.0M Apr 25 16:07 build/lifelong
++ cd /workspace
++ rm -f build
++ ln -sfn start-kit/build build
+=== STAGE 6: --help ===
++ echo '=== STAGE 6: --help ==='
++ ./build/lifelong --help
++ head -40
+Allowed options:
+  --help                                produce help message
+  -a [ --actionMoveTimeLimit ] arg (=100)
+                                        the  time limit for move one action in 
+                                        milliseconds
+  -c [ --outputScreen ] arg (=1)        the level of details in the output 
+                                        file, 1--showing all the output, 
+                                        2--only actual plans, task completion 
+                                        and summary, 3--only summary
+  -d [ --logDetailLevel ] arg (=1)      the minimum severity level of log 
+                                        messages to display, 1--showing all the
+                                        messages, 2--showing warnings and fatal
+                                        errors, 3--showing fatal errors only
+  -f [ --fileStoragePath ] arg          the large file storage path
+  -i [ --inputFile ] arg                input file name
+  -l [ --logFile ] arg                  redirect stdout messages into the 
+                                        specified log file
+  -n [ --initialPlanTimeLimit ] arg (=1000)
+                                        the initial time limit for planner in 
+                                        milliseconds
+  -o [ --output ] arg (=./output.json)  output results from the evaluation into
+                                        a JSON formated file. If no file 
+                                        specified, the default name is 
+                                        'output.json'
+  --prettyPrintJson                     pretty-print the output JSON instead of
+                                        writing it on one line
+  -p [ --preprocessTimeLimit ] arg (=30000)
+                                        the time limit for preprocessing in 
+                                        milliseconds
+  --disableStagedActionValidation       disable validation that executor staged
+                                        actions remain a prefix of the previous
+                                        staged actions plus the new plan
+  -s [ --simulationTime ] arg (=5000)   run simulation
+  --taskTrendFile arg                   write task-finish trend snapshots to a 
+                                        text file
+  --taskTrendInterval arg (=100)        sample task-finish trend every N ticks
+  -t [ --planCommTimeLimit ] arg (=1000)
+                                        the minimal communication time limit 
+                                        for planner in milliseconds
+  -w [ --outputActionWindow ] arg (=1000)
++ echo '=== STAGE 7: smoke run ==='
+=== STAGE 7: smoke run ===
++ ./build/lifelong --inputFile start-kit/example_problems/maze.domain/maze-example_40.json -o /tmp/test.json --simulationTime 50 --prettyPrintJson 1
++ tail -25
+[2026-04-25 16:07:04.966259] [0x00007ffffc8c5780] [info]    Task 40 is revealed
+[2026-04-25 16:07:04.966260] [0x00007ffffc8c5780] [info]    Task 41 is revealed
+[2026-04-25 16:07:04.966261] [0x00007ffffc8c5780] [info]    Task 42 is revealed
+[2026-04-25 16:07:04.966262] [0x00007ffffc8c5780] [info]    Task 43 is revealed
+[2026-04-25 16:07:04.966264] [0x00007ffffc8c5780] [info]    Task 44 is revealed
+[2026-04-25 16:07:04.966265] [0x00007ffffc8c5780] [info]    Task 45 is revealed
+[2026-04-25 16:07:04.966266] [0x00007ffffc8c5780] [info]    Task 46 is revealed
+[2026-04-25 16:07:04.966267] [0x00007ffffc8c5780] [info]    Task 47 is revealed
+[2026-04-25 16:07:04.966269] [0x00007ffffc8c5780] [info]    Task 48 is revealed
+[2026-04-25 16:07:04.966270] [0x00007ffffc8c5780] [info]    Task 49 is revealed
+[2026-04-25 16:07:04.966271] [0x00007ffffc8c5780] [info]    Task 50 is revealed
+[2026-04-25 16:07:04.966272] [0x00007ffffc8c5780] [info]    Task 51 is revealed
+[2026-04-25 16:07:04.966279] [0x00007ffffc8c5780] [info]    Task 52 is revealed
+[2026-04-25 16:07:04.966281] [0x00007ffffc8c5780] [info]    Task 53 is revealed
+[2026-04-25 16:07:04.966282] [0x00007ffffc8c5780] [info]    Task 54 is revealed
+[2026-04-25 16:07:04.966283] [0x00007ffffc8c5780] [info]    Task 55 is revealed
+[2026-04-25 16:07:04.966285] [0x00007ffffc8c5780] [info]    Task 56 is revealed
+[2026-04-25 16:07:04.966286] [0x00007ffffc8c5780] [info]    Task 57 is revealed
+[2026-04-25 16:07:04.966287] [0x00007ffffc8c5780] [info]    Task 58 is revealed
+[2026-04-25 16:07:04.966289] [0x00007ffffc8c5780] [info]    Task 59 is revealed
+[2026-04-25 16:07:05.848804] [0x00007ffffc8c5780] [info]    [timetick=0] planner returns
+[2026-04-25 16:07:06.730933] [0x00007ffffc8c5780] [info]    [timetick=10] planner returns
+[2026-04-25 16:07:07.611421] [0x00007ffffc8c5780] [info]    [timetick=20] planner returns
+[2026-04-25 16:07:08.491812] [0x00007ffffc8c5780] [info]    [timetick=30] planner returns
+[2026-04-25 16:07:09.372234] [0x00007ffffc8c5780] [info]    [timetick=40] planner returns
++ echo '=== STAGE 8: summary ==='
++ ls -lh /tmp/test.json
+=== STAGE 8: summary ===
+-rw-r--r-- 1 root root 22K Apr 25 16:07 /tmp/test.json
++ python3 -c 'import json; d = json.load(open("/tmp/test.json")); keep = ["actionModel","teamSize","makespan","numTaskFinished","sumOfCost","numPlannerErrors","numScheduleErrors","numEntryTimeouts","agentMaxCounter"]; print({k: d[k] for k in keep if k in d})'
+{'actionModel': 'MAPF_T', 'teamSize': 40, 'makespan': 50, 'numTaskFinished': 0, 'numPlannerErrors': 0, 'numScheduleErrors': 0, 'numEntryTimeouts': 0, 'agentMaxCounter': 3}
++ echo '=== STAGE 9: artifacts ==='
++ ls -lh build/lifelong target/release/liblorr_adapter.so
+=== STAGE 9: artifacts ===
+-rwxr-xr-x 1 root root 2.0M Apr 25 16:07 build/lifelong
+-rwxr-xr-x 2 root root 394K Apr 25 16:01 target/release/liblorr_adapter.so
++ echo '=== DONE ==='
+=== DONE ===

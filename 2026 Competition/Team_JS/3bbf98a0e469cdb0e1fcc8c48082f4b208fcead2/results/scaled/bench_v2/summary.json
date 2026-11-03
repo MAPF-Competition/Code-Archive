@@ -1,0 +1,484 @@
+{
+  "families": [
+    "maze",
+    "room",
+    "random",
+    "city",
+    "game",
+    "fulfilment",
+    "iron"
+  ],
+  "seeds": 3,
+  "horizon_mult": 1.0,
+  "gates": {
+    "G1": false,
+    "G2": false,
+    "G5": true
+  },
+  "verdict": "NO-GO",
+  "rows": [
+    {
+      "family": "maze",
+      "default": 205,
+      "sota_median": 219,
+      "sota_min": 182,
+      "rel_pct": 6.8,
+      "sota_errs": 0,
+      "G1_win": true,
+      "G2_floor": false,
+      "G5_zero_err": true
+    },
+    {
+      "family": "room",
+      "default": 391,
+      "sota_median": 388,
+      "sota_min": 376,
+      "rel_pct": -0.8,
+      "sota_errs": 0,
+      "G1_win": false,
+      "G2_floor": false,
+      "G5_zero_err": true
+    },
+    {
+      "family": "random",
+      "default": 2852,
+      "sota_median": 3047,
+      "sota_min": 2936,
+      "rel_pct": 6.8,
+      "sota_errs": 0,
+      "G1_win": true,
+      "G2_floor": true,
+      "G5_zero_err": true
+    },
+    {
+      "family": "game",
+      "default": 1495,
+      "sota_median": 1450,
+      "sota_min": 1411,
+      "rel_pct": -3.0,
+      "sota_errs": 0,
+      "G1_win": false,
+      "G2_floor": false,
+      "G5_zero_err": true
+    },
+    {
+      "family": "fulfilment",
+      "default": 22987,
+      "sota_median": 23470,
+      "sota_min": 23449,
+      "rel_pct": 2.1,
+      "sota_errs": 0,
+      "G1_win": true,
+      "G2_floor": true,
+      "G5_zero_err": true
+    }
+  ],
+  "agg": {
+    "maze": {
+      "default": {
+        "median": 205,
+        "min": 194,
+        "max": 213,
+        "vals": [
+          194,
+          213,
+          205
+        ],
+        "errs": 0
+      },
+      "sota": {
+        "median": 219,
+        "min": 182,
+        "max": 223,
+        "vals": [
+          219,
+          182,
+          223
+        ],
+        "errs": 0
+      }
+    },
+    "room": {
+      "default": {
+        "median": 391,
+        "min": 345,
+        "max": 398,
+        "vals": [
+          345,
+          398,
+          391
+        ],
+        "errs": 0
+      },
+      "sota": {
+        "median": 388,
+        "min": 376,
+        "max": 416,
+        "vals": [
+          416,
+          388,
+          376
+        ],
+        "errs": 0
+      }
+    },
+    "random": {
+      "default": {
+        "median": 2852,
+        "min": 2808,
+        "max": 2896,
+        "vals": [
+          2852,
+          2808,
+          2896
+        ],
+        "errs": 0
+      },
+      "sota": {
+        "median": 3047,
+        "min": 2936,
+        "max": 3076,
+        "vals": [
+          3076,
+          2936,
+          3047
+        ],
+        "errs": 0
+      }
+    },
+    "city": {
+      "default": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "vals": [],
+        "errs": 0
+      },
+      "sota": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "vals": [],
+        "errs": 0
+      }
+    },
+    "game": {
+      "default": {
+        "median": 1495,
+        "min": 1407,
+        "max": 1520,
+        "vals": [
+          1520,
+          1495,
+          1407
+        ],
+        "errs": 0
+      },
+      "sota": {
+        "median": 1450,
+        "min": 1411,
+        "max": 1546,
+        "vals": [
+          1450,
+          1546,
+          1411
+        ],
+        "errs": 0
+      }
+    },
+    "fulfilment": {
+      "default": {
+        "median": 22987,
+        "min": 22675,
+        "max": 23332,
+        "vals": [
+          22987,
+          23332,
+          22675
+        ],
+        "errs": 0
+      },
+      "sota": {
+        "median": 23470,
+        "min": 23449,
+        "max": 24165,
+        "vals": [
+          23449,
+          24165,
+          23470
+        ],
+        "errs": 0
+      }
+    },
+    "iron": {
+      "default": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "vals": [],
+        "errs": 0
+      },
+      "sota": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "vals": [],
+        "errs": 0
+      }
+    }
+  },
+  "raw": {
+    "maze_s0_default": {
+      "tasks": 194,
+      "errs": 0,
+      "wall": 264.6,
+      "timed_out": false
+    },
+    "maze_s0_sota": {
+      "tasks": 219,
+      "errs": 0,
+      "wall": 264.6,
+      "timed_out": false
+    },
+    "maze_s1_default": {
+      "tasks": 213,
+      "errs": 0,
+      "wall": 264.7,
+      "timed_out": false
+    },
+    "maze_s1_sota": {
+      "tasks": 182,
+      "errs": 0,
+      "wall": 264.7,
+      "timed_out": false
+    },
+    "maze_s2_default": {
+      "tasks": 205,
+      "errs": 0,
+      "wall": 264.6,
+      "timed_out": false
+    },
+    "maze_s2_sota": {
+      "tasks": 223,
+      "errs": 0,
+      "wall": 264.6,
+      "timed_out": false
+    },
+    "room_s0_default": {
+      "tasks": 345,
+      "errs": 0,
+      "wall": 266.5,
+      "timed_out": false
+    },
+    "room_s0_sota": {
+      "tasks": 416,
+      "errs": 0,
+      "wall": 266.8,
+      "timed_out": false
+    },
+    "room_s1_default": {
+      "tasks": 398,
+      "errs": 0,
+      "wall": 266.6,
+      "timed_out": false
+    },
+    "room_s1_sota": {
+      "tasks": 388,
+      "errs": 0,
+      "wall": 266.8,
+      "timed_out": false
+    },
+    "room_s2_default": {
+      "tasks": 391,
+      "errs": 0,
+      "wall": 266.6,
+      "timed_out": false
+    },
+    "room_s2_sota": {
+      "tasks": 376,
+      "errs": 0,
+      "wall": 266.7,
+      "timed_out": false
+    },
+    "random_s0_default": {
+      "tasks": 2852,
+      "errs": 0,
+      "wall": 268.9,
+      "timed_out": false
+    },
+    "random_s0_sota": {
+      "tasks": 3076,
+      "errs": 0,
+      "wall": 268.8,
+      "timed_out": false
+    },
+    "random_s1_default": {
+      "tasks": 2808,
+      "errs": 0,
+      "wall": 268.8,
+      "timed_out": false
+    },
+    "random_s1_sota": {
+      "tasks": 2936,
+      "errs": 0,
+      "wall": 268.6,
+      "timed_out": false
+    },
+    "random_s2_default": {
+      "tasks": 2896,
+      "errs": 0,
+      "wall": 268.9,
+      "timed_out": false
+    },
+    "random_s2_sota": {
+      "tasks": 3047,
+      "errs": 0,
+      "wall": 268.9,
+      "timed_out": false
+    },
+    "city_s0_default": {
+      "tasks": null,
+      "errs": null,
+      "wall": 26.6,
+      "timed_out": false
+    },
+    "city_s0_sota": {
+      "tasks": null,
+      "errs": null,
+      "wall": 0.6,
+      "timed_out": false
+    },
+    "city_s1_default": {
+      "tasks": null,
+      "errs": null,
+      "wall": 25.7,
+      "timed_out": false
+    },
+    "city_s1_sota": {
+      "tasks": null,
+      "errs": null,
+      "wall": 0.6,
+      "timed_out": false
+    },
+    "city_s2_default": {
+      "tasks": null,
+      "errs": null,
+      "wall": 25.7,
+      "timed_out": false
+    },
+    "city_s2_sota": {
+      "tasks": null,
+      "errs": null,
+      "wall": 0.6,
+      "timed_out": false
+    },
+    "game_s0_default": {
+      "tasks": 1520,
+      "errs": 0,
+      "wall": 577.3,
+      "timed_out": false
+    },
+    "game_s0_sota": {
+      "tasks": 1450,
+      "errs": 0,
+      "wall": 577.6,
+      "timed_out": false
+    },
+    "game_s1_default": {
+      "tasks": 1495,
+      "errs": 0,
+      "wall": 578.2,
+      "timed_out": false
+    },
+    "game_s1_sota": {
+      "tasks": 1546,
+      "errs": 0,
+      "wall": 578.5,
+      "timed_out": false
+    },
+    "game_s2_default": {
+      "tasks": 1407,
+      "errs": 0,
+      "wall": 576.6,
+      "timed_out": false
+    },
+    "game_s2_sota": {
+      "tasks": 1411,
+      "errs": 0,
+      "wall": 576.8,
+      "timed_out": false
+    },
+    "fulfilment_s0_default": {
+      "tasks": 22987,
+      "errs": 0,
+      "wall": 1070.6,
+      "timed_out": false
+    },
+    "fulfilment_s0_sota": {
+      "tasks": 23449,
+      "errs": 0,
+      "wall": 1072.4,
+      "timed_out": false
+    },
+    "fulfilment_s1_default": {
+      "tasks": 23332,
+      "errs": 0,
+      "wall": 1066.2,
+      "timed_out": false
+    },
+    "fulfilment_s1_sota": {
+      "tasks": 24165,
+      "errs": 0,
+      "wall": 1068.7,
+      "timed_out": false
+    },
+    "fulfilment_s2_default": {
+      "tasks": 22675,
+      "errs": 0,
+      "wall": 1070.6,
+      "timed_out": false
+    },
+    "fulfilment_s2_sota": {
+      "tasks": 23470,
+      "errs": 0,
+      "wall": 1071.9,
+      "timed_out": false
+    },
+    "iron_s0_default": {
+      "tasks": null,
+      "errs": null,
+      "wall": 1.2,
+      "timed_out": false
+    },
+    "iron_s0_sota": {
+      "tasks": null,
+      "errs": null,
+      "wall": 0.8,
+      "timed_out": false
+    },
+    "iron_s1_default": {
+      "tasks": null,
+      "errs": null,
+      "wall": 1.9,
+      "timed_out": false
+    },
+    "iron_s1_sota": {
+      "tasks": null,
+      "errs": null,
+      "wall": 1.0,
+      "timed_out": false
+    },
+    "iron_s2_default": {
+      "tasks": null,
+      "errs": null,
+      "wall": 1.8,
+      "timed_out": false
+    },
+    "iron_s2_sota": {
+      "tasks": null,
+      "errs": null,
+      "wall": 0.9,
+      "timed_out": false
+    }
+  }
+}

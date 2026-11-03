@@ -1,0 +1,18 @@
+{
+  "env": {
+    "ECC_DISABLED_HOOKS": "session:start,pre:compact,pre:observe,post:observe,post:session-activity-tracker,stop:session-end,session:end:marker,stop:evaluate-session",
+    "ECC_SESSION_START_CONTEXT": "off"
+  },
+  "model": "opus[1m]",
+  "enabledPlugins": {
+    "ecc@ecc": true
+  },
+  "extraKnownMarketplaces": {
+    "ecc": {
+      "source": { "source": "git", "url": "https://github.com/affaan-m/ECC.git" }
+    }
+  },
+  "effortLevel": "high",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark"
+}

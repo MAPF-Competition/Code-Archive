@@ -1,0 +1,30 @@
+# Template for a new submission's per-map breakdown.
+# Fill in the values from the dashboard's per-map breakdown table, then
+# diff against scripts/samples/sub3_fc0a449.yaml (or any prior submission).
+#
+# Usage:
+#   python3 scripts/leaderboard_diff.py \
+#       scripts/samples/sub3_fc0a449.yaml \
+#       scripts/samples/sub_template.yaml
+#
+# Notes:
+#   - All 11 reported maps must appear under `maps:`.
+#   - `total` is the sum of per-map scores (also shown on the dashboard).
+#   - `commit` is the short SHA of the submitted code; `submission_id` is
+#     the dashboard's submission identifier (used in console output only).
+
+submission_id: <fill-me>
+commit: <short-sha>
+total: 0.000
+maps:
+  bos:        { tasks: 0, score: 0.000 }
+  fulfill-A:  { tasks: 0, score: 0.000 }
+  fulfill-B:  { tasks: 0, score: 0.000 }
+  fulfill-C:  { tasks: 0, score: 0.000 }
+  iron:       { tasks: 0, score: 0.000 }
+  maze-A:     { tasks: 0, score: 0.000 }
+  maze-B:     { tasks: 0, score: 0.000 }
+  orz:        { tasks: 0, score: 0.000 }
+  rand-A:     { tasks: 0, score: 0.000 }
+  room-A:     { tasks: 0, score: 0.000 }
+  room-B:     { tasks: 0, score: 0.000 }

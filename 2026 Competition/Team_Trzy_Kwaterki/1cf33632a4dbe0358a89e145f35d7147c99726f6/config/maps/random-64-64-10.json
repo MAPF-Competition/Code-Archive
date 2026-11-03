@@ -1,0 +1,6 @@
+// random-64-64-10 — open small map, NOT a room-tree. Oversaturates: park 25%,
+// run 0.75N active (parked_research: rand-A +24%). Same value on both tracks.
+{
+  "LORR_ACTIVE_CAP": { "frac": 0.75 },
+  "LORR_TFOG_TURNW": 1
+}

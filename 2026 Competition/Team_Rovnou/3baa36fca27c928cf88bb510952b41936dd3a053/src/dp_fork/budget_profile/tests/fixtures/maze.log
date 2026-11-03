@@ -1,0 +1,16 @@
+[Knobs] fork_planner=on sa=auto fw=on
+[PROF_TICK] tick=0 phase=scheduler us=1000 ms=1.000
+[PROF_TICK] tick=10 phase=scheduler us=3000 ms=3.000
+[PROF_TICK] tick=0 phase=guide_astar us=2000 ms=2.000
+[PROF_TICK] tick=10 phase=guide_astar us=4000 ms=4.000
+[PROF_TICK] tick=0 phase=frank_wolfe us=1000 ms=1.000
+[PROF_TICK] tick=10 phase=frank_wolfe us=1000 ms=1.000
+[PROF_TICK] tick=0 phase=pibt_rollout us=4000 ms=4.000
+[PROF_TICK] tick=10 phase=pibt_rollout us=4000 ms=4.000
+[PROF_TICK] tick=0 phase=planner us=8000 ms=8.000
+[PROF_TICK] tick=10 phase=planner us=12000 ms=12.000
+[PROF_TICK] tick=0 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=1 phase=executor us=300 ms=0.300
+[PROF_COUNTER] name=guide_paths_required value=100
+[PROF_COUNTER] name=guide_paths_processed value=100
+[PROF_PROCESS] hw_threads=32 threads=2 user_ms=1000 sys_ms=100 rss_kb=48000

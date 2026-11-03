@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/Boston_0_256.map",
+    "agentFile": "agents/CITY-18.agents",
+    "teamSize": 9969,
+    "taskFile": "tasks/CITY-18.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR",
+    "agentCounter": 5,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 1380756306,
+        "minDelay": 10,
+        "maxDelay": 153,
+        "eventModel": "poisson",
+        "pDelay": 0.01903,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

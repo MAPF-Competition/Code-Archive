@@ -1,0 +1,25 @@
+# RL Executor Training Configuration
+
+# Data collection
+data:
+  problems:
+    - random_32_32_20_100
+    - warehouse_small_200
+  runs_per_problem: 5
+
+# Model architecture
+model:
+  hidden_dim: 128
+  feature_dim: 20
+
+# Behavioral cloning
+bc:
+  epochs: 50
+  batch_size: 4096
+  lr: 0.001
+  weight_decay: 0.00001
+
+# Map normalization (default for random_32_32_20)
+map:
+  cols: 32
+  rows: 32

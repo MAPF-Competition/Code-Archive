@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "title": "Budget profile fixture",
+  "window_ms": 1000,
+  "source": {
+    "host": "fixture-host",
+    "compiler": "fixture-compiler",
+    "ticks": 3000
+  },
+  "instances": [
+    {
+      "name": "maze_fixture",
+      "log": "maze.log",
+      "result": "maze.json",
+      "time": "maze.time",
+      "local": {"agents": 40, "cells": 1024, "horizon": 3000},
+      "hidden": {"agents": 50, "cells": 1024, "horizon": 3000}
+    },
+    {
+      "name": "bos_fixture",
+      "log": "bos.log",
+      "result": "bos.json",
+      "time": "bos.time",
+      "local": {"agents": 600, "cells": 140000, "horizon": 3000},
+      "hidden": {"agents": 2000, "cells": 140000, "horizon": 20000}
+    },
+    {
+      "name": "iron_fixture",
+      "log": "iron.log",
+      "result": "iron.json",
+      "time": "iron.time",
+      "local": {"agents": 2000, "cells": 560000, "horizon": 3000},
+      "hidden": {"agents": 10000, "cells": 4488000, "horizon": 3000}
+    },
+    {
+      "name": "room_sa_fixture",
+      "log": "room_sa.log",
+      "result": "room_sa.json",
+      "time": "room_sa.time",
+      "local": {"agents": 150, "cells": 4096, "horizon": 3000}
+    }
+  ]
+}

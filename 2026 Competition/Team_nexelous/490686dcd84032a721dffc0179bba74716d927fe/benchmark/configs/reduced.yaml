@@ -1,0 +1,42 @@
+instances:
+  # random-32x32-20
+  - {name: "red_random32_50agents", map_file: "random-32-32-20.map", agents: 50, task_ratio: 8, delay_profile: "default"}
+  - {name: "red_random32_400agents", map_file: "random-32-32-20.map", agents: 400, task_ratio: 8, delay_profile: "default"}
+  - {name: "red_random32_750agents", map_file: "random-32-32-20.map", agents: 750, task_ratio: 8, delay_profile: "default"}
+
+  # random-64x64-10
+  - {name: "red_random64_800agents", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "default"}
+  - {name: "red_random64_3000agents", map_file: "random-64-64-10.map", agents: 3000, task_ratio: 5, delay_profile: "default"}
+
+  # city - Boston
+  - {name: "red_boston_600agents", map_file: "Boston_0_256.map", agents: 600, task_ratio: 6, min_errands: 2, max_errands: 2, delay_profile: "default"}
+  - {name: "red_boston_3000agents", map_file: "Boston_0_256.map", agents: 3000, task_ratio: 4, min_errands: 2, max_errands: 2, delay_profile: "default"}
+
+  # warehouse_large
+  - {name: "red_warehouse_2500agents", map_file: "warehouse_large.map", agents: 2500, task_ratio: 5, min_errands: 2, max_errands: 3, delay_profile: "default"}
+  - {name: "red_warehouse_8000agents", map_file: "warehouse_large.map", agents: 8000, task_ratio: 3, min_errands: 2, max_errands: 3, delay_profile: "default"}
+
+  # sortation_large
+  - {name: "red_sortation_2000agents", map_file: "sortation_large.map", agents: 2000, task_ratio: 5, min_errands: 2, max_errands: 4, delay_profile: "default"}
+  - {name: "red_sortation_8000agents", map_file: "sortation_large.map", agents: 8000, task_ratio: 3, min_errands: 2, max_errands: 4, delay_profile: "default"}
+
+  # room-64x64-16
+  - {name: "red_room_150agents", map_file: "room-64-64-16.map", agents: 150, task_ratio: 8, min_errands: 2, max_errands: 2, delay_profile: "default"}
+  - {name: "red_room_1500agents", map_file: "room-64-64-16.map", agents: 1500, task_ratio: 5, min_errands: 2, max_errands: 2, delay_profile: "default"}
+
+  # maze-32x32-2
+  - {name: "red_maze_40agents", map_file: "maze-32-32-2.map", agents: 40, task_ratio: 4, min_errands: 2, max_errands: 2, delay_profile: "default"}
+  - {name: "red_maze_600agents", map_file: "maze-32-32-2.map", agents: 600, task_ratio: 4, min_errands: 2, max_errands: 2, delay_profile: "default"}
+
+  # delay stress (random_64_10, 800 agents)
+  - {name: "red_delay_frequent", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "frequent"}
+  - {name: "red_delay_heavy", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "heavy"}
+  - {name: "red_delay_poisson_uni", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "poisson_uniform"}
+
+  # warehouse + delays
+  - {name: "red_warehouse_2500_frequent", map_file: "warehouse_large.map", agents: 2500, task_ratio: 5, min_errands: 2, max_errands: 3, delay_profile: "frequent"}
+
+  # high-density stress
+  - {name: "red_random32_800agents", map_file: "random-32-32-20.map", agents: 800, task_ratio: 8, delay_profile: "default"}
+  - {name: "red_maze_650agents", map_file: "maze-32-32-2.map", agents: 650, task_ratio: 4, min_errands: 2, max_errands: 2, delay_profile: "default"}
+  - {name: "red_room_3300agents", map_file: "room-64-64-16.map", agents: 3300, task_ratio: 4, min_errands: 2, max_errands: 2, delay_profile: "default"}

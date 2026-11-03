@@ -1,0 +1,26 @@
+// orz900d — HUGE corridor mesh (sub-2M area). Overlay over default.json.
+// Combined track: soft rematch + 0.30N activation cap (floor 1200) + bmax-64
+//   batch cap + the stuck-region closure (narrow src=4/pen=1/hard=1/close=6).
+// Scheduling track: 0.40N cap (floor 1600) + the same closure; the stock planner
+//   provides no rematch/bmax, so those stay at default there.
+// Activation cap self-gates: only binds above 2000 agents (eval orz = 4000).
+{
+  "LORR_TFOG_TURNW": 1,
+  "LORR_TFOG_WAITW": 3,
+  "LORR_REMATCH": 200000,
+  "LORR_ORZ_BMAX": 64,
+  "LORR_ACTIVE_CAP": { "value": { "frac": 0.30, "min": 1200 }, "when_agents_gte": 2001, "else": 0 },
+
+  "LORR_NARROW_SRC": 4,
+  "LORR_NARROW_PEN": 1,
+  "LORR_NARROW_HARD": 1,
+  "LORR_NARROW_CLOSE": 6,
+
+  "track_overrides": {
+    "sched": {
+      "LORR_ACTIVE_CAP": { "value": { "frac": 0.40, "min": 1600 }, "when_agents_gte": 2001, "else": 0 },
+      "LORR_REMATCH": 0,
+      "LORR_ORZ_BMAX": 0
+    }
+  }
+}

@@ -1,0 +1,341 @@
+[BUILD] stamp=6dff97f-20260711T233749Z
+[ATLAS:CONFIG] controller=atlas agent_size=1.000 src=owner_pinned:2026-07-11 robots=1800 map=656x1491 trace=0 trace_sample=100 atlas_cand_cap=32 atlas_repair=on atlas_reroute=2 atlas_horizon=1 atlas_stall_release=24
+[ATLAS:SCHED] cycles=1 patch_entries=222 applied=222 skipped_stale=0 skipped_live_dup=0 skipped_build=1578 conserved=1
+[ATLAS:PLAN] cycles=1 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=7091 astar_expansions=2129086 cache_hit=122 cache_miss=6969 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=1 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:EXEC] cycle=1 staged=0 completed=0 in_queue=0 superseded=0 rejected=0 published=0 independent=0 ind_ok=1 closes=1 mismatch=0 degraded=0 identity_rejects=0 stall_releases=0
+[ATLAS:PERF] plan_calls=1 plan_p50_us=200 plan_p95_us=200 plan_p99_us=200 plan_max_us=109 exec_calls=0 exec_p50_us=0 exec_p95_us=0 exec_p99_us=0 exec_max_us=0 busy_after_deadline=0 cache_invalidations=0 ledger_cycles=1 ledger_closed=1 all_closed=1 ever_open=0 sched_conserved=1 ind_ok_all=1
+[ATLAS:PLAN] cycles=3 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=40554 astar_expansions=7263529 cache_hit=21026 cache_miss=19528 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=3 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=4 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=66024 astar_expansions=10292559 cache_hit=40893 cache_miss=25131 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=4 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=5 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=96223 astar_expansions=14100089 cache_hit=66409 cache_miss=29814 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=5 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=6 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=131572 astar_expansions=17639030 cache_hit=96514 cache_miss=35058 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=6 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=7 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=170323 astar_expansions=22548790 cache_hit=131894 cache_miss=38429 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=7 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=8 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=213549 astar_expansions=25992564 cache_hit=170623 cache_miss=42926 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=8 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=9 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=260196 astar_expansions=31230262 cache_hit=213880 cache_miss=46316 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=9 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=10 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=309591 astar_expansions=37202067 cache_hit=260544 cache_miss=49047 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=10 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=11 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=362002 astar_expansions=42922543 cache_hit=309955 cache_miss=52047 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=11 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=12 busy_after_deadline=0 tier=0 latency_ms_max=1 candidates=417115 astar_expansions=48324081 cache_hit=362382 cache_miss=54733 horizon_depth=1 horizon_avg=0.00 horizon_robots=0 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=12 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=13 busy_after_deadline=0 tier=0 latency_ms_max=269 candidates=474555 astar_expansions=52785009 cache_hit=417508 cache_miss=57050 horizon_depth=1 horizon_avg=1.00 horizon_robots=1557 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=1558 reroutes_engaged=1555
+[ATLAS:PLAN] cycles=17 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=572095 astar_expansions=61233300 cache_hit=494480 cache_miss=77691 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=18 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=597308 astar_expansions=64169885 cache_hit=514098 cache_miss=83286 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=19 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=627579 astar_expansions=68047018 cache_hit=539423 cache_miss=88232 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=20 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=663118 astar_expansions=71365547 cache_hit=569827 cache_miss=93367 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=21 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=702401 astar_expansions=76544797 cache_hit=605461 cache_miss=97016 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=22 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=746515 astar_expansions=80599497 cache_hit=644878 cache_miss=101713 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=23 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=793864 astar_expansions=85929550 cache_hit=689113 cache_miss=104827 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=24 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=843403 astar_expansions=92124430 cache_hit=736475 cache_miss=107004 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=25 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=896103 astar_expansions=97493472 cache_hit=786063 cache_miss=110116 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=26 busy_after_deadline=0 tier=0 latency_ms_max=298 candidates=952037 astar_expansions=102766183 cache_hit=838847 cache_miss=113266 horizon_depth=1 horizon_avg=1.00 horizon_robots=3335 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=3285 reroutes_engaged=3280
+[ATLAS:PLAN] cycles=27 busy_after_deadline=0 tier=0 latency_ms_max=520 candidates=1009445 astar_expansions=108227379 cache_hit=894819 cache_miss=114716 horizon_depth=1 horizon_avg=1.00 horizon_robots=5048 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=4999 reroutes_engaged=4980
+[ATLAS:PLAN] cycles=31 busy_after_deadline=0 tier=0 latency_ms_max=543 candidates=1133749 astar_expansions=120964589 cache_hit=1000805 cache_miss=133047 horizon_depth=1 horizon_avg=1.00 horizon_robots=6820 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=6797 reroutes_engaged=6765
+[ATLAS:PLAN] cycles=32 busy_after_deadline=0 tier=0 latency_ms_max=543 candidates=1171283 astar_expansions=125866508 cache_hit=1034764 cache_miss=136622 horizon_depth=1 horizon_avg=1.00 horizon_robots=6820 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=6797 reroutes_engaged=6765
+[ATLAS:PLAN] cycles=33 busy_after_deadline=0 tier=0 latency_ms_max=543 candidates=1217315 astar_expansions=130230559 cache_hit=1076796 cache_miss=140622 horizon_depth=1 horizon_avg=1.00 horizon_robots=6820 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=6797 reroutes_engaged=6765
+[ATLAS:PLAN] cycles=34 busy_after_deadline=0 tier=0 latency_ms_max=543 candidates=1266463 astar_expansions=137223489 cache_hit=1124380 cache_miss=142186 horizon_depth=1 horizon_avg=1.00 horizon_robots=6820 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=6797 reroutes_engaged=6765
+[ATLAS:PLAN] cycles=35 busy_after_deadline=0 tier=0 latency_ms_max=543 candidates=1321629 astar_expansions=142333374 cache_hit=1176212 cache_miss=145520 horizon_depth=1 horizon_avg=1.00 horizon_robots=6820 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=6797 reroutes_engaged=6765
+[ATLAS:PLAN] cycles=36 busy_after_deadline=0 tier=0 latency_ms_max=543 candidates=1378813 astar_expansions=147595128 cache_hit=1231739 cache_miss=147185 horizon_depth=1 horizon_avg=1.00 horizon_robots=8287 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=13 reroute_attempts=8265 reroutes_engaged=8225
+[ATLAS:PLAN] cycles=42 busy_after_deadline=0 tier=0 latency_ms_max=547 candidates=1600302 astar_expansions=163195382 cache_hit=1430066 cache_miss=173202 horizon_depth=1 horizon_avg=1.00 horizon_robots=12900 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=10093 reroutes_engaged=10046
+[ATLAS:PLAN] cycles=43 busy_after_deadline=0 tier=0 latency_ms_max=547 candidates=1631022 astar_expansions=167040917 cache_hit=1455711 cache_miss=178277 horizon_depth=1 horizon_avg=1.00 horizon_robots=12900 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=10093 reroutes_engaged=10046
+[ATLAS:PLAN] cycles=44 busy_after_deadline=0 tier=0 latency_ms_max=547 candidates=1666944 astar_expansions=171000893 cache_hit=1487026 cache_miss=182884 horizon_depth=1 horizon_avg=1.00 horizon_robots=12900 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=10093 reroutes_engaged=10046
+[ATLAS:PLAN] cycles=45 busy_after_deadline=0 tier=0 latency_ms_max=547 candidates=1708227 astar_expansions=175314374 cache_hit=1524026 cache_miss=187167 horizon_depth=1 horizon_avg=1.00 horizon_robots=12900 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=10093 reroutes_engaged=10046
+[ATLAS:PLAN] cycles=46 busy_after_deadline=0 tier=0 latency_ms_max=547 candidates=1754108 astar_expansions=180113736 cache_hit=1566146 cache_miss=190928 horizon_depth=1 horizon_avg=1.00 horizon_robots=12900 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=10093 reroutes_engaged=10046
+[ATLAS:PLAN] cycles=47 busy_after_deadline=0 tier=0 latency_ms_max=547 candidates=1803084 astar_expansions=186199736 cache_hit=1612592 cache_miss=193458 horizon_depth=1 horizon_avg=1.00 horizon_robots=12900 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=10093 reroutes_engaged=10046
+[ATLAS:PLAN] cycles=48 busy_after_deadline=0 tier=0 latency_ms_max=547 candidates=1855165 astar_expansions=191628310 cache_hit=1661987 cache_miss=196144 horizon_depth=1 horizon_avg=1.00 horizon_robots=12900 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=10093 reroutes_engaged=10046
+[ATLAS:PLAN] cycles=49 busy_after_deadline=0 tier=0 latency_ms_max=547 candidates=1910684 astar_expansions=197343938 cache_hit=1714573 cache_miss=199077 horizon_depth=1 horizon_avg=1.00 horizon_robots=12900 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=10093 reroutes_engaged=10046
+[ATLAS:PLAN] cycles=50 busy_after_deadline=0 tier=0 latency_ms_max=549 candidates=1967708 astar_expansions=203368659 cache_hit=1770287 cache_miss=200396 horizon_depth=1 horizon_avg=1.00 horizon_robots=13963 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=11157 reroutes_engaged=11101
+[ATLAS:PLAN] cycles=51 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2024732 astar_expansions=208757335 cache_hit=1826322 cache_miss=201394 horizon_depth=1 horizon_avg=1.00 horizon_robots=15607 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=12802 reroutes_engaged=12737
+[ATLAS:PLAN] cycles=52 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2081756 astar_expansions=213807760 cache_hit=1881815 cache_miss=202934 horizon_depth=1 horizon_avg=1.00 horizon_robots=16905 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=13 reroute_attempts=14101 reroutes_engaged=14027
+[ATLAS:PLAN] cycles=53 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2138780 astar_expansions=219120337 cache_hit=1937631 cache_miss=204151 horizon_depth=1 horizon_avg=1.00 horizon_robots=18278 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=14 reroute_attempts=15475 reroutes_engaged=15392
+[ATLAS:PLAN] cycles=54 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2195804 astar_expansions=224353696 cache_hit=1993377 cache_miss=205438 horizon_depth=1 horizon_avg=1.00 horizon_robots=19651 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=15 reroute_attempts=16849 reroutes_engaged=16757
+[ATLAS:PLAN] cycles=55 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2252828 astar_expansions=229603951 cache_hit=2049123 cache_miss=206725 horizon_depth=1 horizon_avg=1.00 horizon_robots=21024 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=16 reroute_attempts=18223 reroutes_engaged=18122
+[ATLAS:PLAN] cycles=56 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2309852 astar_expansions=234842942 cache_hit=2104869 cache_miss=208012 horizon_depth=1 horizon_avg=1.00 horizon_robots=22397 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=17 reroute_attempts=19597 reroutes_engaged=19487
+[ATLAS:PLAN] cycles=57 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2366876 astar_expansions=240086797 cache_hit=2160615 cache_miss=209299 horizon_depth=1 horizon_avg=1.00 horizon_robots=23770 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=18 reroute_attempts=20971 reroutes_engaged=20852
+[ATLAS:PLAN] cycles=58 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2423900 astar_expansions=245340636 cache_hit=2216361 cache_miss=210586 horizon_depth=1 horizon_avg=1.00 horizon_robots=25143 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=19 reroute_attempts=22345 reroutes_engaged=22217
+[ATLAS:PLAN] cycles=59 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2480924 astar_expansions=250492587 cache_hit=2272107 cache_miss=211873 horizon_depth=1 horizon_avg=1.00 horizon_robots=26516 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=20 reroute_attempts=23719 reroutes_engaged=23582
+[ATLAS:PLAN] cycles=60 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2537948 astar_expansions=255871800 cache_hit=2327853 cache_miss=213160 horizon_depth=1 horizon_avg=1.00 horizon_robots=27963 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=21 reroute_attempts=25167 reroutes_engaged=25021
+[ATLAS:PLAN] cycles=61 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2594972 astar_expansions=260957914 cache_hit=2383532 cache_miss=214514 horizon_depth=1 horizon_avg=1.00 horizon_robots=29329 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=22 reroute_attempts=26534 reroutes_engaged=26379
+[ATLAS:PLAN] cycles=62 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2651996 astar_expansions=266168688 cache_hit=2439283 cache_miss=215796 horizon_depth=1 horizon_avg=1.00 horizon_robots=30702 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=23 reroute_attempts=27908 reroutes_engaged=27744
+[ATLAS:PLAN] cycles=63 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2709020 astar_expansions=271224731 cache_hit=2495029 cache_miss=217083 horizon_depth=1 horizon_avg=1.00 horizon_robots=32034 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=24 reroute_attempts=29241 reroutes_engaged=29068
+[ATLAS:PLAN] cycles=64 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2766044 astar_expansions=276434744 cache_hit=2550812 cache_miss=218333 horizon_depth=1 horizon_avg=1.00 horizon_robots=33407 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=25 reroute_attempts=30615 reroutes_engaged=30433
+[ATLAS:PLAN] cycles=65 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2823068 astar_expansions=281800546 cache_hit=2606558 cache_miss=219620 horizon_depth=1 horizon_avg=1.00 horizon_robots=34817 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=26 reroute_attempts=32026 reroutes_engaged=31835
+[ATLAS:PLAN] cycles=66 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2880092 astar_expansions=287172378 cache_hit=2662272 cache_miss=220939 horizon_depth=1 horizon_avg=1.00 horizon_robots=36222 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=27 reroute_attempts=33432 reroutes_engaged=33232
+[ATLAS:PLAN] cycles=67 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2937116 astar_expansions=292554239 cache_hit=2717990 cache_miss=222254 horizon_depth=1 horizon_avg=1.00 horizon_robots=37656 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=28 reroute_attempts=34867 reroutes_engaged=34658
+[ATLAS:PLAN] cycles=68 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=2994140 astar_expansions=297919507 cache_hit=2773680 cache_miss=223597 horizon_depth=1 horizon_avg=1.00 horizon_robots=39029 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=29 reroute_attempts=36241 reroutes_engaged=36023
+[ATLAS:PLAN] cycles=69 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3051164 astar_expansions=303070946 cache_hit=2829426 cache_miss=224884 horizon_depth=1 horizon_avg=1.00 horizon_robots=40402 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=30 reroute_attempts=37615 reroutes_engaged=37388
+[ATLAS:PLAN] cycles=70 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3108188 astar_expansions=308113646 cache_hit=2885172 cache_miss=226171 horizon_depth=1 horizon_avg=1.00 horizon_robots=41701 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=31 reroute_attempts=38915 reroutes_engaged=38679
+[ATLAS:PLAN] cycles=71 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3165212 astar_expansions=313427250 cache_hit=2940987 cache_miss=227389 horizon_depth=1 horizon_avg=1.00 horizon_robots=43074 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=32 reroute_attempts=40289 reroutes_engaged=40044
+[ATLAS:PLAN] cycles=72 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3222236 astar_expansions=318547969 cache_hit=2996733 cache_miss=228676 horizon_depth=1 horizon_avg=1.00 horizon_robots=44447 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=33 reroute_attempts=41663 reroutes_engaged=41409
+[ATLAS:PLAN] cycles=73 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3279260 astar_expansions=323931567 cache_hit=3052479 cache_miss=229963 horizon_depth=1 horizon_avg=1.00 horizon_robots=45911 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=34 reroute_attempts=43128 reroutes_engaged=42865
+[ATLAS:PLAN] cycles=74 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3336284 astar_expansions=329023096 cache_hit=3108141 cache_miss=231334 horizon_depth=1 horizon_avg=1.00 horizon_robots=47284 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=35 reroute_attempts=44502 reroutes_engaged=44230
+[ATLAS:PLAN] cycles=75 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3393308 astar_expansions=334340935 cache_hit=3163887 cache_miss=232621 horizon_depth=1 horizon_avg=1.00 horizon_robots=48657 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=36 reroute_attempts=45876 reroutes_engaged=45595
+[ATLAS:PLAN] cycles=76 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3450332 astar_expansions=339524630 cache_hit=3219633 cache_miss=233908 horizon_depth=1 horizon_avg=1.00 horizon_robots=50030 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=37 reroute_attempts=47250 reroutes_engaged=46960
+[ATLAS:PLAN] cycles=77 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3507356 astar_expansions=344774117 cache_hit=3275379 cache_miss=235195 horizon_depth=1 horizon_avg=1.00 horizon_robots=51403 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=38 reroute_attempts=48624 reroutes_engaged=48325
+[ATLAS:PLAN] cycles=78 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3564380 astar_expansions=350000820 cache_hit=3331125 cache_miss=236482 horizon_depth=1 horizon_avg=1.00 horizon_robots=52776 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=39 reroute_attempts=49998 reroutes_engaged=49690
+[ATLAS:PLAN] cycles=79 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3621404 astar_expansions=355321987 cache_hit=3386871 cache_miss=237769 horizon_depth=1 horizon_avg=1.00 horizon_robots=54149 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=40 reroute_attempts=51372 reroutes_engaged=51055
+[ATLAS:PLAN] cycles=80 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3678428 astar_expansions=360510802 cache_hit=3442617 cache_miss=239056 horizon_depth=1 horizon_avg=1.00 horizon_robots=55522 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=41 reroute_attempts=52746 reroutes_engaged=52420
+[ATLAS:PLAN] cycles=81 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3735452 astar_expansions=365889365 cache_hit=3498363 cache_miss=240343 horizon_depth=1 horizon_avg=1.00 horizon_robots=56968 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=42 reroute_attempts=54193 reroutes_engaged=53858
+[ATLAS:PLAN] cycles=82 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3792476 astar_expansions=371267734 cache_hit=3554043 cache_miss=241696 horizon_depth=1 horizon_avg=1.00 horizon_robots=58353 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=43 reroute_attempts=55579 reroutes_engaged=55235
+[ATLAS:PLAN] cycles=83 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3849500 astar_expansions=376655672 cache_hit=3609781 cache_miss=242991 horizon_depth=1 horizon_avg=1.00 horizon_robots=59815 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=44 reroute_attempts=57042 reroutes_engaged=56689
+[ATLAS:PLAN] cycles=84 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3906524 astar_expansions=381673894 cache_hit=3665445 cache_miss=244360 horizon_depth=1 horizon_avg=1.00 horizon_robots=61113 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=45 reroute_attempts=58341 reroutes_engaged=57979
+[ATLAS:PLAN] cycles=85 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=3963548 astar_expansions=386961127 cache_hit=3721261 cache_miss=245577 horizon_depth=1 horizon_avg=1.00 horizon_robots=62486 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=46 reroute_attempts=59715 reroutes_engaged=59344
+[ATLAS:PLAN] cycles=86 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4020572 astar_expansions=392153782 cache_hit=3777007 cache_miss=246864 horizon_depth=1 horizon_avg=1.00 horizon_robots=63859 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=47 reroute_attempts=61089 reroutes_engaged=60709
+[ATLAS:PLAN] cycles=87 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4077596 astar_expansions=397374853 cache_hit=3832753 cache_miss=248151 horizon_depth=1 horizon_avg=1.00 horizon_robots=65232 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=48 reroute_attempts=62463 reroutes_engaged=62074
+[ATLAS:PLAN] cycles=88 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4134620 astar_expansions=402012275 cache_hit=3888499 cache_miss=249438 horizon_depth=1 horizon_avg=1.00 horizon_robots=66361 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=49 reroute_attempts=63593 reroutes_engaged=63195
+[ATLAS:PLAN] cycles=89 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4191644 astar_expansions=407374428 cache_hit=3944474 cache_miss=250496 horizon_depth=1 horizon_avg=1.00 horizon_robots=67920 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=50 reroute_attempts=65153 reroutes_engaged=64746
+[ATLAS:PLAN] cycles=90 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4248668 astar_expansions=412336746 cache_hit=4000043 cache_miss=251960 horizon_depth=1 horizon_avg=1.00 horizon_robots=69218 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=51 reroute_attempts=66452 reroutes_engaged=66036
+[ATLAS:PLAN] cycles=91 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4305692 astar_expansions=417493419 cache_hit=4055859 cache_miss=253177 horizon_depth=1 horizon_avg=1.00 horizon_robots=70591 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=52 reroute_attempts=67826 reroutes_engaged=67401
+[ATLAS:PLAN] cycles=92 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4362716 astar_expansions=422798202 cache_hit=4111605 cache_miss=254464 horizon_depth=1 horizon_avg=1.00 horizon_robots=71964 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=53 reroute_attempts=69200 reroutes_engaged=68766
+[ATLAS:PLAN] cycles=93 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4419740 astar_expansions=428098889 cache_hit=4167351 cache_miss=255751 horizon_depth=1 horizon_avg=1.00 horizon_robots=73337 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=54 reroute_attempts=70574 reroutes_engaged=70131
+[ATLAS:PLAN] cycles=94 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4476764 astar_expansions=433445656 cache_hit=4223097 cache_miss=257038 horizon_depth=1 horizon_avg=1.00 horizon_robots=74710 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=55 reroute_attempts=71948 reroutes_engaged=71496
+[ATLAS:PLAN] cycles=95 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4533788 astar_expansions=438738919 cache_hit=4278843 cache_miss=258325 horizon_depth=1 horizon_avg=1.00 horizon_robots=76083 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=56 reroute_attempts=73322 reroutes_engaged=72861
+[ATLAS:PLAN] cycles=96 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4590812 astar_expansions=443720469 cache_hit=4334589 cache_miss=259612 horizon_depth=1 horizon_avg=1.00 horizon_robots=77381 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=57 reroute_attempts=74621 reroutes_engaged=74151
+[ATLAS:PLAN] cycles=97 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4647836 astar_expansions=448950870 cache_hit=4390405 cache_miss=260829 horizon_depth=1 horizon_avg=1.00 horizon_robots=78754 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=58 reroute_attempts=75995 reroutes_engaged=75516
+[ATLAS:PLAN] cycles=98 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4704860 astar_expansions=454142757 cache_hit=4446151 cache_miss=262116 horizon_depth=1 horizon_avg=1.00 horizon_robots=80127 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=59 reroute_attempts=77369 reroutes_engaged=76881
+[ATLAS:PLAN] cycles=99 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4761884 astar_expansions=459250676 cache_hit=4501897 cache_miss=263403 horizon_depth=1 horizon_avg=1.00 horizon_robots=81500 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=60 reroute_attempts=78743 reroutes_engaged=78246
+[ATLAS:PLAN] cycles=100 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4818908 astar_expansions=464335555 cache_hit=4557643 cache_miss=264690 horizon_depth=1 horizon_avg=1.00 horizon_robots=82873 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=61 reroute_attempts=80117 reroutes_engaged=79611
+[ATLAS:PLAN] cycles=101 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4875932 astar_expansions=469381511 cache_hit=4613389 cache_miss=265977 horizon_depth=1 horizon_avg=1.00 horizon_robots=84187 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=62 reroute_attempts=81432 reroutes_engaged=80917
+[ATLAS:PLAN] cycles=102 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4932956 astar_expansions=474501089 cache_hit=4669190 cache_miss=267209 horizon_depth=1 horizon_avg=1.00 horizon_robots=85560 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=63 reroute_attempts=82806 reroutes_engaged=82282
+[ATLAS:PLAN] cycles=103 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=4989980 astar_expansions=479661488 cache_hit=4724936 cache_miss=268496 horizon_depth=1 horizon_avg=1.00 horizon_robots=86933 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=64 reroute_attempts=84180 reroutes_engaged=83647
+[ATLAS:PLAN] cycles=104 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5047004 astar_expansions=484899455 cache_hit=4780682 cache_miss=269783 horizon_depth=1 horizon_avg=1.00 horizon_robots=88306 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=65 reroute_attempts=85554 reroutes_engaged=85012
+[ATLAS:PLAN] cycles=105 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5104028 astar_expansions=490157134 cache_hit=4836428 cache_miss=271070 horizon_depth=1 horizon_avg=1.00 horizon_robots=89679 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=66 reroute_attempts=86928 reroutes_engaged=86377
+[ATLAS:PLAN] cycles=106 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5161052 astar_expansions=495390749 cache_hit=4892174 cache_miss=272357 horizon_depth=1 horizon_avg=1.00 horizon_robots=91052 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=67 reroute_attempts=88302 reroutes_engaged=87742
+[ATLAS:PLAN] cycles=107 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5218076 astar_expansions=500650988 cache_hit=4947920 cache_miss=273644 horizon_depth=1 horizon_avg=1.00 horizon_robots=92425 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=68 reroute_attempts=89676 reroutes_engaged=89107
+[ATLAS:PLAN] cycles=108 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5275100 astar_expansions=505926331 cache_hit=5003666 cache_miss=274931 horizon_depth=1 horizon_avg=1.00 horizon_robots=93798 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=69 reroute_attempts=91050 reroutes_engaged=90472
+[ATLAS:PLAN] cycles=109 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5332124 astar_expansions=511200650 cache_hit=5059412 cache_miss=276218 horizon_depth=1 horizon_avg=1.00 horizon_robots=95171 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=70 reroute_attempts=92424 reroutes_engaged=91837
+[ATLAS:PLAN] cycles=110 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5389148 astar_expansions=516487001 cache_hit=5115158 cache_miss=277505 horizon_depth=1 horizon_avg=1.00 horizon_robots=96544 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=71 reroute_attempts=93798 reroutes_engaged=93202
+[ATLAS:PLAN] cycles=111 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5446172 astar_expansions=521688616 cache_hit=5170904 cache_miss=278792 horizon_depth=1 horizon_avg=1.00 horizon_robots=97917 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=72 reroute_attempts=95172 reroutes_engaged=94567
+[ATLAS:PLAN] cycles=112 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5503196 astar_expansions=526964471 cache_hit=5226650 cache_miss=280079 horizon_depth=1 horizon_avg=1.00 horizon_robots=99290 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=73 reroute_attempts=96546 reroutes_engaged=95932
+[ATLAS:PLAN] cycles=113 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5560220 astar_expansions=532327267 cache_hit=5282396 cache_miss=281366 horizon_depth=1 horizon_avg=1.00 horizon_robots=100685 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=74 reroute_attempts=97942 reroutes_engaged=97319
+[ATLAS:PLAN] cycles=114 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5617244 astar_expansions=537696572 cache_hit=5338124 cache_miss=282671 horizon_depth=1 horizon_avg=1.00 horizon_robots=102080 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=75 reroute_attempts=99338 reroutes_engaged=98706
+[ATLAS:PLAN] cycles=115 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5674268 astar_expansions=543007153 cache_hit=5393852 cache_miss=283976 horizon_depth=1 horizon_avg=1.00 horizon_robots=103453 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=76 reroute_attempts=100712 reroutes_engaged=100071
+[ATLAS:PLAN] cycles=116 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5731292 astar_expansions=547992287 cache_hit=5449598 cache_miss=285263 horizon_depth=1 horizon_avg=1.00 horizon_robots=104751 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=77 reroute_attempts=102011 reroutes_engaged=101361
+[ATLAS:PLAN] cycles=117 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5788316 astar_expansions=553331009 cache_hit=5505414 cache_miss=286480 horizon_depth=1 horizon_avg=1.00 horizon_robots=106137 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=78 reroute_attempts=103398 reroutes_engaged=102739
+[ATLAS:PLAN] cycles=118 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5845340 astar_expansions=558608289 cache_hit=5561151 cache_miss=287776 horizon_depth=1 horizon_avg=1.00 horizon_robots=107510 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=79 reroute_attempts=104772 reroutes_engaged=104104
+[ATLAS:PLAN] cycles=119 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5902364 astar_expansions=563983047 cache_hit=5616897 cache_miss=289063 horizon_depth=1 horizon_avg=1.00 horizon_robots=108945 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=80 reroute_attempts=106208 reroutes_engaged=105531
+[ATLAS:PLAN] cycles=120 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=5959388 astar_expansions=569346703 cache_hit=5672586 cache_miss=290407 horizon_depth=1 horizon_avg=1.00 horizon_robots=110318 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=81 reroute_attempts=107582 reroutes_engaged=106896
+[ATLAS:PLAN] cycles=121 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6016412 astar_expansions=574719715 cache_hit=5728332 cache_miss=291694 horizon_depth=1 horizon_avg=1.00 horizon_robots=111745 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=82 reroute_attempts=109010 reroutes_engaged=108315
+[ATLAS:PLAN] cycles=122 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6073436 astar_expansions=579695309 cache_hit=5784029 cache_miss=293030 horizon_depth=1 horizon_avg=1.00 horizon_robots=113043 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=83 reroute_attempts=110309 reroutes_engaged=109605
+[ATLAS:PLAN] cycles=123 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6130460 astar_expansions=585034304 cache_hit=5839845 cache_miss=294247 horizon_depth=1 horizon_avg=1.00 horizon_robots=114432 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=84 reroute_attempts=111699 reroutes_engaged=110986
+[ATLAS:PLAN] cycles=124 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6187484 astar_expansions=590182759 cache_hit=5895579 cache_miss=295546 horizon_depth=1 horizon_avg=1.00 horizon_robots=115805 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=85 reroute_attempts=113073 reroutes_engaged=112351
+[ATLAS:PLAN] cycles=125 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6244508 astar_expansions=595445814 cache_hit=5951325 cache_miss=296833 horizon_depth=1 horizon_avg=1.00 horizon_robots=117178 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=86 reroute_attempts=114447 reroutes_engaged=113716
+[ATLAS:PLAN] cycles=126 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6301532 astar_expansions=600559365 cache_hit=6007071 cache_miss=298120 horizon_depth=1 horizon_avg=1.00 horizon_robots=118551 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=87 reroute_attempts=115821 reroutes_engaged=115081
+[ATLAS:PLAN] cycles=127 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6358556 astar_expansions=605581107 cache_hit=6062817 cache_miss=299407 horizon_depth=1 horizon_avg=1.00 horizon_robots=119849 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=88 reroute_attempts=117120 reroutes_engaged=116371
+[ATLAS:PLAN] cycles=128 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6415580 astar_expansions=610652532 cache_hit=6118633 cache_miss=300624 horizon_depth=1 horizon_avg=1.00 horizon_robots=121222 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=89 reroute_attempts=118494 reroutes_engaged=117736
+[ATLAS:PLAN] cycles=129 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6472604 astar_expansions=616012422 cache_hit=6174379 cache_miss=301911 horizon_depth=1 horizon_avg=1.00 horizon_robots=122606 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=90 reroute_attempts=119879 reroutes_engaged=119112
+[ATLAS:PLAN] cycles=130 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6529628 astar_expansions=621379842 cache_hit=6230118 cache_miss=303205 horizon_depth=1 horizon_avg=1.00 horizon_robots=124001 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=91 reroute_attempts=121275 reroutes_engaged=120499
+[ATLAS:PLAN] cycles=131 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6586652 astar_expansions=626754978 cache_hit=6285846 cache_miss=304510 horizon_depth=1 horizon_avg=1.00 horizon_robots=125414 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=92 reroute_attempts=122689 reroutes_engaged=121904
+[ATLAS:PLAN] cycles=132 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6643676 astar_expansions=632108350 cache_hit=6341557 cache_miss=305832 horizon_depth=1 horizon_avg=1.00 horizon_robots=126787 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=93 reroute_attempts=124063 reroutes_engaged=123269
+[ATLAS:PLAN] cycles=133 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6700700 astar_expansions=637470002 cache_hit=6397303 cache_miss=307119 horizon_depth=1 horizon_avg=1.00 horizon_robots=128177 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=94 reroute_attempts=125454 reroutes_engaged=124651
+[ATLAS:PLAN] cycles=134 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6757724 astar_expansions=642845252 cache_hit=6453036 cache_miss=308419 horizon_depth=1 horizon_avg=1.00 horizon_robots=129595 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=95 reroute_attempts=126873 reroutes_engaged=126061
+[ATLAS:PLAN] cycles=135 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6814748 astar_expansions=648218357 cache_hit=6508742 cache_miss=309746 horizon_depth=1 horizon_avg=1.00 horizon_robots=130981 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=96 reroute_attempts=128260 reroutes_engaged=127439
+[ATLAS:PLAN] cycles=136 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6871772 astar_expansions=653596615 cache_hit=6564479 cache_miss=311042 horizon_depth=1 horizon_avg=1.00 horizon_robots=132410 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=97 reroute_attempts=129690 reroutes_engaged=128860
+[ATLAS:PLAN] cycles=137 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6928796 astar_expansions=658860449 cache_hit=6620174 cache_miss=312380 horizon_depth=1 horizon_avg=1.00 horizon_robots=133783 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=98 reroute_attempts=131064 reroutes_engaged=130225
+[ATLAS:PLAN] cycles=138 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=6985820 astar_expansions=664226251 cache_hit=6675920 cache_miss=313667 horizon_depth=1 horizon_avg=1.00 horizon_robots=135193 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=99 reroute_attempts=132475 reroutes_engaged=131627
+[ATLAS:PLAN] cycles=139 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7042844 astar_expansions=669597388 cache_hit=6731634 cache_miss=314986 horizon_depth=1 horizon_avg=1.00 horizon_robots=136591 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=100 reroute_attempts=133874 reroutes_engaged=133017
+[ATLAS:PLAN] cycles=140 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7099868 astar_expansions=674973615 cache_hit=6787359 cache_miss=316294 horizon_depth=1 horizon_avg=1.00 horizon_robots=138006 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=101 reroute_attempts=135290 reroutes_engaged=134424
+[ATLAS:PLAN] cycles=141 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7156892 astar_expansions=680343923 cache_hit=6843068 cache_miss=317618 horizon_depth=1 horizon_avg=1.00 horizon_robots=139382 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=102 reroute_attempts=136667 reroutes_engaged=135792
+[ATLAS:PLAN] cycles=142 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7213916 astar_expansions=685718444 cache_hit=6898813 cache_miss=318906 horizon_depth=1 horizon_avg=1.00 horizon_robots=140809 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=103 reroute_attempts=138095 reroutes_engaged=137211
+[ATLAS:PLAN] cycles=143 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7270940 astar_expansions=690965047 cache_hit=6954510 cache_miss=320242 horizon_depth=1 horizon_avg=1.00 horizon_robots=142182 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=104 reroute_attempts=139469 reroutes_engaged=138576
+[ATLAS:PLAN] cycles=144 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7327964 astar_expansions=696334353 cache_hit=7010256 cache_miss=321529 horizon_depth=1 horizon_avg=1.00 horizon_robots=143596 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=105 reroute_attempts=140884 reroutes_engaged=139982
+[ATLAS:PLAN] cycles=145 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7384988 astar_expansions=701674736 cache_hit=7065966 cache_miss=322852 horizon_depth=1 horizon_avg=1.00 horizon_robots=144969 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=106 reroute_attempts=142258 reroutes_engaged=141347
+[ATLAS:PLAN] cycles=146 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7442012 astar_expansions=706790847 cache_hit=7121712 cache_miss=324139 horizon_depth=1 horizon_avg=1.00 horizon_robots=146342 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=107 reroute_attempts=143632 reroutes_engaged=142712
+[ATLAS:PLAN] cycles=147 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7499036 astar_expansions=711719405 cache_hit=7177458 cache_miss=325426 horizon_depth=1 horizon_avg=1.00 horizon_robots=147640 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=108 reroute_attempts=144931 reroutes_engaged=144002
+[ATLAS:PLAN] cycles=148 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7556060 astar_expansions=716708749 cache_hit=7233274 cache_miss=326643 horizon_depth=1 horizon_avg=1.00 horizon_robots=148938 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=109 reroute_attempts=146230 reroutes_engaged=145292
+[ATLAS:PLAN] cycles=149 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7613084 astar_expansions=721844942 cache_hit=7289090 cache_miss=327860 horizon_depth=1 horizon_avg=1.00 horizon_robots=150311 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=110 reroute_attempts=147604 reroutes_engaged=146657
+[ATLAS:PLAN] cycles=150 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7670108 astar_expansions=727053725 cache_hit=7344836 cache_miss=329147 horizon_depth=1 horizon_avg=1.00 horizon_robots=151684 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=111 reroute_attempts=148978 reroutes_engaged=148022
+[ATLAS:PLAN] cycles=151 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7727132 astar_expansions=732164204 cache_hit=7400582 cache_miss=330434 horizon_depth=1 horizon_avg=1.00 horizon_robots=153057 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=112 reroute_attempts=150352 reroutes_engaged=149387
+[ATLAS:PLAN] cycles=152 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7784156 astar_expansions=737399867 cache_hit=7456328 cache_miss=331721 horizon_depth=1 horizon_avg=1.00 horizon_robots=154430 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=113 reroute_attempts=151726 reroutes_engaged=150752
+[ATLAS:PLAN] cycles=153 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7841180 astar_expansions=742482186 cache_hit=7512074 cache_miss=333008 horizon_depth=1 horizon_avg=1.00 horizon_robots=155803 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=114 reroute_attempts=153100 reroutes_engaged=152117
+[ATLAS:PLAN] cycles=154 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7898204 astar_expansions=747843322 cache_hit=7567820 cache_miss=334295 horizon_depth=1 horizon_avg=1.00 horizon_robots=157189 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=115 reroute_attempts=154487 reroutes_engaged=153495
+[ATLAS:PLAN] cycles=155 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=7955228 astar_expansions=753209211 cache_hit=7623557 cache_miss=335591 horizon_depth=1 horizon_avg=1.00 horizon_robots=158575 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=116 reroute_attempts=155874 reroutes_engaged=154873
+[ATLAS:PLAN] cycles=156 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8012252 astar_expansions=758573379 cache_hit=7679294 cache_miss=336887 horizon_depth=1 horizon_avg=1.00 horizon_robots=159955 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=117 reroute_attempts=157255 reroutes_engaged=156245
+[ATLAS:PLAN] cycles=157 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8069276 astar_expansions=763937419 cache_hit=7735035 cache_miss=338179 horizon_depth=1 horizon_avg=1.00 horizon_robots=161338 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=118 reroute_attempts=158639 reroutes_engaged=157620
+[ATLAS:PLAN] cycles=158 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8126300 astar_expansions=768785865 cache_hit=7790774 cache_miss=339473 horizon_depth=1 horizon_avg=1.00 horizon_robots=162636 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=119 reroute_attempts=159938 reroutes_engaged=158910
+[ATLAS:PLAN] cycles=159 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8183324 astar_expansions=774005514 cache_hit=7846590 cache_miss=340690 horizon_depth=1 horizon_avg=1.00 horizon_robots=164009 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=120 reroute_attempts=161312 reroutes_engaged=160275
+[ATLAS:PLAN] cycles=160 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8240348 astar_expansions=779218649 cache_hit=7902336 cache_miss=341977 horizon_depth=1 horizon_avg=1.00 horizon_robots=165382 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=121 reroute_attempts=162686 reroutes_engaged=161640
+[ATLAS:PLAN] cycles=161 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8297372 astar_expansions=784453288 cache_hit=7958082 cache_miss=343264 horizon_depth=1 horizon_avg=1.00 horizon_robots=166755 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=122 reroute_attempts=164060 reroutes_engaged=163005
+[ATLAS:PLAN] cycles=162 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8354396 astar_expansions=789716855 cache_hit=8013828 cache_miss=344551 horizon_depth=1 horizon_avg=1.00 horizon_robots=168128 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=123 reroute_attempts=165434 reroutes_engaged=164370
+[ATLAS:PLAN] cycles=163 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8411420 astar_expansions=794844486 cache_hit=8069574 cache_miss=345838 horizon_depth=1 horizon_avg=1.00 horizon_robots=169501 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=124 reroute_attempts=166808 reroutes_engaged=165735
+[ATLAS:PLAN] cycles=164 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8468444 astar_expansions=800207675 cache_hit=8125320 cache_miss=347125 horizon_depth=1 horizon_avg=1.00 horizon_robots=170898 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=125 reroute_attempts=168206 reroutes_engaged=167124
+[ATLAS:PLAN] cycles=165 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8525468 astar_expansions=805573830 cache_hit=8181046 cache_miss=348432 horizon_depth=1 horizon_avg=1.00 horizon_robots=172279 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=126 reroute_attempts=169588 reroutes_engaged=168497
+[ATLAS:PLAN] cycles=166 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8582492 astar_expansions=810940687 cache_hit=8236786 cache_miss=349725 horizon_depth=1 horizon_avg=1.00 horizon_robots=173671 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=127 reroute_attempts=170981 reroutes_engaged=169881
+[ATLAS:PLAN] cycles=167 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8639516 astar_expansions=816309660 cache_hit=8292517 cache_miss=351027 horizon_depth=1 horizon_avg=1.00 horizon_robots=175067 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=128 reroute_attempts=172378 reroutes_engaged=171269
+[ATLAS:PLAN] cycles=168 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8696540 astar_expansions=821674976 cache_hit=8348244 cache_miss=352333 horizon_depth=1 horizon_avg=1.00 horizon_robots=176444 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=129 reroute_attempts=173756 reroutes_engaged=172638
+[ATLAS:PLAN] cycles=169 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8753564 astar_expansions=827048148 cache_hit=8403988 cache_miss=353622 horizon_depth=1 horizon_avg=1.00 horizon_robots=177859 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=130 reroute_attempts=175172 reroutes_engaged=174045
+[ATLAS:PLAN] cycles=170 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8810588 astar_expansions=832300942 cache_hit=8459697 cache_miss=354946 horizon_depth=1 horizon_avg=1.00 horizon_robots=179232 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=131 reroute_attempts=176546 reroutes_engaged=175410
+[ATLAS:PLAN] cycles=171 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8867612 astar_expansions=837652061 cache_hit=8515443 cache_miss=356233 horizon_depth=1 horizon_avg=1.00 horizon_robots=180605 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=132 reroute_attempts=177920 reroutes_engaged=176775
+[ATLAS:PLAN] cycles=172 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8924636 astar_expansions=843015488 cache_hit=8571189 cache_miss=357520 horizon_depth=1 horizon_avg=1.00 horizon_robots=182004 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=133 reroute_attempts=179320 reroutes_engaged=178166
+[ATLAS:PLAN] cycles=173 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=8981660 astar_expansions=848208001 cache_hit=8626913 cache_miss=358829 horizon_depth=1 horizon_avg=1.00 horizon_robots=183377 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=134 reroute_attempts=180694 reroutes_engaged=179531
+[ATLAS:PLAN] cycles=174 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=9038684 astar_expansions=853576178 cache_hit=8682659 cache_miss=360116 horizon_depth=1 horizon_avg=1.00 horizon_robots=184789 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=135 reroute_attempts=182107 reroutes_engaged=180935
+[ATLAS:PLAN] cycles=175 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=9095708 astar_expansions=858945271 cache_hit=8738371 cache_miss=361437 horizon_depth=1 horizon_avg=1.00 horizon_robots=186165 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=136 reroute_attempts=183484 reroutes_engaged=182303
+[ATLAS:PLAN] cycles=176 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=9152732 astar_expansions=864311818 cache_hit=8794116 cache_miss=362725 horizon_depth=1 horizon_avg=1.00 horizon_robots=187563 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=137 reroute_attempts=184883 reroutes_engaged=183693
+[ATLAS:PLAN] cycles=177 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=9209756 astar_expansions=869679503 cache_hit=8849841 cache_miss=364033 horizon_depth=1 horizon_avg=1.00 horizon_robots=188947 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=138 reroute_attempts=186268 reroutes_engaged=185069
+[ATLAS:PLAN] cycles=178 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=9266780 astar_expansions=875051792 cache_hit=8905580 cache_miss=365327 horizon_depth=1 horizon_avg=1.00 horizon_robots=190359 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=139 reroute_attempts=187681 reroutes_engaged=186473
+[ATLAS:PLAN] cycles=179 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=9323804 astar_expansions=880391435 cache_hit=8961292 cache_miss=366648 horizon_depth=1 horizon_avg=1.00 horizon_robots=191732 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=140 reroute_attempts=189055 reroutes_engaged=187838
+[ATLAS:PLAN] cycles=180 busy_after_deadline=0 tier=0 latency_ms_max=710 candidates=9380828 astar_expansions=885755202 cache_hit=9017038 cache_miss=367935 horizon_depth=1 horizon_avg=1.00 horizon_robots=193135 adaptive=0 cap=1
+[ATLAS:LIVE] repair=1 obstacle_permille=901 exact_inv=22 repaired=15 unresolved=7 inheritance=7 all_wait_streak_max=141 reroute_attempts=190459 reroutes_engaged=189233

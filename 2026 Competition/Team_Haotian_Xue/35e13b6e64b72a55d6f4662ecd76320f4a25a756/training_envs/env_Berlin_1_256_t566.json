@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/Berlin_1_256.map",
+    "agentFile": "agents/Berlin_1_256_t566.agents",
+    "teamSize": 566,
+    "taskFile": "tasks/Berlin_1_256_t566.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 3,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 251193,
+        "minDelay": 5,
+        "maxDelay": 14,
+        "eventModel": "bernoulli",
+        "pDelay": 0.00017,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

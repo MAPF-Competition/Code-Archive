@@ -1,0 +1,15 @@
+{
+    // CodeLLDB: richer variable views while stepping.
+    "lldb.evaluateForHovers": true,
+    "lldb.dereferencePointers": true,
+    "lldb.launch.expressions": "native",
+    // Keep the CMake Tools extension (if installed) from auto-configuring
+    // into a different build dir; tasks.json owns build-debug/.
+    "cmake.configureOnOpen": false,
+    // IntelliSense follows the Debug compile database.
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build-debug/compile_commands.json",
+    "C_Cpp.default.cppStandard": "c++17",
+    "files.associations": {
+        "*.h": "cpp"
+    }
+}

@@ -1,0 +1,11 @@
+// maze-32-32-2 — narrow corridor labyrinth, NOT a room-tree. Park 25%, run
+// 0.75N active (parked_research: maze-A +19%, maze-B +5%). Both tracks.
+// Receding-horizon PIBT ensemble (2026-07-02 farm, n=3 each): K=16 trials,
+// H=12-step lookahead, priority-diverse modes -> maze-A 184->200 (+8.7%),
+// maze-B 189->206 (+9.2%), both all-time bests. K=32 adds nothing.
+{
+  "LORR_ACTIVE_CAP": { "frac": 0.75 },
+  "LORR_SMALL_ENSK": 16,
+  "LORR_SMALL_ENSH": 12,
+  "LORR_SMALL_ENSMODE": 1
+}

@@ -1,0 +1,3 @@
+tests/unit/order_cut_ledger_test.cpp:78:8: error: no type named 'OrderSimulation' in namespace 'atlas'
+tests/unit/order_cut_ledger_test.cpp:82:7: error: no member named 'declare' in 'atlas::TemporalOrder'
+tests/unit/order_cut_ledger_test.cpp:83:14: error: no member named 'simulate_window' in 'atlas::TemporalOrder'

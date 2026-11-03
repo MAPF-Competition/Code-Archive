@@ -1,0 +1,4 @@
+{"tick":10,"agent":7,"layer":"pibt","event":"cands","data":{"current_loc":4,"target":8,"best_h":1,"cands":[{"loc":5,"h":2,"fallback_h":2,"rank":0},{"loc":7,"h":2,"fallback_h":2,"rank":1},{"loc":4,"h":3,"fallback_h":3,"rank":2}]}}
+{"tick":10,"agent":7,"layer":"guide","event":"path","data":{"start":4,"start_ori":0,"goal":8,"g":2,"op_flow":0,"vertex_flow":0,"path":[4,7,8]}}
+{"tick":10,"agent":7,"layer":"exec","event":"tick","data":{"x":1,"y":1,"ori":0,"cmd":0,"indelay":0,"counter":0,"goal":8,"act":1}}
+{"tick":11,"agent":7,"layer":"exec","event":"tick","data":{"x":1,"y":1,"ori":1,"cmd":0,"indelay":0,"counter":0,"goal":8,"act":0}}

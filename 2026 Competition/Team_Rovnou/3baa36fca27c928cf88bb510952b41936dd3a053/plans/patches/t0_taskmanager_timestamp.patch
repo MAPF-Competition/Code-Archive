@@ -1,0 +1,71 @@
+# T0 — TaskManager schedule timestamp contract (plan §4 T0, node T0-PACKAGE).
+# OWNER-APPLIED ONLY. inc/TaskManager.h and src/TaskManager.cpp are protected
+# framework files; no worker may apply this patch. Apply from the repo root
+# with: git apply plans/patches/t0_taskmanager_timestamp.patch
+#
+# Defect: TaskManager::curr_timestep is never initialized by the constructor,
+# and set_task_assignment() ignores its explicit `timestep` parameter,
+# stamping both planner_schedule and actual_schedule with the uninitialized
+# member. The first schedule publication happens BEFORE the first
+# update_tasks() call (CompetitionSystem.cpp simulate loop: set_task_assignment
+# at the top, update_tasks at the bottom), so every agent's FIRST schedule
+# entry is stamped with garbage. Observed in results/latest (3000-tick files):
+#   random  400/400 first = 926157361
+#   Boston  600/600 first = 909129004
+#   room    150/150 first = 1020054736
+#   maze      0/40  first = 0 (accidental zero; still an uninitialized read)
+#
+# Fix (minimal, two-part):
+#   1. inc/TaskManager.h: default-initialize the member (`int curr_timestep = 0;`)
+#      so any pre-update_tasks read (e.g. validate_task_assignment's
+#      curr_timestep+1 error stamps) is defined behavior.
+#   2. src/TaskManager.cpp: record planner_schedule and actual_schedule with the
+#      explicit `timestep` argument of set_task_assignment. The signature
+#      already carries `int timestep` and the only call site
+#      (CompetitionSystem.cpp:212) already passes
+#      simulator.get_curr_timestep(), so no call-site change is needed. The
+#      initial assignment is thereby deterministically stamped tick 0.
+#
+# Behavior-parity note for the owner: eval builds this framework. Mid-run,
+# curr_timestep (set by the previous loop iteration's update_tasks) equals the
+# publish tick whenever the simulator advances one tick per loop iteration, so
+# non-first stamps are unchanged in that regime; stamps differ only for (a) the
+# first publication (garbage -> 0) and (b) iterations where move() consumed
+# more than one tick (elapsed_tick > 1), where the member lags the true
+# publish tick. Compare against pristine upstream before applying.
+#
+# RED test draft (not registered in the build; RED at HEAD by design):
+# plans/patches/t0_taskmanager_timestamp_test.cpp
+diff -ru a/inc/TaskManager.h b/inc/TaskManager.h
+--- a/inc/TaskManager.h
++++ b/inc/TaskManager.h
+@@ -19,7 +19,7 @@
+ 
+     list<int> check_finished_tasks(vector<State>& states, int timestep);
+ 
+-    int curr_timestep;
++    int curr_timestep = 0;
+ 
+ 
+     // reveal new task
+diff -ru a/src/TaskManager.cpp b/src/TaskManager.cpp
+--- a/src/TaskManager.cpp
++++ b/src/TaskManager.cpp
+@@ -85,7 +85,7 @@
+     {
+         if (planner_schedule[a].empty() || assignment[a] != planner_schedule[a].back().second)
+         {
+-            planner_schedule[a].push_back(make_pair(curr_timestep,assignment[a]));
++            planner_schedule[a].push_back(make_pair(timestep,assignment[a]));
+         }
+     }
+     if (!validate_task_assignment(assignment)) //if the assignment is not valid, we will not update the current assignment and just return false
+@@ -132,7 +132,7 @@
+     {
+         if (actual_schedule[a].empty() || current_assignment[a] != actual_schedule[a].back().second)
+         {
+-            actual_schedule[a].push_back(make_pair(curr_timestep,current_assignment[a]));
++            actual_schedule[a].push_back(make_pair(timestep,current_assignment[a]));
+         }
+     }
+ 

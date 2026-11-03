@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/lak303d.map",
+    "agentFile": "agents/lak303d_t446.agents",
+    "teamSize": 446,
+    "taskFile": "tasks/lak303d_t446.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 6,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 783718,
+        "minDelay": 4,
+        "maxDelay": 13,
+        "eventModel": "bernoulli",
+        "pDelay": 0.00028,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.22,
+        "gaussStdRatio": 0.13
+    }
+}

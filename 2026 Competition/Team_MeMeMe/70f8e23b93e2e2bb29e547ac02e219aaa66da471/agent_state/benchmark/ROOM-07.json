@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/room-64-64-16.map",
+    "agentFile": "agents/ROOM-07.agents",
+    "teamSize": 933,
+    "taskFile": "tasks/ROOM-07.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR",
+    "agentCounter": 5,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 1619770510,
+        "minDelay": 42,
+        "maxDelay": 66,
+        "eventModel": "poisson",
+        "pDelay": 0.01199,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

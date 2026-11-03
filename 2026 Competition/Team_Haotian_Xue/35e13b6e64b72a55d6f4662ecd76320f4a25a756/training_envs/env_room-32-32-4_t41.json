@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/room-32-32-4.map",
+    "agentFile": "agents/room-32-32-4_t41.agents",
+    "teamSize": 41,
+    "taskFile": "tasks/room-32-32-4_t41.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 6,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 567294,
+        "minDelay": 5,
+        "maxDelay": 11,
+        "eventModel": "poisson",
+        "pDelay": 0.00048,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.38,
+        "gaussStdRatio": 0.16
+    }
+}

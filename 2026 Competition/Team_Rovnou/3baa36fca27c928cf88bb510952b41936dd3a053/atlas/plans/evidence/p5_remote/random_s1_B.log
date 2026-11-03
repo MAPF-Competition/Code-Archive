@@ -1,0 +1,606 @@
+[BUILD] stamp=da16ad9-20260712T082420Z
+[Knobs] reassign=on frozen_sched=off warehouse_custom=off fork_planner=on fork_exec=on delay_aware=off rovnou=off rovnou_slow=off rovnou_mid=off rovnou_fast=off rovnou_exec=off rovnou_window=off rovnou_region=off rovnou_exec_compat=on stage_trace=off rovnou_rot_commit=off rovnou_heat=off ori_h=off atlas_tax=off rovnou_deadline=off rovnou_guide_commit=off rovnou_head_only=off rovnou_turn_cost=off rovnou_portal=off rovnou_portal_price=off rovnou_portal_price_lambda=4 rovnou_kstar_init=0 rovnou_push_bound=4000 rovnou_staged_depth=3 rovnou_burst_threads=1 rovnou_flow_threads=1 rovnou_deadline_units_per_ms=20000 rovnou_flow_batch=0 atlas_tax_every=1 predict_hold=off exec_bypass=off btpg_switch=off planner_delay=off rot_rank=off fw_cap=on fw=on fw_realloc=off fw_noprice=off fw_jacobi=off fw_multistart=off fw_ms=-1 oracle=on goal_bfs=off goal_bfs_prefetch=off goal_bfs_prefetch_threads=3 alt_k=16 alt_sel=fp alt_subset=off orient=off lanes=off cap=0 epibt=off epibt_sa=off epibt_commit1=off epibt_flow_op=off epibt_straight_op=off epibt_tierot=off epibt_opsa=off epibt_opsa_tput=off epibt_age=off epibt_race=off race_mem_log=off epibt_race_k=0 guide_par=off guide_par_allowed=off guide_ms=-1 guide_share=off fw_replan_cap=0 rescue=off guide_transfer=off hier=off junc_reserve=off door_detour=off guide_admit=off guide_admit_fill=off prog_log=off skip_idle_guide=off epibt_dr=off epibt_jam=off restarts=off race_tput=off race_score=block race_writeback=off accept_log=off opgen_score_log=off route_eff=off errand_lt=off flowsum=off base_diversity=off restarts_par=off refine=off anneal_exec=off dyn_fleet=off sa=auto cong=off phi=on pibt_regret=off allpairs=off btpg_v2=off traffic=off anti_osc=off global_assign=off sched_orient=off idle_dwell=off lns=off lns_pushint=off lns_prio=static cost_shape=off sched_cong=off narrow=off early_finish=off task_age=off percell_cap=off mincost_flow=off steal_all=off gpu_dist=off gpu=off wlns=off plns=off coop=off async=off wlns_lacam=off mw_edge=on
+[Scheduler] Map: random-64-64-10.map 64x64 walkable=3687 corridor=218 ratio=0.0591267 agents=400 → CUSTOM
+[Scheduler] Pre-computed BFS: 3687/3687 cells COMPLETE → O(1) lookup
+[MapConfig] random guidance=off
+[GUIDE_BAKE] load=ok bucket=800
+[GUIDE_BAKE] tick=0 active_bucket=400 guide_astar_ms=5 fw_ms=3 flow_budget_ms=847 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=0 built=400 refined=800 chi_hits=401 off_path=735
+[GUIDE_BAKE] tick=0 active_bucket=400 guide_astar_ms=0 fw_ms=2 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=0 built=400 refined=800 chi_hits=506 off_path=792
+[GUIDE_BAKE] tick=10 active_bucket=400 guide_astar_ms=9 fw_ms=10 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=10 built=400 refined=800 chi_hits=518 off_path=724
+[GUIDE_BAKE] tick=20 active_bucket=400 guide_astar_ms=16 fw_ms=24 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=20 built=400 refined=800 chi_hits=646 off_path=587
+[GUIDE_BAKE] tick=30 active_bucket=400 guide_astar_ms=40 fw_ms=59 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=30 built=400 refined=800 chi_hits=637 off_path=554
+[GUIDE_BAKE] tick=40 active_bucket=400 guide_astar_ms=41 fw_ms=89 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=40 built=400 refined=800 chi_hits=637 off_path=695
+[GUIDE_BAKE] tick=50 active_bucket=400 guide_astar_ms=25 fw_ms=100 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=50 built=400 refined=800 chi_hits=719 off_path=805
+[GUIDE_BAKE] tick=60 active_bucket=400 guide_astar_ms=20 fw_ms=113 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=60 built=400 refined=800 chi_hits=647 off_path=834
+[GUIDE_BAKE] tick=70 active_bucket=400 guide_astar_ms=12 fw_ms=114 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=70 built=400 refined=800 chi_hits=661 off_path=941
+[GUIDE_BAKE] tick=80 active_bucket=400 guide_astar_ms=6 fw_ms=110 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=80 built=400 refined=800 chi_hits=692 off_path=952
+[GUIDE_BAKE] tick=90 active_bucket=400 guide_astar_ms=2 fw_ms=102 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=90 built=400 refined=800 chi_hits=690 off_path=930
+[GUIDE_BAKE] tick=100 active_bucket=400 guide_astar_ms=7 fw_ms=101 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=100 built=400 refined=800 chi_hits=655 off_path=936
+[GUIDE_BAKE] tick=110 active_bucket=400 guide_astar_ms=2 fw_ms=94 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=110 built=400 refined=800 chi_hits=731 off_path=921
+[GUIDE_BAKE] tick=120 active_bucket=400 guide_astar_ms=2 fw_ms=86 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=120 built=400 refined=800 chi_hits=715 off_path=952
+[GUIDE_BAKE] tick=130 active_bucket=400 guide_astar_ms=3 fw_ms=84 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=130 built=400 refined=800 chi_hits=710 off_path=933
+[GUIDE_BAKE] tick=140 active_bucket=400 guide_astar_ms=4 fw_ms=76 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=140 built=400 refined=800 chi_hits=775 off_path=954
+[GUIDE_BAKE] tick=150 active_bucket=400 guide_astar_ms=4 fw_ms=73 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=150 built=400 refined=800 chi_hits=716 off_path=947
+[GUIDE_BAKE] tick=160 active_bucket=400 guide_astar_ms=3 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=160 built=400 refined=800 chi_hits=694 off_path=900
+[GUIDE_BAKE] tick=170 active_bucket=400 guide_astar_ms=4 fw_ms=62 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=170 built=400 refined=800 chi_hits=760 off_path=950
+[GUIDE_BAKE] tick=180 active_bucket=400 guide_astar_ms=3 fw_ms=56 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=180 built=400 refined=800 chi_hits=755 off_path=880
+[GUIDE_BAKE] tick=190 active_bucket=400 guide_astar_ms=4 fw_ms=53 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=190 built=400 refined=800 chi_hits=727 off_path=900
+[GUIDE_BAKE] tick=200 active_bucket=400 guide_astar_ms=3 fw_ms=52 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=200 built=400 refined=800 chi_hits=710 off_path=858
+[GUIDE_BAKE] tick=210 active_bucket=400 guide_astar_ms=5 fw_ms=50 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=210 built=400 refined=800 chi_hits=704 off_path=887
+[GUIDE_BAKE] tick=220 active_bucket=400 guide_astar_ms=8 fw_ms=50 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=220 built=400 refined=800 chi_hits=682 off_path=880
+[GUIDE_BAKE] tick=230 active_bucket=400 guide_astar_ms=6 fw_ms=51 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=230 built=400 refined=800 chi_hits=662 off_path=909
+[GUIDE_BAKE] tick=240 active_bucket=400 guide_astar_ms=6 fw_ms=50 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=240 built=400 refined=800 chi_hits=714 off_path=875
+[GUIDE_BAKE] tick=250 active_bucket=400 guide_astar_ms=5 fw_ms=49 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=250 built=400 refined=800 chi_hits=670 off_path=830
+[GUIDE_BAKE] tick=260 active_bucket=400 guide_astar_ms=5 fw_ms=49 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=260 built=400 refined=800 chi_hits=758 off_path=865
+[GUIDE_BAKE] tick=270 active_bucket=400 guide_astar_ms=9 fw_ms=51 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=270 built=400 refined=800 chi_hits=707 off_path=854
+[GUIDE_BAKE] tick=280 active_bucket=400 guide_astar_ms=5 fw_ms=53 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=280 built=400 refined=800 chi_hits=710 off_path=865
+[GUIDE_BAKE] tick=290 active_bucket=400 guide_astar_ms=11 fw_ms=59 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=290 built=400 refined=800 chi_hits=697 off_path=858
+[GUIDE_BAKE] tick=300 active_bucket=400 guide_astar_ms=9 fw_ms=61 flow_budget_ms=878 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=300 built=400 refined=800 chi_hits=651 off_path=851
+[GUIDE_BAKE] tick=310 active_bucket=400 guide_astar_ms=12 fw_ms=61 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=310 built=400 refined=800 chi_hits=651 off_path=894
+[GUIDE_BAKE] tick=320 active_bucket=400 guide_astar_ms=7 fw_ms=62 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=320 built=400 refined=800 chi_hits=620 off_path=899
+[GUIDE_BAKE] tick=330 active_bucket=400 guide_astar_ms=6 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=330 built=400 refined=800 chi_hits=649 off_path=875
+[GUIDE_BAKE] tick=340 active_bucket=400 guide_astar_ms=7 fw_ms=60 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=340 built=400 refined=800 chi_hits=626 off_path=865
+[GUIDE_BAKE] tick=350 active_bucket=400 guide_astar_ms=7 fw_ms=59 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=350 built=400 refined=800 chi_hits=642 off_path=855
+[GUIDE_BAKE] tick=360 active_bucket=400 guide_astar_ms=11 fw_ms=66 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=360 built=400 refined=800 chi_hits=636 off_path=898
+[GUIDE_BAKE] tick=370 active_bucket=400 guide_astar_ms=6 fw_ms=63 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=370 built=400 refined=800 chi_hits=653 off_path=874
+[GUIDE_BAKE] tick=380 active_bucket=400 guide_astar_ms=6 fw_ms=63 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=380 built=400 refined=800 chi_hits=597 off_path=903
+[GUIDE_BAKE] tick=390 active_bucket=400 guide_astar_ms=7 fw_ms=63 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=390 built=400 refined=800 chi_hits=588 off_path=914
+[GUIDE_BAKE] tick=400 active_bucket=400 guide_astar_ms=6 fw_ms=61 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=400 built=400 refined=800 chi_hits=613 off_path=870
+[GUIDE_BAKE] tick=410 active_bucket=400 guide_astar_ms=11 fw_ms=64 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=410 built=400 refined=800 chi_hits=751 off_path=861
+[GUIDE_BAKE] tick=420 active_bucket=400 guide_astar_ms=6 fw_ms=62 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=420 built=400 refined=800 chi_hits=721 off_path=888
+[GUIDE_BAKE] tick=430 active_bucket=400 guide_astar_ms=9 fw_ms=64 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=430 built=400 refined=800 chi_hits=774 off_path=878
+[GUIDE_BAKE] tick=440 active_bucket=400 guide_astar_ms=8 fw_ms=63 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=440 built=400 refined=800 chi_hits=805 off_path=890
+[GUIDE_BAKE] tick=450 active_bucket=400 guide_astar_ms=8 fw_ms=68 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=450 built=400 refined=800 chi_hits=718 off_path=893
+[GUIDE_BAKE] tick=460 active_bucket=400 guide_astar_ms=7 fw_ms=65 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=460 built=400 refined=800 chi_hits=679 off_path=868
+[GUIDE_BAKE] tick=470 active_bucket=400 guide_astar_ms=9 fw_ms=64 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=470 built=400 refined=800 chi_hits=675 off_path=840
+[GUIDE_BAKE] tick=480 active_bucket=400 guide_astar_ms=10 fw_ms=64 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=480 built=400 refined=800 chi_hits=656 off_path=880
+[GUIDE_BAKE] tick=490 active_bucket=400 guide_astar_ms=12 fw_ms=73 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=490 built=400 refined=800 chi_hits=638 off_path=905
+[GUIDE_BAKE] tick=500 active_bucket=400 guide_astar_ms=7 fw_ms=71 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=500 built=400 refined=800 chi_hits=645 off_path=886
+[GUIDE_BAKE] tick=510 active_bucket=400 guide_astar_ms=9 fw_ms=71 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=510 built=400 refined=800 chi_hits=638 off_path=863
+[GUIDE_BAKE] tick=520 active_bucket=400 guide_astar_ms=12 fw_ms=77 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=520 built=400 refined=800 chi_hits=667 off_path=912
+[GUIDE_BAKE] tick=530 active_bucket=400 guide_astar_ms=5 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=530 built=400 refined=800 chi_hits=601 off_path=894
+[GUIDE_BAKE] tick=540 active_bucket=400 guide_astar_ms=5 fw_ms=71 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=540 built=400 refined=800 chi_hits=629 off_path=918
+[GUIDE_BAKE] tick=550 active_bucket=400 guide_astar_ms=6 fw_ms=71 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=550 built=400 refined=800 chi_hits=724 off_path=922
+[GUIDE_BAKE] tick=560 active_bucket=400 guide_astar_ms=6 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=560 built=400 refined=800 chi_hits=686 off_path=928
+[GUIDE_BAKE] tick=570 active_bucket=400 guide_astar_ms=6 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=570 built=400 refined=800 chi_hits=682 off_path=918
+[GUIDE_BAKE] tick=580 active_bucket=400 guide_astar_ms=8 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=580 built=400 refined=800 chi_hits=710 off_path=918
+[GUIDE_BAKE] tick=590 active_bucket=400 guide_astar_ms=2 fw_ms=64 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=590 built=400 refined=800 chi_hits=725 off_path=940
+[GUIDE_BAKE] tick=600 active_bucket=400 guide_astar_ms=7 fw_ms=64 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=600 built=400 refined=800 chi_hits=717 off_path=904
+[GUIDE_BAKE] tick=610 active_bucket=400 guide_astar_ms=6 fw_ms=63 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=610 built=400 refined=800 chi_hits=724 off_path=865
+[GUIDE_BAKE] tick=620 active_bucket=400 guide_astar_ms=13 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=620 built=400 refined=800 chi_hits=704 off_path=862
+[GUIDE_BAKE] tick=630 active_bucket=400 guide_astar_ms=3 fw_ms=66 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=630 built=400 refined=800 chi_hits=700 off_path=866
+[GUIDE_BAKE] tick=640 active_bucket=400 guide_astar_ms=9 fw_ms=70 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=640 built=400 refined=800 chi_hits=711 off_path=903
+[GUIDE_BAKE] tick=650 active_bucket=400 guide_astar_ms=9 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=650 built=400 refined=800 chi_hits=683 off_path=900
+[GUIDE_BAKE] tick=660 active_bucket=400 guide_astar_ms=7 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=660 built=400 refined=800 chi_hits=662 off_path=884
+[GUIDE_BAKE] tick=670 active_bucket=400 guide_astar_ms=7 fw_ms=69 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=670 built=400 refined=800 chi_hits=661 off_path=871
+[GUIDE_BAKE] tick=680 active_bucket=400 guide_astar_ms=7 fw_ms=69 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=680 built=400 refined=800 chi_hits=657 off_path=840
+[GUIDE_BAKE] tick=690 active_bucket=400 guide_astar_ms=11 fw_ms=72 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=690 built=400 refined=800 chi_hits=669 off_path=923
+[GUIDE_BAKE] tick=700 active_bucket=400 guide_astar_ms=5 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=700 built=400 refined=800 chi_hits=672 off_path=928
+[GUIDE_BAKE] tick=710 active_bucket=400 guide_astar_ms=8 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=710 built=400 refined=800 chi_hits=607 off_path=867
+[GUIDE_BAKE] tick=720 active_bucket=400 guide_astar_ms=10 fw_ms=77 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=720 built=400 refined=800 chi_hits=597 off_path=860
+[GUIDE_BAKE] tick=730 active_bucket=400 guide_astar_ms=8 fw_ms=80 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=730 built=400 refined=800 chi_hits=641 off_path=916
+[GUIDE_BAKE] tick=740 active_bucket=400 guide_astar_ms=9 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=740 built=400 refined=800 chi_hits=654 off_path=895
+[GUIDE_BAKE] tick=750 active_bucket=400 guide_astar_ms=4 fw_ms=71 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=750 built=400 refined=800 chi_hits=689 off_path=920
+[GUIDE_BAKE] tick=760 active_bucket=400 guide_astar_ms=6 fw_ms=70 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=760 built=400 refined=800 chi_hits=658 off_path=894
+[GUIDE_BAKE] tick=770 active_bucket=400 guide_astar_ms=10 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=770 built=400 refined=800 chi_hits=693 off_path=865
+[GUIDE_BAKE] tick=780 active_bucket=400 guide_astar_ms=8 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=780 built=400 refined=800 chi_hits=727 off_path=903
+[GUIDE_BAKE] tick=790 active_bucket=400 guide_astar_ms=3 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=790 built=400 refined=800 chi_hits=705 off_path=888
+[GUIDE_BAKE] tick=800 active_bucket=400 guide_astar_ms=3 fw_ms=63 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=800 built=400 refined=800 chi_hits=656 off_path=891
+[GUIDE_BAKE] tick=810 active_bucket=400 guide_astar_ms=6 fw_ms=63 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=810 built=400 refined=800 chi_hits=666 off_path=891
+[GUIDE_BAKE] tick=820 active_bucket=400 guide_astar_ms=8 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=820 built=400 refined=800 chi_hits=710 off_path=911
+[GUIDE_BAKE] tick=830 active_bucket=400 guide_astar_ms=5 fw_ms=63 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=830 built=400 refined=800 chi_hits=709 off_path=881
+[GUIDE_BAKE] tick=840 active_bucket=400 guide_astar_ms=7 fw_ms=62 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=840 built=400 refined=800 chi_hits=649 off_path=895
+[GUIDE_BAKE] tick=850 active_bucket=400 guide_astar_ms=6 fw_ms=62 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=850 built=400 refined=800 chi_hits=695 off_path=927
+[GUIDE_BAKE] tick=860 active_bucket=400 guide_astar_ms=9 fw_ms=66 flow_budget_ms=878 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=860 built=400 refined=800 chi_hits=595 off_path=924
+[GUIDE_BAKE] tick=870 active_bucket=400 guide_astar_ms=8 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=870 built=400 refined=800 chi_hits=671 off_path=890
+[GUIDE_BAKE] tick=880 active_bucket=400 guide_astar_ms=8 fw_ms=65 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=880 built=400 refined=800 chi_hits=704 off_path=866
+[GUIDE_BAKE] tick=890 active_bucket=400 guide_astar_ms=8 fw_ms=65 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=890 built=400 refined=800 chi_hits=663 off_path=894
+[GUIDE_BAKE] tick=900 active_bucket=400 guide_astar_ms=8 fw_ms=68 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=900 built=400 refined=800 chi_hits=627 off_path=919
+[GUIDE_BAKE] tick=910 active_bucket=400 guide_astar_ms=9 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=910 built=400 refined=800 chi_hits=620 off_path=891
+[GUIDE_BAKE] tick=920 active_bucket=400 guide_astar_ms=5 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=920 built=400 refined=800 chi_hits=636 off_path=873
+[GUIDE_BAKE] tick=930 active_bucket=400 guide_astar_ms=11 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=930 built=400 refined=800 chi_hits=636 off_path=868
+[GUIDE_BAKE] tick=940 active_bucket=400 guide_astar_ms=9 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=940 built=400 refined=800 chi_hits=639 off_path=856
+[GUIDE_BAKE] tick=950 active_bucket=400 guide_astar_ms=8 fw_ms=75 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=950 built=400 refined=800 chi_hits=632 off_path=911
+[GUIDE_BAKE] tick=960 active_bucket=400 guide_astar_ms=6 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=960 built=400 refined=800 chi_hits=607 off_path=894
+[GUIDE_BAKE] tick=970 active_bucket=400 guide_astar_ms=7 fw_ms=75 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=970 built=400 refined=800 chi_hits=663 off_path=893
+[GUIDE_BAKE] tick=980 active_bucket=400 guide_astar_ms=4 fw_ms=70 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=980 built=400 refined=800 chi_hits=629 off_path=850
+[GUIDE_BAKE] tick=990 active_bucket=400 guide_astar_ms=8 fw_ms=71 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=990 built=400 refined=800 chi_hits=601 off_path=888
+[GUIDE_BAKE] tick=1000 active_bucket=400 guide_astar_ms=7 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1000 built=400 refined=800 chi_hits=603 off_path=869
+[GUIDE_BAKE] tick=1010 active_bucket=400 guide_astar_ms=11 fw_ms=76 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1010 built=400 refined=800 chi_hits=642 off_path=921
+[GUIDE_BAKE] tick=1020 active_bucket=400 guide_astar_ms=5 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1020 built=400 refined=800 chi_hits=627 off_path=932
+[GUIDE_BAKE] tick=1030 active_bucket=400 guide_astar_ms=3 fw_ms=67 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1030 built=400 refined=800 chi_hits=684 off_path=885
+[GUIDE_BAKE] tick=1040 active_bucket=400 guide_astar_ms=9 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1040 built=400 refined=800 chi_hits=677 off_path=903
+[GUIDE_BAKE] tick=1050 active_bucket=400 guide_astar_ms=12 fw_ms=75 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1050 built=400 refined=800 chi_hits=646 off_path=875
+[GUIDE_BAKE] tick=1060 active_bucket=400 guide_astar_ms=8 fw_ms=75 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1060 built=400 refined=800 chi_hits=624 off_path=905
+[GUIDE_BAKE] tick=1070 active_bucket=400 guide_astar_ms=7 fw_ms=75 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1070 built=400 refined=800 chi_hits=667 off_path=891
+[GUIDE_BAKE] tick=1080 active_bucket=400 guide_astar_ms=5 fw_ms=74 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1080 built=400 refined=800 chi_hits=700 off_path=885
+[GUIDE_BAKE] tick=1090 active_bucket=400 guide_astar_ms=6 fw_ms=73 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1090 built=400 refined=800 chi_hits=662 off_path=913
+[GUIDE_BAKE] tick=1100 active_bucket=400 guide_astar_ms=8 fw_ms=73 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1100 built=400 refined=800 chi_hits=644 off_path=928
+[GUIDE_BAKE] tick=1110 active_bucket=400 guide_astar_ms=7 fw_ms=73 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1110 built=400 refined=800 chi_hits=641 off_path=892
+[GUIDE_BAKE] tick=1120 active_bucket=400 guide_astar_ms=4 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1120 built=400 refined=800 chi_hits=689 off_path=929
+[GUIDE_BAKE] tick=1130 active_bucket=400 guide_astar_ms=12 fw_ms=75 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1130 built=400 refined=800 chi_hits=695 off_path=898
+[GUIDE_BAKE] tick=1140 active_bucket=400 guide_astar_ms=8 fw_ms=70 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1140 built=400 refined=800 chi_hits=673 off_path=882
+[GUIDE_BAKE] tick=1150 active_bucket=400 guide_astar_ms=4 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1150 built=400 refined=800 chi_hits=715 off_path=896
+[GUIDE_BAKE] tick=1160 active_bucket=400 guide_astar_ms=9 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1160 built=400 refined=800 chi_hits=653 off_path=919
+[GUIDE_BAKE] tick=1170 active_bucket=400 guide_astar_ms=6 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1170 built=400 refined=800 chi_hits=656 off_path=903
+[GUIDE_BAKE] tick=1180 active_bucket=400 guide_astar_ms=4 fw_ms=64 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1180 built=400 refined=800 chi_hits=683 off_path=872
+[GUIDE_BAKE] tick=1190 active_bucket=400 guide_astar_ms=9 fw_ms=66 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1190 built=400 refined=800 chi_hits=745 off_path=923
+[GUIDE_BAKE] tick=1200 active_bucket=400 guide_astar_ms=9 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1200 built=400 refined=800 chi_hits=712 off_path=904
+[GUIDE_BAKE] tick=1210 active_bucket=400 guide_astar_ms=6 fw_ms=69 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1210 built=400 refined=800 chi_hits=717 off_path=891
+[GUIDE_BAKE] tick=1220 active_bucket=400 guide_astar_ms=8 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1220 built=400 refined=800 chi_hits=631 off_path=912
+[GUIDE_BAKE] tick=1230 active_bucket=400 guide_astar_ms=10 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1230 built=400 refined=800 chi_hits=660 off_path=907
+[GUIDE_BAKE] tick=1240 active_bucket=400 guide_astar_ms=7 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1240 built=400 refined=800 chi_hits=651 off_path=890
+[GUIDE_BAKE] tick=1250 active_bucket=400 guide_astar_ms=7 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1250 built=400 refined=800 chi_hits=629 off_path=864
+[GUIDE_BAKE] tick=1260 active_bucket=400 guide_astar_ms=8 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1260 built=400 refined=800 chi_hits=623 off_path=857
+[GUIDE_BAKE] tick=1270 active_bucket=400 guide_astar_ms=9 fw_ms=75 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1270 built=400 refined=800 chi_hits=728 off_path=867
+[GUIDE_BAKE] tick=1280 active_bucket=400 guide_astar_ms=10 fw_ms=78 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1280 built=400 refined=800 chi_hits=764 off_path=908
+[GUIDE_BAKE] tick=1290 active_bucket=400 guide_astar_ms=7 fw_ms=77 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1290 built=400 refined=800 chi_hits=697 off_path=907
+[GUIDE_BAKE] tick=1300 active_bucket=400 guide_astar_ms=7 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1300 built=400 refined=800 chi_hits=696 off_path=897
+[GUIDE_BAKE] tick=1310 active_bucket=400 guide_astar_ms=6 fw_ms=73 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1310 built=400 refined=800 chi_hits=641 off_path=897
+[GUIDE_BAKE] tick=1320 active_bucket=400 guide_astar_ms=10 fw_ms=75 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1320 built=400 refined=800 chi_hits=546 off_path=898
+[GUIDE_BAKE] tick=1330 active_bucket=400 guide_astar_ms=4 fw_ms=72 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1330 built=400 refined=800 chi_hits=560 off_path=906
+[GUIDE_BAKE] tick=1340 active_bucket=400 guide_astar_ms=7 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1340 built=400 refined=800 chi_hits=608 off_path=899
+[GUIDE_BAKE] tick=1350 active_bucket=400 guide_astar_ms=5 fw_ms=68 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1350 built=400 refined=800 chi_hits=614 off_path=918
+[GUIDE_BAKE] tick=1360 active_bucket=400 guide_astar_ms=5 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1360 built=400 refined=800 chi_hits=672 off_path=896
+[GUIDE_BAKE] tick=1370 active_bucket=400 guide_astar_ms=10 fw_ms=70 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1370 built=400 refined=800 chi_hits=673 off_path=921
+[GUIDE_BAKE] tick=1380 active_bucket=400 guide_astar_ms=3 fw_ms=66 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1380 built=400 refined=800 chi_hits=648 off_path=912
+[GUIDE_BAKE] tick=1390 active_bucket=400 guide_astar_ms=6 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1390 built=400 refined=800 chi_hits=641 off_path=912
+[GUIDE_BAKE] tick=1400 active_bucket=400 guide_astar_ms=7 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1400 built=400 refined=800 chi_hits=642 off_path=878
+[GUIDE_BAKE] tick=1410 active_bucket=400 guide_astar_ms=5 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1410 built=400 refined=800 chi_hits=655 off_path=870
+[GUIDE_BAKE] tick=1420 active_bucket=400 guide_astar_ms=7 fw_ms=66 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1420 built=400 refined=800 chi_hits=690 off_path=911
+[GUIDE_BAKE] tick=1430 active_bucket=400 guide_astar_ms=5 fw_ms=70 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1430 built=400 refined=800 chi_hits=714 off_path=878
+[GUIDE_BAKE] tick=1440 active_bucket=400 guide_astar_ms=15 fw_ms=78 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1440 built=400 refined=800 chi_hits=679 off_path=902
+[GUIDE_BAKE] tick=1450 active_bucket=400 guide_astar_ms=8 fw_ms=75 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1450 built=400 refined=800 chi_hits=712 off_path=932
+[GUIDE_BAKE] tick=1460 active_bucket=400 guide_astar_ms=4 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1460 built=400 refined=800 chi_hits=674 off_path=859
+[GUIDE_BAKE] tick=1470 active_bucket=400 guide_astar_ms=10 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1470 built=400 refined=800 chi_hits=644 off_path=899
+[GUIDE_BAKE] tick=1480 active_bucket=400 guide_astar_ms=9 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1480 built=400 refined=800 chi_hits=609 off_path=906
+[GUIDE_BAKE] tick=1490 active_bucket=400 guide_astar_ms=5 fw_ms=69 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1490 built=400 refined=800 chi_hits=713 off_path=907
+[GUIDE_BAKE] tick=1500 active_bucket=400 guide_astar_ms=7 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1500 built=400 refined=800 chi_hits=749 off_path=880
+[GUIDE_BAKE] tick=1510 active_bucket=400 guide_astar_ms=4 fw_ms=64 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1510 built=400 refined=800 chi_hits=753 off_path=894
+[GUIDE_BAKE] tick=1520 active_bucket=400 guide_astar_ms=7 fw_ms=64 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1520 built=400 refined=800 chi_hits=654 off_path=877
+[GUIDE_BAKE] tick=1530 active_bucket=400 guide_astar_ms=6 fw_ms=64 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1530 built=400 refined=800 chi_hits=626 off_path=905
+[GUIDE_BAKE] tick=1540 active_bucket=400 guide_astar_ms=6 fw_ms=63 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1540 built=400 refined=800 chi_hits=664 off_path=890
+[GUIDE_BAKE] tick=1550 active_bucket=400 guide_astar_ms=7 fw_ms=61 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1550 built=400 refined=800 chi_hits=656 off_path=898
+[GUIDE_BAKE] tick=1560 active_bucket=400 guide_astar_ms=12 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1560 built=400 refined=800 chi_hits=661 off_path=888
+[GUIDE_BAKE] tick=1570 active_bucket=400 guide_astar_ms=11 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1570 built=400 refined=800 chi_hits=691 off_path=882
+[GUIDE_BAKE] tick=1580 active_bucket=400 guide_astar_ms=5 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1580 built=400 refined=800 chi_hits=612 off_path=860
+[GUIDE_BAKE] tick=1590 active_bucket=400 guide_astar_ms=5 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1590 built=400 refined=800 chi_hits=674 off_path=862
+[GUIDE_BAKE] tick=1600 active_bucket=400 guide_astar_ms=4 fw_ms=65 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1600 built=400 refined=800 chi_hits=690 off_path=880
+[GUIDE_BAKE] tick=1610 active_bucket=400 guide_astar_ms=9 fw_ms=68 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1610 built=400 refined=800 chi_hits=684 off_path=928
+[GUIDE_BAKE] tick=1620 active_bucket=400 guide_astar_ms=6 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1620 built=400 refined=800 chi_hits=704 off_path=878
+[GUIDE_BAKE] tick=1630 active_bucket=400 guide_astar_ms=7 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1630 built=400 refined=800 chi_hits=683 off_path=879
+[GUIDE_BAKE] tick=1640 active_bucket=400 guide_astar_ms=7 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1640 built=400 refined=800 chi_hits=636 off_path=922
+[GUIDE_BAKE] tick=1650 active_bucket=400 guide_astar_ms=8 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1650 built=400 refined=800 chi_hits=639 off_path=858
+[GUIDE_BAKE] tick=1660 active_bucket=400 guide_astar_ms=7 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1660 built=400 refined=800 chi_hits=623 off_path=846
+[GUIDE_BAKE] tick=1670 active_bucket=400 guide_astar_ms=12 fw_ms=74 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1670 built=400 refined=800 chi_hits=604 off_path=875
+[GUIDE_BAKE] tick=1680 active_bucket=400 guide_astar_ms=9 fw_ms=73 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1680 built=400 refined=800 chi_hits=708 off_path=917
+[GUIDE_BAKE] tick=1690 active_bucket=400 guide_astar_ms=5 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1690 built=400 refined=800 chi_hits=655 off_path=869
+[GUIDE_BAKE] tick=1700 active_bucket=400 guide_astar_ms=4 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1700 built=400 refined=800 chi_hits=653 off_path=872
+[GUIDE_BAKE] tick=1710 active_bucket=400 guide_astar_ms=9 fw_ms=66 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1710 built=400 refined=800 chi_hits=678 off_path=867
+[GUIDE_BAKE] tick=1720 active_bucket=400 guide_astar_ms=9 fw_ms=68 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1720 built=400 refined=800 chi_hits=688 off_path=905
+[GUIDE_BAKE] tick=1730 active_bucket=400 guide_astar_ms=5 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1730 built=400 refined=800 chi_hits=725 off_path=922
+[GUIDE_BAKE] tick=1740 active_bucket=400 guide_astar_ms=5 fw_ms=63 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1740 built=400 refined=800 chi_hits=698 off_path=901
+[GUIDE_BAKE] tick=1750 active_bucket=400 guide_astar_ms=6 fw_ms=61 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1750 built=400 refined=800 chi_hits=617 off_path=896
+[GUIDE_BAKE] tick=1760 active_bucket=400 guide_astar_ms=5 fw_ms=59 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1760 built=400 refined=800 chi_hits=589 off_path=874
+[GUIDE_BAKE] tick=1770 active_bucket=400 guide_astar_ms=6 fw_ms=58 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1770 built=400 refined=800 chi_hits=622 off_path=905
+[GUIDE_BAKE] tick=1780 active_bucket=400 guide_astar_ms=6 fw_ms=58 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1780 built=400 refined=800 chi_hits=610 off_path=886
+[GUIDE_BAKE] tick=1790 active_bucket=400 guide_astar_ms=3 fw_ms=55 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1790 built=400 refined=800 chi_hits=608 off_path=916
+[GUIDE_BAKE] tick=1800 active_bucket=400 guide_astar_ms=7 fw_ms=55 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1800 built=400 refined=800 chi_hits=630 off_path=873
+[GUIDE_BAKE] tick=1810 active_bucket=400 guide_astar_ms=5 fw_ms=55 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1810 built=400 refined=800 chi_hits=634 off_path=875
+[GUIDE_BAKE] tick=1820 active_bucket=400 guide_astar_ms=7 fw_ms=56 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1820 built=400 refined=800 chi_hits=669 off_path=902
+[GUIDE_BAKE] tick=1830 active_bucket=400 guide_astar_ms=10 fw_ms=60 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1830 built=400 refined=800 chi_hits=608 off_path=924
+[GUIDE_BAKE] tick=1840 active_bucket=400 guide_astar_ms=9 fw_ms=64 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1840 built=400 refined=800 chi_hits=597 off_path=908
+[GUIDE_BAKE] tick=1850 active_bucket=400 guide_astar_ms=7 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1850 built=400 refined=800 chi_hits=619 off_path=889
+[GUIDE_BAKE] tick=1860 active_bucket=400 guide_astar_ms=10 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1860 built=400 refined=800 chi_hits=560 off_path=860
+[GUIDE_BAKE] tick=1870 active_bucket=400 guide_astar_ms=8 fw_ms=71 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1870 built=400 refined=800 chi_hits=624 off_path=848
+[GUIDE_BAKE] tick=1880 active_bucket=400 guide_astar_ms=10 fw_ms=74 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1880 built=400 refined=800 chi_hits=579 off_path=864
+[GUIDE_BAKE] tick=1890 active_bucket=400 guide_astar_ms=9 fw_ms=77 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1890 built=400 refined=800 chi_hits=602 off_path=898
+[GUIDE_BAKE] tick=1900 active_bucket=400 guide_astar_ms=7 fw_ms=76 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1900 built=400 refined=800 chi_hits=560 off_path=858
+[GUIDE_BAKE] tick=1910 active_bucket=400 guide_astar_ms=7 fw_ms=75 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1910 built=400 refined=800 chi_hits=659 off_path=882
+[GUIDE_BAKE] tick=1920 active_bucket=400 guide_astar_ms=7 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1920 built=400 refined=800 chi_hits=658 off_path=852
+[GUIDE_BAKE] tick=1930 active_bucket=400 guide_astar_ms=11 fw_ms=79 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1930 built=400 refined=800 chi_hits=646 off_path=879
+[GUIDE_BAKE] tick=1940 active_bucket=400 guide_astar_ms=9 fw_ms=82 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1940 built=400 refined=800 chi_hits=613 off_path=855
+[GUIDE_BAKE] tick=1950 active_bucket=400 guide_astar_ms=12 fw_ms=87 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1950 built=400 refined=800 chi_hits=665 off_path=921
+[GUIDE_BAKE] tick=1960 active_bucket=400 guide_astar_ms=8 fw_ms=86 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1960 built=400 refined=800 chi_hits=719 off_path=910
+[GUIDE_BAKE] tick=1970 active_bucket=400 guide_astar_ms=5 fw_ms=84 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1970 built=400 refined=800 chi_hits=677 off_path=911
+[GUIDE_BAKE] tick=1980 active_bucket=400 guide_astar_ms=7 fw_ms=83 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1980 built=400 refined=800 chi_hits=707 off_path=896
+[GUIDE_BAKE] tick=1990 active_bucket=400 guide_astar_ms=5 fw_ms=82 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=1990 built=400 refined=800 chi_hits=720 off_path=877
+[GUIDE_BAKE] tick=2000 active_bucket=400 guide_astar_ms=6 fw_ms=79 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2000 built=400 refined=800 chi_hits=676 off_path=893
+[GUIDE_BAKE] tick=2010 active_bucket=400 guide_astar_ms=7 fw_ms=85 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2010 built=400 refined=800 chi_hits=627 off_path=917
+[GUIDE_BAKE] tick=2020 active_bucket=400 guide_astar_ms=6 fw_ms=84 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2020 built=400 refined=800 chi_hits=664 off_path=919
+[GUIDE_BAKE] tick=2030 active_bucket=400 guide_astar_ms=5 fw_ms=82 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2030 built=400 refined=800 chi_hits=662 off_path=893
+[GUIDE_BAKE] tick=2040 active_bucket=400 guide_astar_ms=9 fw_ms=73 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2040 built=400 refined=800 chi_hits=633 off_path=854
+[GUIDE_BAKE] tick=2050 active_bucket=400 guide_astar_ms=6 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2050 built=400 refined=800 chi_hits=656 off_path=894
+[GUIDE_BAKE] tick=2060 active_bucket=400 guide_astar_ms=12 fw_ms=78 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2060 built=400 refined=800 chi_hits=642 off_path=899
+[GUIDE_BAKE] tick=2070 active_bucket=400 guide_astar_ms=8 fw_ms=77 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2070 built=400 refined=800 chi_hits=707 off_path=924
+[GUIDE_BAKE] tick=2080 active_bucket=400 guide_astar_ms=6 fw_ms=77 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2080 built=400 refined=800 chi_hits=711 off_path=913
+[GUIDE_BAKE] tick=2090 active_bucket=400 guide_astar_ms=8 fw_ms=77 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2090 built=400 refined=800 chi_hits=727 off_path=885
+[GUIDE_BAKE] tick=2100 active_bucket=400 guide_astar_ms=7 fw_ms=78 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2100 built=400 refined=800 chi_hits=703 off_path=898
+[GUIDE_BAKE] tick=2110 active_bucket=400 guide_astar_ms=5 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2110 built=400 refined=800 chi_hits=682 off_path=905
+[GUIDE_BAKE] tick=2120 active_bucket=400 guide_astar_ms=9 fw_ms=77 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2120 built=400 refined=800 chi_hits=675 off_path=912
+[GUIDE_BAKE] tick=2130 active_bucket=400 guide_astar_ms=6 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2130 built=400 refined=800 chi_hits=680 off_path=927
+[GUIDE_BAKE] tick=2140 active_bucket=400 guide_astar_ms=5 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2140 built=400 refined=800 chi_hits=694 off_path=908
+[GUIDE_BAKE] tick=2150 active_bucket=400 guide_astar_ms=8 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2150 built=400 refined=800 chi_hits=646 off_path=896
+[GUIDE_BAKE] tick=2160 active_bucket=400 guide_astar_ms=6 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2160 built=400 refined=800 chi_hits=691 off_path=882
+[GUIDE_BAKE] tick=2170 active_bucket=400 guide_astar_ms=6 fw_ms=69 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2170 built=400 refined=800 chi_hits=710 off_path=923
+[GUIDE_BAKE] tick=2180 active_bucket=400 guide_astar_ms=4 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2180 built=400 refined=800 chi_hits=688 off_path=916
+[GUIDE_BAKE] tick=2190 active_bucket=400 guide_astar_ms=8 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2190 built=400 refined=800 chi_hits=684 off_path=923
+[GUIDE_BAKE] tick=2200 active_bucket=400 guide_astar_ms=6 fw_ms=65 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2200 built=400 refined=800 chi_hits=650 off_path=882
+[GUIDE_BAKE] tick=2210 active_bucket=400 guide_astar_ms=11 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2210 built=400 refined=800 chi_hits=662 off_path=882
+[GUIDE_BAKE] tick=2220 active_bucket=400 guide_astar_ms=7 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2220 built=400 refined=800 chi_hits=640 off_path=871
+[GUIDE_BAKE] tick=2230 active_bucket=400 guide_astar_ms=7 fw_ms=71 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2230 built=400 refined=800 chi_hits=688 off_path=913
+[GUIDE_BAKE] tick=2240 active_bucket=400 guide_astar_ms=3 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2240 built=400 refined=800 chi_hits=705 off_path=905
+[GUIDE_BAKE] tick=2250 active_bucket=400 guide_astar_ms=7 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2250 built=400 refined=800 chi_hits=629 off_path=908
+[GUIDE_BAKE] tick=2260 active_bucket=400 guide_astar_ms=8 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2260 built=400 refined=800 chi_hits=619 off_path=903
+[GUIDE_BAKE] tick=2270 active_bucket=400 guide_astar_ms=8 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2270 built=400 refined=800 chi_hits=618 off_path=869
+[GUIDE_BAKE] tick=2280 active_bucket=400 guide_astar_ms=9 fw_ms=72 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2280 built=400 refined=800 chi_hits=585 off_path=882
+[GUIDE_BAKE] tick=2290 active_bucket=400 guide_astar_ms=6 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2290 built=400 refined=800 chi_hits=557 off_path=880
+[GUIDE_BAKE] tick=2300 active_bucket=400 guide_astar_ms=8 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2300 built=400 refined=800 chi_hits=594 off_path=874
+[GUIDE_BAKE] tick=2310 active_bucket=400 guide_astar_ms=3 fw_ms=67 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2310 built=400 refined=800 chi_hits=621 off_path=924
+[GUIDE_BAKE] tick=2320 active_bucket=400 guide_astar_ms=6 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2320 built=400 refined=800 chi_hits=684 off_path=880
+[GUIDE_BAKE] tick=2330 active_bucket=400 guide_astar_ms=8 fw_ms=66 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2330 built=400 refined=800 chi_hits=723 off_path=950
+[GUIDE_BAKE] tick=2340 active_bucket=400 guide_astar_ms=2 fw_ms=63 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2340 built=400 refined=800 chi_hits=679 off_path=939
+[GUIDE_BAKE] tick=2350 active_bucket=400 guide_astar_ms=3 fw_ms=58 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2350 built=400 refined=800 chi_hits=694 off_path=930
+[GUIDE_BAKE] tick=2360 active_bucket=400 guide_astar_ms=5 fw_ms=56 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2360 built=400 refined=800 chi_hits=665 off_path=891
+[GUIDE_BAKE] tick=2370 active_bucket=400 guide_astar_ms=7 fw_ms=57 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2370 built=400 refined=800 chi_hits=705 off_path=878
+[GUIDE_BAKE] tick=2380 active_bucket=400 guide_astar_ms=7 fw_ms=59 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2380 built=400 refined=800 chi_hits=689 off_path=844
+[GUIDE_BAKE] tick=2390 active_bucket=400 guide_astar_ms=8 fw_ms=60 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2390 built=400 refined=800 chi_hits=674 off_path=875
+[GUIDE_BAKE] tick=2400 active_bucket=400 guide_astar_ms=6 fw_ms=59 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2400 built=400 refined=800 chi_hits=667 off_path=884
+[GUIDE_BAKE] tick=2410 active_bucket=400 guide_astar_ms=9 fw_ms=62 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2410 built=400 refined=800 chi_hits=615 off_path=895
+[GUIDE_BAKE] tick=2420 active_bucket=400 guide_astar_ms=4 fw_ms=59 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2420 built=400 refined=800 chi_hits=655 off_path=895
+[GUIDE_BAKE] tick=2430 active_bucket=400 guide_astar_ms=6 fw_ms=60 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2430 built=400 refined=800 chi_hits=678 off_path=947
+[GUIDE_BAKE] tick=2440 active_bucket=400 guide_astar_ms=9 fw_ms=65 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2440 built=400 refined=800 chi_hits=669 off_path=943
+[GUIDE_BAKE] tick=2450 active_bucket=400 guide_astar_ms=7 fw_ms=63 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2450 built=400 refined=800 chi_hits=649 off_path=859
+[GUIDE_BAKE] tick=2460 active_bucket=400 guide_astar_ms=4 fw_ms=61 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2460 built=400 refined=800 chi_hits=551 off_path=885
+[GUIDE_BAKE] tick=2470 active_bucket=400 guide_astar_ms=4 fw_ms=58 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2470 built=400 refined=800 chi_hits=640 off_path=877
+[GUIDE_BAKE] tick=2480 active_bucket=400 guide_astar_ms=9 fw_ms=62 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2480 built=400 refined=800 chi_hits=660 off_path=881
+[GUIDE_BAKE] tick=2490 active_bucket=400 guide_astar_ms=14 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2490 built=400 refined=800 chi_hits=609 off_path=870
+[GUIDE_BAKE] tick=2500 active_bucket=400 guide_astar_ms=6 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2500 built=400 refined=800 chi_hits=620 off_path=872
+[GUIDE_BAKE] tick=2510 active_bucket=400 guide_astar_ms=6 fw_ms=70 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2510 built=400 refined=800 chi_hits=607 off_path=851
+[GUIDE_BAKE] tick=2520 active_bucket=400 guide_astar_ms=10 fw_ms=73 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2520 built=400 refined=800 chi_hits=616 off_path=887
+[GUIDE_BAKE] tick=2530 active_bucket=400 guide_astar_ms=12 fw_ms=78 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2530 built=400 refined=800 chi_hits=645 off_path=879
+[GUIDE_BAKE] tick=2540 active_bucket=400 guide_astar_ms=6 fw_ms=75 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2540 built=400 refined=800 chi_hits=588 off_path=899
+[GUIDE_BAKE] tick=2550 active_bucket=400 guide_astar_ms=9 fw_ms=75 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2550 built=400 refined=800 chi_hits=615 off_path=904
+[GUIDE_BAKE] tick=2560 active_bucket=400 guide_astar_ms=7 fw_ms=75 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2560 built=400 refined=800 chi_hits=618 off_path=903
+[GUIDE_BAKE] tick=2570 active_bucket=400 guide_astar_ms=5 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2570 built=400 refined=800 chi_hits=669 off_path=879
+[GUIDE_BAKE] tick=2580 active_bucket=400 guide_astar_ms=10 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2580 built=400 refined=800 chi_hits=654 off_path=903
+[GUIDE_BAKE] tick=2590 active_bucket=400 guide_astar_ms=5 fw_ms=78 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2590 built=400 refined=800 chi_hits=605 off_path=871
+[GUIDE_BAKE] tick=2600 active_bucket=400 guide_astar_ms=12 fw_ms=83 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2600 built=400 refined=800 chi_hits=648 off_path=876
+[GUIDE_BAKE] tick=2610 active_bucket=400 guide_astar_ms=8 fw_ms=77 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2610 built=400 refined=800 chi_hits=645 off_path=916
+[GUIDE_BAKE] tick=2620 active_bucket=400 guide_astar_ms=5 fw_ms=73 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2620 built=400 refined=800 chi_hits=658 off_path=938
+[GUIDE_BAKE] tick=2630 active_bucket=400 guide_astar_ms=4 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2630 built=400 refined=800 chi_hits=668 off_path=921
+[GUIDE_BAKE] tick=2640 active_bucket=400 guide_astar_ms=7 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2640 built=400 refined=800 chi_hits=657 off_path=924
+[GUIDE_BAKE] tick=2650 active_bucket=400 guide_astar_ms=8 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2650 built=400 refined=800 chi_hits=676 off_path=914
+[GUIDE_BAKE] tick=2660 active_bucket=400 guide_astar_ms=7 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2660 built=400 refined=800 chi_hits=638 off_path=896
+[GUIDE_BAKE] tick=2670 active_bucket=400 guide_astar_ms=9 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2670 built=400 refined=800 chi_hits=593 off_path=871
+[GUIDE_BAKE] tick=2680 active_bucket=400 guide_astar_ms=8 fw_ms=73 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2680 built=400 refined=800 chi_hits=619 off_path=833
+[GUIDE_BAKE] tick=2690 active_bucket=400 guide_astar_ms=7 fw_ms=73 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2690 built=400 refined=800 chi_hits=709 off_path=903
+[GUIDE_BAKE] tick=2700 active_bucket=400 guide_astar_ms=5 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2700 built=400 refined=800 chi_hits=636 off_path=872
+[GUIDE_BAKE] tick=2710 active_bucket=400 guide_astar_ms=6 fw_ms=69 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2710 built=400 refined=800 chi_hits=654 off_path=917
+[GUIDE_BAKE] tick=2720 active_bucket=400 guide_astar_ms=5 fw_ms=66 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2720 built=400 refined=800 chi_hits=575 off_path=897
+[GUIDE_BAKE] tick=2730 active_bucket=400 guide_astar_ms=6 fw_ms=68 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2730 built=400 refined=800 chi_hits=574 off_path=906
+[GUIDE_BAKE] tick=2740 active_bucket=400 guide_astar_ms=9 fw_ms=67 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2740 built=400 refined=800 chi_hits=590 off_path=903
+[GUIDE_BAKE] tick=2750 active_bucket=400 guide_astar_ms=7 fw_ms=70 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2750 built=400 refined=800 chi_hits=616 off_path=846
+[GUIDE_BAKE] tick=2760 active_bucket=400 guide_astar_ms=7 fw_ms=68 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2760 built=400 refined=800 chi_hits=581 off_path=812
+[GUIDE_BAKE] tick=2770 active_bucket=400 guide_astar_ms=15 fw_ms=78 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2770 built=400 refined=800 chi_hits=619 off_path=856
+[GUIDE_BAKE] tick=2780 active_bucket=400 guide_astar_ms=8 fw_ms=77 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2780 built=400 refined=800 chi_hits=661 off_path=875
+[GUIDE_BAKE] tick=2790 active_bucket=400 guide_astar_ms=11 fw_ms=81 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2790 built=400 refined=800 chi_hits=655 off_path=888
+[GUIDE_BAKE] tick=2800 active_bucket=400 guide_astar_ms=10 fw_ms=85 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2800 built=400 refined=800 chi_hits=677 off_path=930
+[GUIDE_BAKE] tick=2810 active_bucket=400 guide_astar_ms=4 fw_ms=79 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2810 built=400 refined=800 chi_hits=675 off_path=916
+[GUIDE_BAKE] tick=2820 active_bucket=400 guide_astar_ms=7 fw_ms=80 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2820 built=400 refined=800 chi_hits=631 off_path=868
+[GUIDE_BAKE] tick=2830 active_bucket=400 guide_astar_ms=8 fw_ms=81 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2830 built=400 refined=800 chi_hits=619 off_path=912
+[GUIDE_BAKE] tick=2840 active_bucket=400 guide_astar_ms=7 fw_ms=80 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2840 built=400 refined=800 chi_hits=625 off_path=912
+[GUIDE_BAKE] tick=2850 active_bucket=400 guide_astar_ms=9 fw_ms=83 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2850 built=400 refined=800 chi_hits=603 off_path=922
+[GUIDE_BAKE] tick=2860 active_bucket=400 guide_astar_ms=5 fw_ms=78 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2860 built=400 refined=800 chi_hits=649 off_path=941
+[GUIDE_BAKE] tick=2870 active_bucket=400 guide_astar_ms=10 fw_ms=80 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2870 built=400 refined=800 chi_hits=620 off_path=912
+[GUIDE_BAKE] tick=2880 active_bucket=400 guide_astar_ms=5 fw_ms=80 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2880 built=400 refined=800 chi_hits=699 off_path=897
+[GUIDE_BAKE] tick=2890 active_bucket=400 guide_astar_ms=6 fw_ms=79 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2890 built=400 refined=800 chi_hits=646 off_path=901
+[GUIDE_BAKE] tick=2900 active_bucket=400 guide_astar_ms=12 fw_ms=82 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2900 built=400 refined=800 chi_hits=677 off_path=927
+[GUIDE_BAKE] tick=2910 active_bucket=400 guide_astar_ms=6 fw_ms=80 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2910 built=400 refined=800 chi_hits=636 off_path=877
+[GUIDE_BAKE] tick=2920 active_bucket=400 guide_astar_ms=7 fw_ms=78 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2920 built=400 refined=800 chi_hits=688 off_path=908
+[GUIDE_BAKE] tick=2930 active_bucket=400 guide_astar_ms=7 fw_ms=77 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2930 built=400 refined=800 chi_hits=666 off_path=917
+[GUIDE_BAKE] tick=2940 active_bucket=400 guide_astar_ms=8 fw_ms=80 flow_budget_ms=879 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2940 built=400 refined=800 chi_hits=763 off_path=934
+[GUIDE_BAKE] tick=2950 active_bucket=400 guide_astar_ms=1 fw_ms=73 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2950 built=400 refined=800 chi_hits=726 off_path=933
+[GUIDE_BAKE] tick=2960 active_bucket=400 guide_astar_ms=6 fw_ms=72 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2960 built=400 refined=800 chi_hits=696 off_path=889
+[GUIDE_BAKE] tick=2970 active_bucket=400 guide_astar_ms=6 fw_ms=71 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2970 built=400 refined=800 chi_hits=623 off_path=886
+[GUIDE_BAKE] tick=2980 active_bucket=400 guide_astar_ms=10 fw_ms=74 flow_budget_ms=880 freed_budget_ms=0 static=1 fw_skipped=0 live_pricing=1
+[PHI] t=2980 built=400 refined=800 chi_hits=650 off_path=871

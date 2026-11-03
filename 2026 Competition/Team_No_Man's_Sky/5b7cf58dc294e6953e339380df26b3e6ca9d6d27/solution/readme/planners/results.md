@@ -1,0 +1,873 @@
+# Замеры: planner mode × planner type × scenario family
+
+Систематическое сравнение режимов планировщика (`LORR_PLANNER_MODE`) для
+планеров EPIBTX-семейства на трёх семействах сценариев. **Этот файл — индекс**;
+подробные таблицы вынесены в `results_*.md` (раздел разросся, см. ссылки ниже).
+
+## Per-test override SYNC_STEP — A/B на малых картах (2026-06-27, EPIBTX(4) d4)
+
+Валидация per-test config override (`test_config_override` в `utils/config.hpp`):
+малые карты флипаются STEP → SYNC_STEP. A/B `--env-sweep LORR_TEST_OVERRIDES=0,1`
+(0 = STEP baseline, 1 = SYNC override) на `--planners EPIBTX(4) --schedulers CONFIG
+--guidances CONFIG --scenarios simple tunel dense maze room --parallel 64 --threads 1
+--steps 10000`. Парное сравнение (оба режима на одном сценарии), 50 сценариев.
+
+| группа | STEP | SYNC | Δ% | вердикт (vs шум) |
+|---|---:|---:|---:|---|
+| simple | 799 | **1014** | **+26.9%** | SYNC, вне шума |
+| tunel | 4404 | **4834** | **+9.8%** | SYNC, вне шума |
+| maze (13) | 11377 | **12145** | **+6.8%** | SYNC нетто (per-cell шумно ±7-14%; eval maze-A/B +15.8%) |
+| room (12) | 20123 | **20437** | +1.6% | ≈нейтрал (room-шум ±2.5-5%; eval room-A/B +9.1%) |
+| **rand** | **61305** | 54812 | **−10.6%** | **STEP** (rand-C −19.2%, rand-D −7.2%, rand-A −4.4%; вне шума) |
+| TOTAL | 98008 | 93242 | −4.9% | total тащит вниз rand (⅔ абс. объёма) |
+
+**Вывод:** SYNC выигрывает simple/tunel/maze (eval) и нейтрален на room; **rand на d4
+регрессирует** — ровно d4-эффект из этого файла («mode×depth: maze-A/B+room-A/B+rand-A/B/C/D STEP→d4, SYNC→d3»).
+**Решение: rand исключён из override (→ STEP), simple/tunel/maze/room → SYNC.**
+Итог такого конфига = `SYNC(simple+tunel+maze+room) + STEP(rand)` = 99735 vs all-STEP
+98008 = **+1.8%**. ⚠ Один A/B-прогон; тест на EPIBTX(4) (не на LNS-флагмане — там
+results.md ниже показывал всю maze-A/B+room-A/B+rand-A/B/C/D → STEP при d4, проверить отдельно если флагман=LNS).
+
+> 📄 **Полная matrix EPIBTX/EPIBTX_LNS × d3/d4 × STEP/SYNC_STEP на всех малых картах
+> (per-group + per-scenario):** [`depth_mode_matrix_2026-06-27.md`](depth_mode_matrix_2026-06-27.md).
+> Вывод: **depth — рычаг.** simple/tunel → SYNC на всех; dense (maze/room/rand) **d3 → SYNC**
+> (выигрывает всё, Σ LNS +5.5%), **d4 → STEP** (rand коллапсит на SYNC: +53-60%). Лучший
+> малый конфиг = **d3 + SYNC_STEP**. ⚠ STEP смещён oversubscribe'ом (p64 async-worker) — STEP-победы надёжны.
+
+> 📄 **Та же matrix на fulfill** (warehouse, p4×t16 БЕЗ oversubscribe — честно) — в том же
+> файле [`depth_mode_matrix_2026-06-27.md`](depth_mode_matrix_2026-06-27.md) (секция «fulfill»).
+> **Зеркало малых: fulfill → STEP во ВСЕХ 24 ячейках** (Σ STEP +13÷38%). d4+SYNC на warehouse =
+> коллапс (fulfill-A/C −55÷63%). Лучший fulfill = **EPIBTX_LNS·STEP**. Подтверждает гейт
+> «SYNC на малых, STEP на fulfill» — override прав, что FULFILL_A/B/C не флипает.
+
+## EPIBT depth-sweep на текущем коде — EPIBTX + LNS (2026-06-26, planning-5)
+Полный разбор: [`epibt_depth_research_2026-06-26.md`](epibt_depth_research_2026-06-26.md). STEP флагман,
+10k, p64×t1 (small) / p4×t16 (fulfill), within-run `--env-sweep LORR_EPIBT_DEPTH`.
+
+**Лучшая глубина (вывод):**
+- **Малые карты → d4** (сдвиг с d3-дефолта на текущем коде, ВНЕ шума, 2 прогона + кросс-валидация
+  2026-06-25): EPIBTX maze-A/B+room-A/B+rand-A/B/C/D **+5.5%** / tunel **+7.6%** (ALL 70204 vs d3 66524); LNS·STEP maze-A/B+room-A/B+rand-A/B/C/D **+6.6%**,
+  ALL 84469 (+8.3%). simple нечувствителен (шум). solve_ms-цена d4 ×1.9 (maze-A/B+room-A/B+rand-A/B/C/D 14→26мс).
+- **tunel любит глубину:** EPIBTX d4; **LNS монотонно глубже = лучше (d6 +52.7%)**.
+- **fulfill (warehouse):** EPIBTX → нейтрален (navigation-limited): A/B d3/d4/d5 в ±2% (шум), d5 A −6.6%,
+  d4 режет schErr 448→191. **EPIBTX_LNS fulfill-A → d3 строго** (d4 −11.9%, d5 −24.7%, мой прогон ≈
+  2026-06-25 d4 −12.5%; budget-bound: глубже base морит LNS-свипы); fulfill-B плоско. Лучший fulfill = d3.
+- **mode×depth (LNS):** maze-A/B+room-A/B+rand-A/B/C/D STEP→d4, SYNC→d3 (знак переворачивается режимом).
+- **d5 нигде не оптимум; d6 коллапс на maze-A/B+room-A/B+rand-A/B/C/D у обоих** (LNS budget-starved −76÷95%; SYNC rand-C SIGSEGV;
+  plain EPIBTX wall-explosion). **LNS·d4 = лучший общий small-конфиг (ALL 84469, +20% над EPIBTX·d4).**
+- **Кандидат:** сменить дефолт d3→d4 на малых (нужно eval-подтверждение orz/iron/bos + учёт wall ×1.9).
+
+## Refactor-верификация EPIBTX·STEP (2026-06-24, сервер 96 ядер)
+
+После рефактора epibtx-подсистемы (split `epibtx.cpp` → internal.hpp + score/build/solve,
+вынос вариантов lns/micro/tick/snapshot/pepibtx в свои папки, миграция env-кнобов в
+`config.hpp`, `Timer` вместо `steady_clock::now()`, вывод через `LOG(...)`, causal_pibt
+`ASSERT`) + смена kDefaults `planner.type` **PEPIBTX_LNS → EPIBTX**. Сборка `lifelong` зелёная,
+0 ошибок компиляции (весь пул).
+
+**Конфиг:** EPIBTX · STEP · depth 3 · op_inherit=1 · scheduler TOPK_HUNGARIAN_GREEDY/BACKGROUND ·
+executor PRIORITY_TPG · guidance DISABLE · stuck/dijkstra `random_only=true` (planning-3) ·
+10000 тиков · `run_remote.sh --scenarios simple tunel maze-A maze-B room-A room-B rand-A rand-B rand-C rand-D --parallel 64 --threads 1` ·
+сервер 96 ядер / 193 GB.
+
+| группа | finished (2026-06-24) | EPIBTX·STEP baseline (2026-06-22, results_per_scenario) | Δ |
+|---|---|---|---|
+| simple | 802 | 839 | −4.4% |
+| tunel | 4103 | 4219 | −2.7% |
+| maze-A/B+room-A/B+rand-A/B/C/D | **55057** | 51956 | **+6.0%** |
+| **Σ** | **59962** | **57014** | **+5.2%** |
+
+schedule errors: **25** (rand-C 2, rand-D 23); остальные 27 сценариев = 0; tunnel-28=0 (как в baseline).
+
+**⚠️ Сравнение конфаундится — это НЕ чистый refactor-A/B.** Между baseline (2026-06-22) и сейчас
+изменилось 3 вещи: (1) `stuck_random_only`/`dijkstra_random_only` false→true (planning-3,
+2026-06-24, **не рефактор**) — раньше штрафы ВКЛ везде, теперь только на RANDOM → меняет
+simple/tunel/maze/room; (2) сервер 64→96 ядер; (3) `--parallel` 16→64. EPIBTX·STEP — anytime+async,
+`finished` зависит от wall-clock компьюта на тик → машина и параллельность влияют.
+
+**Вердикт: рефактор EPIBTX не сломал — byte-identical by construction.** `git diff config.hpp`
+показывает единственное изменение поведенческого дефолта — `.type`; прочие правки — чистая
+реорганизация (split/перенос/LOG/Timer/ASSERT), алгоритм/дефолты не тронуты. Числа в ожидаемом
+диапазоне EPIBTX·STEP, формы по картам совпадают, структурных регрессий нет. Дельты vs baseline =
+planning-3 гейты + смена машины/параллельности, не рефактор. Для чистого byte-identical нужен
+old-vs-new бинарь на ОДНОЙ машине/конфиге.
+
+## STEP vs SYNC_STEP на текущем флагмане EPIBTX_LNS (2026-06-25, сервер 96 ядер)
+
+> 📄 **Полный самодостаточный разбор (контекст + per-scenario таблицы d3/d4 × оба режима + механизм +
+> карта-гейт):** [`step_sync_depth_matrix_2026-06-25.md`](step_sync_depth_matrix_2026-06-25.md).
+> Ниже — краткая выжимка.
+
+A/B `LORR_PLANNER_MODE=STEP,SYNC_STEP` (env-sweep, одна команда) на ТЕКУЩЕМ kDefault
+(`planner.type=EPIBTX_LNS`, резервация mask=51, depth=3, scheduler TOPK_HUNGARIAN_GREEDY,
+executor PRIORITY_TPG, guidance ENABLE — всё CONFIG). 10k тиков, реальный pDelay,
+`--parallel 64 --threads 1` (запрос юзера; 96 ядер → не oversubscribe). Команда:
+`run_remote.sh --scenarios simple tunel maze-A maze-B room-A room-B rand-A rand-B rand-C rand-D --threads 1 --parallel 64 --env-sweep LORR_PLANNER_MODE=STEP,SYNC_STEP`.
+
+| группа | STEP | SYNC_STEP | Δ% | STEP wall | SYNC wall |
+|---|---:|---:|---:|---:|---:|
+| simple | 983 | **1184** | **+20.4%** | ~895 s | ~81 s |
+| tunel | 4808 | **5278** | **+9.8%** | ~938 s | ~161 s |
+| maze-A/B+room-A/B+rand-A/B/C/D | 72838 | **76037** | **+4.4%** | ~900–966 s | ~82–311 s |
+| **Σ29** | 78629 | **82499** | **+4.9%** | — | — |
+
+Крайности: simple-8 3→**48**, tunnel-24 192→**304** (+58%), tunnel-26 70→**122** (+74%),
+rand-B +9.0%. Регрессий вне шума нет.
+
+**Вердикт: SYNC_STEP побеждает STEP на всех трёх группах** — throughput +5…+20% и wall в 3–11× ниже.
+Двойная причина: (1) STEP async-worker планирует на предсказанном состоянии, `pos_miss=95–100%` с
+реальными delays → горизонт под неверный мир (= E2 «predicted-state» в `BENCHMARK_BASELINES.md`);
+(2) `EPIBTX_LNS` budget-bound — в async-worker крутит весь plan-budget непрерывно (avg step
+**89 ms** vs SYNC **8 ms** на simple-1) → wall взрывается, SYNC LNS выходит рано. Подтверждает
+кампанию 2026-06-22 (EPIBTX_LNS: SYNC_STEP 72285 > STEP 68225) и orz-оптимум (SYNC_STEP +33%).
+Зеркало — fulfill (STEP > SYNC, predicted-committed = качество). **Гейт: SYNC_STEP вне warehouse,
+STEP на fulfill.** ⚠ Замечен устаревший комментарий `info.hpp:240` «Дефолт: DEFAULT» — реальный
+kDefault `config.hpp` = `STEP`; истина по коду.
+
+### depth=4 — режим × глубина взаимодействуют (2026-06-25)
+
+Тот же A/B + `--env-sweep LORR_EPIBT_DEPTH=4`. rc=0, wall 972s.
+
+| группа | STEP d4 | SYNC d4 | Δ(SYNC/STEP) | лучший из 4 (d3/d4 × mode) |
+|---|---:|---:|---:|---|
+| simple | 1028 | **1265** | +23.1% | SYNC·d4 **1265** |
+| tunel | 5555 | **6484** | +16.7% | SYNC·d4 **6484** |
+| maze-A/B+room-A/B+rand-A/B/C/D | **78101** | 68997 | −11.7% (STEP!) | STEP·d4 **78101** |
+| Σ29 | **84684** | 76746 | −9.4% | — |
+
+**depth=4 vs depth=3:** STEP +7.7% ALL (maze-A/B+room-A/B+rand-A/B/C/D +7.2% — глубина помогает STEP везде); SYNC maze-A/B+room-A/B+rand-A/B/C/D
+**−9.3%** (глубина ВРЕДИТ SYNC на maze-A/B+room-A/B+rand-A/B/C/D → ALL −7.0%). Все 4 rand на d4 в пользу STEP (+7.6…+17.8%).
+
+**Вывод: на maze-A/B+room-A/B+rand-A/B/C/D знак переворачивается с глубиной.** d3 → SYNC лучший; **d4 → STEP лучший** (STEP·d4
+= глобальный maze-A/B+room-A/B+rand-A/B/C/D-максимум). simple/tunel — SYNC лучший на обеих глубинах. Механизм (= depth-sweep
+2026-06-20): LNS budget-bound любит мелкую глубину → в SYNC·d4 EPIBT-solve дороже, меньше
+LNS-итераций, maze-A/B+room-A/B+rand-A/B/C/D проседает; STEP async-worker от глубокого горизонта на плотных rand выигрывает
+(исторический «EPIBTX STEP +20% maze-A/B+room-A/B+rand-A/B/C/D»). Гейт: simple/tunel → SYNC_STEP (d3-4); maze-A/B+room-A/B+rand-A/B/C/D → SYNC при d3 /
+**STEP при d4** (лучший maze-A/B+room-A/B+rand-A/B/C/D-вариант, но +900s wall = practical-риск eval-таймлимита; d4·STEP vs
+d3·SYNC +2.7% на грани шума → 3-run median для submission).
+
+### fulfill-A/B (warehouse, КРУПНЫЕ карты) — STEP vs SYNC_STEP × depth (2026-06-25)
+
+Отдельный прогон p4×t16 (fulfill тяжёлые), 10k, реальный delay, budget config (A=5000/B=900ms).
+
+| тест | STEP·d3 | SYNC·d3 | STEP·d4 | SYNC·d4 | лучший |
+|---|---:|---:|---:|---:|---|
+| fulfill-A (10000 аг) | **22997** | 17627 | 20123 | 12650 | STEP·d3 |
+| fulfill-B (5000 аг) | 35042 | 30822 | **35193** | 29157 | STEP·d4≈d3 |
+
+**Знак ПРОТИВОПОЛОЖЕН мелким картам — на warehouse STEP доминирует:** A STEP·d3 **+30.5%** над SYNC·d3
+(d4 +59%), B **+13.7%** (d4 +20.7%). **depth=4 не окупается:** A d4 хуже d3 (STEP −12.5%, SYNC −28%);
+B d4≈d3 (шум). **SYNC нестабилен на fulfill-A:** schedule errors 581(d3)/335(d4) vs STEP 1–3
+(синхронный solve не успевает за 10000 агентов → заморозка). Sanity vs эталон 2026-06-22: STEP·d3
+A 22997≈21419, B 35042≈34546 — совпало. **Лучший fulfill = STEP·d3.** Полный разбор:
+[`step_sync_depth_matrix_2026-06-25.md`](step_sync_depth_matrix_2026-06-25.md).
+
+## EPIBTX solve_passes / single-pass (2026-06-26, planning-6)
+Полный разбор: [`epibtx_solve_passes_2026-06-26.md`](epibtx_solve_passes_2026-06-26.md). Новый флаг
+`LORR_EPIBTX_SINGLE_PASS=1` (default-off, байт-в-байт) форсит один EPIBTX::solve() вместо multi-pass
+(default solve_passes=4, score-gated).
+
+**Вывод: single_pass НЕ окупается.** Within-run A/B sp=0,1:
+- **EPIBTX small −19.3%** (ALL Σ29, 2 прогона, разброс 0.4%; maze-A/B+room-A/B+rand-A/B/C/D −19.6%, tunel −15.9%, simple −12.4%)
+  за ~18% экономии solve_ms (maze-A/B+room-A/B+rand-A/B/C/D 11→9мс). Multi-pass рефайн дёшев (gated early-stop) и критичен.
+- **EPIBTX fulfill** бьёт меньше (navigation-limited): A −6.0% (solve 97→51мс ~2×), B +1.4% нейтрал.
+  Шкала вреда = coordination-limited: small maze-A/B+room-A/B+rand-A/B/C/D −19% ≫ fulfill-A −6% ≫ fulfill-B нейтрал.
+- **EPIBTX_LNS** baseline уже single (default); double_base=1 нейтрал (−0.1%); + budget-bound → speedup'а нет.
+- Дефолт multi-pass (4, gated) — верный; флаг остаётся default-off research-рычагом. Починен стале-коммент
+  config.hpp:730 «solve_passes 1 (default)» → 4.
+
+## Индекс файлов с результатами
+
+| Файл | О чём | Ключевой итог |
+|------|-------|---------------|
+| [`results_mode_campaign.md`](results_mode_campaign.md) | Кампания 2026-06-22 (mode × family × op_inherit) + STEP(N)-свип + исторические mode-матрицы (2026-05-31, 2026-06-21) | **SYNC_STEP — лучший режим у всех планеров.** Топ-инструмент **EPIBTX_LNS·SYNC_STEP = 72285**; лучший без LNS — EPIBTX·SYNC_STEP·inh1 = 59878. EPIBTX ≫ MSEPIBTX (+47%). op_inherit=1 для EPIBTX-цепочки. Дедлайн: EPIBTX укладывается, MSEPIBTX переполняет. |
+| [`results_per_scenario.md`](results_per_scenario.md) | Полные per-scenario замеры (finished по каждой из 29 карт) — все планеры × режимы | tunnel-28=0 у всех; на simple лучший TICK, на tunel/maze-A/B+room-A/B+rand-A/B/C/D — SYNC_STEP; rand-C определяет лидера; MSEPIBTX·TICK рушится в коридорах. |
+| [`results_step_lns.md`](results_step_lns.md) | STEP-pipeline, EPIBTX_LNS dead-ticks + adaptive-фикс, fulfill-замеры, SIM_SYNC oracle | Коллапс STEP+LNS на fulfill = **dead ticks** (не «опоздание плана»); adaptive-budget фикс. Perfect-sync (SIM_SYNC) проигрывает по throughput. |
+| [`step_vs_sync_fulfill.md`](step_vs_sync_fulfill.md) | STEP vs SYNC_STEP на fulfill-A/B × EPIBTX/EPIBTX_LNS (2026-06-22, p2×t16) | **STEP выигрывает всегда** (A +39/+53%, B +18/+28%). Глобальный max fulfill = **EPIBTX_LNS·STEP** (B 34546). Причина — plan-quality (stuck-агенты у SYNC), не таймаут. |
+| [`results_depth.md`](results_depth.md) | Depth-свип EPIBT-солвера (depth 3/4/5/6) + iterative-deepening | **EPIBTX_LNS d3 = 68695** — лучший; EPIBTX оптимален на d4 (+20.5% LNS d3 над EPIBTX d4). d6 деградирует (−26%). |
+| [`results_internals.md`](results_internals.md) | Solver-внутренности: per-tick reservation (`reservation_mode`) + унификация диспатча планеров | per-tick reservation = режим внутри EPIBTX (default 0 = byte-identical флагман). Диспатч сведён в единый `Planner`/`make_planner` (byte-identical). |
+| [`planner_mode_deep_dive.md`](planner_mode_deep_dive.md) | **Почему TICK < STEP/SYNC_STEP** — механизм каждого режима по коду (`file:line`) + локализация по данным + контр-эксперимент period-ladder + per-tick trace | **Дело не в частоте, а в commitment'е.** `TICK ≡ SYNC_STEP(period=1)` (51857≈51327); `SYNC_STEP(period=action_cost)`=59878 (+17%). TICK выкидывает depth-2/3 резерв-горизонт → churn/повороты на больших картах (maze-A/B+room-A/B+rand-A/B/C/D −15%, tunel f_reject ×12); но оптимальный период зависит от размера карты — на крошечной simple (3×3, до 89% занятости) TICK лучший, и тем сильнее, чем плотнее коллизия. |
+| [`results_orz.md`](results_orz.md) | **orz (GAME orz900d) кампания 2026-06-24** — planner×mode×scheduler.mode грид + ablation post-#25 фич (dijkstra/stuck) + source_weight | **orz хочет SYNC_STEP+plain-EPIBTX** (противоположно fulfill). Exp1: EPIBTX·SYNC_STEP·DEFAULT=5620 = **+33.5%** над main (LNS·STEP·BG=4210). mode=+20% (доминирующий), EPIBTX>LNS=+9%, sched.mode нейтрал. Конфликт с флагманом → trade-off orz↔fulfill. |
+
+## perf-loop: ускорение per-tick compute (SIMD/ISA/cache, ветка `perf-*`)
+
+| Файл | О чём | Ключевой итог |
+|------|-------|---------------|
+| [`../../../loop_ideas/perf_loop/iter1_march_v3.md`](../../../loop_ideas/perf_loop/iter1_march_v3.md) | iter1: глобальный `-march=x86-64-v3` (AVX2/FMA) под CMake `LORR_MARCH_V3` (default-OFF, `-ffp-contract=off`) | **НЕГАТИВ.** maze-A/B+room-A/B+rand-A/B/C/D finished −0.25% (шум), fulfill-A solve_ms +2.8% (не быстрее, в ±15% шуме), finished +0.28% (шум). Hot-path = HM-scatter / pointer-chasing → gcc auto-vec эмитит AVX2 лишь в холодном коде (8206 инстр., не в bottleneck). ISA-безопасно (0 AVX-512 по objdump). **Код удалён** (негатив, не захламлять); разбор сохранён. |
+| [`../../../loop_ideas/perf_loop/iter2_profile.md`](../../../loop_ideas/perf_loop/iter2_profile.md) | iter2: профиль fulfill (diag phase_us) + software-prefetch MLP в `get_used` (`LORR_EPIBTX_PREFETCH`, default-OFF) | **НЕГАТИВ + ключевой профиль.** Доминирует **solve_loop/get_used = 56.6%** (НЕ init_smart_dist=11%); hot-path ~85% scatter/memory-bound. prefetch maze-A/B+room-A/B+rand-A/B/C/D Σ8 −0.27% (ноль: OoO покрывает + нет cache-промахов в L1/L2); fulfill INCONCLUSIVE (parallel=2 memory-contention). Измерение: finished ±0.6%, solve_ms ±15% → мерить через LNS finished. Вывод: SIMD/prefetch per-tick неприменимы (Zen3 без gather/scatter). |
+
+## Исторические/семейные прогоны (depth=3, GREEDY-эпоха)
+
+| Файл | О чём | Ключевой итог |
+|------|-------|---------------|
+| [`epibt_series_sweep.md`](epibt_series_sweep.md) | Полный sweep EPIBT2…EPIBT37 × 3-4 mode × 3 семейства (Σ finished + cur/max) | STEP — самый надёжный у всех версий; SYNC_STEP был сломан у EPIBT18–33 (починен); maze-A/B+room-A/B+rand-A/B/C/D-чемпион EPIBT27·SYNC_STEP=37960 (concave-компрессия). |
+| [`epibtx/dense_compression_and_family.md`](epibtx/dense_compression_and_family.md) | Concave-сжатие дистанции в EPIBTX (SHIP под `random_only`) + семейство EPIBTXn=EPIBTn+резервация | Компрессия log1p@12 → maze-A/B+room-A/B+rand-A/B/C/D +6% SYNC / +12–17% STEP (rand-only гейт, `config.hpp:1476-1478`). EPIBTXn на maze-A/B+room-A/B+rand-A/B/C/D — паритет с флагманом (±2%). |
+| [`fulfill_snapshot_replay.md`](fulfill_snapshot_replay.md) | Snapshot-реплей EPIBTX/EPIBTX_LNS/PEPIBTX_LNS/2 на fulfill — **одношаговый score, НЕ finished** | PEPIBTX_LNS (best-of-16) лучший: +13.9% A / +3.0% B над single-LNS; portfolio > shared-main MT. |
+| [`mode_matrix_heatmap.md`](mode_matrix_heatmap.md) | Heatmap-конвейер (C++ `out.json["heatmap"]` → PNG) для mode-матрицы 2026-06-04 | Числа матрицы — в `results_mode_campaign.md`; здесь pipeline + раскладка логов + MSEPIBTX·TICK 1.5GB-дамп. |
+
+## Краши (статус)
+- ✅ **MSEPIBTX·STEP segfault — ИСПРАВЛЕН** (commit `84a936b2`, порт `skipped_init_`):
+  bad_exit=0 во всех 4 режимах × 29 сценариев. Разбор —
+  [`results_mode_campaign.md`](results_mode_campaign.md).
+- ⚠️ **MSEPIBTX_TICK·TICK·simple-7 → SIGSEGV** (найден 2026-06-22, не исправлен):
+  невалидный horizon ломает unmodifiable `Simulator::move`. Follow-up задача
+  заведена. Бэктрейс — `bench_results/tick_variants_modes_20260622/`.
+
+## Что за режимы
+
+| Mode | Как работает | Что видит planner |
+|------|--------------|-------------------|
+| **STEP** | bridge возвращает пустой plan; solver зовётся из executor на step-boundary через async worker, horizon пишется в `staged_actions` side-channel'ом. **kDefaults (production flagship)** | predict_states |
+| **SYNC_STEP** | как STEP, но solver зовётся СИНХРОННО в main thread на boundary (без async worker'а) | predict_states |
+| **DEFAULT** | bridge выдаёт полный multi-step plan; executor (PRIORITY_TPG) делает `process_new_plan` (MCP + TPG) + per-tick `next_command`; planner в отдельном thread параллельно с executor moves | predict_states (MCP forward) |
+| **TICK** | per-tick replan через `next_command_micro_planner` | per-tick |
+
+> Не путать с **SIM_SYNC** (`LORR_SIM_SYNC=1`) — это экспериментальный
+> *последовательный loop симулятора* (planner видит РЕАЛЬНЫЕ позиции), живёт в
+> unmodifiable-файлах (`src/CompetitionSystem.cpp`, `src/Simulator.cpp`) →
+> **на eval-сервере затирается, не shippable**. См. раздел «SIM_SYNC oracle» в
+> [`results_step_lns.md`](results_step_lns.md).
+
+## Методология бенча
+
+- Бенч-сервер через `./scripts/run_remote.sh` (rsync → build → run → pull logs).
+- **`--delay enable`** на всех прогонах (eval-реалистично; delays по `delayConfig` в JSON).
+- `--steps 10000`, planner `EPIBTX(3)` / `MSEPIBTX(3)` (depth=3).
+- `--schedulers GREEDY --guidances ENABLE --executors PRIORITY_TPG --combined-mode`.
+- **Threading:** simple/tunnel/maze-A/B+room-A/B+rand-A/B/C/D (≤1500 агентов) — `--parallel 16 --threads 1`.
+  fulfill (5000-10000 агентов) — `--parallel 1 --threads 32`.
+- **Budget:** simple/tunnel — `--plan-budget-ms 1000` (нет config-дефолта).
+  maze-A/B+room-A/B+rand-A/B/C/D/fulfill — из конфига сценария (НЕ override'им).
+- Метрика — `finished tasks` (= throughput, то что считает eval-скор).
+- Парсер верификации — [`scripts/parse_planner_sweep.py`](../../../scripts/parse_planner_sweep.py).
+
+---
+
+## F-edge резервационная модель EPIBTX — параметризация + lookahead (2026-06-25, todo/11)
+
+Ресёрч: КАКИЕ из 6 directed-рёбер F-хода (A→B) реально стоит резервировать. Рейнейм
+`forward_edges6`→`forward_edges`. Маска `f_edge_mask` (config, env `LORR_EPIBTX_F_EDGE_MASK`,
+default 63=все) **запекается в построение `Graph::forward_edges`** (graph.cpp: немаскированные
+рёбра занулены → hot-path их пропускает; чтение остаётся быстрым, симметрия авто). Биты:
+0=A→B(ход), 1=B→A(swap), 2/3=перп-въезд в A (origin), 4/5=перп-выезд из B (dest).
+
+### Свип маски (Σ finished, vs mask=63 = текущая модель)
+
+| режим / карты | m1 ход | m3 +swap | **m15** (перп-A, drop перп-B) | **m51** (перп-B, drop перп-A) | m63 все |
+|---|--:|--:|--:|--:|--:|
+| малые SYNC_STEP p64 | −95% | −19% | **+12.9%** | **+12.9%** | baseline |
+| малые ФЛАГМАН CONFIG/STEP | — | — | +12.1% | **+13.1%** | baseline |
+| fulfill-A SYNC_STEP | — | +4.4% | **+13.9%** | +12.2% | 14700 |
+| fulfill-B SYNC_STEP | — | −4.2% | +7.3% | +7.6% | 25041 |
+| fulfill-A ФЛАГМАН CONFIG | — | — | +2.0% | **+2.8%** | 19524 |
+| fulfill-B ФЛАГМАН CONFIG | — | — | +0.9% | **+1.1%** | 29763 |
+
+**Вердикт: РАБОТАЕТ (вин на малых, скромный плюс на fulfill).** Текущая модель (все 6) ПЕРЕ-резервирует.
+- `swap` [1] КРИТИЧЕН: без него (m1) head-on дедлоки, −95%.
+- Держать ОБА перп-набора (m63) over-constrain'ит flow; убрать ОДИН (m15 или m51) → **+12-13% малые**.
+- Совсем без перп (m3) теряет защиту от clip → −19% малые.
+- **m51 (drop перп-въезд-A [2,3]) стабильно чуть лучше m15** в флагман-CONFIG → рекомендация default 63→51.
+- Почему: перп-рёбра дублируют executor-валидацию континуальных clip'ов; в дискретном планинге пара
+  перп over-constrain'ит. Одного набора достаточно (m51 = follow-through на origin A).
+- fulfill-плюс скромнее в флагман-STEP (+2-3%, у носа шума fulfill 1-3%), но НЕ отрицательный; крупный
+  +14% был SYNC_STEP-специфичен (флагман на fulfill — STEP, сам сильнее SYNC).
+
+### Depth+1 lookahead (config `reserve_lookahead`, env `LORR_EPIBTX_RESERVE_LOOKAHEAD`)
+
+Действие держит вершину ещё на d+1 (force-or-skip, не самоконфликтует при WAIT). Default 0.
+
+| | mask=63 | mask=15 | mask=51 |
+|---|--:|--:|--:|
+| lookahead 1 vs 0 (малые ФЛАГМАН) | −9.3% | −10.9% | −11.2% |
+
+**Вердикт: НЕГАТИВ −10%.** Работает (не падает), но over-constrain'ит — ровно как предсказывала Часть 1
+(меньше резерва = лучше, больше = хуже). Адресует delay, но вред flow > польза. Default-off / откинуть.
+
+### Команды
+- `run_remote.sh bench --scenario simple tunel maze-A maze-B room-A room-B rand-A rand-B rand-C rand-D --parallel 64 --threads 1 --steps 10000 --env-sweep LORR_EPIBTX_F_EDGE_MASK=1,3,15,51,63` (+ `LORR_EPIBTX_RESERVE_LOOKAHEAD=0,1`)
+- fulfill: `--scenario fulfill-A fulfill-B --parallel 4 --threads 16 --env-sweep LORR_EPIBTX_F_EDGE_MASK=15,51,63` (± `LORR_PLANNER_MODE=SYNC_STEP`)
+
+### Финер-свип (одиночные перп-рёбра, малые ФЛАГМАН CONFIG, Σ vs m63=59550)
+| m15 пара[2,3] | m51 пара[4,5] | m7 [2] | m11 [3] | m19 [4] | m35 [5] |
+|--:|--:|--:|--:|--:|--:|
+| **+12.7%** | **+12.8%** | −5.4% | −11.8% | −5.2% | −7.8% |
+
+**Одиночное перп-ребро ХУЖЕ baseline** (−5÷−12%): асимметрия (блокируем лишь одно перп-направление)
+ломает защиту от clip. **Оптимум — симметричная ПАРА** (m15≈m51, +12.7-12.8%). Итог: держать
+move+swap+ОДНУ полную перп-пару. m51≈m15 (тай); рекомендация default 63→51 (в флагман-CONFIG чуть стабильнее).
+
+## Reservation function unify + depth-mask (2026-06-25, todo/12, planning-4)
+
+Продолжение F-edge (todo/11). Две части: (1) рефактор 6 mode-0 сайтов резервации в
+единый `for_each_op_reservation` (детали — [`epibtx/reservation_function.md`](epibtx/reservation_function.md));
+(2) новая ось — **depth-зависимая** F-edge маска.
+
+**Рефактор byte-identical:** система НЕ детерминирована run-to-run (budget-bound `solve`
++ timing-зависимый scheduler: два прогона ОДНОГО кода на simple+tunel разошлись на 20/21
+сценариев, simple-1 1-агент 72↔73). Критерий — агрегат. EPIBTX DEFAULT p1×t1: branch
+Σ(s+t)=4961 vs parent 4972 = **−0.22%** (≪ 2% шум parent-vs-parent), mixed-sign, rc=0,
+0 крашей. + доказательство по построению.
+
+**Depth-mask:** на `depth >= f_edge_deep_from` к рёбрам применяется `& f_edge_deep_mask`.
+Свип `from∈{1,2}`×`mask∈{0,2,3,63}` (флагман STEP, p64×t1, 10k):
+
+| вариант (на depth≥from) | tunnel | maze-A/B+room-A/B+rand-A/B/C/D Σ | вывод |
+|---|--:|--:|---|
+| mask 0/2 (дроп move-ребра 0) | 34-509 | −15÷37% | **move(0)+swap(1) критичны на ВСЕХ глубинах** |
+| from=1 mask=3 (дроп перп-выезд d1+d2) | 1819 | +1.8% | шумнее |
+| **from=2 mask=3 (дроп перп-выезд только d2)** | 1716 | **+4.4%** | maze-A/B+room-A/B+rand-A/B/C/D вверх, tunnel вниз |
+| mask=63 (no-op baseline) | 4076 | — | — |
+
+**Map-зависимость (from=2, mask=3):** перп-выезд B (биты 4,5) на глубине 2 over-constrain'ит
+ОТКРЫТЫЕ карты, но нужен УЗКИМ (clip-защита):
+
+| карты | mode | Δ (3-run) | гейт |
+|---|---|--:|---|
+| **random** (rand-A/B/C/D) | STEP | **+4.4% / +4.5% / +3.2%** (медиана +4.4%) | ✅ ON |
+| random | SYNC_STEP | **+3.0%** | ✅ ON |
+| tunnel | STEP | **−59%** | ❌ gated out |
+| room | STEP | −2÷10% | ❌ gated out |
+| maze | STEP | +2÷45% (шумный, maze-B скачет) | ❌ gated out |
+| simple | STEP | ~0% | — |
+| fulfill-A/B (warehouse) | STEP | **−0.6 / −0.9%** | ❌ gated out |
+
+**НЕ шипается (решение юзера 2026-06-25):** map-зависимый +4.5% только на RANDOM требовал бы
+map-гейта (`random_only`), который **убран по запросу** — без него depth-mask на дефолте опасна
+(tunnel −59%). Оставлен **default-off research-рычаг** `f_edge_deep_from`/`f_edge_deep_mask` (env,
+deep_from=MAX → байт-в-байт), компилируемый дефолт НЕ меняется. Знание сохранено: глубокий
+перп-выезд B over-constrain'ит открытые карты, но **move-edge(0)+swap(1) критичны на любой глубине**
+(дроп → −15÷37%), узким/структурным (tunnel/room/warehouse) перп-выезд НУЖЕН. `lookahead` (todo/11)
+остаётся −10%. Главный результат итерации — **рефактор** (единое параметризуемое место `for_each_op_reservation`).
+
+## EPIBTX vs EPIBTX_LNS + резервация (mask 63→51), 2026-06-25
+
+Сравнение планеров EPIBTX (plain) vs EPIBTX_LNS и эффект смены резервационной модели
+(`f_edge_mask 63→51`). Sched TOPK_HUNGARIAN_GREEDY, exec PRIORITY_TPG, guid CONFIG(ENABLE),
+mode STEP, 10k тиков, real delay. (Малые — p64×t1, fulfill — p4×t16. Per-action таблица резервации.)
+
+### A. EPIBTX vs EPIBTX_LNS (текущая резервация mask=51)
+
+| карты | EPIBTX | EPIBTX_LNS | Δ |
+|---|--:|--:|--:|
+| simple Σ | 798 | 1003 | +25.7% |
+| tunnel Σ | 4117 | 4924 | +19.6% |
+| maze-A/B+room-A/B+rand-A/B/C/D Σ | 61553 | 73173 | +18.9% |
+| **малые ALL** | **66468** | **79100** | **+19.0%** |
+| fulfill-A | 19732 | 22853 | +15.8% |
+| fulfill-B | 30185 | 34908 | +15.6% |
+
+**EPIBTX_LNS стабильно +15÷19%** над plain EPIBTX. Причина: LNS выжигает весь plan-budget на
+destroy/repair и дотягивает решение; plain EPIBTX сходится рано и бюджет не тратит. **Цена — wall-clock
+~×10** (budget-bound каждый planning-call): EPIBTX_LNS на 10k тиков ~1000s/ячейка малые, fulfill-A ~30 мин.
+
+### B. Резервация ДО (mask 63) → ПОСЛЕ (mask 51) — прямое A/B на одном коде
+
+| | EPIBTX | EPIBTX_LNS |
+|---|---|---|
+| малые Σ (STEP) | 59810 → **67631 (+13.1%)** | ~68225 (records, inh1) → 79100 (не чистое A/B) |
+| fulfill-A | 19564 → 19732 (+0.9%) | 21872 → 22853 (+4.5%) |
+| fulfill-B | 29756 → 30185 (+1.4%) | 34668 → 34908 (+0.7%) |
+
+Смена резервации (`mask 63→51`, убрана перп-пара въезда в A) — **крупный плюс на малых** (EPIBTX +13%),
+**скромный на fulfill** (+0.7÷4.5%, у носа шума fulfill 1-3%). «До»-числа fulfill совпали с историческими
+records (LNS-B 34668≈34546/34789, LNS-A 21872≈21419) → records были mask=63 era.
+
+### Вывод / submission
+
+Флагман-дефолт переключён `planner.type EPIBTX → EPIBTX_LNS` (config.hpp, commit `a7dc968a`) для теста
+в eval — +15÷19% на дефолтном бюджете. ⚠ LNS budget-bound → риск на крупнейших eval-картах под жёстким
+лимитом времени (причина прошлого отката на plain 2026-06-24). Откат: `type=EPIBTX` / `=PEPIBTX_LNS`.
+Резервация: `f_edge_mask=51` + per-action материализованная таблица (byte-identical). Эксперимент
+«F резервирует и клетку A» — негатив −17% (откатан, см. epibtx/reservation_function.md).
+
+_(Сырые json затёрты последующими прогонами; числа выше — из распарсенных out_*.json, продублированы в
+[`BENCHMARK_BASELINES.md`](../../../BENCHMARK_BASELINES.md).)_
+
+## EPIBTX_ASTAR — A*-перебор кандидатов В рекурсии + persistent warm-start (2026-06-26, planning-8)
+
+EPIBTX_ASTAR = флагман EPIBTX (рекурсия `build_impl` под копирку), но кандидат-операции
+рекурсия берёт не из статического пула `robot_desires[r]`, а ранжируя их на лету (видя
+live `used_pos/used_edge`) через виртуальный хук `build_candidates`. Полный разбор —
+[`epibtx_astar.md`](epibtx_astar.md).
+
+**Команды** (rand-C, STEP, `--steps {2000,10000} --parallel 1 --threads 12`,
+`LORR_EPIBTX_ASTAR_RANK={0,1,2}` режим ранжирования):
+```
+python3 scripts/benchmark.py --scenarios rand-C --planners EPIBTX_ASTAR --steps 10000 --parallel 1 --threads 12 --build-jobs 12
+```
+
+**Главная находка — разрыв был в persistent warm-start, НЕ в ранжировании.** Свежий
+инстанс каждый тик (как было) → нет `op_inherit` plan-inertia флагмана → 53% @10k.
+Добавлен `epibtx_astar_persistent_round` (owned-инстанс, `set_inherited_seed` +
+multi-pass, кэш кандидатов сбрасывается перед каждым solve) → **паритет**.
+
+| | finished @10k | % EPIBTX | примечание |
+|---|---|---|---|
+| EPIBTX_ASTAR raw-DHM, fresh (старое) | 12975 | 53% | thrashing + нет warm-start |
+| EPIBTX flagship (avg 2 run) | **24620** | — | спред 0.69% |
+| ASTAR mode 1 conflict-tie (avg 2 run) | **24592** | **99.9%** | default |
+| ASTAR mode 2 push-friendly (avg 2 run) | 24582 | 99.8% | |
+| ASTAR mode 0 пул-порядок (avg 2 run) | 24382 | 99.0% | спред 2.2% (шумнее) |
+
+**Вердикт: паритет, режимы неразличимы в пределах шума.** Ранжирование кандидатов —
+НЕ узкое место; reservation-aware tie-break (1/2) пул не бьёт (и не вредит).
+«A* вместо пула» при той же smart_dist-эвристике ≈ no-op (пул И ЕСТЬ smart_dist-A*).
+Reservation-awareness могла бы выиграть на budget-лимитированных БОЛЬШИХ картах
+(прунинг мёртвых ops экономит recursion budget) — нужен сервер, на rand-C не видно.
+Механизм-хук `build_candidates` + персистентный round чистые, переиспользуемые.
+
+## Lazy OperationsMap: per-solve rebuild → iron=0; fix = кэш между solve'ами + FIFO-cap (2026-06-27)
+
+**Контекст.** Сабмит #49 (`1ce04068`) сделал OperationsMap ленивой на огромных
+картах (iron OOM-fix: полная таблица [node][op] ~78 ГБ + HM 51 ГБ > 128 ГБ).
+`prepare()` строил строки только для нод агентов per-solve. Iron на eval → **0
+задач** (на iron не тестилось при сабмите).
+
+**Метод локализации (iron не запускался).** Добавлен `LORR_OPMAP_FORCE_LAZY`
+(force lazy на любой карте, default-off) + `LORR_OPMAP_STATS` (счётчик fallback).
+A/B на rand-C (EPIBTX, STEP, 10k): `LORR_OPMAP_FORCE_LAZY=0,1`.
+
+| rand-C EPIBTX d3 | finished | solve_avg ms | solve_max ms | wall |
+|---|---|---|---|---|
+| lazy OFF (full precompute) | 23986 | 19.6 | 36 | 142s |
+| lazy ON, **до фикса** | 24419 | 31.7 | **1214** | 180s |
+| lazy ON, **после фикса** | 24498 | 20.3 | **45** | 143s |
+
+**Корень.** Лог: `[opmap] prepare source=1500 populated=1500 fallback_hits_total=0`
+×3332 — `prepare()` **очищал и перестраивал ВСЕ строки агентов КАЖДЫЙ solve**
+(O(agents×ops) аллокаций на boundary), `fallback_hits_total=0` (premise «запрос
+только из нод агентов» верна, корректность идеальна). Старый full-precompute делал
+это ОДИН раз. На rand-C (1500 агентов, 14749-нодный плотный массив в кэше) это
++62% solve, +27% wall — throughput не страдает. На **iron** (10000 агентов, 8.4M-
+нодный разрежённый массив → cache-miss на строку + ~1.5M аллокаций/solve, depth 4)
+раздувает plan-время за бюджет 3000ms → worker не успевает → пустые горизонты → 0.
+
+**Фикс** (`operations_map.{hpp,cpp}`). Кэш строк ПЕРЕЖИВАЕТ solve'ы (строки
+node→path неизменны): `prepare()` достраивает лишь впервые встреченные ноды (агенты
+двигаются на ~1 клетку/solve → почти всё уже в кэше). Память ограничена бюджетом
+`LORR_OPMAP_LAZY_BUDGET_MB` (default 8192 = 8 ГБ → ~925k нод на iron, +51 ГБ HM ≪
+128 ГБ); при переполнении — FIFO-вытеснение самых старых строк.
+
+**Валидация фикса (оба регима, rand-C proxy):**
+- build-кэш (budget 8192, cap не достигается): `populated` растёт 1500→14742 затем
+  плато, build перестаёт зваться → solve_avg 31.7→20.3, solve_max 1214→45, wall
+  180→143s, throughput в пределах шума. ✅
+- FIFO-вытеснение (budget 11 → cap 5140): `populated` упёрся в 4797<cap, fallback=0,
+  **краша нет**, finished 24451≈24477 (вытеснение корректно, throughput сохранён;
+  медленнее — ожидаемый trade-off крошечного кэша). ✅
+
+**Вердикт.** iron-путь (lazy по threshold + дефолтный бюджет 8 ГБ) использует ровно
+эти два механизма → per-solve rebuild устранён, память ограничена → iron должен
+вернуться с 0 к baseline. Прямой iron-прогон не делался (по запросу) — нужна
+eval/iron-валидация. Депт на бенче rand-C был 3 (`-d 3`), iron=4: при depth 4
+старый баг ХУЖЕ (больше ops), фикс помогает сильнее.
+
+### Подтверждение на iron (2026-06-27)
+
+```
+./scripts/run_remote.sh --scenarios iron --planners EPIBTX \
+  --env-sweep LORR_OPMAP_STATS=1 --steps 10000 --parallel 1 --threads 16 --build-jobs 64
+```
+
+| iron EPIBTX d3 STEP 10k | finished | exit | RAM peak | solve_avg/max ms | sched_err |
+|---|---|---|---|---|---|
+| сабмит #49 (broken lazy) | **0** | — | (OOM/0 на eval) | — | — |
+| **после фикса** | **18241** | 0 | **73 ГБ** (74792/193387) | 180 / 492 | 44 |
+
+Лог: `[opmap] ctor lazy=1 nodes=8871037 num_ops=17 depth=3 estimated=19.9GB force=0`
+(lazy сам включился по threshold), max `populated=3819919 < cap=3827956`
+(FIFO-eviction активно — агенты обошли >3.8M нод), `fallback_hits_total=0` (premise
+верна). solve ≪ budget 3000ms → нет обвала. RAM 73ГБ ≪ 128 (старый full-opmap
+51ГБ HM + 78ГБ table = OOM). `planner errors=343864` — норм per-tick F-reject churn
+на сверхплотном iron (10000 агентов), не падения.
+
+**Вердикт: iron починен (0→18241), OOM устранён.** Прогон на depth 3 (bench
+default `-d 3`); сабмит=depth 4 — там per-node-bytes больше, но `cap` так же держит
+opmap ≤8ГБ (RAM safe), а старый per-solve-rebuild был ХУЖЕ → фикс помогает сильнее.
+Прямой depth-4 iron-прогон не делался.
+
+### Per-robot dense op-paths (убрать глобальную OperationsMap) — НЕГАТИВ (2026-06-27)
+
+Гипотеза (запрос юзера): не держать глобальную таблицу `[node][op]`, а строить пути
+плотно per-robot `[r][op]` в `init_smart_dist_dp` (тот же threaded r×op проход),
+non-robot запросы — on-the-fly; «по скорости не должно ухудшиться». Реализовано под
+флагом `LORR_EPIBTX_LOCAL_OP_PATHS` (default off): EPIBTX строит `local_op_*_[r*ops+op]`,
+горячие чтения через `op_*_path(r,op)`; глобальная OperationsMap при флаге ОТКЛЮЧАЕТСЯ
+(ctor без аллокаций, геттеры recompute с ring-буфером).
+
+**A/B rand-C (EPIBTX, STEP, 10k, p2×t1):**
+
+| flag | finished | solve_avg ms | solve_max ms | wall |
+|---|---|---|---|---|
+| OFF (eager таблица, текущее) | 23958 | **18.8** | 32 | **138s** |
+| ON (per-robot dense) | 24418 | **30.0** | 44 | **177s** |
+
+Корректность ОК (finished в пределах шума, краша нет, `[opmap] disabled` подтверждён —
+двойной работы нет). Но **solve +60%, wall +28%** — РЕГРЕСС по CPU.
+
+**Причина (вывод).** Глобальная таблица не «лишняя»: она **амортизирует** вычисление
+путей между solve'ами — eager считает каждый `(node,op)` ОДИН раз за прогон; lazy+cap
+(iron-фикс) — один раз на окно посещения узла (агенты возвращаются на недавние узлы →
+cache hit). Per-robot стор амортизировать НЕ может: в STEP агенты двигаются, узлы
+роботов меняются каждый solve → пересчёт ВСЕХ N×ops путей каждый boundary. На iron то
+же: dense-rebuild-всех-N > lazy+cap-reuse. Единственный плюс (−8 ГБ RAM на iron) не
+нужен — iron влезает в 73 ГБ. Подход **строго доминируется** текущим гибридом.
+
+**Вердикт: НЕ адоптировать.** Флаг оставлен `default-off` (рабочее поведение байт-в-байт).
+Оставляем гибрид eager(малые)/lazy+cap(iron). Урок: на движущихся агентах амортизация
+требует node-keying (общая таблица), per-robot keying её ломает.
+
+### OperationsMap-таблица УДАЛЕНА → dense per-robot везде (2026-06-27, финал)
+
+Развязка предыдущих двух секций. Прогнав **iron depth 4** A/B (EPIBTX d4, p1 t16):
+
+| iron d4 | finished | solve_avg | RAM |
+|---|---|---|---|
+| lazy+cap (старая таблица) | 19203 | 245.6 ms | 71 ГБ |
+| **dense per-robot** | **19683** | **208.5 ms** | **58 ГБ** |
+
+dense **обогнал** lazy+cap (solve −15%, RAM −13 ГБ, finished +2.5%). Причина: lazy+cap
+читает разрежённый 8.87M-нодный массив (cache-miss на строку) + `prepare` однопоточный
++ eviction-машинерия; dense — плотный `[r][op]` + build **threaded** в `init_smart_dist_dp`.
+На малых/средних (simple/tunel/maze-A/B+room-A/B+rand-A/B/C/D, EPIBTX d4 p10 t4) dense throughput-нейтрален
+(ALL 70659 vs 70882, в шуме; solve +16% но 1-24мс ≪ бюджета → не влияет).
+
+**Вывод:** глобальная предпосчитанная таблица оправдана только там, где solve упирается
+в бюджет — а это практически нигде (малые: огромный slack; iron: dense быстрее). По
+решению юзера **таблица удалена полностью**:
+- `OperationsMap` → тонкий on-the-fly шим: `get_*_path` считает через `compute_op_paths`
+  в thread_local-кольцо (для редких не-робот-запросов: stuck-F prev-узел, MSEPIBTX
+  concept-node, прочие планеры);
+- EPIBTX держит пути **dense per-robot** (`[r][op]`, build в `init_smart_dist_dp` потоками) — единственный источник на горячем пути;
+- удалены: eager-build, lazy+cap+eviction, `prepare_operations_cache`, флаги `LORR_OPMAP_*` / `LORR_EPIBTX_LOCAL_OP_PATHS`.
+
+Компилируется (build ок, simple 8/8 rc=0). **⚠ НЕ проверено: флагман EPIBTX_LNS на
+fulfill/iron с dense** (LNS до дедлайна → per-solve build конкурирует с LNS-итерациями;
+тестился только плейн EPIBTX). Перед сабмитом прогнать EPIBTX_LNS fulfill+iron.
+
+#### Регресс-чек после удаления OperationsMap (2026-06-27)
+
+`run_remote.sh --scenarios simple tunel maze-A maze-B room-A room-B rand-A rand-B rand-C rand-D --planners EPIBTX(4) --parallel 10 --threads 4` (10k):
+
+| группа | после удаления | vs maze-A/B+room-A/B+rand-A/B/C/D-baseline (70659) | vs eager/старая таблица (70882) |
+|---|---|---|---|
+| simple | 814 | +1.4% | −0.6% |
+| tunel | 4501 | −1.8% | −3.4% (шум tunnel) |
+| maze-A/B+room-A/B+rand-A/B/C/D | 65512 | +0.4% | +0.2% |
+| **ALL** | **70827** | **+0.2%** | **−0.1%** |
+
+**Регресса нет** — ALL в пределах шума от обоих baseline. rand-D 5 sched-errors/13226 (scheduler-side,
+ортогонально). Удаление глобальной таблицы сохранило throughput на малых/средних.
+
+---
+
+## EPIBTX2 / EPIBTX2_LNS — параметризуемая модель коллизий (2026-06-28, planning-13)
+
+> ⚠️ **СТАТУС: слабый результат, не очень удачно — слабо/никак не улучшает throughput.**
+> NOT флагман, default-off, под флагами `LORR_EPIBTX2_*`. PR #12 `[negative]`. Полный стек
+> гейтов вытащил из катастрофы в паритет-в-шуме, но это «безопасно ≈ как EPIBTX», не выигрыш;
+> остаётся tail-risk. Оставлено как чистый стенд для будущего collision-tolerant executor.
+>
+> **Итоговая таблица (best per-map config, Δ finished vs EPIBTX, 10k, флагман CONFIG):**
+>
+> | Карта | EPIBTX | EPIBTX2 (greedy) | EPIBTX_LNS | EPIBTX2_LNS |
+> |-------|-------:|-----------------:|-----------:|------------:|
+> | simple | 1038 | +0% | 1174 | +0.7% |
+> | tunnel | 4803 | −5% | 5548 | −0.1% / −3% |
+> | rand | 56057 | ≈0%* | 71877 | ≈−2%* |
+> | room | 20118 | −8% | — | ≈+2%* |
+> | maze | 12277 | −17% | — | ≈−3%* |
+>
+> *в пределах шума (1 прогон, высокодисперсные карты). «best» = свой penalty/stuck-порог на
+> карту (открытые pen=4; тесные pen=8 + stuck-gate); ЕДИНОЙ конфигурации, бьющей EPIBTX везде,
+> НЕТ. Greedy без stuck-gate на тесных картах — катастрофа (maze −88%, room −66%).
+
+**Гипотеза:** разрешить агенту на разрешённых глубинах (depth >= collide_from_depth)
+занимать ресурс, занятый другим (count-матрица + телескопич. штраф collide_penalty),
+вместо рекурсивного push; depth < K — строгий push (как EPIBTX). Параметры
+`LORR_EPIBTX2_*`: COLLIDE_FROM_DEPTH (K), COLLIDE_PENALTY, COLLIDE_EDGES,
+COLLIDE_EMIT_SAFE (эмит только строгого префикса [0,K)), COLLIDE_PREFER_FREE (коллизия
+как last-resort — только для агентов, что иначе встали бы в WAIT). EPIBTX2_LNS =
+EPIBTX_LNS поверх (LNS максимизирует cur_score со штрафом → «оптимизирует коллизии»).
+
+**Чистота реализации:** K=3 (collide off) == EPIBTX (+0.58% within-noise на dense,
+1-агентные карты byte-level совпадают). Скорость: EPIBTX2 solve ≈ EPIBTX (малые 0.30 vs
+0.28ms; fulfill 232 vs 206ms) — count-матрицы не bottleneck.
+
+**Throughput (finished, vs EPIBTX baseline):**
+| карта | EPIBTX | EPIBTX2 naive(pf=0) | EPIBTX2 prefer-free(pf=1) |
+|-------|--------|---------------------|---------------------------|
+| simple (dense, SYNC_STEP) | 1028 | 335 (−67%) | 986 (**−4%**) |
+| tunnel | 4799 | 15 (−99.7%) | 1670 (−65%) |
+| fulfill-A (STEP, p4t16) | 20409 | 109 (−99.5%) | 9166 (−55%) |
+| fulfill-B | 30578 | 250 (−99.2%) | 27514 (**−10%**) |
+K-свип dense SYNC_STEP: K=2 −94%, K=1 −99% (чем больше глубин коллизят — тем хуже).
+STEP-режим (юзерский хинт) НЕ спасает: EPIBTX2 prefer-free в STEP тоже −49% на small.
+
+**ВЕРДИКТ: [negative] — коллизии не улучшают throughput НИГДЕ.** Механизм (по данным):
+1. EPIBTX-сила = планер разрешает конфликты push-цепочкой → глобально-согласованный план,
+   где front-действия взаимно удовлетворимы per-tick TPG-executor'ом. Коллизия = планер НЕ
+   пушит → разрешение перекладывается на executor-greedy (per-tick predict_resolve), который
+   ХУЖЕ planner-push → стопит больше агентов (wait_share 0.82 при agents_wait_final≈0).
+2. MAPF-симулятор ОТВЕРГАЕТ исполненные коллизии → коллизия в исполняемых шагах = чистый
+   проигрыш; emit_safe убирает их из эмита, но потеря координации (lookahead на depth>=K)
+   остаётся (особенно тесные tunnel −65% даже с prefer-free).
+3. Планер НЕ time-bound (fulfill solve 92-206ms << budget ~1000ms+) → гипотеза «коллизии
+   экономят время планера на больших картах» опровергнута: экономить нечего.
+prefer-free СМЯГЧАЕТ (открытые simple −4%, плотная fulfill-B −10%), но не улучшает.
+
+**Выводы (что НЕ пробовать):** релаксация координации EPIBTX через коллизии вредна под
+collision-rejecting симулятором + coordination-dependent TPG-executor. Единственный
+теоретический путь к выигрышу — collision-TOLERANT executor (агенты временно делят клетку,
+разрешение размазано по тикам) — это отдельный крупный проект, не часть EPIBTX2. Реализация
+EPIBTX2/EPIBTX2_LNS остаётся (чистая, параметризуемая, default-off) для таких будущих
+экспериментов. EPIBTX2_LNS на fulfill — см. ниже (iter7).
+
+**EPIBTX2_LNS (iter7-8):** fulfill (prefer-free, default penalty) −94.8%/−92.2% — LNS
+УСУГУБЛЯЕТ greedy (максимизирует objective ЗА СЧЁТ коллизий при низком штрафе). penalty-свип
+simple: =1 −62%, =8 −17%, =50 −16% — высокий штраф deter'ит, но ПЛАТО −16%, паритета с
+EPIBTX_LNS НЕ достигает (в count-модели). Итог count-модели: коллизии strictly harmful.
+
+### РЕДИЗАЙН: list-модель + score-gate + journaled multi-strict (2026-06-28, iter19-21)
+
+Юзерский редизайн: хранить СПИСОК агентов на коллизионном слоте (не счётчик) → рекурсия
+выталкивает блокеров по id. Новое:
+- **score-gate** (`LORR_EPIBTX2_COLLIDE_SCORE_GATE`, def=1): коллизионный op только если
+  `(smart_dist(r,0)−smart_dist(r,op))·power > penalty_scaled·|relaxed|`. Без гейта («ставим
+  всегда» — точный дизайн юзера) tunnel = **−99.6%** (thundering-herd: вся толпа застрявших,
+  очистив строгие слоты, ломится коллайдерами разом → planned_wait 0.36→**0.997** → gridlock).
+- **journaled multi-strict** (`build_impl_collide` на in_multi_txn_ транзакции, 4 UndoKind для
+  collide-списков): выталкиваем до `multi_max_deps_`=4 строгих блокеров с атомарным откатом
+  рекурсивной цепочки. Раньше скип ≥2-strict op → конфаунд «слабого солвера».
+
+**Результаты (10k, p64t1, флагман CONFIG, penalty-свип):**
+| config | simple | tunnel |
+|--------|-------:|-------:|
+| EPIBTX / EPIBTX_LNS baseline | 1035 / 1174 | 4819 / 5548 |
+| EPIBTX2 greedy gate=0 | −65% | −99.6% |
+| EPIBTX2 greedy gate=1 pen=4 | −1.7% | −14.5% |
+| EPIBTX2 greedy multi-strict pen=8 | −4.2% | −11.5% |
+| **EPIBTX2_LNS multi-strict pen=4** | **+0.7%** | **−0.1%** (ПАРИТЕТ) |
+| EPIBTX2_LNS multi-strict pen=8/12 | −2.3..−2.6% | −3.5..−4.6% |
+
+**Локализация урона (greedy gate=1, по плотности tunnel):** tunnel-4 паритет (−3%), tunnel-8
+−55% (wait_share 0.17→0.61), tunnel-12 −99.6% (planned_wait→0.997). Урон density-зависим и
+ЧИСТО координационный — solve_ms≈0 у обоих, EPIBTX2 НЕ медленнее (журнал бесплатен).
+
+**Что изменилось vs count-модель:** LNS+multi-strict+pen=4 ДОСТИГ паритета (count-модель —
+нет, плато −16%). Конфаунд: greedy `build_impl_collide` — форк без Fix-B backtracking /
+bargaining / WAIT_RETRY из `build_impl` → пол −12% даже при исчезающих коллизиях; multi-strict
+снял ~4pp, LNS-реоптимизация снимает остаток. **Но потолок = ПАРИТЕТ: коллизии нейтральны
+при pen=4, никакого improvement.** Юзерская идея «LNS оптимизирует коллизии прочь» работает
+при ВЫСОКОМ penalty — но «прочь» = к нулю коллизий = к EPIBTX_LNS. fulfill — см. ниже.
+
+---
+
+## C1 anneal-tol RANDOM-ONLY поверх uniform-RO — НЕГАТИВ (planning-17, 2026-06-29)
+Гипотеза: под uniform-RO плато rand окружено sacrificial-ходами (flat Σ-diff: один шаг −diff,
+затем +diff) → малый `anneal_tol` (threshold-accepting) делает escape достижимым → +rand поверх
+uniform-RO. Флаг `LORR_EPIBTX_LNS_ANNEAL_TOL_CFG` + `_RANDOM_ONLY` (machinery strict→anneal+restore
+УЖЕ в solve():341-398, добавлен config-tol + MapType::RANDOM гейт; default tol=0 → байт-в-байт).
+
+A/B rand p16×t1 10k SYNC_STEP, uniform-RO ВКЛ во всех армах, свип tol∈{0,1,2,4}; finished:
+| scenario | tol=0 (base) | tol=1 | tol=2 | tol=4 |
+|---|---|---|---|---|
+| **rand-A (EVAL)** | **19627** | 18817 (−4.13%) | 19554 (−0.37%) | 19590 (−0.19%) |
+| rand-B | 8931 | 8884 | 8941 | 9063 (+1.48%) |
+| rand-C | 31774 | 30167 | 26484 (шум) | 32100 (+1.03%) |
+| rand-D | 15383 | 15161 | 15410 | 15025 |
+| **TOTAL** | **75715** | 73029 (−3.55%) | 70389 (−7.03%) | 75778 (+0.08%) |
+
+**Вердикт: НЕ компаундит.** Ни один tol не бьёт baseline на eval rand-A; лучший total (tol=4)
+= +0.08% мёртвый ноль. Корень: best-incumbent restore капит cur_score на strict-оптимуме →
+anneal не вернёт выше строгого hill-climb; strict-оптимум под flatten уже в хорошем бассейне
+(uniform-RO извлёк sacrificial ещё в seed/строгих свипах). Anneal активировался (op_considered
+7899→10231, recursion 772→951 на tol1) но wandering заменил продуктивные строгие свипы → нейтрал/
+вред. **Урок: SEARCH/ACCEPTANCE-ось исчерпана для rand под uniform-RO** (объективная ось дала
+выигрыш и captured; релаксация поиска не находит лучший бассейн). Флаг default-off на planning-17.
+Полный разбор: `loop_ideas/compound_uniform/iter1_results.md`.
+## Компаунд/extend uniform-RO на rand — 2 попытки, ОБЕ НЕГАТИВ → rand-ось исчерпана (planning-17/18, 2026-06-29)
+После uniform-RO win (PR #15: full-flatten robot_power на RANDOM, eval rand-A +6.3%) — ideas-раунд
+(ultracode) на «что компаундит». Два кандидата, оба провалились (within-run vs флагман, rand 10k
+SYNC_STEP):
+- **C1 anneal-tol RANDOM-ONLY** (PR #16): threshold-accepting поверх uniform-RO, tol∈{0,1,2,4}.
+  Ни один не бьёт baseline на eval rand-A (best total tol=4 +0.08%). Корень: best-incumbent restore
+  капит cur_score на strict-оптимуме → anneal не находит лучший бассейн. **SEARCH-ось мертва.**
+- **stuck-flatten** (PR #17): поднять power застрявших хвостов (consec_wait>=thr) до 1.0,
+  thr∈{20,50,100}. Все нейтральны (±0.4%; uniform-RO в том же прогоне +6.15%). **Корень: таргетит
+  не ту сторону** — поднимает вес ЖЕРТВ, но БЛОКЕР (near-goal, прогрессирует) остаётся high-вес →
+  его WAIT дорогой → sacrificial отвергнут. **Анлок требует СНИЗИТЬ вес БЛОКЕРА = полный uniform.**
+
+**ВЫВОД: full-uniform-RO = ЕДИНСТВЕННЫЙ rand-рычаг.** Objective-selective (floor/stuck) не анлочит;
+снижение веса блокера ≈ uniform (sacrificial→вредит maze/room→random-only); search не находит
+лучший бассейн. **rand тщательно картирован — не пробовать новые rand-варианты.** Разбор:
+`loop_ideas/compound_uniform/{iter1,iter2}_results.md`. (Negative-knob A/B — baseline флагмана не
+меняют, отдельные BENCHMARK_BASELINES-строки не заводил; флагман/uniform-RO строки уже есть.)
+## 2026-06-29 — tick-резервация baseline (planning-14, EPIBTX_TICK[_LNS])
+
+Команда: `run_remote.sh --scenario dense --planners EPIBTX EPIBTX_LNS EPIBTX_TICK
+EPIBTX_TICK_LNS --epibt-depth 3 --steps 10000 --parallel 64 --threads 1` (SYNC_STEP
+dense-дефолт, CONFIG sched/exec/guid, 1 прогон).
+
+| group | EPIBTX | EPIBTX_LNS | EPIBTX_TICK | EPIBTX_TICK_LNS |
+|---|--:|--:|--:|--:|
+| simple | 992 | **1143** | 846 | 1105 |
+| tunnel | 4707 | **5294** | 2506 | 5175 |
+| maze | 11504 | **13651** | 7073 | 10699 |
+| room | **20197** | 18901 | 19792 | 17453 |
+| rand | 57401 | **71169** | 46406 | 39290 |
+| **Σ** | 94801 | **110158** | 76623 | 73722 |
+
+Вердикт: fixed-tick **−19% (TICK vs EPIBTX) / −33% (TICK_LNS vs EPIBTX_LNS)**. Не
+окупается на dense total из-за over-reservation на открытом rand (−45%); tick
+конкурентен только на tunnel-bottleneck (TICK_LNS −2% vs LNS). LNS на tick даёт
+−3.8% (вредит). Корневой фикс по пути: EPIBTX_TICK_LNS отсутствовал в
+`planner_is_epibt_family()` gate → давал 0 finished. Дальше: STEP-mode + param-wait
+(EPIBTX3) тесты; при провале tick — pivot EPIBTX3 на улучшение step-EPIBTX.
+## 2026-06-29 — ✅ obj_uniform_power RANDOM-ONLY (planning-15): EPIBTX_LNS +4.86% dense
+
+Новый флаг `LORR_EPIBTX_OBJ_UNIFORM_POWER_RANDOM_ONLY` (default-off). Корень (iter4): rand-плато
+= sacrificial-lock — consider() отвергает tail-unblocking ходы (robot_power exp3 → tail-вес
+~0.001 → sacrificial score-негатив). obj_uniform_power (вес=1) лечит это (rand +5-8%), но на
+тесных maze/room sacrificial вреден (−14..−16%); существующий гейт {SIMPLE,RANDOM,ROOM,MAZE}
+включал вредные карты → net −0.9% → default-off. RANDOM-only гейт изолирует rand-выигрыш.
+
+EPIBTX_LNS, dense d3 10k p64×t1 SYNC_STEP, within-run A/B, 2 прогона:
+| | run#1 | run#2 | avg |
+|---|--:|--:|--:|
+| **TOTAL** | +3.73% | +5.98% | **+4.86%** |
+| rand | +5.01% | +8.33% | **+6.67%** |
+
+Вердикт: **РЕАЛЬНЫЙ выигрыш вне шума** (оба прогона >> 1.5% floor). rand — изолированный
+gated-эффект; не-rand gated out (их дельты шум). Первый вне-шума планерный выигрыш над флагманом
+за сессию. default-off, reversible, флагман байт-в-байт. EPIBTX base — тест идёт.
+
+## 2026-06-29 — ❌ PEPIBTX кластеры (planning-24): −9…−75% на fulfill, НЕ окупается
+
+Новый `PlannerType::PEPIBTX` (default-off) — параллельный plain EPIBTX через cap-bounded
+кластеризацию агентов: footprint-overlap union-find (вершины+рёбра) → spatial cap-split на
+чанки ≤ `LORR_PEPIBTX_CLUSTER_MAX_AGENTS`, per-cluster `EPIBTX::solve()` в потоках,
+cross-cluster маскирование + серийная reconciliation (гарантия дизъюнктности pos+edge),
+`suppress_xtick_epilogue_` против гонок по process-wide singleton'ам. ≤1 кластера → обычный
+`solve()`. Подключён в `planner_is_epibt_family`/`async_step_lns_enabled_here`/диспатч/фабрики.
+
+EPIBTX(3) STEP, depth=3, 10000 тиков, реальный pDelay, p4×t16, sched/exec/guid = CONFIG.
+`--planners EPIBTX PEPIBTX --env-sweep LORR_PEPIBTX_CLUSTER_MAX_AGENTS=100,200,400`.
+
+| scenario | EPIBTX single | cap100 | cap200 | cap400 |
+|---|--:|--:|--:|--:|
+| fulfill-A | **20471** (σ1.2%) | 5142 (−74.9%) | 7459 (−63.6%) | 9616 (−53.0%) |
+| fulfill-B | **30472** (σ0.3%) | 18187 (−40.3%) | 25090 (−17.7%) | 27597 (−9.4%) |
+
+Вердикт: **НЕ окупается, регресс вне шума на обеих картах.** EPIBTX 3-прогона разошлись
+0.3-1.2% → дельты PEPIBTX (−9…−75%) далеко за шумом. Монотонно по cap (больше cap → меньше
+регресс; cap→N = деградация в single baseline). **КОРРЕКТНОСТЬ подтверждена** (нет
+краша/Invalid Actions, plannerErr/pos-miss не выше EPIBTX — STEP-артефакт predict-vs-actual у
+обоих, не PEPIBTX-баг; масштабная диагностика: wait_final 6.9% vs 1.2%, motion_ratio 0.49 vs
+0.64, moving 6101 vs 6878). ПРИЧИНА по данным: на плотном warehouse весь агент-сет ≈ ОДИН
+конфликт-компонент; cap-split рвёт глобальные cross-cluster push-chains (которыми EPIBTX
+разруливает затор), маскирование топит граничных агентов в WAIT. Кластер локально лёгкий
+(op_accept 0.67 vs 0.11, solve_ms 79 vs 137), но координация потеряна → throughput падает.
+Совпадает с приором линзы C: ниша cluster-decomp — средняя плотность + budget-bound, НЕ
+fulfill/iron/tunnel. default-off, reversible, флагман EPIBTX/EPIBTX_LNS байт-в-байт.
+**Дальше:** Phase 1 (кластеры) закрыта негативом; кооперативный shared-state MT (`solve_mt`
+на plain EPIBTX, Phase 2 / рекомендация #1 SUMMARY) — отдельная ветка, не страдает от потери
+глобальной координации (улучшает ОДНО общее состояние, а не делит). Архив
+`bench_results/pepibtx_cluster_10k_20260629/`.
+## 2026-06-29 — ⚠ PEPIBTX2 кооперативный shared-state MT (planning-25): +16-17% над plain, ≈ EPIBTX_LNS, region-div негатив
+
+Фаза 2 (после Фазы 1 кластеров-негатива): `PlannerType::PEPIBTX2` (default-off) переиспользует
+MT-машинерию `PEPIBTX_LNS2` (master plain `EPIBTX::solve()` + K=16 воркеров улучшают ОДНО общее
+состояние push-chain'ом: ChainOverlay copy-on-touch / CAS-claim / validated commit под mutex),
++ `set_mt_mode(plain_base, region_diversity)`: plain K≤1 fallback + **региональная диверсификация
+воркеров** (env `LORR_PEPIBTX2_REGION_DIVERSITY`, default on) — воркер стартует цепочки из своей
+пространственной полосы (sort по pos → K чанков). `div0` ≡ существующий PEPIBTX_LNS2.
+
+STEP, depth=3, 10000 тиков, p4×t16, реальный pDelay, sched/exec/guid=CONFIG. EPIBTX/EPIBTX_LNS ×2=шум.
+
+| | EPIBTX plain | EPIBTX_LNS | PEPIBTX2 div0 | PEPIBTX2 div1 |
+|---|--:|--:|--:|--:|
+| fulfill-A | 20484 (σ0.3%) | 23639 (σ0.5%) | **24010** | 23789 |
+| fulfill-B | 30496 (σ0.2%) | 35664 (σ0.02%) | 35581 | 35607 |
+
+PEPIBTX2 div0: vs plain **A +17.2% / B +16.7%**; vs EPIBTX_LNS A +1.6% / B −0.2% (в шуме);
+region-div div1 vs div0 A −0.9% / B +0.1%.
+
+Вердикт: **смешанный.** ✅ Кооперативный shared-state MT над plain EPIBTX baseline ДОКАЗАН
+(+16-17% над plain на обеих) — противоположность Фазе 1 (кластеры −53/−75%): кооперация над ОДНИМ
+состоянием не теряет глобальную координацию, в отличие от деления задачи. ⚠ НО PEPIBTX2 ≈
+EPIBTX_LNS (в шуме) — 16-поточный кооперативный MT и 1-поточный LNS сходятся к ОДНОМУ потолку
+throughput на fulfill (budget-bound + LNS-качество solution); параллелизм не поднимает потолок →
+НЕ submission-апгрейд над EPIBTX_LNS (div0 ≡ PEPIBTX_LNS2 → подтверждает, что существующий MT уже
+≈ LNS). ❌ region-diversity (рекомендация SUMMARY #1) — НЕГАТИВ: MT-диагностика fulfill-A показала
+больше итераций/accept'ов у div1 (286k→327k, меньше claim-contention) НО ниже committed_delta
+(2.04M→2.02M) и finished → воркеры в полосах churn'ят на ЛОКАЛЬНЫХ ходах меньшей ценности, упуская
+cross-region улучшения; commit-конфликты НЕ были бутылочным горлом (accept-rate 82-88% уже при
+random). default-off, флагман EPIBTX/EPIBTX_LNS/PEPIBTX_LNS2 байт-в-байт. **Выводы:** кооперативный
+MT — правильная архитектура (бьёт plain, не регрессирует как кластеры), но на fulfill упирается в
+тот же budget/quality-потолок, что single-thread LNS → не превосходит его. Region-div вычёркиваем.
+Ниша MT>LNS — вероятно очень большие N / iron, где single-thread LNS не успевает свипнуть (отд. тест).
+Архив `bench_results/pepibtx2_shared_mt_10k_20260629/`.
+
+## 2026-06-29 — ⚠ PEPIBTX редизайн: MT-постройка раундами + MT-LNS (planning-26): ≈ EPIBTX_LNS (паритет)
+
+Редизайн PEPIBTX/PEPIBTX_LNS (ветка `planning-26`): убрана однопоточная master-постройка
+`EPIBTX::solve()`; план строится K воркерами кооперативно раундами по priority-order
+(feasibility-accept push-chains, как `EPIBTX::build_impl`), затем PEPIBTX_LNS добивает
+MT-LNS до end_time. PEPIBTX = только постройка (`do_lns_phase=false`), PEPIBTX_LNS =
+постройка + LNS. Удалены мёртвые кластеры (Фаза 1) и decomp PEPIBTX_LNS; PEPIBTX2→PEPIBTX,
+PEPIBTX_LNS2→PEPIBTX_LNS (движок-класс `PEPIBTX_LNS2` оставлен). default-off (отд. типы),
+флагман EPIBTX/EPIBTX_LNS байт-в-байт. dense p16×t4, 10k, реальный pDelay.
+
+**Два бага найдены по данным (bench-driven):**
+1. **consider-gate рушил постройку** (`run_chain` переиспользовался с `score_delta>=0`):
+   tunnels −99% (EPIBTX 480→PEPIBTX 0). Sacrificial/neutral push-цепочки (агент отступает,
+   чтобы протолкнуть колонну через узкий проход) запрещены гейтом → агенты стоят в WAIT
+   (ровно [project_epibtx_score_gate]). **Фикс:** в фазе постройки feasibility-accept (первый
+   достижимый op, без consider). → tunnel PEPIBTX 0→205, но rand −60%.
+2. **Постройка-до-сходимости (32 раунда) голодала LNS на rand:** feasibility-accept на
+   открытых картах осциллирует → десятки раундов → съедает бюджет → LNS-фаза (ниша rand,
+   ~29k→~72k) ничего не получает (PEPIBTX_LNS rand ≈ construct-only). **Фикс:** cap 4
+   раунда (≈ 1 main-pass + retry у EPIBTX) → постройка быстрая, бюджет уходит в LNS.
+
+**dense PEPIBTX_LNS vs EPIBTX_LNS (cap=4), baseline = зафиксированный EPIBTX/EPIBTX_LNS
+(тот же binary, p16×t4×64ядра — без oversubscribe → per-cell честно):**
+
+| класс | EPIBTX_LNS | PEPIBTX_LNS | Δ% |
+|---|--:|--:|--:|
+| simple | 1198 | **1240** | +3.5 |
+| tunnel | 5541 | 5300 | −4.3 |
+| maze | 12549 | **12628** | +0.6 |
+| room | 18927 | 16204 | **−14.4** (слабое место, вне room-шума ±5%) |
+| rand | 67236 | **70206** | +4.4 |
+| **TOTAL** | **105451** | **105578** | **+0.1** (паритет) |
+
+Прогрессия фиксов на TOTAL vsELNS: **−40.9%** (consider-gate баг) → −16.5% (feasibility,
+32 раунда) → **+0.1%** (cap4). PEPIBTX construct-only (без LNS) = −53% vs EPIBTX (слабая база,
+не submission-цель). Краш maze-400 PEPIBTX_LNS (1 прогон, wall=0.040s) — **транзиентный**
+init-краш `Map::load_from_lorr_grid` (та же карта OK у 3/4 планеров; не повторился), не баг.
+
+**fulfill (p4×t16, all-4, within-run A/B):**
+
+| scen | EPIBTX_LNS | PEPIBTX_LNS | Δ% |
+|---|--:|--:|--:|
+| fulfill-A | 23855 | 21855 | **−8.4%** |
+| fulfill-B | 35666 | 35403 | −0.7% (паритет) |
+| Σ | 59521 | 57258 | **−3.8%** |
+
+**Вердикт: НЕГАТИВ (паритет на dense, регресс на fulfill).** Acceptance «PEPIBTX_LNS ≥
+EPIBTX_LNS вне шума на dense» НЕ достигнут — dense +0.1% (паритет), fulfill Σ −3.8%
+(fulfill-A −8.4%). Регресс концентрируется на САМЫХ ПЛОТНЫХ картах (dense-room −14.4%,
+fulfill-A −8.4%) — там, где качество координированной постройки критично. **Ключевая
+находка (Task 1 предвидел):** распараллеливание постройки (удаление однопоточного
+`EPIBTX::solve()` master, как требовала спека) НЕ окупается — MT feasibility-постройка
+(4 раунда) КАЧЕСТВЕННО хуже однопоточного `EPIBTX::solve()` (multi-pass + wait_retry +
+prepass) на плотном warehouse. Прямое доказательство: phase2 `PEPIBTX2` (master
+`EPIBTX::solve()` + MT воркеры) давал fulfill-A **+1.6%** vs LNS, мой MT-construct −8.4%.
+MT-редизайн КОРРЕКТЕН (нет краша, матчит флагман на dense/открытых картах), но архитектурно
+single-thread master + MT-LNS (phase2) ≥ full-MT (этот редизайн). **Выводы для дальнейшего:**
+(1) не распараллеливать ПОСТРОЙКУ EPIBTX — single-thread `EPIBTX::solve()` master лучше на
+плотном; (2) round-cap — компромисс rand↔dense (4 спасает rand, но мало для room/fulfill-A);
+(3) объектив LNS сепарабелен/геймабелен — отдельная задача `todo/12_lns_objective_metric.md`.
+Архивы: `bench_results/pepibtx_dense_cap4_20260629/`, `bench_results/pepibtx_fulfill_cap4_20260629/`,
+сырьё бага `bench_results/pepibtx_dense_run1_broken_20260629/`.

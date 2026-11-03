@@ -1,0 +1,9 @@
+benchmark/instances/
+benchmark/results/
+benchmark/analysis/
+__pycache__/
+*.pyc
+
+# Anything not in subdirectories
+benchmark/maps/*
+!benchmark/maps/*.map

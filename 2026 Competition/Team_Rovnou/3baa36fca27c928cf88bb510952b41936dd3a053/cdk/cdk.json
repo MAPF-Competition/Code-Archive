@@ -1,0 +1,14 @@
+{
+  "app": "npx ts-node --prefer-ts-exts bin/gpu-bench.ts",
+  "watch": {
+    "include": ["**"],
+    "exclude": ["README.md", "cdk*.json", "**/*.d.ts", "**/*.js", "tsconfig.json", "package*.json", "node_modules", "test"]
+  },
+  "context": {
+    "region": "us-east-1",
+    "spot": "true",
+    "instanceType": "g5.8xlarge",
+    "volumeGb": "100",
+    "budgetUsd": "50"
+  }
+}

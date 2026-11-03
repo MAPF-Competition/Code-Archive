@@ -1,0 +1,7 @@
+# Decisive v2: adds rot/I2/ATPP ablations alongside the invalidated trio.
+# Every run is now knob-banner-verified by ab_bench (hard abort on mismatch).
+i1_hd | LORR_FROZEN_SCHED=off LORR_REASSIGN=off LORR_PLANNER_DELAY=off LORR_ROT_RANK=off | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off LORR_PLANNER_DELAY=off LORR_ROT_RANK=off | --problem random --time-scale 4 --seeds 8 --delay-profile high
+i3_hd | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off LORR_PLANNER_DELAY=off LORR_ROT_RANK=off | --problem random --time-scale 4 --seeds 8 --delay-profile high
+full_hd | | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off LORR_PLANNER_DELAY=off LORR_ROT_RANK=off | --problem random --time-scale 4 --seeds 8 --delay-profile high
+rot_std | | LORR_ROT_RANK=off | --problem random --time-scale 4 --seeds 8
+i2_hd | LORR_DELAY_AWARE=off LORR_REASSIGN=off LORR_PLANNER_DELAY=off LORR_ROT_RANK=off | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off LORR_PLANNER_DELAY=off LORR_ROT_RANK=off | --problem random --time-scale 4 --seeds 8 --delay-profile high

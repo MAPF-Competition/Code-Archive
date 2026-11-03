@@ -1,0 +1,11 @@
+node_modules/
+cdk.out/
+coverage/
+.cdk.staging/
+*.tsbuildinfo
+
+# Never commit anything that can carry account ids, endpoints, or credentials.
+cdk.context.json
+outputs*.json
+*.pem
+.env*

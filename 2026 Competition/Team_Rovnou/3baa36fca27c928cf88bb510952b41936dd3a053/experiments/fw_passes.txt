@@ -1,0 +1,3 @@
+# Mechanism probe: is FW's irreplaceable value just the FIRST pass (the
+# flow field) rather than the iteration? passes=1 vs current cap=4.
+fw1_random | LORR_FW_PASSES=1 | | --problem random --ticks 3000 --time-scale 4 --seeds 8

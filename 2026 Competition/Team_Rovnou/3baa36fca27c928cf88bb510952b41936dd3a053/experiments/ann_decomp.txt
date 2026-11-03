@@ -1,0 +1,3 @@
+# Decompose the random -4%: which variable is guilty?
+dec_fwoff | LORR_FW=off | | --problem random --ticks 3000 --time-scale 4 --seeds 8
+dec_restarts | LORR_RESTARTS=on | | --problem random --ticks 3000 --time-scale 4 --seeds 8

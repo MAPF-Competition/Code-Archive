@@ -1,0 +1,91 @@
+build
+.vscode
+Dockerfile
+local
+test.json
+test.txt
+.DS_Store
+
+# IP/host удалённого сервера для scripts/run_remote*.sh — локально, не коммитить
+# (шаблон — .remote_host.example).
+/.remote_host
+python/tmp
+python/__pycache__
+output.json
+*-build/
+cmake-build-*/
+build*
+proposal/
+viz_ticks.ndjson
+bench_build/
+bench_build_epibt3*/
+logs/*.log
+logs/*.json
+results/
+bench_build_asan_smoke/
+bench_matrix_exit0_check/
+bench_matrix_asan_run/
+bench_asan_fix2
+bench_asan_full_verify
+*.pyc
+logs/
+
+# Generated CMake/Make build artifacts
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/Makefile
+**/CTestTestfile.cmake
+**/install_manifest.txt
+**/compile_commands.json
+**/.ninja_deps
+**/.ninja_log
+.claude
+results
+logs*
+gg_logs/
+*.csv
+.png
+.txt
+gg_viz/
+benchmarks/
+
+autoresearch/runs/*
+!autoresearch/runs/
+!autoresearch/runs/README.md
+
+!wiki/sources/**/*.csv
+!wiki/sources/**/*.tsv
+!wiki/sources/**/*.txt
+!wiki/sources/**/*.json
+
+# Сохранённые эксперименты стенда EPIBTX (per-snapshot CSV — это значения,
+# которые нужно коммитить, несмотря на общий *.csv ignore выше).
+!epibtx_experiments/**/*.csv
+!wiki/sources/**/*.log
+!wiki/sources/**/*.png
+
+# EPIBTX snapshot stand: серверный build-каталог и побочные sim-трассы (не коммитим;
+# сами снимки agents_snapshots/ коммитим компактными .json.gz).
+snap_build/
+snap_build*/
+.snap_sim_out/
+
+# Сырые per-scenario out_*.json в архивах bench_results (десятки/сотни МБ replay-данных
+# rand 1500×10k). Коммитим только CSV/JSON-сводки + README + run.log + мелкие PNG.
+bench_results/
+
+# Локальные симлинки данных для viewer.html (указывают на bench_results/*, в репо бесполезны).
+_viewdata/
+metrics_logs/
+*logs*
+# Локальный MCP-конфиг с GitHub-токеном — не коммитить.
+.mcp.json
+
+# IDE (JetBrains) — не коммитить.
+.idea/
+
+# GG юзера для iron на АВТО-ПУТИ (bridge грузит его при guidance ENABLE/FILE):
+# raw 113MB (> GitHub limit 100MB); durable-копия рядом в .gz,
+# восстановление: gunzip -kc solution/guidance_graphs/scene_mp_2p_01.txt.gz > solution/guidance_graphs/scene_mp_2p_01.txt
+solution/guidance_graphs/scene_mp_2p_01.txt

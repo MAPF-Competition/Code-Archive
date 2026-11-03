@@ -1,0 +1,17 @@
+arm,seed,tasks,knobs
+default,1,195,global_assign=off;percell_cap=off;mincost_flow=off;
+ga,1,146,global_assign=on;percell_cap=off;mincost_flow=off;
+mincost,1,127,global_assign=off;percell_cap=off;mincost_flow=on;
+ga_cap2,1,148,global_assign=on;percell_cap=on;mincost_flow=off;
+default,2,195,global_assign=off;percell_cap=off;mincost_flow=off;
+ga,2,153,global_assign=on;percell_cap=off;mincost_flow=off;
+mincost,2,148,global_assign=off;percell_cap=off;mincost_flow=on;
+ga_cap2,2,144,global_assign=on;percell_cap=on;mincost_flow=off;
+default,3,183,global_assign=off;percell_cap=off;mincost_flow=off;
+ga,3,171,global_assign=on;percell_cap=off;mincost_flow=off;
+mincost,3,138,global_assign=off;percell_cap=off;mincost_flow=on;
+ga_cap2,3,164,global_assign=on;percell_cap=on;mincost_flow=off;
+default,4,177,global_assign=off;percell_cap=off;mincost_flow=off;
+ga,4,151,global_assign=on;percell_cap=off;mincost_flow=off;
+mincost,4,133,global_assign=off;percell_cap=off;mincost_flow=on;
+ga_cap2,4,149,global_assign=on;percell_cap=on;mincost_flow=off;

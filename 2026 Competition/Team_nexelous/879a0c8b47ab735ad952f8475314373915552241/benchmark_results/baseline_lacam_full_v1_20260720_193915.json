@@ -1,0 +1,251 @@
+{
+  "label": "baseline_lacam_full_v1",
+  "timestamp": "2026-07-20 19:39:15",
+  "results": [
+    {
+      "name": "random-400",
+      "status": "OK",
+      "runs": [
+        {
+          "status": "OK",
+          "elapsed": 1.54,
+          "tasks": 28,
+          "pe": 1,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 60940,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 1.52,
+          "tasks": 28,
+          "pe": 1,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 60548,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 1.5,
+          "tasks": 28,
+          "pe": 1,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 60764,
+          "planner_times": []
+        }
+      ],
+      "tasks": 28,
+      "pe": 1,
+      "se": 0,
+      "to": 0,
+      "rss_kb": 60764,
+      "makespan": 1000,
+      "elapsed": 1.52,
+      "num_runs": 3,
+      "planner_avg_ms": -1,
+      "planner_calls": -1
+    },
+    {
+      "name": "room-150",
+      "status": "OK",
+      "runs": [
+        {
+          "status": "OK",
+          "elapsed": 0.69,
+          "tasks": 22,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 31920,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 0.7,
+          "tasks": 22,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 32236,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 0.68,
+          "tasks": 22,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 31800,
+          "planner_times": []
+        }
+      ],
+      "tasks": 22,
+      "pe": 0,
+      "se": 0,
+      "to": 0,
+      "rss_kb": 31920,
+      "makespan": 1000,
+      "elapsed": 0.69,
+      "num_runs": 3,
+      "planner_avg_ms": -1,
+      "planner_calls": -1
+    },
+    {
+      "name": "maze-40",
+      "status": "OK",
+      "runs": [
+        {
+          "status": "OK",
+          "elapsed": 0.12,
+          "tasks": 4,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 16912,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 0.13,
+          "tasks": 4,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 16852,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 0.12,
+          "tasks": 4,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 1000,
+          "rss_kb": 17196,
+          "planner_times": []
+        }
+      ],
+      "tasks": 4,
+      "pe": 0,
+      "se": 0,
+      "to": 0,
+      "rss_kb": 16912,
+      "makespan": 1000,
+      "elapsed": 0.12,
+      "num_runs": 3,
+      "planner_avg_ms": -1,
+      "planner_calls": -1
+    },
+    {
+      "name": "city-600",
+      "status": "OK",
+      "runs": [
+        {
+          "status": "OK",
+          "elapsed": 28.98,
+          "tasks": 142,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 2000,
+          "rss_kb": 3196264,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 29.48,
+          "tasks": 166,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 2000,
+          "rss_kb": 3265176,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 29.49,
+          "tasks": 159,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 2000,
+          "rss_kb": 3248720,
+          "planner_times": []
+        }
+      ],
+      "tasks": 159,
+      "pe": 0,
+      "se": 0,
+      "to": 0,
+      "rss_kb": 3248720,
+      "makespan": 2000,
+      "elapsed": 29.48,
+      "num_runs": 3,
+      "planner_avg_ms": -1,
+      "planner_calls": -1
+    },
+    {
+      "name": "game-1800",
+      "status": "OK",
+      "runs": [
+        {
+          "status": "OK",
+          "elapsed": 11.12,
+          "tasks": 73,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 2000,
+          "rss_kb": 103956,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 11.28,
+          "tasks": 73,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 2000,
+          "rss_kb": 103880,
+          "planner_times": []
+        },
+        {
+          "status": "OK",
+          "elapsed": 11.09,
+          "tasks": 73,
+          "pe": 0,
+          "se": 0,
+          "to": 0,
+          "makespan": 2000,
+          "rss_kb": 104132,
+          "planner_times": []
+        }
+      ],
+      "tasks": 73,
+      "pe": 0,
+      "se": 0,
+      "to": 0,
+      "rss_kb": 103956,
+      "makespan": 2000,
+      "elapsed": 11.12,
+      "num_runs": 3,
+      "planner_avg_ms": -1,
+      "planner_calls": -1
+    }
+  ]
+}

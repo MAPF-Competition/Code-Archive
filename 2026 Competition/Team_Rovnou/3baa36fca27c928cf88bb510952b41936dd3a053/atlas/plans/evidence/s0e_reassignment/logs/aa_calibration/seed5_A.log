@@ -1,0 +1,1396 @@
+[BUILD] stamp=cc266ec-20260713T125642Z
+[ATLAS:CONFIG] controller=atlas agent_size=1.000 src=owner_pinned:2026-07-11 robots=40 map=32x32 trace=0 trace_sample=100 atlas_cand_cap=32 atlas_repair=on atlas_reroute=2 atlas_horizon=4 atlas_stall_release=24 atlas_order=on atlas_window=4 unsafe_combo=0 atlas_policy=joint atlas_guide_all=off atlas_reassign=0 reassign_pin=0 atlas_price=0 atlas_price_mode=head atlas_price_shadow=off atlas_price_publish=on atlas_price_period=8 atlas_turn_cost=0 atlas_cheap_price=off atlas_lanes=0 lanes_pin=0 lane_cells=0/1024 lane_ok=1 lane_alt=1 lane_runs=11 free_cells=666
+[2026-07-13 21:57:27.875174] [0x00007b00f65ed200] [info]    [timetick=0] Preprocessing success
+[2026-07-13 21:57:27.875187] [0x00007b00f65ed200] [info]    Task 0 is revealed
+[2026-07-13 21:57:27.875191] [0x00007b00f65ed200] [info]    Task 1 is revealed
+[2026-07-13 21:57:27.875194] [0x00007b00f65ed200] [info]    Task 2 is revealed
+[2026-07-13 21:57:27.875197] [0x00007b00f65ed200] [info]    Task 3 is revealed
+[2026-07-13 21:57:27.875200] [0x00007b00f65ed200] [info]    Task 4 is revealed
+[2026-07-13 21:57:27.875203] [0x00007b00f65ed200] [info]    Task 5 is revealed
+[2026-07-13 21:57:27.875206] [0x00007b00f65ed200] [info]    Task 6 is revealed
+[2026-07-13 21:57:27.875209] [0x00007b00f65ed200] [info]    Task 7 is revealed
+[2026-07-13 21:57:27.875212] [0x00007b00f65ed200] [info]    Task 8 is revealed
+[2026-07-13 21:57:27.875215] [0x00007b00f65ed200] [info]    Task 9 is revealed
+[2026-07-13 21:57:27.875220] [0x00007b00f65ed200] [info]    Task 10 is revealed
+[2026-07-13 21:57:27.875223] [0x00007b00f65ed200] [info]    Task 11 is revealed
+[2026-07-13 21:57:27.875226] [0x00007b00f65ed200] [info]    Task 12 is revealed
+[2026-07-13 21:57:27.875229] [0x00007b00f65ed200] [info]    Task 13 is revealed
+[2026-07-13 21:57:27.875232] [0x00007b00f65ed200] [info]    Task 14 is revealed
+[2026-07-13 21:57:27.875235] [0x00007b00f65ed200] [info]    Task 15 is revealed
+[2026-07-13 21:57:27.875238] [0x00007b00f65ed200] [info]    Task 16 is revealed
+[2026-07-13 21:57:27.875241] [0x00007b00f65ed200] [info]    Task 17 is revealed
+[2026-07-13 21:57:27.875244] [0x00007b00f65ed200] [info]    Task 18 is revealed
+[2026-07-13 21:57:27.875247] [0x00007b00f65ed200] [info]    Task 19 is revealed
+[2026-07-13 21:57:27.875249] [0x00007b00f65ed200] [info]    Task 20 is revealed
+[2026-07-13 21:57:27.875252] [0x00007b00f65ed200] [info]    Task 21 is revealed
+[2026-07-13 21:57:27.875255] [0x00007b00f65ed200] [info]    Task 22 is revealed
+[2026-07-13 21:57:27.875261] [0x00007b00f65ed200] [info]    Task 23 is revealed
+[2026-07-13 21:57:27.875264] [0x00007b00f65ed200] [info]    Task 24 is revealed
+[2026-07-13 21:57:27.875267] [0x00007b00f65ed200] [info]    Task 25 is revealed
+[2026-07-13 21:57:27.875270] [0x00007b00f65ed200] [info]    Task 26 is revealed
+[2026-07-13 21:57:27.875273] [0x00007b00f65ed200] [info]    Task 27 is revealed
+[2026-07-13 21:57:27.875276] [0x00007b00f65ed200] [info]    Task 28 is revealed
+[2026-07-13 21:57:27.875279] [0x00007b00f65ed200] [info]    Task 29 is revealed
+[2026-07-13 21:57:27.875282] [0x00007b00f65ed200] [info]    Task 30 is revealed
+[2026-07-13 21:57:27.875285] [0x00007b00f65ed200] [info]    Task 31 is revealed
+[2026-07-13 21:57:27.875288] [0x00007b00f65ed200] [info]    Task 32 is revealed
+[2026-07-13 21:57:27.875291] [0x00007b00f65ed200] [info]    Task 33 is revealed
+[2026-07-13 21:57:27.875294] [0x00007b00f65ed200] [info]    Task 34 is revealed
+[2026-07-13 21:57:27.875297] [0x00007b00f65ed200] [info]    Task 35 is revealed
+[2026-07-13 21:57:27.875300] [0x00007b00f65ed200] [info]    Task 36 is revealed
+[2026-07-13 21:57:27.875303] [0x00007b00f65ed200] [info]    Task 37 is revealed
+[2026-07-13 21:57:27.875305] [0x00007b00f65ed200] [info]    Task 38 is revealed
+[2026-07-13 21:57:27.875308] [0x00007b00f65ed200] [info]    Task 39 is revealed
+[2026-07-13 21:57:27.875311] [0x00007b00f65ed200] [info]    Task 40 is revealed
+[2026-07-13 21:57:27.875314] [0x00007b00f65ed200] [info]    Task 41 is revealed
+[2026-07-13 21:57:27.875317] [0x00007b00f65ed200] [info]    Task 42 is revealed
+[2026-07-13 21:57:27.875327] [0x00007b00f65ed200] [info]    Task 43 is revealed
+[2026-07-13 21:57:27.875330] [0x00007b00f65ed200] [info]    Task 44 is revealed
+[2026-07-13 21:57:27.875333] [0x00007b00f65ed200] [info]    Task 45 is revealed
+[2026-07-13 21:57:27.875336] [0x00007b00f65ed200] [info]    Task 46 is revealed
+[2026-07-13 21:57:27.875339] [0x00007b00f65ed200] [info]    Task 47 is revealed
+[2026-07-13 21:57:27.875342] [0x00007b00f65ed200] [info]    Task 48 is revealed
+[2026-07-13 21:57:27.875346] [0x00007b00f65ed200] [info]    Task 49 is revealed
+[2026-07-13 21:57:27.875349] [0x00007b00f65ed200] [info]    Task 50 is revealed
+[2026-07-13 21:57:27.875352] [0x00007b00f65ed200] [info]    Task 51 is revealed
+[2026-07-13 21:57:27.875355] [0x00007b00f65ed200] [info]    Task 52 is revealed
+[2026-07-13 21:57:27.875358] [0x00007b00f65ed200] [info]    Task 53 is revealed
+[2026-07-13 21:57:27.875361] [0x00007b00f65ed200] [info]    Task 54 is revealed
+[2026-07-13 21:57:27.875364] [0x00007b00f65ed200] [info]    Task 55 is revealed
+[2026-07-13 21:57:27.875367] [0x00007b00f65ed200] [info]    Task 56 is revealed
+[2026-07-13 21:57:27.875370] [0x00007b00f65ed200] [info]    Task 57 is revealed
+[2026-07-13 21:57:27.875373] [0x00007b00f65ed200] [info]    Task 58 is revealed
+[2026-07-13 21:57:27.875376] [0x00007b00f65ed200] [info]    Task 59 is revealed
+[ATLAS:SCHED] cycles=1 patch_entries=40 applied=40 skipped_stale=0 skipped_live_dup=0 skipped_build=0 conserved=1
+[ATLAS:PLAN] cycles=1 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=0 candidates=1214 astar_expansions=965619 cache_hit=29 cache_miss=1185 horizon_depth=4 horizon_avg=3.30 horizon_robots=40 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=8 push_failures=0 nodes=160 max_depth=1 certified_motions=132 demoted_by_certificate=2 budget_hits=0 deadline_hits=0 rot_geometry=20 rot_shape=25 rot_contention=4
+[ATLAS:HOLD] moved=136 held_no_errand=0 held_at_errand=20 held_contended=4 held_no_better_cell=0 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=0 rejected=0 (order_cut=0) staged=0 completed=0 superseded=0 in_queue=0 eq1=1 eq2=1 order_stops=0 build_us=0 gate_us=0
+[ATLAS:M0] ticks=0 exclusive=1 productive=0.0000 no_errand=0.0000 no_route=0.0000 starved=0.0000 contended=0.0000 stopped_order=0.0000 stopped_cert=0.0000 delayed=0.0000 turning=0.0000
+[ATLAS:ROUTE] legs=0 shortest=0 forwards=0 detour=0.000 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=1 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=0 moving=0.000 blocked_cert=0.000 blocked_order=0.000 starved=0.000 no_progress_max=0.000 delayed_ticks=0 idle_ticks=0 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-13 21:57:27.960680] [0x00007b00f65ed200] [info]    [timetick=0] planner returns
+[ATLAS:EXEC] cycle=1 staged=131 completed=0 in_queue=131 superseded=0 rejected=1 published=132 independent=132 ind_ok=1 closes=1 mismatch=0 degraded=0 identity_rejects=0 stall_releases=0 order_cut=1 order_stops=0
+[ATLAS:PERF] plan_calls=1 plan_p50_us=500 plan_p95_us=500 plan_p99_us=500 plan_max_us=476 exec_calls=0 exec_p50_us=0 exec_p95_us=0 exec_p99_us=0 exec_max_us=0 busy_after_deadline=0 cache_invalidations=0 ledger_cycles=1 ledger_closed=1 all_closed=1 ever_open=0 sched_conserved=1 ind_ok_all=1
+[2026-07-13 21:57:28.048591] [0x00007b00f65ed200] [info]    [timetick=10] planner returns
+[2026-07-13 21:57:28.107869] [0x00007b00f65ed200] [info]    [timetick=20] planner returns
+[2026-07-13 21:57:28.142364] [0x00007b00f65ed200] [info]    [timetick=30] planner returns
+[2026-07-13 21:57:28.166768] [0x00007b00f65ed200] [info]    [timetick=40] planner returns
+[2026-07-13 21:57:28.186384] [0x00007b00f65ed200] [info]    [timetick=50] planner returns
+[2026-07-13 21:57:28.200357] [0x00007b00f65ed200] [info]    [timetick=60] planner returns
+[2026-07-13 21:57:28.213963] [0x00007b00f65ed200] [info]    [timetick=70] planner returns
+[2026-07-13 21:57:28.225053] [0x00007b00f65ed200] [info]    [timetick=80] planner returns
+[2026-07-13 21:57:28.225817] [0x00007b00f65ed200] [info]    [timetick=87] Agent 11 finishes task 12
+[2026-07-13 21:57:28.225825] [0x00007b00f65ed200] [info]    Task 60 is revealed
+[2026-07-13 21:57:28.234834] [0x00007b00f65ed200] [info]    [timetick=90] planner returns
+[2026-07-13 21:57:28.244172] [0x00007b00f65ed200] [info]    [timetick=100] planner returns
+[2026-07-13 21:57:28.245089] [0x00007b00f65ed200] [info]    [timetick=106] Agent 25 finishes task 56
+[2026-07-13 21:57:28.245099] [0x00007b00f65ed200] [info]    Task 61 is revealed
+[2026-07-13 21:57:28.248907] [0x00007b00f65ed200] [info]    [timetick=110] planner returns
+[2026-07-13 21:57:28.249340] [0x00007b00f65ed200] [info]    [timetick=112] Agent 8 finishes task 20
+[2026-07-13 21:57:28.249350] [0x00007b00f65ed200] [info]    Task 62 is revealed
+[2026-07-13 21:57:28.255356] [0x00007b00f65ed200] [info]    [timetick=120] planner returns
+[2026-07-13 21:57:28.255676] [0x00007b00f65ed200] [info]    [timetick=121] Agent 18 finishes task 39
+[2026-07-13 21:57:28.255686] [0x00007b00f65ed200] [info]    Task 63 is revealed
+[2026-07-13 21:57:28.261766] [0x00007b00f65ed200] [info]    [timetick=130] planner returns
+[2026-07-13 21:57:28.266524] [0x00007b00f65ed200] [info]    [timetick=140] planner returns
+[2026-07-13 21:57:28.269673] [0x00007b00f65ed200] [info]    [timetick=150] planner returns
+[2026-07-13 21:57:28.270102] [0x00007b00f65ed200] [info]    [timetick=152] Agent 6 finishes task 5
+[2026-07-13 21:57:28.270111] [0x00007b00f65ed200] [info]    Task 64 is revealed
+[2026-07-13 21:57:28.270844] [0x00007b00f65ed200] [info]    [timetick=160] Agent 0 finishes task 50
+[2026-07-13 21:57:28.270851] [0x00007b00f65ed200] [info]    Task 65 is revealed
+[2026-07-13 21:57:28.274263] [0x00007b00f65ed200] [info]    [timetick=160] planner returns
+[2026-07-13 21:57:28.274790] [0x00007b00f65ed200] [info]    [timetick=163] Agent 13 finishes task 37
+[2026-07-13 21:57:28.274800] [0x00007b00f65ed200] [info]    Task 66 is revealed
+[2026-07-13 21:57:28.283867] [0x00007b00f65ed200] [info]    [timetick=170] planner returns
+[2026-07-13 21:57:28.284419] [0x00007b00f65ed200] [info]    [timetick=174] Agent 14 finishes task 44
+[2026-07-13 21:57:28.284427] [0x00007b00f65ed200] [info]    Task 67 is revealed
+[2026-07-13 21:57:28.295453] [0x00007b00f65ed200] [info]    [timetick=180] planner returns
+[2026-07-13 21:57:28.307497] [0x00007b00f65ed200] [info]    [timetick=190] planner returns
+[2026-07-13 21:57:28.308026] [0x00007b00f65ed200] [info]    [timetick=193] Agent 23 finishes task 14
+[2026-07-13 21:57:28.308038] [0x00007b00f65ed200] [info]    Task 68 is revealed
+[2026-07-13 21:57:28.316791] [0x00007b00f65ed200] [info]    [timetick=200] planner returns
+[2026-07-13 21:57:28.317180] [0x00007b00f65ed200] [info]    [timetick=202] Agent 12 finishes task 57
+[2026-07-13 21:57:28.317188] [0x00007b00f65ed200] [info]    Task 69 is revealed
+[2026-07-13 21:57:28.317377] [0x00007b00f65ed200] [info]    [timetick=204] Agent 32 finishes task 4
+[2026-07-13 21:57:28.317381] [0x00007b00f65ed200] [info]    Task 70 is revealed
+[2026-07-13 21:57:28.328233] [0x00007b00f65ed200] [info]    [timetick=210] planner returns
+[2026-07-13 21:57:28.328690] [0x00007b00f65ed200] [info]    [timetick=212] Agent 16 finishes task 23
+[2026-07-13 21:57:28.328700] [0x00007b00f65ed200] [info]    Task 71 is revealed
+[2026-07-13 21:57:28.336047] [0x00007b00f65ed200] [info]    [timetick=220] planner returns
+[2026-07-13 21:57:28.336331] [0x00007b00f65ed200] [info]    [timetick=221] Agent 15 finishes task 35
+[2026-07-13 21:57:28.336338] [0x00007b00f65ed200] [info]    Task 72 is revealed
+[2026-07-13 21:57:28.348190] [0x00007b00f65ed200] [info]    [timetick=230] planner returns
+[2026-07-13 21:57:28.348816] [0x00007b00f65ed200] [info]    [timetick=235] Agent 19 finishes task 7
+[2026-07-13 21:57:28.348832] [0x00007b00f65ed200] [info]    Task 73 is revealed
+[2026-07-13 21:57:28.348970] [0x00007b00f65ed200] [info]    [timetick=237] Agent 5 finishes task 54
+[2026-07-13 21:57:28.348975] [0x00007b00f65ed200] [info]    Task 74 is revealed
+[2026-07-13 21:57:28.358989] [0x00007b00f65ed200] [info]    [timetick=240] planner returns
+[2026-07-13 21:57:28.359778] [0x00007b00f65ed200] [info]    [timetick=247] Agent 17 finishes task 41
+[2026-07-13 21:57:28.359785] [0x00007b00f65ed200] [info]    Task 75 is revealed
+[2026-07-13 21:57:28.377195] [0x00007b00f65ed200] [info]    [timetick=250] planner returns
+[2026-07-13 21:57:28.394351] [0x00007b00f65ed200] [info]    [timetick=260] planner returns
+[2026-07-13 21:57:28.395328] [0x00007b00f65ed200] [info]    [timetick=269] Agent 37 finishes task 16
+[2026-07-13 21:57:28.395336] [0x00007b00f65ed200] [info]    Task 76 is revealed
+[2026-07-13 21:57:28.407301] [0x00007b00f65ed200] [info]    [timetick=270] planner returns
+[2026-07-13 21:57:28.408522] [0x00007b00f65ed200] [info]    [timetick=279] Agent 20 finishes task 36
+[2026-07-13 21:57:28.408535] [0x00007b00f65ed200] [info]    Task 77 is revealed
+[2026-07-13 21:57:28.408649] [0x00007b00f65ed200] [info]    [timetick=280] Agent 21 finishes task 18
+[2026-07-13 21:57:28.408654] [0x00007b00f65ed200] [info]    Task 78 is revealed
+[2026-07-13 21:57:28.425162] [0x00007b00f65ed200] [info]    [timetick=280] planner returns
+[2026-07-13 21:57:28.446738] [0x00007b00f65ed200] [info]    [timetick=290] planner returns
+[2026-07-13 21:57:28.463715] [0x00007b00f65ed200] [info]    [timetick=300] planner returns
+[2026-07-13 21:57:28.464593] [0x00007b00f65ed200] [info]    [timetick=307] Agent 7 finishes task 53
+[2026-07-13 21:57:28.464604] [0x00007b00f65ed200] [info]    Task 79 is revealed
+[ATLAS:PLAN] cycles=32 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=8339 astar_expansions=6438891 cache_hit=1298 cache_miss=7041 horizon_depth=4 horizon_avg=3.39 horizon_robots=1155 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=509 push_failures=19 nodes=5120 max_depth=4 certified_motions=3913 demoted_by_certificate=171 budget_hits=0 deadline_hits=0 rot_geometry=398 rot_shape=378 rot_contention=98
+[ATLAS:HOLD] moved=4197 held_no_errand=116 held_at_errand=423 held_contended=384 held_no_better_cell=0 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=3797 rejected=850 (order_cut=815) staged=2947 completed=2888 superseded=35 in_queue=24 eq1=1 eq2=1 order_stops=381 build_us=1600 gate_us=39
+[ATLAS:M0] ticks=12400 exclusive=1 productive=0.5354 no_errand=0.0226 no_route=0.0000 starved=0.1646 contended=0.0486 stopped_order=0.0224 stopped_cert=0.0390 delayed=0.0013 turning=0.1674
+[ATLAS:ROUTE] legs=32 shortest=751 forwards=2363 detour=3.146 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=32 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=12104 moving=0.719 blocked_cert=0.048 blocked_order=0.031 starved=0.201 no_progress_max=0.000 delayed_ticks=16 idle_ticks=280 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-13 21:57:28.477031] [0x00007b00f65ed200] [info]    [timetick=310] planner returns
+[2026-07-13 21:57:28.477420] [0x00007b00f65ed200] [info]    [timetick=312] Agent 22 finishes task 13
+[2026-07-13 21:57:28.477428] [0x00007b00f65ed200] [info]    Task 80 is revealed
+[2026-07-13 21:57:28.490778] [0x00007b00f65ed200] [info]    [timetick=320] planner returns
+[2026-07-13 21:57:28.491057] [0x00007b00f65ed200] [info]    [timetick=321] Agent 39 finishes task 55
+[2026-07-13 21:57:28.491065] [0x00007b00f65ed200] [info]    Task 81 is revealed
+[2026-07-13 21:57:28.491591] [0x00007b00f65ed200] [info]    [timetick=327] Agent 35 finishes task 9
+[2026-07-13 21:57:28.491596] [0x00007b00f65ed200] [info]    Task 82 is revealed
+[2026-07-13 21:57:28.491739] [0x00007b00f65ed200] [info]    [timetick=329] Agent 3 finishes task 45
+[2026-07-13 21:57:28.491744] [0x00007b00f65ed200] [info]    Task 83 is revealed
+[2026-07-13 21:57:28.500227] [0x00007b00f65ed200] [info]    [timetick=330] planner returns
+[2026-07-13 21:57:28.501224] [0x00007b00f65ed200] [info]    [timetick=340] Agent 12 finishes task 67
+[2026-07-13 21:57:28.501232] [0x00007b00f65ed200] [info]    Task 84 is revealed
+[2026-07-13 21:57:28.508555] [0x00007b00f65ed200] [info]    [timetick=340] planner returns
+[2026-07-13 21:57:28.509049] [0x00007b00f65ed200] [info]    [timetick=343] Agent 15 finishes task 69
+[2026-07-13 21:57:28.509057] [0x00007b00f65ed200] [info]    Task 85 is revealed
+[2026-07-13 21:57:28.522259] [0x00007b00f65ed200] [info]    [timetick=350] planner returns
+[2026-07-13 21:57:28.523361] [0x00007b00f65ed200] [info]    [timetick=359] Agent 28 finishes task 0
+[2026-07-13 21:57:28.523370] [0x00007b00f65ed200] [info]    Task 86 is revealed
+[2026-07-13 21:57:28.531405] [0x00007b00f65ed200] [info]    [timetick=360] planner returns
+[2026-07-13 21:57:28.532321] [0x00007b00f65ed200] [info]    [timetick=366] Agent 4 finishes task 19
+[2026-07-13 21:57:28.532334] [0x00007b00f65ed200] [info]    Task 87 is revealed
+[2026-07-13 21:57:28.541637] [0x00007b00f65ed200] [info]    [timetick=370] planner returns
+[2026-07-13 21:57:28.542383] [0x00007b00f65ed200] [info]    [timetick=376] Agent 26 finishes task 43
+[2026-07-13 21:57:28.542393] [0x00007b00f65ed200] [info]    Task 88 is revealed
+[2026-07-13 21:57:28.542714] [0x00007b00f65ed200] [info]    [timetick=380] Agent 5 finishes task 62
+[2026-07-13 21:57:28.542718] [0x00007b00f65ed200] [info]    Task 89 is revealed
+[2026-07-13 21:57:28.555813] [0x00007b00f65ed200] [info]    [timetick=380] planner returns
+[2026-07-13 21:57:28.556374] [0x00007b00f65ed200] [info]    [timetick=383] Agent 9 finishes task 3
+[2026-07-13 21:57:28.556385] [0x00007b00f65ed200] [info]    Task 90 is revealed
+[2026-07-13 21:57:28.556873] [0x00007b00f65ed200] [info]    [timetick=389] Agent 34 finishes task 25
+[2026-07-13 21:57:28.556877] [0x00007b00f65ed200] [info]    Task 91 is revealed
+[2026-07-13 21:57:28.576129] [0x00007b00f65ed200] [info]    [timetick=390] planner returns
+[2026-07-13 21:57:28.576447] [0x00007b00f65ed200] [info]    [timetick=391] Agent 20 finishes task 77
+[2026-07-13 21:57:28.576455] [0x00007b00f65ed200] [info]    Task 92 is revealed
+[2026-07-13 21:57:28.588888] [0x00007b00f65ed200] [info]    [timetick=400] planner returns
+[2026-07-13 21:57:28.589472] [0x00007b00f65ed200] [info]    [timetick=405] Agent 31 finishes task 11
+[2026-07-13 21:57:28.589480] [0x00007b00f65ed200] [info]    Task 93 is revealed
+[2026-07-13 21:57:28.604650] [0x00007b00f65ed200] [info]    [timetick=410] planner returns
+[2026-07-13 21:57:28.604952] [0x00007b00f65ed200] [info]    [timetick=411] Agent 10 finishes task 31
+[2026-07-13 21:57:28.604960] [0x00007b00f65ed200] [info]    Task 94 is revealed
+[2026-07-13 21:57:28.605698] [0x00007b00f65ed200] [info]    [timetick=420] Agent 25 finishes task 22
+[2026-07-13 21:57:28.605706] [0x00007b00f65ed200] [info]    Task 95 is revealed
+[2026-07-13 21:57:28.619643] [0x00007b00f65ed200] [info]    [timetick=420] planner returns
+[2026-07-13 21:57:28.619995] [0x00007b00f65ed200] [info]    [timetick=421] Agent 36 finishes task 40
+[2026-07-13 21:57:28.620011] [0x00007b00f65ed200] [info]    Task 96 is revealed
+[2026-07-13 21:57:28.620159] [0x00007b00f65ed200] [info]    [timetick=422] Agent 33 finishes task 58
+[2026-07-13 21:57:28.620169] [0x00007b00f65ed200] [info]    Task 97 is revealed
+[2026-07-13 21:57:28.639800] [0x00007b00f65ed200] [info]    [timetick=430] planner returns
+[2026-07-13 21:57:28.640957] [0x00007b00f65ed200] [info]    [timetick=439] Agent 1 finishes task 27
+[2026-07-13 21:57:28.640968] [0x00007b00f65ed200] [info]    Task 98 is revealed
+[2026-07-13 21:57:28.641047] [0x00007b00f65ed200] [info]    [timetick=440] Agent 30 finishes task 51
+[2026-07-13 21:57:28.641052] [0x00007b00f65ed200] [info]    Task 99 is revealed
+[2026-07-13 21:57:28.662676] [0x00007b00f65ed200] [info]    [timetick=440] planner returns
+[2026-07-13 21:57:28.686266] [0x00007b00f65ed200] [info]    [timetick=450] planner returns
+[2026-07-13 21:57:28.687294] [0x00007b00f65ed200] [info]    [timetick=460] Agent 22 finishes task 76
+[2026-07-13 21:57:28.687302] [0x00007b00f65ed200] [info]    Task 100 is revealed
+[2026-07-13 21:57:28.707068] [0x00007b00f65ed200] [info]    [timetick=460] planner returns
+[2026-07-13 21:57:28.731575] [0x00007b00f65ed200] [info]    [timetick=470] planner returns
+[2026-07-13 21:57:28.732256] [0x00007b00f65ed200] [info]    [timetick=475] Agent 29 finishes task 46
+[2026-07-13 21:57:28.732266] [0x00007b00f65ed200] [info]    Task 101 is revealed
+[2026-07-13 21:57:28.755854] [0x00007b00f65ed200] [info]    [timetick=480] planner returns
+[2026-07-13 21:57:28.756332] [0x00007b00f65ed200] [info]    [timetick=483] Agent 6 finishes task 8
+[2026-07-13 21:57:28.756340] [0x00007b00f65ed200] [info]    Task 102 is revealed
+[2026-07-13 21:57:28.785723] [0x00007b00f65ed200] [info]    [timetick=490] planner returns
+[2026-07-13 21:57:28.786108] [0x00007b00f65ed200] [info]    [timetick=492] Agent 39 finishes task 73
+[2026-07-13 21:57:28.786116] [0x00007b00f65ed200] [info]    Task 103 is revealed
+[2026-07-13 21:57:28.811419] [0x00007b00f65ed200] [info]    [timetick=500] planner returns
+[2026-07-13 21:57:28.811741] [0x00007b00f65ed200] [info]    [timetick=501] Agent 21 finishes task 60
+[2026-07-13 21:57:28.811750] [0x00007b00f65ed200] [info]    Task 104 is revealed
+[2026-07-13 21:57:28.830559] [0x00007b00f65ed200] [info]    [timetick=510] planner returns
+[2026-07-13 21:57:28.830940] [0x00007b00f65ed200] [info]    [timetick=512] Agent 2 finishes task 15
+[2026-07-13 21:57:28.830948] [0x00007b00f65ed200] [info]    Task 105 is revealed
+[2026-07-13 21:57:28.831505] [0x00007b00f65ed200] [info]    [timetick=519] Agent 13 finishes task 34
+[2026-07-13 21:57:28.831510] [0x00007b00f65ed200] [info]    Task 106 is revealed
+[2026-07-13 21:57:28.853657] [0x00007b00f65ed200] [info]    [timetick=520] planner returns
+[2026-07-13 21:57:28.854128] [0x00007b00f65ed200] [info]    [timetick=523] Agent 0 finishes task 64
+[2026-07-13 21:57:28.854138] [0x00007b00f65ed200] [info]    Task 107 is revealed
+[2026-07-13 21:57:28.854466] [0x00007b00f65ed200] [info]    [timetick=527] Agent 3 finishes task 78
+[2026-07-13 21:57:28.854473] [0x00007b00f65ed200] [info]    Task 108 is revealed
+[2026-07-13 21:57:28.868195] [0x00007b00f65ed200] [info]    [timetick=530] planner returns
+[2026-07-13 21:57:28.869218] [0x00007b00f65ed200] [info]    [timetick=539] Agent 12 finishes task 83
+[2026-07-13 21:57:28.869226] [0x00007b00f65ed200] [info]    Task 109 is revealed
+[2026-07-13 21:57:28.896484] [0x00007b00f65ed200] [info]    [timetick=540] planner returns
+[2026-07-13 21:57:28.921335] [0x00007b00f65ed200] [info]    [timetick=550] planner returns
+[2026-07-13 21:57:28.944267] [0x00007b00f65ed200] [info]    [timetick=560] planner returns
+[2026-07-13 21:57:28.945105] [0x00007b00f65ed200] [info]    [timetick=566] Agent 37 finishes task 26
+[2026-07-13 21:57:28.945113] [0x00007b00f65ed200] [info]    Task 110 is revealed
+[2026-07-13 21:57:28.945298] [0x00007b00f65ed200] [info]    [timetick=568] Agent 24 finishes task 59
+[2026-07-13 21:57:28.945303] [0x00007b00f65ed200] [info]    Task 111 is revealed
+[2026-07-13 21:57:28.945378] [0x00007b00f65ed200] [info]    [timetick=569] Agent 31 finishes task 86
+[2026-07-13 21:57:28.945382] [0x00007b00f65ed200] [info]    Task 112 is revealed
+[2026-07-13 21:57:28.963840] [0x00007b00f65ed200] [info]    [timetick=570] planner returns
+[2026-07-13 21:57:28.993123] [0x00007b00f65ed200] [info]    [timetick=580] planner returns
+[2026-07-13 21:57:28.993853] [0x00007b00f65ed200] [info]    [timetick=585] Agent 5 finishes task 99
+[2026-07-13 21:57:28.993861] [0x00007b00f65ed200] [info]    Task 113 is revealed
+[2026-07-13 21:57:28.993949] [0x00007b00f65ed200] [info]    [timetick=586] Agent 14 finishes task 42
+[2026-07-13 21:57:28.993955] [0x00007b00f65ed200] [info]    Task 114 is revealed
+[2026-07-13 21:57:29.012978] [0x00007b00f65ed200] [info]    [timetick=590] planner returns
+[2026-07-13 21:57:29.013504] [0x00007b00f65ed200] [info]    [timetick=593] Agent 28 finishes task 85
+[2026-07-13 21:57:29.013512] [0x00007b00f65ed200] [info]    Task 115 is revealed
+[2026-07-13 21:57:29.043643] [0x00007b00f65ed200] [info]    [timetick=600] planner returns
+[2026-07-13 21:57:29.044026] [0x00007b00f65ed200] [info]    [timetick=601] Agent 4 finishes task 87
+[2026-07-13 21:57:29.044037] [0x00007b00f65ed200] [info]    Task 116 is revealed
+[2026-07-13 21:57:29.044123] [0x00007b00f65ed200] [info]    [timetick=602] Agent 23 finishes task 1
+[2026-07-13 21:57:29.044129] [0x00007b00f65ed200] [info]    Task 117 is revealed
+[2026-07-13 21:57:29.044395] [0x00007b00f65ed200] [info]    [timetick=605] Agent 9 finishes task 80
+[2026-07-13 21:57:29.044399] [0x00007b00f65ed200] [info]    Task 118 is revealed
+[2026-07-13 21:57:29.044539] [0x00007b00f65ed200] [info]    [timetick=607] Agent 35 finishes task 82
+[2026-07-13 21:57:29.044543] [0x00007b00f65ed200] [info]    Task 119 is revealed
+[2026-07-13 21:57:29.066336] [0x00007b00f65ed200] [info]    [timetick=610] planner returns
+[2026-07-13 21:57:29.066796] [0x00007b00f65ed200] [info]    [timetick=612] Agent 17 finishes task 63
+[2026-07-13 21:57:29.066805] [0x00007b00f65ed200] [info]    Task 120 is revealed
+[2026-07-13 21:57:29.066985] [0x00007b00f65ed200] [info]    [timetick=614] Agent 8 finishes task 70
+[2026-07-13 21:57:29.066989] [0x00007b00f65ed200] [info]    Task 121 is revealed
+[2026-07-13 21:57:29.093637] [0x00007b00f65ed200] [info]    [timetick=620] planner returns
+[2026-07-13 21:57:29.094091] [0x00007b00f65ed200] [info]    [timetick=622] Agent 33 finishes task 65
+[2026-07-13 21:57:29.094099] [0x00007b00f65ed200] [info]    Task 122 is revealed
+[2026-07-13 21:57:29.094540] [0x00007b00f65ed200] [info]    [timetick=625] Agent 11 finishes task 6
+[2026-07-13 21:57:29.094549] [0x00007b00f65ed200] [info]    Task 123 is revealed
+[2026-07-13 21:57:29.094733] [0x00007b00f65ed200] [info]    [timetick=627] Agent 32 finishes task 52
+[2026-07-13 21:57:29.094738] [0x00007b00f65ed200] [info]    Task 124 is revealed
+[2026-07-13 21:57:29.094828] [0x00007b00f65ed200] [info]    [timetick=628] Agent 27 finishes task 2
+[2026-07-13 21:57:29.094832] [0x00007b00f65ed200] [info]    Task 125 is revealed
+[ATLAS:PLAN] cycles=64 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=17841 astar_expansions=13254040 cache_hit=4554 cache_miss=13287 horizon_depth=4 horizon_avg=3.39 horizon_robots=2276 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=985 push_failures=32 nodes=10240 max_depth=4 certified_motions=7726 demoted_by_certificate=313 budget_hits=0 deadline_hits=0 rot_geometry=758 rot_shape=708 rot_contention=197
+[ATLAS:HOLD] moved=8277 held_no_errand=514 held_at_errand=731 held_contended=718 held_no_better_cell=0 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=7620 rejected=1526 (order_cut=1491) staged=6094 completed=6029 superseded=35 in_queue=30 eq1=1 eq2=1 order_stops=576 build_us=3262 gate_us=64
+[ATLAS:M0] ticks=25200 exclusive=1 productive=0.5540 no_errand=0.0481 no_route=0.0000 starved=0.1362 contended=0.0441 stopped_order=0.0175 stopped_cert=0.0324 delayed=0.0020 turning=0.1678
+[ATLAS:ROUTE] legs=110 shortest=3298 forwards=10661 detour=3.233 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=64 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=23859 moving=0.757 blocked_cert=0.041 blocked_order=0.024 starved=0.178 no_progress_max=0.000 delayed_ticks=51 idle_ticks=1290 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-13 21:57:29.123164] [0x00007b00f65ed200] [info]    [timetick=630] planner returns
+[2026-07-13 21:57:29.123587] [0x00007b00f65ed200] [info]    [timetick=632] Agent 7 finishes task 89
+[2026-07-13 21:57:29.123595] [0x00007b00f65ed200] [info]    Task 126 is revealed
+[2026-07-13 21:57:29.124139] [0x00007b00f65ed200] [info]    [timetick=638] Agent 10 finishes task 74
+[2026-07-13 21:57:29.124148] [0x00007b00f65ed200] [info]    Task 127 is revealed
+[2026-07-13 21:57:29.157522] [0x00007b00f65ed200] [info]    [timetick=640] planner returns
+[2026-07-13 21:57:29.192073] [0x00007b00f65ed200] [info]    [timetick=650] planner returns
+[2026-07-13 21:57:29.237059] [0x00007b00f65ed200] [info]    [timetick=660] planner returns
+[2026-07-13 21:57:29.237471] [0x00007b00f65ed200] [info]    [timetick=662] Agent 38 finishes task 49
+[2026-07-13 21:57:29.237480] [0x00007b00f65ed200] [info]    Task 128 is revealed
+[2026-07-13 21:57:29.238002] [0x00007b00f65ed200] [info]    [timetick=668] Agent 22 finishes task 84
+[2026-07-13 21:57:29.238007] [0x00007b00f65ed200] [info]    Task 129 is revealed
+[2026-07-13 21:57:29.271157] [0x00007b00f65ed200] [info]    [timetick=670] planner returns
+[2026-07-13 21:57:29.300742] [0x00007b00f65ed200] [info]    [timetick=680] planner returns
+[2026-07-13 21:57:29.326994] [0x00007b00f65ed200] [info]    [timetick=690] planner returns
+[2026-07-13 21:57:29.328227] [0x00007b00f65ed200] [info]    [timetick=700] Agent 20 finishes task 97
+[2026-07-13 21:57:29.328240] [0x00007b00f65ed200] [info]    Task 130 is revealed
+[2026-07-13 21:57:29.351224] [0x00007b00f65ed200] [info]    [timetick=700] planner returns
+[2026-07-13 21:57:29.368245] [0x00007b00f65ed200] [info]    [timetick=710] planner returns
+[2026-07-13 21:57:29.368905] [0x00007b00f65ed200] [info]    [timetick=714] Agent 36 finishes task 88
+[2026-07-13 21:57:29.368914] [0x00007b00f65ed200] [info]    Task 131 is revealed
+[2026-07-13 21:57:29.382279] [0x00007b00f65ed200] [info]    [timetick=720] planner returns
+[2026-07-13 21:57:29.403558] [0x00007b00f65ed200] [info]    [timetick=730] planner returns
+[2026-07-13 21:57:29.421560] [0x00007b00f65ed200] [info]    [timetick=740] planner returns
+[2026-07-13 21:57:29.439170] [0x00007b00f65ed200] [info]    [timetick=750] planner returns
+[2026-07-13 21:57:29.451241] [0x00007b00f65ed200] [info]    [timetick=760] planner returns
+[2026-07-13 21:57:29.451694] [0x00007b00f65ed200] [info]    [timetick=762] Agent 24 finishes task 68
+[2026-07-13 21:57:29.451703] [0x00007b00f65ed200] [info]    Task 132 is revealed
+[2026-07-13 21:57:29.458028] [0x00007b00f65ed200] [info]    [timetick=770] planner returns
+[2026-07-13 21:57:29.468465] [0x00007b00f65ed200] [info]    [timetick=780] planner returns
+[2026-07-13 21:57:29.472555] [0x00007b00f65ed200] [info]    [timetick=790] planner returns
+[2026-07-13 21:57:29.472870] [0x00007b00f65ed200] [info]    [timetick=791] Agent 0 finishes task 107
+[2026-07-13 21:57:29.472879] [0x00007b00f65ed200] [info]    Task 133 is revealed
+[2026-07-13 21:57:29.472984] [0x00007b00f65ed200] [info]    [timetick=792] Agent 1 finishes task 98
+[2026-07-13 21:57:29.472991] [0x00007b00f65ed200] [info]    Task 134 is revealed
+[2026-07-13 21:57:29.478429] [0x00007b00f65ed200] [info]    [timetick=800] planner returns
+[2026-07-13 21:57:29.479360] [0x00007b00f65ed200] [info]    [timetick=807] Agent 26 finishes task 81
+[2026-07-13 21:57:29.479369] [0x00007b00f65ed200] [info]    Task 135 is revealed
+[2026-07-13 21:57:29.487265] [0x00007b00f65ed200] [info]    [timetick=810] planner returns
+[2026-07-13 21:57:29.488357] [0x00007b00f65ed200] [info]    [timetick=818] Agent 27 finishes task 121
+[2026-07-13 21:57:29.488369] [0x00007b00f65ed200] [info]    Task 136 is revealed
+[2026-07-13 21:57:29.502594] [0x00007b00f65ed200] [info]    [timetick=820] planner returns
+[2026-07-13 21:57:29.503066] [0x00007b00f65ed200] [info]    [timetick=822] Agent 30 finishes task 28
+[2026-07-13 21:57:29.503081] [0x00007b00f65ed200] [info]    Task 137 is revealed
+[2026-07-13 21:57:29.516904] [0x00007b00f65ed200] [info]    [timetick=830] planner returns
+[2026-07-13 21:57:29.517265] [0x00007b00f65ed200] [info]    [timetick=831] Agent 19 finishes task 38
+[2026-07-13 21:57:29.517274] [0x00007b00f65ed200] [info]    Task 138 is revealed
+[2026-07-13 21:57:29.528818] [0x00007b00f65ed200] [info]    [timetick=840] planner returns
+[2026-07-13 21:57:29.529754] [0x00007b00f65ed200] [info]    [timetick=845] Agent 17 finishes task 100
+[2026-07-13 21:57:29.529765] [0x00007b00f65ed200] [info]    Task 139 is revealed
+[2026-07-13 21:57:29.546914] [0x00007b00f65ed200] [info]    [timetick=850] planner returns
+[2026-07-13 21:57:29.557664] [0x00007b00f65ed200] [info]    [timetick=860] planner returns
+[2026-07-13 21:57:29.567190] [0x00007b00f65ed200] [info]    [timetick=870] planner returns
+[2026-07-13 21:57:29.567968] [0x00007b00f65ed200] [info]    [timetick=874] Agent 18 finishes task 24
+[2026-07-13 21:57:29.567980] [0x00007b00f65ed200] [info]    Task 140 is revealed
+[2026-07-13 21:57:29.574592] [0x00007b00f65ed200] [info]    [timetick=880] planner returns
+[2026-07-13 21:57:29.587801] [0x00007b00f65ed200] [info]    [timetick=890] planner returns
+[2026-07-13 21:57:29.588319] [0x00007b00f65ed200] [info]    [timetick=893] Agent 2 finishes task 110
+[2026-07-13 21:57:29.588330] [0x00007b00f65ed200] [info]    Task 141 is revealed
+[2026-07-13 21:57:29.588432] [0x00007b00f65ed200] [info]    [timetick=894] Agent 32 finishes task 122
+[2026-07-13 21:57:29.588437] [0x00007b00f65ed200] [info]    Task 142 is revealed
+[2026-07-13 21:57:29.588539] [0x00007b00f65ed200] [info]    [timetick=895] Agent 11 finishes task 115
+[2026-07-13 21:57:29.588543] [0x00007b00f65ed200] [info]    Task 143 is revealed
+[2026-07-13 21:57:29.588640] [0x00007b00f65ed200] [info]    [timetick=896] Agent 7 finishes task 108
+[2026-07-13 21:57:29.588644] [0x00007b00f65ed200] [info]    Task 144 is revealed
+[2026-07-13 21:57:29.600207] [0x00007b00f65ed200] [info]    [timetick=900] planner returns
+[2026-07-13 21:57:29.600492] [0x00007b00f65ed200] [info]    [timetick=901] Agent 5 finishes task 109
+[2026-07-13 21:57:29.600501] [0x00007b00f65ed200] [info]    Task 145 is revealed
+[2026-07-13 21:57:29.616873] [0x00007b00f65ed200] [info]    [timetick=910] planner returns
+[2026-07-13 21:57:29.632520] [0x00007b00f65ed200] [info]    [timetick=920] planner returns
+[2026-07-13 21:57:29.644067] [0x00007b00f65ed200] [info]    [timetick=930] planner returns
+[2026-07-13 21:57:29.644602] [0x00007b00f65ed200] [info]    [timetick=933] Agent 34 finishes task 72
+[2026-07-13 21:57:29.644611] [0x00007b00f65ed200] [info]    Task 146 is revealed
+[2026-07-13 21:57:29.644992] [0x00007b00f65ed200] [info]    [timetick=937] Agent 3 finishes task 117
+[2026-07-13 21:57:29.645000] [0x00007b00f65ed200] [info]    Task 147 is revealed
+[2026-07-13 21:57:29.653775] [0x00007b00f65ed200] [info]    [timetick=940] planner returns
+[2026-07-13 21:57:29.655029] [0x00007b00f65ed200] [info]    [timetick=950] Agent 6 finishes task 48
+[2026-07-13 21:57:29.655037] [0x00007b00f65ed200] [info]    Task 148 is revealed
+[ATLAS:PLAN] cycles=96 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=1 candidates=27254 astar_expansions=18895088 cache_hit=8622 cache_miss=18632 horizon_depth=4 horizon_avg=3.35 horizon_robots=3393 adaptive=0 cap=4
+[ATLAS:LIVE] repair=1 obstacle_permille=349 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PIBT] pushes=1652 push_failures=54 nodes=15360 max_depth=5 certified_motions=11361 demoted_by_certificate=501 budget_hits=0 deadline_hits=0 rot_geometry=1087 rot_shape=1092 rot_contention=339
+[ATLAS:HOLD] moved=12279 held_no_errand=847 held_at_errand=1002 held_contended=1232 held_no_better_cell=0 fallback_rankings=0 guide_rankings=0
+[ATLAS:LEDGER] published=11251 rejected=2301 (order_cut=2233) staged=8950 completed=8857 superseded=61 in_queue=32 eq1=1 eq2=1 order_stops=1014 build_us=5035 gate_us=106
+[ATLAS:M0] ticks=38000 exclusive=1 productive=0.5349 no_errand=0.0548 no_route=0.0000 starved=0.1373 contended=0.0513 stopped_order=0.0199 stopped_cert=0.0341 delayed=0.0023 turning=0.1677
+[ATLAS:ROUTE] legs=163 shortest=4660 forwards=15414 detour=3.308 price_eligible=1 price_epochs_started=0 price_epochs_published=0 price_goals_ready=0 price_goals_swapped=0 price_robot_coverage=0.000 price_goal_coverage=0.000 price_epoch_age=96 price_abandoned=0 price_total=0 field_bytes_peak=0 prewarm_expansions=0 unpriced_paths=0 active_goals=0 demand_per_goal=0.0 settle_rate=0 goal_lifetime_w=0.0 epoch_work=0 windows_to_coverage=0
+[ATLAS:FLEET] errand_ticks=35671 moving=0.742 blocked_cert=0.044 blocked_order=0.028 starved=0.186 no_progress_max=0.000 delayed_ticks=89 idle_ticks=2240 GATE_starved(<=0.25)=PASS GATE_no_progress(<=0.10)=PASS
+[2026-07-13 21:57:29.673032] [0x00007b00f65ed200] [info]    [timetick=950] planner returns
+[2026-07-13 21:57:29.695388] [0x00007b00f65ed200] [info]    [timetick=960] planner returns
+[2026-07-13 21:57:29.712427] [0x00007b00f65ed200] [info]    [timetick=970] planner returns
+[2026-07-13 21:57:29.712915] [0x00007b00f65ed200] [info]    [timetick=973] Agent 29 finishes task 103
+[2026-07-13 21:57:29.712923] [0x00007b00f65ed200] [info]    Task 149 is revealed
+[2026-07-13 21:57:29.713417] [0x00007b00f65ed200] [info]    [timetick=979] Agent 8 finishes task 111
+[2026-07-13 21:57:29.713422] [0x00007b00f65ed200] [info]    Task 150 is revealed
+[2026-07-13 21:57:29.734310] [0x00007b00f65ed200] [info]    [timetick=980] planner returns
+[2026-07-13 21:57:29.734972] [0x00007b00f65ed200] [info]    [timetick=985] Agent 35 finishes task 95
+[2026-07-13 21:57:29.734979] [0x00007b00f65ed200] [info]    Task 151 is revealed
+[2026-07-13 21:57:29.735248] [0x00007b00f65ed200] [info]    [timetick=988] Agent 16 finishes task 71
+[2026-07-13 21:57:29.735253] [0x00007b00f65ed200] [info]    Task 152 is revealed
+[2026-07-13 21:57:29.753367] [0x00007b00f65ed200] [info]    [timetick=990] planner returns
+[PROF_TICK] tick=0 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=1 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=2 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=3 phase=executor us=71 ms=0.071
+[PROF_TICK] tick=4 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=5 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=6 phase=executor us=54 ms=0.054
+[PROF_TICK] tick=7 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=8 phase=executor us=54 ms=0.054
+[PROF_TICK] tick=9 phase=executor us=53 ms=0.053
+[PROF_TICK] tick=10 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=11 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=12 phase=executor us=71 ms=0.071
+[PROF_TICK] tick=13 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=14 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=15 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=16 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=17 phase=executor us=75 ms=0.075
+[PROF_TICK] tick=18 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=19 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=20 phase=executor us=128 ms=0.128
+[PROF_TICK] tick=21 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=22 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=23 phase=executor us=70 ms=0.070
+[PROF_TICK] tick=24 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=25 phase=executor us=70 ms=0.070
+[PROF_TICK] tick=26 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=27 phase=executor us=54 ms=0.054
+[PROF_TICK] tick=28 phase=executor us=55 ms=0.055
+[PROF_TICK] tick=29 phase=executor us=52 ms=0.052
+[PROF_TICK] tick=30 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=31 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=32 phase=executor us=56 ms=0.056
+[PROF_TICK] tick=33 phase=executor us=55 ms=0.055
+[PROF_TICK] tick=34 phase=executor us=58 ms=0.058
+[PROF_TICK] tick=35 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=36 phase=executor us=58 ms=0.058
+[PROF_TICK] tick=37 phase=executor us=58 ms=0.058
+[PROF_TICK] tick=38 phase=executor us=57 ms=0.057
+[PROF_TICK] tick=39 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=40 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=41 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=42 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=43 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=44 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=45 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=46 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=47 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=48 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=49 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=50 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=51 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=52 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=53 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=54 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=55 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=56 phase=executor us=75 ms=0.075
+[PROF_TICK] tick=57 phase=executor us=75 ms=0.075
+[PROF_TICK] tick=58 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=59 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=60 phase=executor us=118 ms=0.118
+[PROF_TICK] tick=61 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=62 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=63 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=64 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=65 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=66 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=67 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=68 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=69 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=70 phase=executor us=123 ms=0.123
+[PROF_TICK] tick=71 phase=executor us=104 ms=0.104
+[PROF_TICK] tick=72 phase=executor us=116 ms=0.116
+[PROF_TICK] tick=73 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=74 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=75 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=76 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=77 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=78 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=79 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=80 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=81 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=82 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=83 phase=executor us=68 ms=0.068
+[PROF_TICK] tick=84 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=85 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=86 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=87 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=88 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=89 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=90 phase=executor us=129 ms=0.129
+[PROF_TICK] tick=91 phase=executor us=105 ms=0.105
+[PROF_TICK] tick=92 phase=executor us=103 ms=0.103
+[PROF_TICK] tick=93 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=94 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=95 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=96 phase=executor us=149 ms=0.149
+[PROF_TICK] tick=97 phase=executor us=70 ms=0.070
+[PROF_TICK] tick=98 phase=executor us=71 ms=0.071
+[PROF_TICK] tick=99 phase=executor us=71 ms=0.071
+[PROF_TICK] tick=100 phase=executor us=126 ms=0.126
+[PROF_TICK] tick=101 phase=executor us=105 ms=0.105
+[PROF_TICK] tick=102 phase=executor us=116 ms=0.116
+[PROF_TICK] tick=103 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=104 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=105 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=106 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=107 phase=executor us=98 ms=0.098
+[PROF_TICK] tick=108 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=109 phase=executor us=72 ms=0.072
+[PROF_TICK] tick=110 phase=executor us=113 ms=0.113
+[PROF_TICK] tick=111 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=112 phase=executor us=114 ms=0.114
+[PROF_TICK] tick=113 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=114 phase=executor us=98 ms=0.098
+[PROF_TICK] tick=115 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=116 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=117 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=118 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=119 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=120 phase=executor us=116 ms=0.116
+[PROF_TICK] tick=121 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=122 phase=executor us=144 ms=0.144
+[PROF_TICK] tick=123 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=124 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=125 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=126 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=127 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=128 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=129 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=130 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=131 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=132 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=133 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=134 phase=executor us=112 ms=0.112
+[PROF_TICK] tick=135 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=136 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=137 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=138 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=139 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=140 phase=executor us=118 ms=0.118
+[PROF_TICK] tick=141 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=142 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=143 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=144 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=145 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=146 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=147 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=148 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=149 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=150 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=151 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=152 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=153 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=154 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=155 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=156 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=157 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=158 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=159 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=160 phase=executor us=117 ms=0.117
+[PROF_TICK] tick=161 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=162 phase=executor us=98 ms=0.098
+[PROF_TICK] tick=163 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=164 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=165 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=166 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=167 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=168 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=169 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=170 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=171 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=172 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=173 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=174 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=175 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=176 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=177 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=178 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=179 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=180 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=181 phase=executor us=119 ms=0.119
+[PROF_TICK] tick=182 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=183 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=184 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=185 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=186 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=187 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=188 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=189 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=190 phase=executor us=118 ms=0.118
+[PROF_TICK] tick=191 phase=executor us=125 ms=0.125
+[PROF_TICK] tick=192 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=193 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=194 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=195 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=196 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=197 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=198 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=199 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=200 phase=executor us=115 ms=0.115
+[PROF_TICK] tick=201 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=202 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=203 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=204 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=205 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=206 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=207 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=208 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=209 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=210 phase=executor us=132 ms=0.132
+[PROF_TICK] tick=211 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=212 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=213 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=214 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=215 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=216 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=217 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=218 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=219 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=220 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=221 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=222 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=223 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=224 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=225 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=226 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=227 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=228 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=229 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=230 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=231 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=232 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=233 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=234 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=235 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=236 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=237 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=238 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=239 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=240 phase=executor us=112 ms=0.112
+[PROF_TICK] tick=241 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=242 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=243 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=244 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=245 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=246 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=247 phase=executor us=96 ms=0.096
+[PROF_TICK] tick=248 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=249 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=250 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=251 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=252 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=253 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=254 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=255 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=256 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=257 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=258 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=259 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=260 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=261 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=262 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=263 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=264 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=265 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=266 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=267 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=268 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=269 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=270 phase=executor us=114 ms=0.114
+[PROF_TICK] tick=271 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=272 phase=executor us=111 ms=0.111
+[PROF_TICK] tick=273 phase=executor us=126 ms=0.126
+[PROF_TICK] tick=274 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=275 phase=executor us=113 ms=0.113
+[PROF_TICK] tick=276 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=277 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=278 phase=executor us=105 ms=0.105
+[PROF_TICK] tick=279 phase=executor us=102 ms=0.102
+[PROF_TICK] tick=280 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=281 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=282 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=283 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=284 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=285 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=286 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=287 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=288 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=289 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=290 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=291 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=292 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=293 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=294 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=295 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=296 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=297 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=298 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=299 phase=executor us=72 ms=0.072
+[PROF_TICK] tick=300 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=301 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=302 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=303 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=304 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=305 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=306 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=307 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=308 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=309 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=310 phase=executor us=113 ms=0.113
+[PROF_TICK] tick=311 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=312 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=313 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=314 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=315 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=316 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=317 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=318 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=319 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=320 phase=executor us=112 ms=0.112
+[PROF_TICK] tick=321 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=322 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=323 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=324 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=325 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=326 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=327 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=328 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=329 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=330 phase=executor us=104 ms=0.104
+[PROF_TICK] tick=331 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=332 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=333 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=334 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=335 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=336 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=337 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=338 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=339 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=340 phase=executor us=112 ms=0.112
+[PROF_TICK] tick=341 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=342 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=343 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=344 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=345 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=346 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=347 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=348 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=349 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=350 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=351 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=352 phase=executor us=106 ms=0.106
+[PROF_TICK] tick=353 phase=executor us=102 ms=0.102
+[PROF_TICK] tick=354 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=355 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=356 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=357 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=358 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=359 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=360 phase=executor us=126 ms=0.126
+[PROF_TICK] tick=361 phase=executor us=135 ms=0.135
+[PROF_TICK] tick=362 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=363 phase=executor us=103 ms=0.103
+[PROF_TICK] tick=364 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=365 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=366 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=367 phase=executor us=75 ms=0.075
+[PROF_TICK] tick=368 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=369 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=370 phase=executor us=105 ms=0.105
+[PROF_TICK] tick=371 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=372 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=373 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=374 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=375 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=376 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=377 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=378 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=379 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=380 phase=executor us=115 ms=0.115
+[PROF_TICK] tick=381 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=382 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=383 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=384 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=385 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=386 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=387 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=388 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=389 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=390 phase=executor us=114 ms=0.114
+[PROF_TICK] tick=391 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=392 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=393 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=394 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=395 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=396 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=397 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=398 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=399 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=400 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=401 phase=executor us=72 ms=0.072
+[PROF_TICK] tick=402 phase=executor us=71 ms=0.071
+[PROF_TICK] tick=403 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=404 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=405 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=406 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=407 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=408 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=409 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=410 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=411 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=412 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=413 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=414 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=415 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=416 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=417 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=418 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=419 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=420 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=421 phase=executor us=132 ms=0.132
+[PROF_TICK] tick=422 phase=executor us=114 ms=0.114
+[PROF_TICK] tick=423 phase=executor us=106 ms=0.106
+[PROF_TICK] tick=424 phase=executor us=102 ms=0.102
+[PROF_TICK] tick=425 phase=executor us=104 ms=0.104
+[PROF_TICK] tick=426 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=427 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=428 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=429 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=430 phase=executor us=131 ms=0.131
+[PROF_TICK] tick=431 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=432 phase=executor us=104 ms=0.104
+[PROF_TICK] tick=433 phase=executor us=106 ms=0.106
+[PROF_TICK] tick=434 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=435 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=436 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=437 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=438 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=439 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=440 phase=executor us=142 ms=0.142
+[PROF_TICK] tick=441 phase=executor us=145 ms=0.145
+[PROF_TICK] tick=442 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=443 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=444 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=445 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=446 phase=executor us=128 ms=0.128
+[PROF_TICK] tick=447 phase=executor us=114 ms=0.114
+[PROF_TICK] tick=448 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=449 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=450 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=451 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=452 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=453 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=454 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=455 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=456 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=457 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=458 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=459 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=460 phase=executor us=129 ms=0.129
+[PROF_TICK] tick=461 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=462 phase=executor us=103 ms=0.103
+[PROF_TICK] tick=463 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=464 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=465 phase=executor us=125 ms=0.125
+[PROF_TICK] tick=466 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=467 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=468 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=469 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=470 phase=executor us=122 ms=0.122
+[PROF_TICK] tick=471 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=472 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=473 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=474 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=475 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=476 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=477 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=478 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=479 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=480 phase=executor us=103 ms=0.103
+[PROF_TICK] tick=481 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=482 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=483 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=484 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=485 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=486 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=487 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=488 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=489 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=490 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=491 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=492 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=493 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=494 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=495 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=496 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=497 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=498 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=499 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=500 phase=executor us=121 ms=0.121
+[PROF_TICK] tick=501 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=502 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=503 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=504 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=505 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=506 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=507 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=508 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=509 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=510 phase=executor us=98 ms=0.098
+[PROF_TICK] tick=511 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=512 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=513 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=514 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=515 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=516 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=517 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=518 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=519 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=520 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=521 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=522 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=523 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=524 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=525 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=526 phase=executor us=75 ms=0.075
+[PROF_TICK] tick=527 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=528 phase=executor us=70 ms=0.070
+[PROF_TICK] tick=529 phase=executor us=71 ms=0.071
+[PROF_TICK] tick=530 phase=executor us=117 ms=0.117
+[PROF_TICK] tick=531 phase=executor us=102 ms=0.102
+[PROF_TICK] tick=532 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=533 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=534 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=535 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=536 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=537 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=538 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=539 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=540 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=541 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=542 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=543 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=544 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=545 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=546 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=547 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=548 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=549 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=550 phase=executor us=112 ms=0.112
+[PROF_TICK] tick=551 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=552 phase=executor us=103 ms=0.103
+[PROF_TICK] tick=553 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=554 phase=executor us=98 ms=0.098
+[PROF_TICK] tick=555 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=556 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=557 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=558 phase=executor us=75 ms=0.075
+[PROF_TICK] tick=559 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=560 phase=executor us=117 ms=0.117
+[PROF_TICK] tick=561 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=562 phase=executor us=72 ms=0.072
+[PROF_TICK] tick=563 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=564 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=565 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=566 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=567 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=568 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=569 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=570 phase=executor us=126 ms=0.126
+[PROF_TICK] tick=571 phase=executor us=104 ms=0.104
+[PROF_TICK] tick=572 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=573 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=574 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=575 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=576 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=577 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=578 phase=executor us=75 ms=0.075
+[PROF_TICK] tick=579 phase=executor us=71 ms=0.071
+[PROF_TICK] tick=580 phase=executor us=121 ms=0.121
+[PROF_TICK] tick=581 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=582 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=583 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=584 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=585 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=586 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=587 phase=executor us=59 ms=0.059
+[PROF_TICK] tick=588 phase=executor us=58 ms=0.058
+[PROF_TICK] tick=589 phase=executor us=58 ms=0.058
+[PROF_TICK] tick=590 phase=executor us=117 ms=0.117
+[PROF_TICK] tick=591 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=592 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=593 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=594 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=595 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=596 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=597 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=598 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=599 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=600 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=601 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=602 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=603 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=604 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=605 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=606 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=607 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=608 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=609 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=610 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=611 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=612 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=613 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=614 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=615 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=616 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=617 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=618 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=619 phase=executor us=72 ms=0.072
+[PROF_TICK] tick=620 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=621 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=622 phase=executor us=242 ms=0.242
+[PROF_TICK] tick=623 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=624 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=625 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=626 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=627 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=628 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=629 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=630 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=631 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=632 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=633 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=634 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=635 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=636 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=637 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=638 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=639 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=640 phase=executor us=116 ms=0.116
+[PROF_TICK] tick=641 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=642 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=643 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=644 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=645 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=646 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=647 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=648 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=649 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=650 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=651 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=652 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=653 phase=executor us=105 ms=0.105
+[PROF_TICK] tick=654 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=655 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=656 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=657 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=658 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=659 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=660 phase=executor us=114 ms=0.114
+[PROF_TICK] tick=661 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=662 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=663 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=664 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=665 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=666 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=667 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=668 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=669 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=670 phase=executor us=115 ms=0.115
+[PROF_TICK] tick=671 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=672 phase=executor us=113 ms=0.113
+[PROF_TICK] tick=673 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=674 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=675 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=676 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=677 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=678 phase=executor us=62 ms=0.062
+[PROF_TICK] tick=679 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=680 phase=executor us=118 ms=0.118
+[PROF_TICK] tick=681 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=682 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=683 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=684 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=685 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=686 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=687 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=688 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=689 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=690 phase=executor us=121 ms=0.121
+[PROF_TICK] tick=691 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=692 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=693 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=694 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=695 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=696 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=697 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=698 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=699 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=700 phase=executor us=120 ms=0.120
+[PROF_TICK] tick=701 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=702 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=703 phase=executor us=118 ms=0.118
+[PROF_TICK] tick=704 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=705 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=706 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=707 phase=executor us=77 ms=0.077
+[PROF_TICK] tick=708 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=709 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=710 phase=executor us=118 ms=0.118
+[PROF_TICK] tick=711 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=712 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=713 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=714 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=715 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=716 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=717 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=718 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=719 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=720 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=721 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=722 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=723 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=724 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=725 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=726 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=727 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=728 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=729 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=730 phase=executor us=143 ms=0.143
+[PROF_TICK] tick=731 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=732 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=733 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=734 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=735 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=736 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=737 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=738 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=739 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=740 phase=executor us=130 ms=0.130
+[PROF_TICK] tick=741 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=742 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=743 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=744 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=745 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=746 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=747 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=748 phase=executor us=70 ms=0.070
+[PROF_TICK] tick=749 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=750 phase=executor us=120 ms=0.120
+[PROF_TICK] tick=751 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=752 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=753 phase=executor us=68 ms=0.068
+[PROF_TICK] tick=754 phase=executor us=128 ms=0.128
+[PROF_TICK] tick=755 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=756 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=757 phase=executor us=71 ms=0.071
+[PROF_TICK] tick=758 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=759 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=760 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=761 phase=executor us=98 ms=0.098
+[PROF_TICK] tick=762 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=763 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=764 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=765 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=766 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=767 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=768 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=769 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=770 phase=executor us=124 ms=0.124
+[PROF_TICK] tick=771 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=772 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=773 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=774 phase=executor us=101 ms=0.101
+[PROF_TICK] tick=775 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=776 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=777 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=778 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=779 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=780 phase=executor us=135 ms=0.135
+[PROF_TICK] tick=781 phase=executor us=163 ms=0.163
+[PROF_TICK] tick=782 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=783 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=784 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=785 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=786 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=787 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=788 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=789 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=790 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=791 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=792 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=793 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=794 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=795 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=796 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=797 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=798 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=799 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=800 phase=executor us=120 ms=0.120
+[PROF_TICK] tick=801 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=802 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=803 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=804 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=805 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=806 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=807 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=808 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=809 phase=executor us=70 ms=0.070
+[PROF_TICK] tick=810 phase=executor us=116 ms=0.116
+[PROF_TICK] tick=811 phase=executor us=96 ms=0.096
+[PROF_TICK] tick=812 phase=executor us=135 ms=0.135
+[PROF_TICK] tick=813 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=814 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=815 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=816 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=817 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=818 phase=executor us=70 ms=0.070
+[PROF_TICK] tick=819 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=820 phase=executor us=127 ms=0.127
+[PROF_TICK] tick=821 phase=executor us=98 ms=0.098
+[PROF_TICK] tick=822 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=823 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=824 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=825 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=826 phase=executor us=68 ms=0.068
+[PROF_TICK] tick=827 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=828 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=829 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=830 phase=executor us=124 ms=0.124
+[PROF_TICK] tick=831 phase=executor us=96 ms=0.096
+[PROF_TICK] tick=832 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=833 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=834 phase=executor us=73 ms=0.073
+[PROF_TICK] tick=835 phase=executor us=103 ms=0.103
+[PROF_TICK] tick=836 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=837 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=838 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=839 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=840 phase=executor us=208 ms=0.208
+[PROF_TICK] tick=841 phase=executor us=111 ms=0.111
+[PROF_TICK] tick=842 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=843 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=844 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=845 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=846 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=847 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=848 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=849 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=850 phase=executor us=125 ms=0.125
+[PROF_TICK] tick=851 phase=executor us=96 ms=0.096
+[PROF_TICK] tick=852 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=853 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=854 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=855 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=856 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=857 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=858 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=859 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=860 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=861 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=862 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=863 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=864 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=865 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=866 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=867 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=868 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=869 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=870 phase=executor us=120 ms=0.120
+[PROF_TICK] tick=871 phase=executor us=106 ms=0.106
+[PROF_TICK] tick=872 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=873 phase=executor us=158 ms=0.158
+[PROF_TICK] tick=874 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=875 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=876 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=877 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=878 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=879 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=880 phase=executor us=116 ms=0.116
+[PROF_TICK] tick=881 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=882 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=883 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=884 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=885 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=886 phase=executor us=68 ms=0.068
+[PROF_TICK] tick=887 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=888 phase=executor us=69 ms=0.069
+[PROF_TICK] tick=889 phase=executor us=67 ms=0.067
+[PROF_TICK] tick=890 phase=executor us=119 ms=0.119
+[PROF_TICK] tick=891 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=892 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=893 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=894 phase=executor us=93 ms=0.093
+[PROF_TICK] tick=895 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=896 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=897 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=898 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=899 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=900 phase=executor us=102 ms=0.102
+[PROF_TICK] tick=901 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=902 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=903 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=904 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=905 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=906 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=907 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=908 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=909 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=910 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=911 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=912 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=913 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=914 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=915 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=916 phase=executor us=92 ms=0.092
+[PROF_TICK] tick=917 phase=executor us=104 ms=0.104
+[PROF_TICK] tick=918 phase=executor us=97 ms=0.097
+[PROF_TICK] tick=919 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=920 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=921 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=922 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=923 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=924 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=925 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=926 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=927 phase=executor us=60 ms=0.060
+[PROF_TICK] tick=928 phase=executor us=65 ms=0.065
+[PROF_TICK] tick=929 phase=executor us=64 ms=0.064
+[PROF_TICK] tick=930 phase=executor us=117 ms=0.117
+[PROF_TICK] tick=931 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=932 phase=executor us=104 ms=0.104
+[PROF_TICK] tick=933 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=934 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=935 phase=executor us=94 ms=0.094
+[PROF_TICK] tick=936 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=937 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=938 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=939 phase=executor us=74 ms=0.074
+[PROF_TICK] tick=940 phase=executor us=118 ms=0.118
+[PROF_TICK] tick=941 phase=executor us=105 ms=0.105
+[PROF_TICK] tick=942 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=943 phase=executor us=100 ms=0.100
+[PROF_TICK] tick=944 phase=executor us=118 ms=0.118
+[PROF_TICK] tick=945 phase=executor us=107 ms=0.107
+[PROF_TICK] tick=946 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=947 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=948 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=949 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=950 phase=executor us=108 ms=0.108
+[PROF_TICK] tick=951 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=952 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=953 phase=executor us=87 ms=0.087
+[PROF_TICK] tick=954 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=955 phase=executor us=89 ms=0.089
+[PROF_TICK] tick=956 phase=executor us=86 ms=0.086
+[PROF_TICK] tick=957 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=958 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=959 phase=executor us=79 ms=0.079
+[PROF_TICK] tick=960 phase=executor us=102 ms=0.102
+[PROF_TICK] tick=961 phase=executor us=111 ms=0.111
+[PROF_TICK] tick=962 phase=executor us=152 ms=0.152
+[PROF_TICK] tick=963 phase=executor us=113 ms=0.113
+[PROF_TICK] tick=964 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=965 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=966 phase=executor us=81 ms=0.081
+[PROF_TICK] tick=967 phase=executor us=76 ms=0.076
+[PROF_TICK] tick=968 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=969 phase=executor us=78 ms=0.078
+[PROF_TICK] tick=970 phase=executor us=112 ms=0.112
+[PROF_TICK] tick=971 phase=executor us=99 ms=0.099
+[PROF_TICK] tick=972 phase=executor us=95 ms=0.095
+[PROF_TICK] tick=973 phase=executor us=66 ms=0.066
+[PROF_TICK] tick=974 phase=executor us=63 ms=0.063
+[PROF_TICK] tick=975 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=976 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=977 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=978 phase=executor us=80 ms=0.080
+[PROF_TICK] tick=979 phase=executor us=61 ms=0.061
+[PROF_TICK] tick=980 phase=executor us=109 ms=0.109
+[PROF_TICK] tick=981 phase=executor us=90 ms=0.090
+[PROF_TICK] tick=982 phase=executor us=88 ms=0.088
+[PROF_TICK] tick=983 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=984 phase=executor us=91 ms=0.091
+[PROF_TICK] tick=985 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=986 phase=executor us=83 ms=0.083
+[PROF_TICK] tick=987 phase=executor us=85 ms=0.085
+[PROF_TICK] tick=988 phase=executor us=84 ms=0.084
+[PROF_TICK] tick=989 phase=executor us=82 ms=0.082
+[PROF_TICK] tick=990 phase=executor us=104 ms=0.104
+[PROF_TICK] tick=991 phase=executor us=106 ms=0.106
+[PROF_TICK] tick=992 phase=executor us=117 ms=0.117
+[PROF_TICK] tick=993 phase=executor us=110 ms=0.110
+[PROF_TICK] tick=994 phase=executor us=126 ms=0.126
+[PROF_TICK] tick=995 phase=executor us=113 ms=0.113
+[PROF_TICK] tick=996 phase=executor us=106 ms=0.106
+[PROF_TICK] tick=997 phase=executor us=106 ms=0.106
+[PROF_TICK] tick=998 phase=executor us=103 ms=0.103
+[PROF_TICK] tick=999 phase=executor us=108 ms=0.108
+[PROF_COUNTER] name=planned_forward_ticks value=9202
+[PROF_COUNTER] name=planned_turn_ticks value=2640
+[PROF_COUNTER] name=planned_wait_ticks value=4158
+[PROF_COUNTER] name=actual_forward_ticks value=21264
+[PROF_COUNTER] name=actual_turn_ticks value=6707
+[PROF_COUNTER] name=actual_wait_ticks value=12029
+[PROF_COUNTER] name=safety_blocked_ticks value=2779
+[PROF_COUNTER] name=adg_blocked_ticks value=2779
+[PROF_COUNTER] name=delay_blocked_ticks value=99
+[PROF_COUNTER] name=guide_paths_required value=0
+[PROF_COUNTER] name=guide_paths_processed value=0
+[PROF_PROCESS] hw_threads=24 threads=2 user_ms=1763 sys_ms=36 rss_kb=31540

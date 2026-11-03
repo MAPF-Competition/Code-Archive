@@ -1,0 +1,81 @@
+{
+  "_doc": "Retro-validation fixtures: the measured full-system A/B history, each linked to the layer bench + metric that should PREDICT its sign. layer_retro.py runs the benches, extracts the metric, applies the rule, and scores sign agreement. A bench below the agreement threshold is flagged 'not yet trustworthy as a pre-gate filter' (the 6/8 adoption bar, made executable). Update an entry's 'measured' only with a knob-verified gate result; never tune a prediction to fit.",
+  "_threshold": 0.75,
+  "fixtures": [
+    {
+      "id": "iron-alt-disaster",
+      "mechanism": "ALT-16 heuristic on iron-scale maps",
+      "measured": "WORSE",
+      "measured_detail": "iron-mini 10000t: ALT-per-node 294 vs Manhattan 1910 (6.5x worse); cost domination not h quality",
+      "bench": "bench_h",
+      "map": "example_problems/random.domain/maps/random-64-64-10.map",
+      "extract": "iron-model verdict:\\s*(.*)",
+      "predicate_contains": "BLOWS",
+      "predicts": "WORSE",
+      "note": "bench_h's iron-model verdict line must flag ALT blowing the 250us budget"
+    },
+    {
+      "id": "orz-oracle-positive",
+      "mechanism": "exact cell-BFS distances (oracle) on orz",
+      "measured": "BETTER",
+      "measured_detail": "orz +2.1% ns (S=4 8-seed) / +3.6% production; cellbfs ordering > manhattan",
+      "bench": "bench_h",
+      "map": "example_problems/game.domain/maps/orz900d.map",
+      "extract": "cellbfs\\s+[\\d.]+\\s+[\\d.]+\\s+([\\d.]+)%",
+      "predicate_gt": true,
+      "predicts": "BETTER",
+      "note": "cellbfs ordering-agreement must exceed manhattan's on orz",
+      "baseline_extract": "manhattan\\s+[\\d.]+\\s+[\\d.]+\\s+([\\d.]+)%"
+    },
+    {
+      "id": "lanes-warehouse-positive",
+      "mechanism": "hard one-way lanes on warehouse/fulfill corridors",
+      "measured": "BETTER",
+      "measured_detail": "warehouse +9.54% S=4 / +12.34% S=1 / +24% production fulfill",
+      "bench": "bench_lanes",
+      "map": "example_problems/warehouse.domain/maps/warehouse_long_corridor_large.map",
+      "extract": "split-x-sec\\s+[\\d.]+%\\s+\\d+\\s+\\d+\\s+([\\d.]+)",
+      "predicate_lt": true,
+      "predicts": "BETTER",
+      "note": "lane field's opposing-flow per 1k steps must be far below no-lanes (wedge potential cut)",
+      "baseline_extract": "no-lanes\\s+[\\d.]+%\\s+\\d+\\s+\\d+\\s+([\\d.]+)"
+    },
+    {
+      "id": "global-assign-build",
+      "mechanism": "heap-greedy global task assignment vs arbitrary-order",
+      "measured": "PENDING",
+      "measured_detail": "L5 verdict BUILD (8.8-11.2% arbitrary regret -> 2.3-3.4% heap); full-system gate in flight",
+      "bench": "bench_sched",
+      "map": "example_problems/warehouse.domain/maps/warehouse_long_corridor_large.map",
+      "extract": "BUILD|SKIP",
+      "predicate_contains": "BUILD",
+      "predicts": "BETTER",
+      "note": "L5 says BUILD; confirm against the global_assign full-system gate when it lands"
+    },
+    {
+      "id": "exec-tpg-headroom-hd",
+      "mechanism": "TPG GO/STOP discipline vs clairvoyant ceiling under hd delays (L6 executor)",
+      "measured": "BETTER",
+      "measured_detail": "I1 delay-aware executor (frozen-head TPG bypass) measured +6.6-7.5% numTaskFinished at hd; a smarter-than-stock executor recovers a meaningful share of the stop-cascade loss",
+      "bench": "bench_exec",
+      "map": "example_problems/random.domain/maps/random-64-64-10.map",
+      "extract": "exec-headroom:.*=> (BETTER|NEUTRAL)",
+      "predicate_contains": "BETTER",
+      "predicts": "BETTER",
+      "note": "the exec-headroom headline must read BETTER: clairvoyant-minus-stock GO-rate headroom on the open map at hd exceeds the 0.5pt epsilon, so a smarter executor helps, matching the measured I1 frozen-head bypass +6.6-7.5%"
+    },
+    {
+      "id": "atpp-congested-helps",
+      "mechanism": "ATPP lag-triggered Hungarian reassignment (Kumagai & Okumura, arXiv:2605.07744) under congestion",
+      "measured": "BETTER",
+      "measured_detail": "reassignment.h (lag-trigger kMinLag=8, local Hungarian on laggers + nearby tasks) measured +7.3% numTaskFinished at high-delay (the congested regime); bench L5 atpp-reassign recovers the bulk of heap-greedy's residual static regret and its recovery GROWS monotonically with injected realized lag on all maps",
+      "bench": "bench_sched",
+      "map": "example_problems/random.domain/maps/random-64-64-10.map",
+      "extract": "HIGH congestion\\(lag x\\d+\\) = ([\\d.]+)%",
+      "baseline_extract": "NO congestion\\(lag x0\\) = ([\\d.]+)%",
+      "predicate_gt": true,
+      "predicts": "BETTER",
+      "note": "atpp's recovery over heap-greedy at HIGH realized-lag congestion must exceed its recovery at NO congestion -- reproducing Kumagai's headline (lag-triggered Hungarian re-match shines when execution is congested) at unit-test speed, and confirming reassignment.h's design (keys on REALIZED lag, not static cost) is sound. Static density alone does NOT reproduce this (the static assignment gets EASIER when dense); the benefit is execution-time lag, matching the measured +7.3% at high-delay"
+    }
+  ]
+}

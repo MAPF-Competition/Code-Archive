@@ -1,0 +1,15 @@
+# Delay-awareness package verification (I0-I2), clean-host rerun.
+# Format: name | envA | envB | ab_bench options
+# A = everything ON (submission config), B = feature(s) OFF.
+
+# Parity re-check on a clean host: fork (all delay features off) vs organizer baseline.
+parity_std | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off | LORR_PLANNER=default LORR_EXEC=default LORR_FROZEN_SCHED=off LORR_REASSIGN=off | --problem random --time-scale 4 --seeds 4
+
+# Full package effect at official-range high delays.
+pkg_hd | | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off | --problem random --time-scale 4 --seeds 6 --delay-profile high
+
+# Standard-delay no-regression check.
+pkg_std | | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off | --problem random --time-scale 4 --seeds 6
+
+# Attribution: executor only (I1) at high delays.
+i1_hd | LORR_FROZEN_SCHED=off LORR_REASSIGN=off | LORR_DELAY_AWARE=off LORR_FROZEN_SCHED=off LORR_REASSIGN=off | --problem random --time-scale 4 --seeds 6 --delay-profile high

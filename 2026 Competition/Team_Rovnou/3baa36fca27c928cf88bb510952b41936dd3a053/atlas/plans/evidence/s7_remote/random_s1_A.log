@@ -1,0 +1,7 @@
+[BUILD] stamp=6dff97f-20260711T233749Z
+[ATLAS:CONFIG] controller=atlas agent_size=1.000 src=owner_pinned:2026-07-11 robots=400 map=64x64 trace=0 trace_sample=100 atlas_cand_cap=32 atlas_repair=off atlas_reroute=2 atlas_horizon=1 atlas_stall_release=24
+[ATLAS:SCHED] cycles=1 patch_entries=400 applied=400 skipped_stale=0 skipped_live_dup=0 skipped_build=0 conserved=1
+[ATLAS:PLAN] cycles=1 busy_after_deadline=0 tier=1 latency_ms_max=0 candidates=12800 astar_expansions=618316 cache_hit=1068 cache_miss=12132 horizon_depth=1 horizon_avg=1.00 horizon_robots=397 adaptive=0 cap=1
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:EXEC] cycle=1 staged=397 completed=0 in_queue=397 superseded=0 rejected=0 published=397 independent=397 ind_ok=1 closes=1 mismatch=0 degraded=0 identity_rejects=0 stall_releases=0
+[ATLAS:PERF] plan_calls=1 plan_p50_us=1000 plan_p95_us=1000 plan_p99_us=1000 plan_max_us=574 exec_calls=0 exec_p50_us=0 exec_p95_us=0 exec_p99_us=0 exec_max_us=0 busy_after_deadline=0 cache_invalidations=0 ledger_cycles=1 ledger_closed=1 all_closed=1 ever_open=0 sched_conserved=1 ind_ok_all=1

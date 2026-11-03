@@ -1,0 +1,3 @@
+# Iron extrapolation gate: winner capped GAME-class at 38%; iron-mini 2000
+# -> probe 60% (1200). Horizon: iron discriminates only at >=10000 ticks.
+cap_ironmini | LORR_CAP=1200 | | --problem iron_mini --ticks 10000 --time-scale 4 --seeds 4

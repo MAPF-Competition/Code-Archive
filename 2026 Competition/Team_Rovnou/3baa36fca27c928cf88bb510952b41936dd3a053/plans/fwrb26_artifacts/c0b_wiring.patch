@@ -1,0 +1,106 @@
+diff --git a/src/dp_fork/flow.cpp b/src/dp_fork/flow.cpp
+index 584d1b0..553341d 100644
+--- a/src/dp_fork/flow.cpp
++++ b/src/dp_fork/flow.cpp
+@@ -7,6 +7,7 @@
+ #include "planner_cap.h"
+ #include "restart_racing.h"
+ #include "static_guidance.h"
++#include "fw_cost.h"
+ #include "trajlns_metrics.h"
+ #include "SolverStats.h"
+ #include <algorithm>
+@@ -794,6 +795,15 @@ void frank_wolfe(TrajLNS& lns,std::unordered_set<int>& updated, TimePoint timeli
+     int succeeded = 0;
+     int passes = 0;
+     const bool cap = fw_cap_enabled();
++    // FWRB26 C0b: attribute FW cost to A* expansions x wall time. Guide runs
++    // before this loop in the same window, so the accumulator delta taken here
++    // is FW-only. Snapshotting is gated on the log so the ship path is untouched.
++    const bool fwlog = fw_log_enabled();
++    const std::uint64_t fw_exp_start =
++        fwlog ? astar_expansion_accumulator() : 0;
++    const std::chrono::steady_clock::time_point fw_wall_start =
++        fwlog ? std::chrono::steady_clock::now()
++              : std::chrono::steady_clock::time_point();
+     while (std::chrono::steady_clock::now() < fw_timelimit){
+         if (count >= max_attempts) {
+             break;
+@@ -836,7 +846,13 @@ void frank_wolfe(TrajLNS& lns,std::unordered_set<int>& updated, TimePoint timeli
+         }
+ 
+     }
+-    if (fw_log_enabled()){
++    if (fwlog){
++        const DPFork::FwCost::Decomposition decomp{
++            attempted,
++            static_cast<long long>(
++                astar_expansion_accumulator() - fw_exp_start),
++            std::chrono::duration_cast<std::chrono::microseconds>(
++                std::chrono::steady_clock::now() - fw_wall_start).count()};
+         std::cerr << "[FWLOG] active_n=" << active_n
+                   << " full_n=" << lns.env->num_of_agents
+                   << " tick=" << lns.env->system_timestep
+@@ -847,6 +863,14 @@ void frank_wolfe(TrajLNS& lns,std::unordered_set<int>& updated, TimePoint timeli
+                   << " passes=" << passes
+                   << " replan_cap=" << replan_cap
+                   << " cap=" << (cap ? 1 : 0)
++                  << " expansions=" << decomp.expansions
++                  << " exp_per_attempt="
++                  << DPFork::FwCost::expansions_per_attempt(decomp)
++                  << " us_per_exp="
++                  << DPFork::FwCost::us_per_expansion(decomp)
++                  << " us_per_attempt="
++                  << DPFork::FwCost::us_per_attempt(decomp)
++                  << " fw_wall_us=" << decomp.wall_us
+                   << std::endl;
+     }
+     return;
+diff --git a/src/dp_fork/search.cpp b/src/dp_fork/search.cpp
+index bc52d87..5ca777e 100644
+--- a/src/dp_fork/search.cpp
++++ b/src/dp_fork/search.cpp
+@@ -269,6 +269,17 @@ s_node astar(SharedEnvironment* env, std::vector<Int4>& flow,
+ 
+     int expanded=0;
+     int generated=0;
++    // FWRB26 C0b: flush this search's expansions to the per-thread accumulator
++    // on every main-path exit (deadline abort / no-path / success). The
++    // oriented early-return above is not covered and is reported separately as
++    // uncounted; on the FW-bound maps oriented guidance is off.
++    struct ExpansionFlush {
++        int& expanded_ref;
++        ~ExpansionFlush() {
++            astar_expansion_accumulator() +=
++                static_cast<std::uint64_t>(expanded_ref);
++        }
++    } expansion_flush{expanded};
+     int h;
+ 
+     //P0a: on large maps fetch the exact per-goal table once per search
+diff --git a/src/dp_fork/search.h b/src/dp_fork/search.h
+index 1ea2427..80e4e79 100644
+--- a/src/dp_fork/search.h
++++ b/src/dp_fork/search.h
+@@ -11,7 +11,21 @@
+ 
+ #include "dp_common.h"
+ 
++#include <cstdint>
++
+ namespace DPFork{
++
++// FWRB26 C0b: per-thread A* node-expansion accumulator. astar() adds its
++// expansion count here on every exit path; frank_wolfe() snapshots the delta
++// across its loop to attribute expansions to the FW phase (guide runs before
++// FW in the same window, so an entry->exit delta inside frank_wolfe is FW
++// only). Off-path cost is one add per search; the reader owns reset by taking
++// deltas rather than clearing.
++inline std::uint64_t& astar_expansion_accumulator() {
++    static thread_local std::uint64_t value = 0;
++    return value;
++}
++
+ //a astar minimized the opposide traffic flow with existing traffic flow
+ 
+ s_node astar(SharedEnvironment* env, std::vector<Int4>& flow,

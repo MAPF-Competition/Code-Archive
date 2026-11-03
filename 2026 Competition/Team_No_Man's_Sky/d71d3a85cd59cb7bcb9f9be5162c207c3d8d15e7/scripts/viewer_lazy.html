@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LoRR Lazy Viewer</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0c0c0e; color: #ddd;
+    font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow: hidden;
+  }
+  html, body { height: 100%; }
+  #app { display: flex; flex-direction: column; height: 100vh; min-height: 0; }
+  #toolbar {
+    flex: 0 0 auto;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 6px 12px; background: #18181c; border-bottom: 1px solid #2a2a30;
+  }
+  #toolbar button {
+    background: #232328; color: #eee; border: 1px solid #3a3a42;
+    padding: 5px 11px; cursor: pointer; border-radius: 3px;
+  }
+  #toolbar button:hover { background: #303038; }
+  #toolbar input[type="range"] { width: 360px; max-width: 50vw; }
+  #toolbar input[type="number"] { width: 56px; background: #1a1a1f; border: 1px solid #333; color: #eee; padding: 3px 5px; border-radius: 3px; }
+  #toolbar select { background: #1a1a1f; border: 1px solid #333; color: #eee; padding: 3px 5px; border-radius: 3px; }
+  #toolbar label { color: #aaa; display: flex; align-items: center; gap: 4px; }
+  #status { font-size: 11px; color: #888; margin-left: auto; min-width: 220px; text-align: right; }
+  #stage { flex: 1 1 0; display: flex; min-height: 0; min-width: 0; width: 100%; }
+  #canvas-wrap {
+    flex: 1 1 0; position: relative; min-width: 0; min-height: 0; width: 0;
+    background: #050507; overflow: hidden; cursor: grab;
+  }
+  #canvas-wrap.dragging { cursor: grabbing; }
+  #canvas-bg, #canvas-fg {
+    position: absolute; top: 0; left: 0;
+    image-rendering: auto;
+    transform-origin: 0 0;
+  }
+  #side {
+    flex: 0 0 280px; width: 280px;
+    padding: 10px 14px; background: #131318; border-left: 1px solid #2a2a30; overflow-y: auto;
+  }
+  #side h3 { margin: 12px 0 4px; font-size: 12px; color: #aaa; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  #side h3:first-child { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; padding: 1px 0; color: #ccc; }
+  .row .k { color: #888; }
+  .badge { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  #legend .row { padding: 3px 0; }
+  .help { color: #777; font-size: 11px; }
+  .hint { color: #5cd; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toolbar">
+    <button id="playBtn" title="space">▶</button>
+    <button id="stepBack" title="←">«</button>
+    <button id="stepFwd"  title="→">»</button>
+    <input type="range" id="slider" min="0" max="0" value="0">
+    <span id="tickLabel">tick 0 / 0</span>
+    <label>speed
+      <select id="speed">
+        <option>0.25</option><option>0.5</option><option selected>1</option>
+        <option>2</option><option>4</option><option>8</option><option>16</option><option>32</option>
+      </select>
+    </label>
+    <span id="status">init…</span>
+  </div>
+  <div id="stage">
+    <div id="canvas-wrap">
+      <canvas id="canvas-bg"></canvas>
+      <canvas id="canvas-fg"></canvas>
+    </div>
+    <div id="side">
+      <h3>Info</h3>
+      <div id="info"></div>
+      <h3>Tick</h3>
+      <div id="tickInfo" class="row"></div>
+      <div id="counts"></div>
+      <h3>Selected agent</h3>
+      <div id="sel">click an agent</div>
+      <h3>Legend</h3>
+      <div id="legend">
+        <div class="row"><span><span class="badge" style="background:#5cd"></span>idle (W = planned wait)</span></div>
+        <div class="row"><span><span class="badge" style="background:#5f5"></span>forward (F)</span></div>
+        <div class="row"><span><span class="badge" style="background:#ff5"></span>rotate (R/C)</span></div>
+        <div class="row"><span><span class="badge" style="background:#f93"></span>delay event</span></div>
+        <div class="row"><span><span class="badge" style="background:#f55"></span>blocked (F → W)</span></div>
+        <div class="row"><span><span class="badge" style="background:#f3f"></span>stuck ≥100t</span></div>
+        <div class="row"><span><span class="badge" style="background:#fff"></span>selected</span></div>
+      </div>
+      <h3>Controls</h3>
+      <div class="help">
+        space — play/pause<br>
+        ← → — step tick<br>
+        shift + ← → — step 50<br>
+        wasd / цфыв — pan (×1→×5 при удержании)<br>
+        wheel — zoom<br>
+        drag — pan<br>
+        click — select agent<br>
+        f — fit to view<br>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ---------------------------------------------------------------------
+// Config
+// ---------------------------------------------------------------------
+const META_URL = 'meta.json';
+const BIN_URL  = 'positions.bin';
+const STUCK_THRESHOLD = 100;     // ticks of W → "stuck"
+
+// ---------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------
+let META = null;
+let MAP_GRID = null;
+let TASKS_DB = null;             // { agentTasks: [[[tick, task_id], ...]], tasksById: {task_id: [row, col, ...]} }
+let CACHE = new Map();           // tick -> Uint8Array(bytesPerTick)
+let INFLIGHT = new Map();        // tick -> Promise<Uint8Array>
+const PREFETCH_FWD = 30;
+const MAX_CACHE = 2000;
+let CURRENT_TICK = 0;
+let PLAYING = false;
+let PLAY_LAST_TS = 0;
+let PLAY_ACC_MS  = 0;
+let SELECTED_AGENT = -1;
+let STUCK_STREAK = null;         // updated incrementally — only valid forward
+let LAST_STREAK_TICK = -1;
+let HIT_INDEX = null;            // Uint16Array of (row<<16 | col) → agent? simpler approach below
+// Per-tick pixel-index for click hit-test (last rendered tick only).
+let HIT_CANVAS_W = 0, HIT_CANVAS_H = 0, HIT_CELL = 1;
+let HIT_GRID = null;             // Map of "row,col" → agent (closest)
+
+// Viewport (CSS px). Map drawn at base CELL_PX; scale & translate via CSS transform on canvases.
+// 48px даёт чёткую графику с anti-aliasing; маленькие карты выглядят норм,
+// большие fit'ятся через CSS scale (zoom).
+let CELL_PX = 48;                // base pixels per map cell at zoom=1
+let ZOOM = 1;
+let PAN_X = 0, PAN_Y = 0;        // pixels in screen space
+
+// FPS measurement.
+let FPS = 0, FPS_AVG = 0, LAST_FRAME = 0;
+
+// ---------------------------------------------------------------------
+// DOM
+// ---------------------------------------------------------------------
+const bgCanvas = document.getElementById('canvas-bg');
+const fgCanvas = document.getElementById('canvas-fg');
+const bgCtx = bgCanvas.getContext('2d');
+const fgCtx = fgCanvas.getContext('2d');
+const wrap = document.getElementById('canvas-wrap');
+const slider = document.getElementById('slider');
+const tickLabel = document.getElementById('tickLabel');
+const playBtn = document.getElementById('playBtn');
+const status = document.getElementById('status');
+const info = document.getElementById('info');
+const tickInfo = document.getElementById('tickInfo');
+const countsEl = document.getElementById('counts');
+const selEl = document.getElementById('sel');
+const speedSel = document.getElementById('speed');
+
+// ---------------------------------------------------------------------
+// Fetch tick via HTTP Range (server must return 206 partial content).
+// ---------------------------------------------------------------------
+async function fetchTick(tick) {
+  if (tick < 0 || tick >= META.makespan) return null;
+  const cached = CACHE.get(tick);
+  if (cached) return cached;
+  const pending = INFLIGHT.get(tick);
+  if (pending) return pending;
+  const off = tick * META.bytesPerTick;
+  const end = off + META.bytesPerTick - 1;
+  const p = fetch(BIN_URL, { headers: { Range: `bytes=${off}-${end}` } })
+    .then(r => {
+      if (r.status !== 206) throw new Error('expected 206 got ' + r.status);
+      return r.arrayBuffer();
+    })
+    .then(buf => {
+      const u8 = new Uint8Array(buf);
+      CACHE.set(tick, u8);
+      INFLIGHT.delete(tick);
+      // Evict oldest if cache overflows.
+      if (CACHE.size > MAX_CACHE) {
+        const it = CACHE.keys();
+        for (let i = 0; i < 200; i++) {
+          const k = it.next().value;
+          if (k === undefined) break;
+          CACHE.delete(k);
+        }
+      }
+      return u8;
+    })
+    .catch(e => {
+      INFLIGHT.delete(tick);
+      status.textContent = 'fetch error tick=' + tick + ': ' + e.message;
+      return null;
+    });
+  INFLIGHT.set(tick, p);
+  return p;
+}
+
+function tickViewSync(tick) {
+  if (tick < 0 || tick >= META.makespan) return null;
+  return CACHE.get(tick) || null;
+}
+
+function prefetchAhead(tick) {
+  for (let d = 1; d <= PREFETCH_FWD; d++) fetchTick(tick + d);
+}
+
+// ---------------------------------------------------------------------
+// Map render (offscreen, redraws only on zoom)
+// ---------------------------------------------------------------------
+function drawMap() {
+  const w = META.cols * CELL_PX;
+  const h = META.rows * CELL_PX;
+  bgCanvas.width = w; bgCanvas.height = h;
+  fgCanvas.width = w; fgCanvas.height = h;
+  bgCtx.imageSmoothingEnabled = true;
+  fgCtx.imageSmoothingEnabled = true;
+
+  // Floor (aisle) — тёплый тёмный градиент, не мёртвый чёрный.
+  const floorGrad = bgCtx.createLinearGradient(0, 0, 0, h);
+  floorGrad.addColorStop(0, '#16161c');
+  floorGrad.addColorStop(1, '#0e0e13');
+  bgCtx.fillStyle = floorGrad;
+  bgCtx.fillRect(0, 0, w, h);
+
+  // Walls — rounded rounded rectangles c subtle gradient + edge highlight.
+  const wallInset = Math.max(0, CELL_PX * 0.04);
+  const wallRadius = Math.max(2, CELL_PX * 0.18);
+  for (let r = 0; r < META.rows; r++) {
+    const line = MAP_GRID[r] || '';
+    for (let c = 0; c < META.cols; c++) {
+      const ch = line[c] || '.';
+      if (ch === '@' || ch === 'T' || ch === '#') {
+        const x = c * CELL_PX + wallInset;
+        const y = r * CELL_PX + wallInset;
+        const sz = CELL_PX - wallInset * 2;
+        const grad = bgCtx.createLinearGradient(x, y, x, y + sz);
+        grad.addColorStop(0, '#5a5468');
+        grad.addColorStop(1, '#3a3548');
+        bgCtx.fillStyle = grad;
+        roundRectPath(bgCtx, x, y, sz, sz, wallRadius);
+        bgCtx.fill();
+        bgCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+        bgCtx.lineWidth = Math.max(1, CELL_PX * 0.02);
+        bgCtx.stroke();
+      }
+    }
+  }
+
+  // Thin grid lines — для ориентации. Alpha и порог зависит от zoom.
+  if (CELL_PX >= 3) {
+    bgCtx.strokeStyle = CELL_PX >= 16
+      ? 'rgba(255,255,255,0.06)'
+      : (CELL_PX >= 8 ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.08)');
+    bgCtx.lineWidth = 1;
+    bgCtx.beginPath();
+    for (let r = 0; r <= META.rows; r++) {
+      bgCtx.moveTo(0, r * CELL_PX);
+      bgCtx.lineTo(w, r * CELL_PX);
+    }
+    for (let c = 0; c <= META.cols; c++) {
+      bgCtx.moveTo(c * CELL_PX, 0);
+      bgCtx.lineTo(c * CELL_PX, h);
+    }
+    bgCtx.stroke();
+  }
+  applyTransform();
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.closePath();
+}
+
+function applyTransform() {
+  const t = `translate(${PAN_X}px, ${PAN_Y}px) scale(${ZOOM})`;
+  bgCanvas.style.transform = t;
+  fgCanvas.style.transform = t;
+}
+
+function fitToView() {
+  const wrapW = wrap.clientWidth, wrapH = wrap.clientHeight;
+  const mapW = META.cols * CELL_PX, mapH = META.rows * CELL_PX;
+  if (mapW <= 0 || mapH <= 0) return;
+  const z = Math.min(wrapW / mapW, wrapH / mapH) * 0.96;
+  ZOOM = Math.max(0.02, z);
+  PAN_X = (wrapW - mapW * ZOOM) / 2;
+  PAN_Y = (wrapH - mapH * ZOOM) / 2;
+  applyTransform();
+}
+
+// ---------------------------------------------------------------------
+// Stuck streak update (forward only)
+// ---------------------------------------------------------------------
+function rebuildStuck(toTick) {
+  STUCK_STREAK.fill(0);
+  LAST_STREAK_TICK = -1;
+  // Walk forward through cached ticks. For tick gaps we fall back to current tick info only.
+  // To keep things simple and correct, only ensure streak is valid for `toTick` itself.
+  // If user jumps, we need previous ticks. Strategy: walk N ticks back, fetch if needed.
+  // But fetching backwards is async — for now reset at jumps.
+}
+
+function updateStreak(prevTick, curTick, curData) {
+  if (prevTick + 1 !== curTick) {
+    STUCK_STREAK.fill(0);
+  } else {
+    const n = META.agentCount, bpa = META.bytesPerAgent;
+    for (let i = 0; i < n; i++) {
+      const prim = curData[i * bpa + 5];
+      // Stuck = consecutive ticks of any W-state (idle/delay/blocked).
+      if (prim === 0 || prim === 4 || prim === 5) STUCK_STREAK[i]++;
+      else STUCK_STREAK[i] = 0;
+    }
+  }
+  LAST_STREAK_TICK = curTick;
+}
+
+// ---------------------------------------------------------------------
+// Render agents for a tick
+// ---------------------------------------------------------------------
+// Returns waypoints for agent's current task at given tick, skipping already
+// visited ones (events array tells us which waypoints были посещены).
+function currentTaskWaypoints(agent, tick) {
+  if (!TASKS_DB || !TASKS_DB.agentTasks) return null;
+  const sched = TASKS_DB.agentTasks[agent];
+  if (!sched) return null;
+  let curTaskId = -1;
+  for (let i = 0; i < sched.length; i++) {
+    if (sched[i][0] <= tick) curTaskId = sched[i][1];
+    else break;
+  }
+  if (curTaskId < 0) return null;
+  const locs = TASKS_DB.tasksById && TASKS_DB.tasksById[String(curTaskId)];
+  if (!locs || locs.length < 2) return null;
+  const allPts = [];
+  for (let i = 0; i + 1 < locs.length; i += 2) {
+    allPts.push([locs[i], locs[i + 1]]);
+  }
+  // Determine how many waypoints visited so far. Events of type N at tick <=
+  // current for this (agent, task) means waypoint index N-1 was visited.
+  let visited = 0;
+  const evs = (TASKS_DB.agentEvents && TASKS_DB.agentEvents[agent]) || [];
+  for (const [evTick, evTid, evType] of evs) {
+    if (evTick > tick) break;
+    if (evTid === curTaskId && evType > visited) visited = evType;
+  }
+  if (visited >= allPts.length) return null;  // all goals reached, nothing to show
+  return {
+    taskId: curTaskId,
+    waypoints: allPts.slice(visited),  // только оставшиеся
+    visitedCount: visited,
+    totalCount: allPts.length,
+  };
+}
+
+function getDirVec(d) {
+  // PlanViz canonical: 0=E (+col), 1=N (-row), 2=W (-col), 3=S (+row).
+  if (d === 0) return [0, 1];
+  if (d === 1) return [-1, 0];
+  if (d === 2) return [0, -1];
+  if (d === 3) return [1, 0];
+  return [0, 0];
+}
+
+function renderAgents(data) {
+  const w = fgCanvas.width, h = fgCanvas.height;
+  fgCtx.clearRect(0, 0, w, h);
+  fgCtx.imageSmoothingEnabled = true;
+  const n = META.agentCount, bpa = META.bytesPerAgent, ac = META.actionCost;
+  const cell = CELL_PX;
+  const radius = Math.max(1, cell * 0.42);
+
+  // Counters.
+  let nIdle = 0, nFwd = 0, nRot = 0, nDelay = 0, nBlocked = 0, nStuck = 0;
+
+  // Hit-test grid: small grid-based index, keyed by (row*cols+col) → agent.
+  HIT_GRID = new Map();
+
+  // Палитра: насыщенный фон + светлый highlight для градиента.
+  const PALETTE = {
+    idle:    { fill: '#4cc4e8', hi: '#9fe8ff', edge: '#143040' },
+    fwd:     { fill: '#3fd97a', hi: '#aaffb8', edge: '#0e3a1c' },
+    rot:     { fill: '#f5d040', hi: '#fff5ad', edge: '#3a2e08' },
+    delay:   { fill: '#ff9633', hi: '#ffd0a0', edge: '#3a1d04' },
+    blocked: { fill: '#f25555', hi: '#ffb0b0', edge: '#3a0e0e' },
+    stuck:   { fill: '#e555f0', hi: '#ffb6ff', edge: '#3a0840' },
+  };
+  // Группировка агентов по состоянию: рисуем каждую группу с собственным градиентом.
+  const groups = { idle: [], fwd: [], rot: [], delay: [], blocked: [], stuck: [] };
+
+  // Arrow proportions relative to base radius.
+  const tipLen  = radius * 1.6;
+  const backLen = radius * 0.85;
+  const halfWid = radius * 0.95;
+
+  const posScale = META.positionScale || 1;
+  const dirScale = META.dirScale || 1;
+  for (let i = 0; i < n; i++) {
+    const o = i * bpa;
+    const row = (data[o] | (data[o + 1] << 8)) / posScale;
+    const col = (data[o + 2] | (data[o + 3] << 8)) / posScale;
+    const dirF = data[o + 4] / dirScale;
+    const prim = data[o + 5];
+    const visDirAngle = dirF * Math.PI / 2;
+    const ndx = Math.cos(visDirAngle);
+    const ndy = -Math.sin(visDirAngle);
+    const px = (col + 0.5) * cell;
+    const py = (row + 0.5) * cell;
+    let key;
+    if (STUCK_STREAK[i] >= STUCK_THRESHOLD) { key = 'stuck'; nStuck++; }
+    else if (prim === 1) { key = 'fwd'; nFwd++; }
+    else if (prim === 2 || prim === 3) { key = 'rot'; nRot++; }
+    else if (prim === 4) { key = 'delay'; nDelay++; }
+    else if (prim === 5) { key = 'blocked'; nBlocked++; }
+    else { key = 'idle'; nIdle++; }
+    groups[key].push({ px, py, ndx, ndy });
+    HIT_GRID.set(Math.round(row) * META.cols + Math.round(col), i);
+  }
+
+  // Тень-подложка (если cell достаточно большой).
+  if (cell >= 12) {
+    fgCtx.save();
+    fgCtx.fillStyle = 'rgba(0,0,0,0.45)';
+    for (const key in groups) {
+      for (const a of groups[key]) {
+        const perpX = -a.ndy, perpY = a.ndx;
+        const tx = a.px + a.ndx * tipLen, ty = a.py + a.ndy * tipLen;
+        const bx = a.px - a.ndx * backLen, by = a.py - a.ndy * backLen;
+        const off = Math.max(1, cell * 0.06);
+        fgCtx.beginPath();
+        fgCtx.moveTo(tx + off, ty + off);
+        fgCtx.lineTo(bx + perpX * halfWid + off, by + perpY * halfWid + off);
+        fgCtx.lineTo(bx - perpX * halfWid + off, by - perpY * halfWid + off);
+        fgCtx.closePath();
+        fgCtx.fill();
+      }
+    }
+    fgCtx.restore();
+  }
+
+  // Корпус агента: градиент от highlight в направлении движения к основному цвету сзади.
+  for (const key in groups) {
+    const pal = PALETTE[key];
+    for (const a of groups[key]) {
+      const perpX = -a.ndy, perpY = a.ndx;
+      const tx = a.px + a.ndx * tipLen, ty = a.py + a.ndy * tipLen;
+      const bx = a.px - a.ndx * backLen, by = a.py - a.ndy * backLen;
+      fgCtx.beginPath();
+      fgCtx.moveTo(tx, ty);
+      fgCtx.lineTo(bx + perpX * halfWid, by + perpY * halfWid);
+      fgCtx.lineTo(bx - perpX * halfWid, by - perpY * halfWid);
+      fgCtx.closePath();
+      if (cell >= 10) {
+        const grad = fgCtx.createLinearGradient(tx, ty, bx, by);
+        grad.addColorStop(0, pal.hi);
+        grad.addColorStop(1, pal.fill);
+        fgCtx.fillStyle = grad;
+      } else {
+        fgCtx.fillStyle = pal.fill;
+      }
+      fgCtx.fill();
+      if (cell >= 8) {
+        fgCtx.lineWidth = Math.max(1, cell * 0.05);
+        fgCtx.strokeStyle = pal.edge;
+        fgCtx.stroke();
+      }
+    }
+  }
+
+  // Selected agent overlay.
+  if (SELECTED_AGENT >= 0 && SELECTED_AGENT < n) {
+    const o = SELECTED_AGENT * bpa;
+    const row = (data[o] | (data[o + 1] << 8)) / posScale;
+    const col = (data[o + 2] | (data[o + 3] << 8)) / posScale;
+    const dirF = data[o + 4] / dirScale;
+    const prim = data[o + 5];
+    const px = (col + 0.5) * cell, py = (row + 0.5) * cell;
+    // Draw current task's waypoints + line agent → first waypoint.
+    const task = currentTaskWaypoints(SELECTED_AGENT, CURRENT_TICK);
+    if (task && task.waypoints.length > 0) {
+      // Path connecting agent → wp1 → wp2 → ... (dashed orange).
+      fgCtx.save();
+      fgCtx.setLineDash([Math.max(2, cell * 0.4), Math.max(2, cell * 0.3)]);
+      fgCtx.strokeStyle = '#fa6';
+      fgCtx.lineWidth = Math.max(1, cell * 0.2);
+      fgCtx.beginPath();
+      fgCtx.moveTo(px, py);
+      for (const [wr, wc] of task.waypoints) {
+        fgCtx.lineTo((wc + 0.5) * cell, (wr + 0.5) * cell);
+      }
+      fgCtx.stroke();
+      fgCtx.restore();
+      // Waypoint markers (X cross) — first highlighted.
+      for (let k = 0; k < task.waypoints.length; k++) {
+        const [wr, wc] = task.waypoints[k];
+        const wx = (wc + 0.5) * cell;
+        const wy = (wr + 0.5) * cell;
+        const wr_size = Math.max(3, cell * 0.6);
+        fgCtx.strokeStyle = k === 0 ? '#fff' : '#fa6';
+        fgCtx.lineWidth = Math.max(1.5, cell * 0.18);
+        fgCtx.beginPath();
+        fgCtx.moveTo(wx - wr_size, wy - wr_size);
+        fgCtx.lineTo(wx + wr_size, wy + wr_size);
+        fgCtx.moveTo(wx + wr_size, wy - wr_size);
+        fgCtx.lineTo(wx - wr_size, wy + wr_size);
+        fgCtx.stroke();
+        // Index label (small).
+        if (cell >= 6) {
+          fgCtx.fillStyle = '#fa6';
+          fgCtx.font = `bold ${Math.max(8, cell * 0.7)}px monospace`;
+          fgCtx.textAlign = 'center';
+          fgCtx.textBaseline = 'top';
+          fgCtx.fillText(String(k + 1), wx, wy + wr_size + 2);
+        }
+      }
+    }
+    // Halo.
+    fgCtx.strokeStyle = '#fff';
+    fgCtx.lineWidth = Math.max(1, cell * 0.2);
+    fgCtx.beginPath();
+    fgCtx.arc(px, py, radius * 1.8, 0, Math.PI * 2);
+    fgCtx.stroke();
+    // Direction tick.
+    const ang = dirF * Math.PI / 2;
+    const ndx = Math.cos(ang), ndy = -Math.sin(ang);
+    fgCtx.strokeStyle = '#fff';
+    fgCtx.lineWidth = Math.max(1, cell * 0.18);
+    fgCtx.beginPath();
+    fgCtx.moveTo(px, py);
+    fgCtx.lineTo(px + ndx * radius * 2, py + ndy * radius * 2);
+    fgCtx.stroke();
+    const dirInt = Math.round(dirF) & 3;
+    const STATE_NAME = ['idle (planned W)', 'forward (F)', 'rotate CW (R)', 'rotate CCW (C)', 'delay event (physical)', 'blocked (F→W by other agent)'];
+    const MOTION_NAME = ['W', 'F', 'R', 'C'];
+    const plannerByte = data[o + 6];
+    let plannerLine = '';
+    if (plannerByte !== 0xFF) {
+      const exec = MOTION_NAME[prim < 4 ? prim : 0] || (prim === 4 ? 'W' : 'W');
+      const planned = MOTION_NAME[plannerByte] || '?';
+      const note = (planned !== 'W' && exec === 'W') ? ' (rewritten)' : '';
+      plannerLine = `<div class="row"><span class="k">planner intent</span><span>${planned}${note}</span></div>`;
+    }
+    let taskInfo = '';
+    if (task) {
+      const wpList = task.waypoints.map((p, idx) => `#${idx+1}(${p[0]},${p[1]})`).join(', ');
+      taskInfo =
+        `<div class="row"><span class="k">task</span><span>${task.taskId}</span></div>` +
+        `<div class="row"><span class="k">goals</span><span style="font-size:10px">${wpList}</span></div>`;
+    }
+    selEl.innerHTML =
+      `<div class="row"><span class="k">id</span><span>${SELECTED_AGENT}</span></div>` +
+      `<div class="row"><span class="k">cell</span><span>(${row.toFixed(2)}, ${col.toFixed(2)})</span></div>` +
+      `<div class="row"><span class="k">dir</span><span>${['E','N','W','S'][dirInt]} (${dirF.toFixed(2)})</span></div>` +
+      `<div class="row"><span class="k">state</span><span>${STATE_NAME[prim] || prim}</span></div>` +
+      plannerLine +
+      `<div class="row"><span class="k">stuck</span><span>${STUCK_STREAK[SELECTED_AGENT]}t</span></div>` +
+      taskInfo;
+  }
+
+  // Stats panel.
+  countsEl.innerHTML =
+    `<div class="row"><span class="k"><span class="badge" style="background:#5cd"></span>idle (W)</span><span>${nIdle}</span></div>` +
+    `<div class="row"><span class="k"><span class="badge" style="background:#5f5"></span>forward</span><span>${nFwd}</span></div>` +
+    `<div class="row"><span class="k"><span class="badge" style="background:#ff5"></span>rotate</span><span>${nRot}</span></div>` +
+    `<div class="row"><span class="k"><span class="badge" style="background:#f93"></span>delay</span><span>${nDelay}</span></div>` +
+    `<div class="row"><span class="k"><span class="badge" style="background:#f55"></span>blocked</span><span>${nBlocked}</span></div>` +
+    `<div class="row"><span class="k"><span class="badge" style="background:#f3f"></span>stuck ≥100t</span><span>${nStuck}</span></div>`;
+}
+
+// ---------------------------------------------------------------------
+// Main show-tick
+// ---------------------------------------------------------------------
+async function showTick(tick) {
+  const newTick = Math.max(0, Math.min(META.makespan - 1, tick | 0));
+  const prevTick = CURRENT_TICK;
+  CURRENT_TICK = newTick;
+  slider.value = CURRENT_TICK;
+  tickLabel.textContent = `tick ${CURRENT_TICK} / ${META.makespan - 1}`;
+  const data = await fetchTick(CURRENT_TICK);
+  if (!data || CURRENT_TICK !== newTick) return;
+  updateStreak(prevTick, CURRENT_TICK, data);
+  renderAgents(data);
+  prefetchAhead(CURRENT_TICK);
+}
+
+// ---------------------------------------------------------------------
+// Playback
+// ---------------------------------------------------------------------
+function step(ts) {
+  if (!PLAYING) { PLAY_LAST_TS = 0; PLAY_ACC_MS = 0; return; }
+  if (!PLAY_LAST_TS) PLAY_LAST_TS = ts;
+  const dtMs = ts - PLAY_LAST_TS;
+  PLAY_LAST_TS = ts;
+  // FPS.
+  if (LAST_FRAME) {
+    const dt = ts - LAST_FRAME;
+    if (dt > 0) {
+      FPS = 1000 / dt;
+      FPS_AVG = FPS_AVG ? FPS_AVG * 0.9 + FPS * 0.1 : FPS;
+    }
+  }
+  LAST_FRAME = ts;
+  const speed = parseFloat(speedSel.value) || 1;
+  // 1 sim tick = 100ms wallclock at speed=1.
+  PLAY_ACC_MS += dtMs * speed;
+  const advance = Math.floor(PLAY_ACC_MS / 100);
+  if (advance > 0) {
+    PLAY_ACC_MS -= advance * 100;
+    const nt = CURRENT_TICK + advance;
+    if (nt >= META.makespan - 1) {
+      PLAYING = false; playBtn.textContent = '▶';
+      showTick(META.makespan - 1);
+    } else {
+      showTick(nt);
+    }
+  }
+  status.textContent = `fps ${FPS_AVG.toFixed(0)} • cache ${CACHE.size} ticks`;
+  requestAnimationFrame(step);
+}
+
+function togglePlay() {
+  PLAYING = !PLAYING;
+  playBtn.textContent = PLAYING ? '⏸' : '▶';
+  if (PLAYING) {
+    PLAY_LAST_TS = 0; PLAY_ACC_MS = 0;
+    requestAnimationFrame(step);
+  }
+}
+
+// ---------------------------------------------------------------------
+// Interactivity: pan, zoom, select
+// ---------------------------------------------------------------------
+let dragging = false, dragStartX = 0, dragStartY = 0, dragPanX = 0, dragPanY = 0;
+wrap.addEventListener('mousedown', e => {
+  if (e.button !== 0) return;
+  dragging = true;
+  dragStartX = e.clientX; dragStartY = e.clientY;
+  dragPanX = PAN_X; dragPanY = PAN_Y;
+  wrap.classList.add('dragging');
+});
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  PAN_X = dragPanX + (e.clientX - dragStartX);
+  PAN_Y = dragPanY + (e.clientY - dragStartY);
+  applyTransform();
+});
+window.addEventListener('mouseup', e => {
+  if (!dragging) return;
+  dragging = false;
+  wrap.classList.remove('dragging');
+  // If barely moved, treat as click.
+  const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+  if (Math.abs(dx) < 3 && Math.abs(dy) < 3) {
+    handleClick(e);
+  }
+});
+wrap.addEventListener('wheel', e => {
+  e.preventDefault();
+  const wrapRect = wrap.getBoundingClientRect();
+  const cx = e.clientX - wrapRect.left;
+  const cy = e.clientY - wrapRect.top;
+  // World coords under cursor.
+  const wx = (cx - PAN_X) / ZOOM;
+  const wy = (cy - PAN_Y) / ZOOM;
+  const factor = Math.pow(1.0015, -e.deltaY);
+  ZOOM = Math.max(0.02, Math.min(40, ZOOM * factor));
+  PAN_X = cx - wx * ZOOM;
+  PAN_Y = cy - wy * ZOOM;
+  applyTransform();
+}, { passive: false });
+
+function handleClick(e) {
+  // Convert page coords → world cell coords.
+  const wrapRect = wrap.getBoundingClientRect();
+  const cx = e.clientX - wrapRect.left;
+  const cy = e.clientY - wrapRect.top;
+  const wx = (cx - PAN_X) / ZOOM;
+  const wy = (cy - PAN_Y) / ZOOM;
+  const col = Math.floor(wx / CELL_PX);
+  const row = Math.floor(wy / CELL_PX);
+  // Search nearby cells.
+  let best = -1, bestD = Infinity;
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      const a = HIT_GRID.get((row + dr) * META.cols + (col + dc));
+      if (a === undefined) continue;
+      const d = dr * dr + dc * dc;
+      if (d < bestD) { bestD = d; best = a; }
+    }
+  }
+  if (best >= 0) {
+    SELECTED_AGENT = best;
+    showTick(CURRENT_TICK);
+  } else if (SELECTED_AGENT !== -1) {
+    SELECTED_AGENT = -1;
+    selEl.textContent = 'click an agent';
+    showTick(CURRENT_TICK);
+  }
+}
+
+// ---------------------------------------------------------------------
+// Keyboard
+// ---------------------------------------------------------------------
+// WASD / ЦФЫВ pan (e.code — layout-independent, работает на обеих раскладках).
+const PAN_KEYS = new Map();  // 'KeyW'|'KeyA'|'KeyS'|'KeyD' -> press start ts
+const PAN_CODES = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD']);
+let panRafId = null;
+let panLastTs = 0;
+
+function panLoop(ts) {
+  if (PAN_KEYS.size === 0) { panRafId = null; panLastTs = 0; return; }
+  if (!panLastTs) panLastTs = ts;
+  const dtMs = ts - panLastTs;
+  panLastTs = ts;
+  // Базовая скорость 0.6 px/ms ≈ 600 px/sec at 1×.
+  const PAN_BASE = 0.6;
+  for (const [code, startTs] of PAN_KEYS.entries()) {
+    const heldSec = (ts - startTs) / 1000;
+    // Линейный ramp 1×→5× за 1.0s удержания.
+    const speedMult = Math.min(5, 1 + heldSec * 4);
+    const v = PAN_BASE * dtMs * speedMult;
+    if (code === 'KeyW') PAN_Y += v;   // pan up = content slides down
+    if (code === 'KeyS') PAN_Y -= v;   // pan down
+    if (code === 'KeyA') PAN_X += v;   // pan left = content slides right
+    if (code === 'KeyD') PAN_X -= v;   // pan right
+  }
+  applyTransform();
+  panRafId = requestAnimationFrame(panLoop);
+}
+
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (PAN_CODES.has(e.code)) {
+    if (!PAN_KEYS.has(e.code)) {
+      PAN_KEYS.set(e.code, performance.now());
+      if (panRafId === null) panRafId = requestAnimationFrame(panLoop);
+    }
+    e.preventDefault();
+    return;
+  }
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowRight') { showTick(CURRENT_TICK + (e.shiftKey ? 50 : 1)); }
+  else if (e.key === 'ArrowLeft')  { showTick(CURRENT_TICK - (e.shiftKey ? 50 : 1)); }
+  else if (e.key === 'f' || e.key === 'F') fitToView();
+});
+window.addEventListener('keyup', e => {
+  if (PAN_CODES.has(e.code)) PAN_KEYS.delete(e.code);
+});
+window.addEventListener('blur', () => PAN_KEYS.clear());
+
+// ---------------------------------------------------------------------
+// Wiring
+// ---------------------------------------------------------------------
+playBtn.addEventListener('click', togglePlay);
+document.getElementById('stepBack').addEventListener('click', () => showTick(CURRENT_TICK - 1));
+document.getElementById('stepFwd' ).addEventListener('click', () => showTick(CURRENT_TICK + 1));
+slider.addEventListener('input', () => {
+  PLAYING = false; playBtn.textContent = '▶';
+  showTick(parseInt(slider.value));
+});
+window.addEventListener('resize', () => applyTransform());
+
+// ---------------------------------------------------------------------
+// Init
+// ---------------------------------------------------------------------
+(async () => {
+  try {
+    const r = await fetch(META_URL);
+    if (!r.ok) throw new Error('meta.json: HTTP ' + r.status);
+    META = await r.json();
+    MAP_GRID = META.map || [];
+    STUCK_STREAK = new Int32Array(META.agentCount);
+    slider.max = META.makespan - 1;
+    // Load tasks (best-effort; if missing, just skip goal rendering).
+    try {
+      const tr = await fetch('tasks.json');
+      if (tr.ok) TASKS_DB = await tr.json();
+    } catch (_) {}
+    info.innerHTML =
+      `<div class="row"><span class="k">agents</span><span>${META.agentCount}</span></div>` +
+      `<div class="row"><span class="k">makespan</span><span>${META.makespan}</span></div>` +
+      `<div class="row"><span class="k">action_cost</span><span>${META.actionCost}</span></div>` +
+      `<div class="row"><span class="k">map</span><span>${META.rows}×${META.cols}</span></div>`;
+    drawMap();
+    fitToView();
+    status.textContent = 'ready (range fetch)';
+    await showTick(0);
+  } catch (e) {
+    status.textContent = 'init error: ' + e.message;
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>

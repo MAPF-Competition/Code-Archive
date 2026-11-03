@@ -1,0 +1,21 @@
+==============================================================================================================
+THROUGHPUT (finished tasks, summed per map-group)
+==============================================================================================================
+combo                                           simple       tunel       dense       TOTAL
+--------------------------------------------------------------------------------------------------------------
+MSEPIBTX(3) [planner_mode=DEFAULT]                 927        2404       36720       40051
+MSEPIBTX(3) [planner_mode=STEP]                    774        3000       34086       37860
+MSEPIBTX(3) [planner_mode=SYNC_STEP]               770        1999       37974       40743
+MSEPIBTX(3) [planner_mode=TICK]                    552         641       21768       22961
+
+==============================================================================================================
+VERIFICATION  (bad_exit / planner_errors / solve_ms_max / budget_viol / wait_share / planner_ms_avg / calls_avg)
+  budget_viol = cells where solve_ms_max > plan_budget (only meaningful for synchronous modes DEFAULT/SYNC_STEP/TICK;
+  STEP runs async across a multi-tick window so its solve_ms legitimately exceeds a single tick budget)
+==============================================================================================================
+combo                                      cells bad_exit perr_sum solve_max budget_viol wait_avg  pms_avg calls_avg
+--------------------------------------------------------------------------------------------------------------
+MSEPIBTX(3) [planner_mode=DEFAULT]            29        0    38326      2322           7    0.428   17.511      1046
+MSEPIBTX(3) [planner_mode=STEP]               29        0   729367      2540           7    0.431    0.022      1713
+MSEPIBTX(3) [planner_mode=SYNC_STEP]          29        0   413843      3072           7    0.486    0.021      1711
+MSEPIBTX(3) [planner_mode=TICK]               29        0  1959982      2540          11    0.622    0.021      9924

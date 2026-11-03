@@ -1,0 +1,6 @@
+# case_id	input_file	simulation_time	note
+random_32_32_20_100_s1000	example_problems/random.domain/random_32_32_20_100.json	1000	Starter random baseline
+paris_1_256_250_s1000	example_problems/city.domain/paris_1_256_250.json	1000	City domain public map
+brc202d_500_s1000	example_problems/game.domain/brc202d_500.json	1000	Game domain public map
+warehouse_small_200_s1000	example_problems/warehouse.domain/warehouse_small_200.json	1000	Warehouse small public map
+sortation_large_2000_s500	example_problems/warehouse.domain/sortation_large_2000.json	500	Heavy public map trimmed to 500 ticks for local iteration

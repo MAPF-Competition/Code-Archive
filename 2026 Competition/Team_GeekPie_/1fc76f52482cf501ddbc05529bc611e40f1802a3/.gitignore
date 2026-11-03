@@ -1,0 +1,43 @@
+build/
+.vscode/
+Dockerfile
+local/
+test.json
+test.txt
+.DS_Store
+python/tmp
+python/__pycache__
+output.json
+*-build/
+cmake-build-*/
+build*
+proposal/
+viz_ticks.ndjson
+log*
+test*
+__pycache__/
+task_trend.png
+task_trend.txt
+test*.json
+.codex
+scratch/
+
+# Virtual Environment
+venv/
+.env
+
+# Visualization tool
+PlanViz/
+
+# Python artifacts
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride

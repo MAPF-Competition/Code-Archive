@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/orz900d.map",
+    "agentFile": "agents/GAME-07.agents",
+    "teamSize": 651,
+    "taskFile": "tasks/GAME-07.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR",
+    "agentCounter": 6,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 1430305514,
+        "minDelay": 67,
+        "maxDelay": 199,
+        "eventModel": "poisson",
+        "pDelay": 0.01992,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

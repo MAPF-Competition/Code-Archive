@@ -1,0 +1,180 @@
+[1;34m[run_remote][0m clean: rm -rf LORR26_Straple/bench_build
+[1;34m[run_remote][0m push /Users/evyukhnevich/Documents/Projects/LORR26_Straple -> evyukhnevich@84.201.171.69:LORR26_Straple
+
+
+sent 148,765 bytes  received 313 bytes  59,631.20 bytes/sec
+total size is 2,648,648,274  speedup is 17,766.86
+[1;34m[run_remote][0m remote run id=20260702T122816Z_59619
+[1;34m[run_remote][0m   log:  LORR26_Straple/.bench_runs/20260702T122816Z_59619.log
+[1;34m[run_remote][0m   exit: LORR26_Straple/.bench_runs/20260702T122816Z_59619.exit
+[1;34m[run_remote][0m запуск: python3 scripts/benchmark.py --scenario fulfill-A fulfill-B --planners EPIBTX EPIBTX4 --env-sweep LORR_EPIBTX4_TARGET_RESERVATION=0\,1 --parallel 4 --threads 16
+[1;34m[run_remote][0m remote pid=2715255 (poll каждые 10s)
+[hb] phase=init elapsed=0.0s
+[test-system] 2 сценарий(ев) с per-scenario -s/-t из solution/readme/test_system.md:
+  fulfill-A: input=example_problems/warehouse.domain/fulfill-A.json sim_ticks=10000 (--steps override) plan_budget_ms=5000
+  fulfill-B: input=example_problems/warehouse.domain/fulfill-B.json sim_ticks=10000 (--steps override) plan_budget_ms=900
+scenarios=2 planners=2 schedulers=1 guidances=1 executors=1 micro_planners=1 env_combos=2 cells_per_scenario=4 total=8
+[phase 1/2] building lifelong (jobs=64, mode=full)
+[1;34m[run_remote][0m poll #1: alive=1 log_size=542
+[phase 1/2] done in 2.7s (configure=0.7s, build=1.9s, log: /home/evyukhnevich/LORR26_Straple/logs/build.log)
+[phase 2/2] simulating 8 cell(s) with parallel=4
+[hb] phase=sim elapsed=10.0s 0/8 parallel=4
+[hb] phase=sim elapsed=20.0s 0/8 parallel=4
+[hb] phase=sim elapsed=30.0s 0/8 parallel=4
+[hb] phase=sim elapsed=40.0s 0/8 parallel=4
+[hb] phase=sim elapsed=50.0s 0/8 parallel=4
+[hb] phase=sim elapsed=60.0s 0/8 parallel=4
+[hb] phase=sim elapsed=70.0s 0/8 parallel=4
+[hb] phase=sim elapsed=80.0s 0/8 parallel=4
+[hb] phase=sim elapsed=90.0s 0/8 parallel=4
+[hb] phase=sim elapsed=100.0s 0/8 parallel=4
+[hb] phase=sim elapsed=110.0s 0/8 parallel=4
+[hb] phase=sim elapsed=120.0s 0/8 parallel=4
+[hb] phase=sim elapsed=130.0s 0/8 parallel=4
+[hb] phase=sim elapsed=140.0s 0/8 parallel=4
+[hb] phase=sim elapsed=150.0s 0/8 parallel=4
+[hb] phase=sim elapsed=160.0s 0/8 parallel=4
+[hb] phase=sim elapsed=170.0s 0/8 parallel=4
+[hb] phase=sim elapsed=180.0s 0/8 parallel=4
+[hb] phase=sim elapsed=190.0s 0/8 parallel=4
+[hb] phase=sim elapsed=200.0s 0/8 parallel=4
+[hb] phase=sim elapsed=210.0s 0/8 parallel=4
+[hb] phase=sim elapsed=220.0s 0/8 parallel=4
+[hb] phase=sim elapsed=230.0s 0/8 parallel=4
+[hb] phase=sim elapsed=240.0s 0/8 parallel=4
+[hb] phase=sim elapsed=250.0s 0/8 parallel=4
+[hb] phase=sim elapsed=260.0s 0/8 parallel=4
+[hb] phase=sim elapsed=270.0s 0/8 parallel=4
+[hb] phase=sim elapsed=280.0s 0/8 parallel=4
+[hb] phase=sim elapsed=290.0s 0/8 parallel=4
+[hb] phase=sim elapsed=300.0s 0/8 parallel=4
+[hb] phase=sim elapsed=310.0s 0/8 parallel=4
+[hb] phase=sim elapsed=320.0s 0/8 parallel=4
+[hb] phase=sim elapsed=330.0s 0/8 parallel=4
+[hb] phase=sim elapsed=340.0s 0/8 parallel=4
+[hb] phase=sim elapsed=350.0s 0/8 parallel=4
+[hb] phase=sim elapsed=360.0s 0/8 parallel=4
+[hb] phase=sim elapsed=370.0s 0/8 parallel=4
+[hb] phase=sim elapsed=380.0s 0/8 parallel=4
+[hb] phase=sim elapsed=390.0s 0/8 parallel=4
+[hb] phase=sim elapsed=400.0s 0/8 parallel=4
+[hb] phase=sim elapsed=410.0s 0/8 parallel=4
+[hb] phase=sim elapsed=420.0s 0/8 parallel=4
+[hb] phase=sim elapsed=430.0s 0/8 parallel=4
+[hb] phase=sim elapsed=440.0s 0/8 parallel=4
+[hb] phase=sim elapsed=450.0s 0/8 parallel=4
+[hb] phase=sim elapsed=460.0s 0/8 parallel=4
+[hb] phase=sim elapsed=470.0s 0/8 parallel=4
+[hb] phase=sim elapsed=480.0s 0/8 parallel=4
+[hb] phase=sim elapsed=490.0s 0/8 parallel=4
+[hb] phase=sim elapsed=500.0s 0/8 parallel=4
+[hb] phase=sim elapsed=510.0s 0/8 parallel=4
+[hb] phase=sim elapsed=520.0s 0/8 parallel=4
+[hb] phase=sim elapsed=530.0s 0/8 parallel=4
+[hb] phase=sim elapsed=540.0s 0/8 parallel=4
+[hb] phase=sim elapsed=550.0s 0/8 parallel=4
+[hb] phase=sim elapsed=560.0s 0/8 parallel=4
+[hb] phase=sim elapsed=570.0s 0/8 parallel=4
+[hb] phase=sim elapsed=580.0s 0/8 parallel=4
+[hb] phase=sim elapsed=590.0s 0/8 parallel=4
+[hb] phase=sim elapsed=600.0s 0/8 parallel=4
+[hb] phase=sim elapsed=610.0s 0/8 parallel=4
+[hb] phase=sim elapsed=620.0s 0/8 parallel=4
+[hb] phase=sim elapsed=630.0s 0/8 parallel=4
+[hb] phase=sim elapsed=640.0s 0/8 parallel=4
+[hb] phase=sim elapsed=650.0s 0/8 parallel=4
+[hb] phase=sim elapsed=660.0s 0/8 parallel=4
+[hb] phase=sim elapsed=670.0s 0/8 parallel=4
+[hb] phase=sim elapsed=680.0s 0/8 parallel=4
+[hb] phase=sim elapsed=690.0s 0/8 parallel=4
+[hb] phase=sim elapsed=700.0s 0/8 parallel=4
+[hb] phase=sim elapsed=710.0s 0/8 parallel=4
+[hb] phase=sim elapsed=720.0s 0/8 parallel=4
+[phase 2/2] simulated 1/8 (fulfill-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=690.027s)
+[phase 2/2] simulated 2/8 (fulfill-A EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=697.164s)
+[hb] phase=sim elapsed=730.0s 2/8 parallel=4
+[hb] phase=sim elapsed=740.0s 2/8 parallel=4
+[hb] phase=sim elapsed=750.0s 2/8 parallel=4
+[hb] phase=sim elapsed=760.0s 2/8 parallel=4
+[hb] phase=sim elapsed=770.0s 2/8 parallel=4
+[hb] phase=sim elapsed=780.0s 2/8 parallel=4
+[hb] phase=sim elapsed=790.0s 2/8 parallel=4
+[phase 2/2] simulated 3/8 (fulfill-A EPIBTX4/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=772.671s)
+[hb] phase=sim elapsed=800.0s 3/8 parallel=4
+[hb] phase=sim elapsed=810.0s 3/8 parallel=4
+[hb] phase=sim elapsed=820.0s 3/8 parallel=4
+[phase 2/2] simulated 4/8 (fulfill-A EPIBTX4/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=801.509s)
+[hb] phase=sim elapsed=830.0s 4/8 parallel=4
+[hb] phase=sim elapsed=840.0s 4/8 parallel=4
+[hb] phase=sim elapsed=850.0s 4/8 parallel=4
+[hb] phase=sim elapsed=860.0s 4/8 parallel=4
+[hb] phase=sim elapsed=870.0s 4/8 parallel=4
+[hb] phase=sim elapsed=880.0s 4/8 parallel=4
+[hb] phase=sim elapsed=890.0s 4/8 parallel=4
+[hb] phase=sim elapsed=900.0s 4/8 parallel=4
+[hb] phase=sim elapsed=910.0s 4/8 parallel=4
+[hb] phase=sim elapsed=920.0s 4/8 parallel=4
+[hb] phase=sim elapsed=930.0s 4/8 parallel=4
+[hb] phase=sim elapsed=940.0s 4/8 parallel=4
+[hb] phase=sim elapsed=950.0s 4/8 parallel=4
+[hb] phase=sim elapsed=960.0s 4/8 parallel=4
+[hb] phase=sim elapsed=970.0s 4/8 parallel=4
+[hb] phase=sim elapsed=980.0s 4/8 parallel=4
+[hb] phase=sim elapsed=990.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1000.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1010.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1020.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1030.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1040.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1050.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1060.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1070.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1080.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1090.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1100.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1110.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1120.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1130.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1140.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1150.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1160.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1170.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1180.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1190.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1200.0s 4/8 parallel=4
+[hb] phase=sim elapsed=1210.0s 4/8 parallel=4
+[phase 2/2] simulated 5/8 (fulfill-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=482.272s)
+[hb] phase=sim elapsed=1220.0s 5/8 parallel=4
+[hb] phase=sim elapsed=1230.0s 5/8 parallel=4
+[hb] phase=sim elapsed=1240.0s 5/8 parallel=4
+[phase 2/2] simulated 6/8 (fulfill-B EPIBTX/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=516.813s)
+[hb] phase=sim elapsed=1250.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1260.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1270.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1280.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1290.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1300.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1310.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1320.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1330.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1340.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1350.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1360.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1370.0s 6/8 parallel=4
+[hb] phase=sim elapsed=1380.0s 6/8 parallel=4
+[phase 2/2] simulated 7/8 (fulfill-B EPIBTX4/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=546.238s)
+[phase 2/2] simulated 8/8 (fulfill-B EPIBTX4/CONFIG/CONFIG/CONFIG/mp=CONFIG, wall=582.488s)
+[phase 2/2] done in 1382.3s | sim wall: sum=5089.2s median=636.3s min=482.3s max=801.5s | parallelism ≈ 3.7x
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results.csv (8 rows) in 0.00s; scenarios=2 cells_per_scenario=4
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_fulfill-A.csv
+Wrote /home/evyukhnevich/LORR26_Straple/logs/benchmark_results_fulfill-B.csv
+[total] benchmark.py wall time: 1385.2s
+[1;34m[run_remote][0m remote benchmark.py rc=0
+[1;34m[run_remote][0m ресурсы сервера → logs/remote_resources_20260702T122816Z_59619.csv
+[1;34m[run_remote][0m   samples=273 cpu avg=29% peak=73% | load1 peak=41.07/ncpu=96 | mem peak=84675/193387 MB | lifelong peak=4
+[1;34m[run_remote][0m pull evyukhnevich@84.201.171.69:LORR26_Straple/logs/ -> /Users/evyukhnevich/Documents/Projects/LORR26_Straple/logs/ (mirror)
+
+              0   0%    0.00kB/s    0:00:00  
+
+sent 2,227 bytes  received 250,936,415 bytes  7,721,188.98 bytes/sec
+total size is 1,667,698,589  speedup is 6.65

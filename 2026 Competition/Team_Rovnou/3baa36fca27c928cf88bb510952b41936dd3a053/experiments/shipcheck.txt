@@ -1,0 +1,5 @@
+# Ship-readiness: HEAD defaults (fork: crash fixes + FW cap + I1 on; I2/I3/rot OFF
+# per knob-verified ablation) vs the submitted d24c02d-equivalent
+# (organizer planner/executor + ATPP).
+ship_hd | | LORR_PLANNER=default LORR_EXEC=default | --problem random --time-scale 4 --seeds 8 --delay-profile high
+ship_std | | LORR_PLANNER=default LORR_EXEC=default | --problem random --time-scale 4 --seeds 8

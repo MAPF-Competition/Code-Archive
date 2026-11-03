@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/random-64-64-10.map",
+    "agentFile": "agents/RANDOM-25.agents",
+    "teamSize": 823,
+    "taskFile": "tasks/RANDOM-25.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR",
+    "agentCounter": 6,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 873109023,
+        "minDelay": 124,
+        "maxDelay": 162,
+        "eventModel": "poisson",
+        "pDelay": 0.00666,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

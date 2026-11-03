@@ -1,0 +1,33 @@
+{
+ "raw_output_sha256": {
+  "ironmini_s0_A.json": "7389ea7197dddfe1cc93df11aef452767c3839fa7cbc64cb7c9f68df2228a825",
+  "ironmini_s1_A.json": "8e8004c3b4668c68c8646a6bcc033370b14e074c17b4ce27f36ff0731b9b1ca1",
+  "random_s0_A.json": "410a427f5e38c98de791b013080d697e665d1d4c1dbb6bfa3a438f8dd20654bf"
+ },
+ "runs": {
+  "ironmini_s0_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 0,
+   "teamSize": 2000
+  },
+  "ironmini_s1_A.json": {
+   "makespan": 2000,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 0,
+   "teamSize": 2000
+  },
+  "random_s0_A.json": {
+   "makespan": 1500,
+   "numEntryTimeouts": 0,
+   "numPlannerErrors": 0,
+   "numScheduleErrors": 0,
+   "numTaskFinished": 16,
+   "teamSize": 400
+  }
+ }
+}

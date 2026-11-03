@@ -1,0 +1,20 @@
+{
+  "mapFile": "../../../../../example_problems/random.domain/maps/random-64-64-10.map",
+  "agentFile": "random-example_400_a900_s1.agents",
+  "teamSize": 900,
+  "taskFile": "../../../../../example_problems/random.domain/tasks/random-example_400.tasks",
+  "numTasksReveal": 1.5,
+  "version": "2026 LoRR",
+  "agentCounter": 3,
+  "agentSize": 1.0,
+  "delayConfig": {
+    "seed": 1,
+    "minDelay": 1,
+    "maxDelay": 4,
+    "eventModel": "bernoulli",
+    "pDelay": 0.01,
+    "durationModel": "uniform",
+    "gaussMeanRatio": 0.5,
+    "gaussStdRatio": 0.22
+  }
+}

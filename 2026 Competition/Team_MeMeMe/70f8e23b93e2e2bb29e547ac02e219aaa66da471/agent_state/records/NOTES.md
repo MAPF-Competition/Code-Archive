@@ -1,0 +1,1 @@
+- WATCH: container smoke (random-example_400, 30 ticks) showed numPlannerErrors=1 with LaCAM+SES — check planner_errors column in t2b legs before trusting config

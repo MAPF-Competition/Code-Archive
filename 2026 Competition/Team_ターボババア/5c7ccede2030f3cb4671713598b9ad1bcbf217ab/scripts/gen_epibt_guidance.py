@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Regenerate EPIBT one-way guidance overlays for the 2026 maps.
+
+Background: the NMS 2024 winning entry drove EPIBT's heuristic on the random
+map through an ASCII arrow overlay (Solution/Data/guidance_map_random.txt,
+hand-drawn; their scripts/gen_weight_random.py holds the same idea in the
+flat-JSON weight format: parity-alternating one-way lanes). The overlay is
+consumed by GraphGuidance(GuidanceMap): a cell marked with an arrow makes a
+forward move cheap (w=2) only when facing the arrow's direction and expensive
+(w=6) otherwise; '.' cells stay uniform (w=2 everywhere).
+
+This script regenerates such overlays for arbitrary maps with three local
+rules distilled from the hand-drawn 2024 overlay:
+  1. one-cell tunnels (both perpendicular neighbours blocked) become one-way,
+     direction alternating with row/col parity so nearby tunnels pair up into
+     opposite lanes;
+  2. wall-hugging cells (exactly one blocked 4-neighbour) circulate clockwise
+     around the obstacle/wall, which turns every obstacle boundary, room wall
+     and the map border into a roundabout and every 2-wide corridor into a
+     two-lane road;
+  3. corners/open cells stay '.', and any arrow that would point into a wall
+     is dropped so lane ends stay cheap to turn on.
+
+Output: an embeddable C++ header (string literals in the exact format read by
+GuidanceMap::operator>>) plus plain-text copies for inspection.
+
+Usage: python3 scripts/gen_epibt_guidance.py
+(paths are hardwired to the repo layout; rerun after changing the rules)
+"""
+
+import os
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+MAPS = [
+    # (identifier, map path)
+    ("GUIDANCE_MAP_RANDOM_64_64_10",
+     "example_problems/random.domain/maps/random-64-64-10.map"),
+    ("GUIDANCE_MAP_ROOM_64_64_16",
+     "example_problems/room.domain/maps/room-64-64-16.map"),
+]
+
+HEADER = "src/epibt/Objects/Environment/guidance_map_overlays_2026.hpp"
+TXT_DIR = "src/epibt/data"
+
+
+def load_map(path):
+    with open(path) as f:
+        lines = f.read().splitlines()
+    assert lines[0].startswith("type"), path
+    rows = int(lines[1].split()[1])
+    cols = int(lines[2].split()[1])
+    assert lines[3] == "map"
+    grid = [lines[4 + x] for x in range(rows)]
+    return grid, rows, cols
+
+
+def gen_overlay(grid, rows, cols):
+    def blocked(x, y):
+        if x < 0 or x >= rows or y < 0 or y >= cols:
+            return True  # map border counts as a wall
+        return grid[x][y] != "."
+
+    out = [["@" if blocked(x, y) else "." for y in range(cols)]
+           for x in range(rows)]
+
+    # direction chars and forward deltas (same convention as the 2024 data:
+    # '>' east, 'v' south, '<' west, '^' north)
+    step = {">": (0, 1), "v": (1, 0), "<": (0, -1), "^": (-1, 0)}
+
+    for x in range(rows):
+        for y in range(cols):
+            if blocked(x, y):
+                continue
+            n = blocked(x - 1, y)
+            s = blocked(x + 1, y)
+            w = blocked(x, y - 1)
+            e = blocked(x, y + 1)
+            d = None
+            if n and s and not (w or e):
+                # horizontal one-cell tunnel: one-way by row parity; tunnels
+                # sitting in the map-border lane follow the border ring
+                # instead so the artery stays head-on free
+                if x == 0:
+                    d = "<"
+                elif x == rows - 1:
+                    d = ">"
+                else:
+                    d = ">" if x % 2 == 0 else "<"
+            elif w and e and not (n or s):
+                # vertical one-cell tunnel: one-way by column parity (border
+                # lane tunnels follow the border ring, as above)
+                if y == 0:
+                    d = "v"
+                elif y == cols - 1:
+                    d = "^"
+                else:
+                    d = "v" if y % 2 == 0 else "^"
+            elif n + s + w + e == 1:
+                # wall on exactly one side: clockwise ring around the wall
+                if s:
+                    d = ">"
+                elif w:
+                    d = "v"
+                elif n:
+                    d = "<"
+                else:  # e
+                    d = "^"
+            # corners (2 perpendicular walls), dead ends and open cells: '.'
+            if d is not None:
+                dx, dy = step[d]
+                if blocked(x + dx, y + dy):
+                    d = None  # never point an arrow into a wall
+            if d is not None:
+                out[x][y] = d
+    return ["".join(r) for r in out]
+
+
+def stats(overlay):
+    free = sum(len(r) - r.count("@") for r in overlay)
+    arrows = sum(r.count(c) for r in overlay for c in "><^v")
+    return free, arrows
+
+
+def main():
+    txt_dir = os.path.join(REPO, TXT_DIR)
+    os.makedirs(txt_dir, exist_ok=True)
+
+    chunks = [
+        "#pragma once\n",
+        "\n",
+        "// GENERATED by scripts/gen_epibt_guidance.py — do not edit by hand.\n",
+        "// One-way guidance overlays for the 2026 maps, consumed by\n",
+        "// GuidanceMap::set_random/set_room via GraphGuidance(GuidanceMap)\n",
+        "// (the mechanism the NMS 2024 winning entry used on the random map).\n",
+    ]
+    for ident, rel in MAPS:
+        grid, rows, cols = load_map(os.path.join(REPO, rel))
+        overlay = gen_overlay(grid, rows, cols)
+        free, arrows = stats(overlay)
+        print(f"{ident}: {rows}x{cols}, free {free}, arrows {arrows} "
+              f"({100.0 * arrows / free:.1f}% of free cells)")
+
+        base = ident.lower().replace("guidance_map_", "guidance_map_2026_")
+        with open(os.path.join(txt_dir, base + ".txt"), "w") as f:
+            f.write(f"{rows} {cols}\n")
+            f.write("\n".join(overlay) + "\n")
+
+        chunks.append("\n")
+        chunks.append(f"// {rel}: {arrows} arrows on {free} free cells\n")
+        chunks.append(f"inline const char *{ident} =\n")
+        chunks.append(f'        "{rows} {cols}\\n"\n')
+        for row in overlay:
+            chunks.append(f'        "{row}\\n"\n')
+        chunks.append("        ;\n")
+
+    with open(os.path.join(REPO, HEADER), "w") as f:
+        f.writelines(chunks)
+    print(f"wrote {HEADER} and {TXT_DIR}/*.txt")
+
+
+if __name__ == "__main__":
+    main()

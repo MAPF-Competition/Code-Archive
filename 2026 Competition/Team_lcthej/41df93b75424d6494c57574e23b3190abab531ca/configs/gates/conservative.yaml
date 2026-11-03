@@ -1,0 +1,26 @@
+{
+  "description": "High-confidence baseline-safety gate for expensive online submissions.",
+  "hard_fail": {
+    "any_invalid_output": true,
+    "any_public_case_ratio_below": 0.995,
+    "any_timeout": true,
+    "compile_failure": true,
+    "cvar10_ratio_below": 0.997,
+    "cvar_10_ratio_below": 0.997,
+    "invalid_output": true,
+    "protected_file_change": true,
+    "protected_file_check_unavailable": false,
+    "runtime_p95_ratio_above": 1.05,
+    "timeout": true,
+    "worst_domain_mean_ratio_below": 0.998
+  },
+  "name": "conservative",
+  "protected_track": "combined",
+  "residuals_path": "configs/gates/residuals.json",
+  "soft_pass": {
+    "bootstrap_min_pairs": 8,
+    "mean_ratio_above": 1.003,
+    "median_ratio_above": 1.001,
+    "paired_bootstrap_lower_95_log_ratio_above": 0.001
+  }
+}

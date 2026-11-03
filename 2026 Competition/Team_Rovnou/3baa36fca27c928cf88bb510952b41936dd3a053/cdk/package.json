@@ -1,0 +1,26 @@
+{
+  "name": "lorr-gpu-bench-cdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cost-minimized g5.8xlarge (A10G) bench box with SSH access and one-shot teardown",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "jest",
+    "synth": "cdk synth",
+    "deploy": "scripts/deploy.sh",
+    "destroy": "scripts/destroy.sh"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.260.0",
+    "constructs": "^10.6.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.1.0",
+    "aws-cdk": "^2.1129.0",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}

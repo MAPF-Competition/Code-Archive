@@ -1,0 +1,436 @@
+{
+    // =====================================================================
+    // LORR26 step-debug configurations (CodeLLDB, extension id:
+    // vadimcn.vscode-lldb). Every config rebuilds build-debug/lifelong
+    // (-O0 -g) via the default build task before launching.
+    //
+    // ------------------------- TICK ANATOMY ------------------------------
+    // Main thread (one simulation window per iteration):
+    //   src/CompetitionSystem.cpp:186  while loop head = window boundary
+    //   src/CompetitionSystem.cpp:192  wait for planner thread (deadline!)
+    //   src/CompetitionSystem.cpp:212  accept proposed_schedule
+    //   src/CompetitionSystem.cpp:218  simulator.process_new_plan (ingest plan)
+    //   src/CompetitionSystem.cpp:226  spawn NEW planner thread
+    //   src/CompetitionSystem.cpp:236  simulator.move  <- fleet moves 1 tick
+    //   src/CompetitionSystem.cpp:243  task_manager.update_tasks (finishes)
+    //
+    // Planner thread (spawned at :226, runs concurrently with move):
+    //   src/Entry.cpp:22   Entry::compute       = one scheduling+planning cycle
+    //   src/Entry.cpp:25   scheduler->plan      = task assignment
+    //   src/Entry.cpp:31   planner->plan        = path planning
+    //   src/MAPFPlanner.cpp                     = dispatch to default_planner/dp_fork
+    //   default_planner/pibt.cpp                = per-agent action decision (deepest)
+    //   default_planner/search.cpp              = guide-path A*
+    //
+    // Scheduler (runs on the PLANNER thread, once per planning window):
+    //   src/Entry.cpp:25                        scheduler->plan
+    //   src/TaskScheduler.cpp:1308              TaskScheduler::plan
+    //   default_planner/scheduler.cpp:23        schedule_plan (greedy assignment body)
+    //
+    // Executor (runs on the MAIN thread, inside the simulator):
+    //   src/Simulator.cpp:299   executor->process_new_plan (plan -> staged actions,
+    //   src/Executor.cpp:60         once per window)
+    //   src/Simulator.cpp:340   executor->next_command (EVERY tick)
+    //   src/Executor.cpp:76         Executor::next_command
+    //   default_planner/default_executor.cpp:189 execute_next_command
+    //   NOTE: src/Executor.cpp:30 — the LORR_EXEC env var picks the executor
+    //   line. Unset = DPFork runtime; LORR_EXEC=default = the default_planner
+    //   executor above. Use the dedicated config below to step the latter.
+    //
+    // ----------------------- REMOTE (almightty) --------------------------
+    // This same file works on the almightty box via VSCode Remote-SSH:
+    //   1. Install "Remote - SSH" on the Mac, connect to ssh.almightty.org
+    //      (the cloudflared ProxyCommand in ~/.ssh/config is used as-is).
+    //   2. Open folder ~/LORR26_ekusiadadus (synced by `make remote-push`;
+    //      .vscode/ is NOT rsync-excluded, so these configs ride along).
+    //   3. Install CodeLLDB in the remote VSCode window, then F5 as usual.
+    // All configs launch build-*/dbg_lorr (copied by the build tasks), so
+    // the box's periodic pkill cleanup of "lifelong" processes cannot kill
+    // a live debug session. PlanViz is NOT on the box — use the Mac-side
+    // task "planviz: fetch remote json + view (maze40)" to visualize.
+    //
+    // ------------------------------ TSAN ---------------------------------
+    // The TSan config below runs the -fsanitize=thread build (build-tsan/,
+    // RelWithDebInfo). With halt_on_error=1 the debugger stops the moment a
+    // race is reported — read the TSan report in the Debug Console, then
+    // inspect both stacks. Alternative: breakpoint on __tsan_report_race.
+    // TSan slows execution 5-20x; the 1h limits below keep deadline
+    // branches from firing. Memory cost ~5-10x: stick to small maps on the
+    // 19GB box.
+    // WSL note: on almightty (kernel 6.18) TSan aborts at startup with
+    // "FATAL: unexpected memory mapping" unless ASLR is off. CodeLLDB
+    // launches with ASLR disabled by default, so F5 works as-is; for
+    // terminal runs prefix with `setarch $(uname -m) -R`. Expect one
+    // permanent "thread leak" report: the planner thread is never joined
+    // (driver exits via _exit(0)) — that is a known, recorded behavior.
+    //
+    // ---------------------------- PLANVIZ --------------------------------
+    // The output JSON (build-debug/debug_output.json) is written on normal
+    // completion OR on SIGINT (driver.cpp:28 handler). The red stop button
+    // KILLS the process and writes nothing. To end a debug run early and
+    // still visualize it: Debug Console -> `process signal SIGINT` -> resume.
+    // Then run task "planviz: maze40 last run" (Terminal > Run Task), or use
+    // the "debug -> PlanViz on exit" config which opens it automatically.
+    //
+    // --------------------- WHY THE HUGE TIME LIMITS ----------------------
+    // All window deadlines are WALL-CLOCK (CompetitionSystem.cpp:191).
+    // Sitting on a breakpoint burns real time, so with production limits
+    // every resume lands in the "planner timeout" branch and you never see
+    // the normal path. The *-debug configs scale every limit ~3600x while
+    // KEEPING the production ratio planCommTimeLimit:actionMoveTimeLimit =
+    // 1000:100, so one planning window still spans 10 ticks exactly like
+    // production. Timing-dependent bugs obviously will not reproduce here;
+    // use the "production cadence" config to watch real deadline behavior.
+    //
+    // NOTE: breakpoints in planner code stop on the PLANNER thread — pick
+    // the right thread in the CALL STACK panel. All threads stop together.
+    // =====================================================================
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Smallest instance (40 agents, 33x33 maze) — best for
+            // stepping through every tick and every agent by hand.
+            "name": "maze40 — tick step debug (1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/maze.domain/maze-example_40.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Auto-set core breakpoints: the session stops at the first
+            // tick boundary and at the planner-cycle entry with NO manual
+            // gutter clicks. Manage from the Debug Console: `breakpoint
+            // list`, `breakpoint disable 1`, or add more, e.g.
+            // `breakpoint set -f pibt.cpp -l 50`. (These lldb-side
+            // breakpoints do not appear in the VSCode Breakpoints panel;
+            // gutter clicks still work on top of them.)
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // Same as maze40 but forces the default_planner executor
+            // (default_executor.cpp) instead of the DPFork runtime, so
+            // breakpoints in default_executor.cpp:189 etc. are reachable.
+            "name": "maze40 — executor step debug (LORR_EXEC=default, 1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/maze.domain/maze-example_40.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "env": {
+                "LORR_EXEC": "default"
+            },
+            "cwd": "${workspaceFolder}",
+            // Auto breakpoints incl. the default executor entry (only
+            // reachable in this config, see LORR_EXEC note above).
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25",
+                "breakpoint set -f default_executor.cpp -l 189"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // Runs the debug session, then opens PlanViz on the produced
+            // JSON as soon as the session ends. Let the run finish (or send
+            // SIGINT from the Debug Console) so the JSON gets written.
+            "name": "maze40 — debug → PlanViz on exit (1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/maze.domain/maze-example_40.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Auto-set core breakpoints: the session stops at the first
+            // tick boundary and at the planner-cycle entry with NO manual
+            // gutter clicks. Manage from the Debug Console: `breakpoint
+            // list`, `breakpoint disable 1`, or add more, e.g.
+            // `breakpoint set -f pibt.cpp -l 50`. (These lldb-side
+            // breakpoints do not appear in the VSCode Breakpoints panel;
+            // gutter clicks still work on top of them.)
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "postDebugTask": "planviz: maze40 last run",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // Door/corridor-constrained map (150 agents) — for the room
+            // door-service / congestion mechanics.
+            "name": "room150 — tick step debug (1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/room.domain/room-example_150.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Auto-set core breakpoints: the session stops at the first
+            // tick boundary and at the planner-cycle entry with NO manual
+            // gutter clicks. Manage from the Debug Console: `breakpoint
+            // list`, `breakpoint disable 1`, or add more, e.g.
+            // `breakpoint set -f pibt.cpp -l 50`. (These lldb-side
+            // breakpoints do not appear in the VSCode Breakpoints panel;
+            // gutter clicks still work on top of them.)
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // FW-heavy map (1800 agents) — for flow/guide-path internals.
+            // Preprocessing is slow at -O0: expect a long pause before the
+            // first tick. Keep -s small.
+            "name": "orz1800 — planner deep dive (1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/game.domain/orz-example_1800.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Auto-set core breakpoints: the session stops at the first
+            // tick boundary and at the planner-cycle entry with NO manual
+            // gutter clicks. Manage from the Debug Console: `breakpoint
+            // list`, `breakpoint disable 1`, or add more, e.g.
+            // `breakpoint set -f pibt.cpp -l 50`. (These lldb-side
+            // breakpoints do not appear in the VSCode Breakpoints panel;
+            // gutter clicks still work on top of them.)
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // Production deadlines (defaults: -n1000 -t1000 -a100 -p30000
+            // -x100). Use to OBSERVE timeout branches; stepping here will
+            // immediately blow every deadline — that is the point.
+            "name": "maze40 — production cadence (real deadlines)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/maze.domain/maze-example_40.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // NO auto breakpoints here on purpose: stopping would blow the
+            // real deadlines this config exists to demonstrate.
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // Open-floor 64x64 map, 400 agents.
+            "name": "rand400 — tick step debug (1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/random.domain/random-example_400.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Auto-set core breakpoints: the session stops at the first
+            // tick boundary and at the planner-cycle entry with NO manual
+            // gutter clicks. Manage from the Debug Console: `breakpoint
+            // list`, `breakpoint disable 1`, or add more, e.g.
+            // `breakpoint set -f pibt.cpp -l 50`. (These lldb-side
+            // breakpoints do not appear in the VSCode Breakpoints panel;
+            // gutter clicks still work on top of them.)
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // City map (Boston 256x256), 600 agents. Preprocessing takes a
+            // few minutes at -O0 — wait for "Preprocessing success".
+            "name": "bos600 — tick step debug (1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/city.domain/bos-example_600.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Auto-set core breakpoints: the session stops at the first
+            // tick boundary and at the planner-cycle entry with NO manual
+            // gutter clicks. Manage from the Debug Console: `breakpoint
+            // list`, `breakpoint disable 1`, or add more, e.g.
+            // `breakpoint set -f pibt.cpp -l 50`. (These lldb-side
+            // breakpoints do not appear in the VSCode Breakpoints panel;
+            // gutter clicks still work on top of them.)
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // Warehouse long-corridor map, 2500 agents. FW/flow-bound —
+            // planner windows are heavy; keep -s small.
+            "name": "fulfill2500 — tick step debug (1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/warehouse.domain/fulfill-example_2500.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Auto-set core breakpoints: the session stops at the first
+            // tick boundary and at the planner-cycle entry with NO manual
+            // gutter clicks. Manage from the Debug Console: `breakpoint
+            // list`, `breakpoint disable 1`, or add more, e.g.
+            // `breakpoint set -f pibt.cpp -l 50`. (These lldb-side
+            // breakpoints do not appear in the VSCode Breakpoints panel;
+            // gutter clicks still work on top of them.)
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // Iron Harvest mini (2000 agents). The iron map is the largest
+            // in the archive (~2.2M walkable cells): -O0 preprocessing can
+            // take 10+ minutes and several GB of RAM. Be patient, or debug
+            // the same mechanism on a smaller map first.
+            "name": "iron-mini2000 — tick step debug (1h limits)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "args": [
+                "-i", "example_problems/iron_harvest.domain/iron-mini_2000.json",
+                "-o", "build-debug/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "cwd": "${workspaceFolder}",
+            // Auto-set core breakpoints: the session stops at the first
+            // tick boundary and at the planner-cycle entry with NO manual
+            // gutter clicks. Manage from the Debug Console: `breakpoint
+            // list`, `breakpoint disable 1`, or add more, e.g.
+            // `breakpoint set -f pibt.cpp -l 50`. (These lldb-side
+            // breakpoints do not appear in the VSCode Breakpoints panel;
+            // gutter clicks still work on top of them.)
+            "preRunCommands": [
+                "breakpoint set -f CompetitionSystem.cpp -l 186",
+                "breakpoint set -f Entry.cpp -l 25"
+            ],
+            "preLaunchTask": "build-debug-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // ThreadSanitizer race hunt (see TSAN notes above). Stops in
+            // the debugger at the first reported race.
+            "name": "maze40 — TSan race hunt (build-tsan)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-tsan/dbg_lorr",
+            "args": [
+                "-i", "example_problems/maze.domain/maze-example_40.json",
+                "-o", "build-tsan/debug_output.json",
+                "-s", "3000",
+                "-n", "3600000",
+                "-t", "3600000",
+                "-a", "360000",
+                "-p", "3600000",
+                "-x", "360000"
+            ],
+            "env": {
+                "TSAN_OPTIONS": "halt_on_error=1 second_deadlock_stack=1"
+            },
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "build-tsan-lifelong",
+            "sourceLanguages": ["cpp"]
+        },
+        {
+            // Attach to an already-running lifelong (e.g. a long RELEASE
+            // run) — symbols will be poor unless it was a Debug build.
+            "name": "attach to running lifelong",
+            "type": "lldb",
+            "request": "attach",
+            "program": "${workspaceFolder}/build-debug/dbg_lorr",
+            "pid": "${command:pickMyProcess}",
+            "sourceLanguages": ["cpp"]
+        }
+    ]
+}

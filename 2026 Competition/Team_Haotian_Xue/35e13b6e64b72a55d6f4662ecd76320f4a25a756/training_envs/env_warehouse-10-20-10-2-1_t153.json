@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/warehouse-10-20-10-2-1.map",
+    "agentFile": "agents/warehouse-10-20-10-2-1_t153.agents",
+    "teamSize": 153,
+    "taskFile": "tasks/warehouse-10-20-10-2-1_t153.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 8,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 214946,
+        "minDelay": 1,
+        "maxDelay": 15,
+        "eventModel": "poisson",
+        "pDelay": 0.00043,
+        "durationModel": "gaussian",
+        "gaussMeanRatio": 0.65,
+        "gaussStdRatio": 0.13
+    }
+}

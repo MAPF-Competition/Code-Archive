@@ -1,0 +1,11 @@
+Phase-2 LORR_SCHEDULER_CONTINUOUS_HARD_COMMIT=0(OFF)/1(ON) — dense group, 10k ticks, p16 t1, real delay
+dense group totals (finished tasks, OFF vs ON):
+  simple  8 cells  OFF=1576   ON=1561   delta=-15    -0.952%
+  tunnel 13 cells  OFF=5995   ON=7185   delta=+1190 +19.850%  (2 bimodal outliers: tunnel-14 +314%, tunnel-22 +709%)
+  maze   13 cells  OFF=12524  ON=12537  delta=+13    +0.104%
+  room   12 cells  OFF=18407  ON=18199  delta=-208   -1.130%
+  rand    4 cells  OFF=79360  ON=79265  delta=-95    -0.120%
+  TOTAL            OFF=117862 ON=118747 delta=+885   +0.751%
+CLEAN total (excl bimodal tunnel-14,-22): OFF=117587 ON=117296 delta=-291 -0.247%
+tunnel CLEAN (excl -14,-22): +0.245%
+Verdict: WITHIN NOISE (raw +0.75% = 2-cell tunnel bimodal artifact; reliable large-count cells all <1.2%, mixed sign).

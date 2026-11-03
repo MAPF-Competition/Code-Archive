@@ -1,0 +1,165 @@
+# LORR 2026 Benchmark Instance Configuration (~115 instances)
+# Each entry defines one problem instance.
+# delay_profiles: default, frequent, heavy, poisson_uniform, poisson_gaussian, sparse_long
+
+instances:
+  # ====== RANDOM 32x32 10% obstacles ======
+  - {name: "random_32_32_10_50agents_default", map_file: "random-32-32-10.map", agents: 50, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_10_100agents_default", map_file: "random-32-32-10.map", agents: 100, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_10_200agents_default", map_file: "random-32-32-10.map", agents: 200, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_10_400agents_default", map_file: "random-32-32-10.map", agents: 400, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_10_700agents_default", map_file: "random-32-32-10.map", agents: 700, task_ratio: 8, delay_profile: "default"}
+
+  # ====== RANDOM 32x32 20% obstacles ======
+  - {name: "random_32_32_20_50agents_default", map_file: "random-32-32-20.map", agents: 50, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_20_100agents_default", map_file: "random-32-32-20.map", agents: 100, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_20_200agents_default", map_file: "random-32-32-20.map", agents: 200, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_20_400agents_default", map_file: "random-32-32-20.map", agents: 400, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_20_650agents_default", map_file: "random-32-32-20.map", agents: 650, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_20_750agents_default", map_file: "random-32-32-20.map", agents: 750, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_32_32_20_800agents_default", map_file: "random-32-32-20.map", agents: 800, task_ratio: 8, delay_profile: "default"}
+
+  # ====== RANDOM 64x64 10% obstacles ======
+  - {name: "random_64_64_10_200agents_default", map_file: "random-64-64-10.map", agents: 200, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_64_64_10_400agents_default", map_file: "random-64-64-10.map", agents: 400, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_64_64_10_800agents_default", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_64_64_10_1500agents_default", map_file: "random-64-64-10.map", agents: 1500, task_ratio: 5, delay_profile: "default"}
+  - {name: "random_64_64_10_3000agents_default", map_file: "random-64-64-10.map", agents: 3000, task_ratio: 5, delay_profile: "default"}
+  - {name: "random_64_64_10_3400agents_default", map_file: "random-64-64-10.map", agents: 3400, task_ratio: 5, delay_profile: "default"}
+
+  # ====== RANDOM 64x64 20% obstacles ======
+  - {name: "random_64_64_20_200agents_default", map_file: "random-64-64-20.map", agents: 200, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_64_64_20_400agents_default", map_file: "random-64-64-20.map", agents: 400, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_64_64_20_800agents_default", map_file: "random-64-64-20.map", agents: 800, task_ratio: 8, delay_profile: "default"}
+  - {name: "random_64_64_20_1500agents_default", map_file: "random-64-64-20.map", agents: 1500, task_ratio: 5, delay_profile: "default"}
+  - {name: "random_64_64_20_2500agents_default", map_file: "random-64-64-20.map", agents: 2500, task_ratio: 5, delay_profile: "default"}
+  - {name: "random_64_64_20_2900agents_default", map_file: "random-64-64-20.map", agents: 2900, task_ratio: 5, delay_profile: "default"}
+
+  # ====== RANDOM delay variants ======
+  - {name: "random_32_32_20_400agents_frequent", map_file: "random-32-32-20.map", agents: 400, task_ratio: 8, delay_profile: "frequent"}
+  - {name: "random_32_32_20_400agents_heavy", map_file: "random-32-32-20.map", agents: 400, task_ratio: 8, delay_profile: "heavy"}
+  - {name: "random_32_32_20_400agents_sparselong", map_file: "random-32-32-20.map", agents: 400, task_ratio: 8, delay_profile: "sparse_long"}
+
+  # ====== CITY - Boston ======
+  - {name: "boston_600agents_default", map_file: "Boston_0_256.map", agents: 600, task_ratio: 6, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "boston_1500agents_default", map_file: "Boston_0_256.map", agents: 1500, task_ratio: 5, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "boston_3000agents_default", map_file: "Boston_0_256.map", agents: 3000, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "boston_5000agents_default", map_file: "Boston_0_256.map", agents: 5000, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== CITY - Paris ======
+  - {name: "paris_600agents_default", map_file: "Paris_1_256.map", agents: 600, task_ratio: 6, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "paris_1500agents_default", map_file: "Paris_1_256.map", agents: 1500, task_ratio: 5, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "paris_3000agents_default", map_file: "Paris_1_256.map", agents: 3000, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "paris_5000agents_default", map_file: "Paris_1_256.map", agents: 5000, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== CITY delay variants ======
+  - {name: "boston_1500agents_frequent", map_file: "Boston_0_256.map", agents: 1500, task_ratio: 5, min_errands: 2, max_errands: 2, delay_profile: "frequent"}
+  - {name: "boston_1500agents_poisson", map_file: "Boston_0_256.map", agents: 1500, task_ratio: 5, min_errands: 2, max_errands: 2, delay_profile: "poisson_uniform"}
+
+  # ====== GAME - orz900d ======
+  - {name: "orz900d_1800agents_default", map_file: "orz900d.map", agents: 1800, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "orz900d_3500agents_default", map_file: "orz900d.map", agents: 3500, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "orz900d_5000agents_default", map_file: "orz900d.map", agents: 5000, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "orz900d_6500agents_default", map_file: "orz900d.map", agents: 6500, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== GAME - brc202d ======
+  - {name: "brc202d_1000agents_default", map_file: "brc202d.map", agents: 1000, task_ratio: 5, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "brc202d_2000agents_default", map_file: "brc202d.map", agents: 2000, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "brc202d_3500agents_default", map_file: "brc202d.map", agents: 3500, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "brc202d_5000agents_default", map_file: "brc202d.map", agents: 5000, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== GAME delay variants ======
+  - {name: "orz900d_3500agents_frequent", map_file: "orz900d.map", agents: 3500, task_ratio: 4, min_errands: 2, max_errands: 2, delay_profile: "frequent"}
+  - {name: "orz900d_3500agents_heavy", map_file: "orz900d.map", agents: 3500, task_ratio: 4, min_errands: 2, max_errands: 2, delay_profile: "heavy"}
+
+  # ====== WAREHOUSE - warehouse_large ======
+  - {name: "warehouse_large_2500agents_default", map_file: "warehouse_large.map", agents: 2500, task_ratio: 5, min_errands: 2, max_errands: 3, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "warehouse_large_5000agents_default", map_file: "warehouse_large.map", agents: 5000, task_ratio: 4, min_errands: 2, max_errands: 3, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "warehouse_large_8000agents_default", map_file: "warehouse_large.map", agents: 8000, task_ratio: 3, min_errands: 2, max_errands: 3, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "warehouse_large_10000agents_default", map_file: "warehouse_large.map", agents: 10000, task_ratio: 3, min_errands: 2, max_errands: 3, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== WAREHOUSE - warehouse_long_corridor_large ======
+  - {name: "warehouse_long_2500agents_default", map_file: "warehouse_long_corridor_large.map", agents: 2500, task_ratio: 5, min_errands: 2, max_errands: 3, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "warehouse_long_5000agents_default", map_file: "warehouse_long_corridor_large.map", agents: 5000, task_ratio: 4, min_errands: 2, max_errands: 3, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "warehouse_long_8000agents_default", map_file: "warehouse_long_corridor_large.map", agents: 8000, task_ratio: 3, min_errands: 2, max_errands: 3, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "warehouse_long_10000agents_default", map_file: "warehouse_long_corridor_large.map", agents: 10000, task_ratio: 2, min_errands: 2, max_errands: 3, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== WAREHOUSE delay variants ======
+  - {name: "warehouse_large_5000agents_frequent", map_file: "warehouse_large.map", agents: 5000, task_ratio: 4, min_errands: 2, max_errands: 3, delay_profile: "frequent"}
+  - {name: "warehouse_large_5000agents_poisson", map_file: "warehouse_large.map", agents: 5000, task_ratio: 4, min_errands: 2, max_errands: 3, delay_profile: "poisson_uniform"}
+
+  # ====== SORTATION - sortation_large ======
+  - {name: "sortation_large_2000agents_default", map_file: "sortation_large.map", agents: 2000, task_ratio: 5, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "sortation_large_4000agents_default", map_file: "sortation_large.map", agents: 4000, task_ratio: 4, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "sortation_large_6000agents_default", map_file: "sortation_large.map", agents: 6000, task_ratio: 4, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "sortation_large_8000agents_default", map_file: "sortation_large.map", agents: 8000, task_ratio: 3, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "sortation_large_10000agents_default", map_file: "sortation_large.map", agents: 10000, task_ratio: 3, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== SORTATION - sortation_medium ======
+  - {name: "sortation_medium_1000agents_default", map_file: "sortation_medium.map", agents: 1000, task_ratio: 5, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "sortation_medium_2000agents_default", map_file: "sortation_medium.map", agents: 2000, task_ratio: 5, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "sortation_medium_4000agents_default", map_file: "sortation_medium.map", agents: 4000, task_ratio: 4, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "sortation_medium_6000agents_default", map_file: "sortation_medium.map", agents: 6000, task_ratio: 3, min_errands: 2, max_errands: 4, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== SORTATION delay variants ======
+  - {name: "sortation_large_4000agents_frequent", map_file: "sortation_large.map", agents: 4000, task_ratio: 4, min_errands: 2, max_errands: 4, delay_profile: "frequent"}
+  - {name: "sortation_large_4000agents_poisson_gauss", map_file: "sortation_large.map", agents: 4000, task_ratio: 4, min_errands: 2, max_errands: 4, delay_profile: "poisson_gaussian"}
+
+  # ====== ROOM - room-64-64-16 ======
+  - {name: "room_64_64_16_150agents_default", map_file: "room-64-64-16.map", agents: 150, task_ratio: 8, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "room_64_64_16_300agents_default", map_file: "room-64-64-16.map", agents: 300, task_ratio: 8, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "room_64_64_16_600agents_default", map_file: "room-64-64-16.map", agents: 600, task_ratio: 6, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "room_64_64_16_1500agents_default", map_file: "room-64-64-16.map", agents: 1500, task_ratio: 5, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "room_64_64_16_3000agents_default", map_file: "room-64-64-16.map", agents: 3000, task_ratio: 5, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "room_64_64_16_3300agents_default", map_file: "room-64-64-16.map", agents: 3300, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== ROOM - room-64-64-8 ======
+  - {name: "room_64_64_8_150agents_default", map_file: "room-64-64-8.map", agents: 150, task_ratio: 8, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "room_64_64_8_300agents_default", map_file: "room-64-64-8.map", agents: 300, task_ratio: 8, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "room_64_64_8_600agents_default", map_file: "room-64-64-8.map", agents: 600, task_ratio: 6, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "room_64_64_8_1200agents_default", map_file: "room-64-64-8.map", agents: 1200, task_ratio: 5, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== ROOM delay variant ======
+  - {name: "room_64_64_16_600agents_frequent", map_file: "room-64-64-16.map", agents: 600, task_ratio: 6, min_errands: 2, max_errands: 2, delay_profile: "frequent"}
+
+  # ====== MAZE - maze-32-32-2 ======
+  - {name: "maze_32_32_2_40agents_default", map_file: "maze-32-32-2.map", agents: 40, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "maze_32_32_2_80agents_default", map_file: "maze-32-32-2.map", agents: 80, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "maze_32_32_2_200agents_default", map_file: "maze-32-32-2.map", agents: 200, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "maze_32_32_2_400agents_default", map_file: "maze-32-32-2.map", agents: 400, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "maze_32_32_2_600agents_default", map_file: "maze-32-32-2.map", agents: 600, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "maze_32_32_2_650agents_default", map_file: "maze-32-32-2.map", agents: 650, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== MAZE - maze-32-32-4 ======
+  - {name: "maze_32_32_4_60agents_default", map_file: "maze-32-32-4.map", agents: 60, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "maze_32_32_4_150agents_default", map_file: "maze-32-32-4.map", agents: 150, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "maze_32_32_4_350agents_default", map_file: "maze-32-32-4.map", agents: 350, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+  - {name: "maze_32_32_4_550agents_default", map_file: "maze-32-32-4.map", agents: 550, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.5, delay_profile: "default"}
+
+  # ====== MAZE delay variant ======
+  - {name: "maze_32_32_2_80agents_frequent", map_file: "maze-32-32-2.map", agents: 80, task_ratio: 4, min_errands: 2, max_errands: 2, delay_profile: "frequent"}
+
+  # ====== IRON HARVEST ======
+  - {name: "iron_harvest_4000agents_default", map_file: "scene_mp_2p_01.map", agents: 4000, task_ratio: 4, min_errands: 2, max_errands: 2, reveal_num: 1.0, delay_profile: "default"}
+  - {name: "iron_harvest_8000agents_default", map_file: "scene_mp_2p_01.map", agents: 8000, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.0, delay_profile: "default"}
+  - {name: "iron_harvest_10000agents_default", map_file: "scene_mp_2p_01.map", agents: 10000, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.0, delay_profile: "default"}
+
+  # ====== IRON HARVEST delay variant ======
+  - {name: "iron_harvest_8000agents_frequent", map_file: "scene_mp_2p_01.map", agents: 8000, task_ratio: 3, min_errands: 2, max_errands: 2, reveal_num: 1.0, delay_profile: "frequent"}
+
+  # ====== DELAY STRESS SET (all 6 profiles on fixed maps) ======
+  - {name: "delay_stress_random_800_default", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "default"}
+  - {name: "delay_stress_random_800_frequent", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "frequent"}
+  - {name: "delay_stress_random_800_heavy", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "heavy"}
+  - {name: "delay_stress_random_800_poisson_uni", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "poisson_uniform"}
+  - {name: "delay_stress_random_800_poisson_gauss", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "poisson_gaussian"}
+  - {name: "delay_stress_random_800_sparselong", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, delay_profile: "sparse_long"}
+
+  # ====== COUNTER STRESS ======
+  - {name: "counter_stress_counter3", map_file: "random-32-32-20.map", agents: 400, task_ratio: 8, agent_counter: 3, delay_profile: "default"}
+  - {name: "counter_stress_counter5", map_file: "random-32-32-20.map", agents: 400, task_ratio: 8, agent_counter: 5, delay_profile: "default"}
+  - {name: "counter_stress_counter10", map_file: "random-32-32-20.map", agents: 400, task_ratio: 8, agent_counter: 10, delay_profile: "default"}
+
+  # ====== REVEAL STRESS ======
+  - {name: "reveal_stress_reveal1.0", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, reveal_num: 1.0, delay_profile: "default"}
+  - {name: "reveal_stress_reveal2.0", map_file: "random-64-64-10.map", agents: 800, task_ratio: 8, reveal_num: 2.0, delay_profile: "default"}

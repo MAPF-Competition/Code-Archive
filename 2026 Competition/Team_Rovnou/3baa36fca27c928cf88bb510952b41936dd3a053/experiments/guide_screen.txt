@@ -1,0 +1,3 @@
+# S2 guidance screening at S=4 (75s/run class). fulfill-class + orz probe.
+guide_wh | LORR_GUIDE=on | LORR_GUIDE=off | --problem warehouse --ticks 3000 --time-scale 4 --seeds 8
+guide_orz | LORR_GUIDE=on | LORR_GUIDE=off | --problem game --ticks 3000 --time-scale 4 --seeds 4

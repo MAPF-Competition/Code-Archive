@@ -1,0 +1,12 @@
+#ifndef MY_PLANNER_CONST_H
+#define MY_PLANNER_CONST_H
+
+namespace MyPlanner
+{
+    const int PIBT_RUNTIME_PER_100_AGENTS = 1;
+    const int MIN_PIBT_TIME = 100;
+    const int TRAFFIC_FLOW_ASSIGNMENT_END_TIME_TOLERANCE = 10;
+    const int PLANNER_TIMELIMIT_TOLERANCE = 10;
+    const int SCHEDULER_TIMELIMIT_TOLERANCE = 10;
+}
+#endif

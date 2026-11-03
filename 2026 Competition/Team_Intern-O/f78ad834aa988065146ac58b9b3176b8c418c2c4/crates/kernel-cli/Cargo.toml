@@ -1,0 +1,18 @@
+[package]
+name = "kernel-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "OPOCH kernel CLI."
+
+[[bin]]
+name = "kernel"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+kernel-core = { path = "../kernel-core" }
+clap = { version = "4", features = ["derive"] }

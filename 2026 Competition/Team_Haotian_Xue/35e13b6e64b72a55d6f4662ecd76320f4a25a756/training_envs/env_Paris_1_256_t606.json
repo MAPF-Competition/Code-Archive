@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/Paris_1_256.map",
+    "agentFile": "agents/Paris_1_256_t606.agents",
+    "teamSize": 606,
+    "taskFile": "tasks/Paris_1_256_t606.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR Eval Standard",
+    "agentCounter": 9,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 5217,
+        "minDelay": 5,
+        "maxDelay": 13,
+        "eventModel": "bernoulli",
+        "pDelay": 0.00018,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

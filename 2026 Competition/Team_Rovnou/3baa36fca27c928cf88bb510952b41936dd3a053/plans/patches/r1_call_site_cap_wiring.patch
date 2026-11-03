@@ -1,0 +1,46 @@
+# r1_call_site_cap_wiring.patch -- NODE R1 (plans/PLANVIZ_REVIEW_CORRECTION_PLAN.md Sec. 4 R1)
+#
+# OWNER-APPLIED ONLY. Do NOT apply from a worker node: src/TaskScheduler.cpp is
+# another session's uncommitted pre-open batch WIP. Apply only AFTER that WIP's
+# owner hands off the file.
+#
+# What it does: populates g_preopen_rematch.excluded_agents from is_capped()
+# right before g_preopen_rematch.rematch(...) in refine_assignments(), mirroring
+# the batch path's population loop in try_preopen_batch_plan() (lines ~278-280).
+# With the R1 seam in src/dp_fork/preopen_rematch.h (already committed on the
+# worker side, tests/preopen_rematch_cap_test.cpp GREEN), free capped agents are
+# excluded from the legacy maze/room rematch: they never receive a new/changed
+# assignment, a capped agent already holding an unopened task keeps it (its task
+# is withheld from the pool, never stolen), opened tasks keep finishing per the
+# existing cap policy, and released tasks remain available to the active fleet.
+# When the cap is off (g_agent_cap == 0, the default) is_capped() is always
+# false, the set stays empty, and rematch() is byte-identical to legacy.
+#
+# Context basis: generated with plain diff -u against a COPY of the working-tree
+# src/TaskScheduler.cpp as of 2026-07-16 (branch feat/planner-rewrite-s0a,
+# HEAD e82e0fe + uncommitted WIP). Before applying, verify the hunk still
+# applies with:
+#   git apply --check plans/patches/r1_call_site_cap_wiring.patch
+# then apply with:
+#   git apply plans/patches/r1_call_site_cap_wiring.patch
+#
+--- a/src/TaskScheduler.cpp
++++ b/src/TaskScheduler.cpp
+@@ -329,6 +329,17 @@
+             return (p != nullptr && *p != '\0') ? std::atof(p) : 0.0;
+         }();
+         g_preopen_rematch.tail_weight = tailw;
++        // R1 (PLANVIZ_REVIEW_CORRECTION_PLAN Sec. 4): cap-safe legacy rematch.
++        // Populate the exclusion seam from is_capped() so free capped agents
++        // (e.g. room-150/cap-100 IDs 100..149) never receive a task via the
++        // rematch, mirroring the batch path's population loop above. Cleared
++        // and rebuilt every call: the mask follows the CURRENT cap policy
++        // (LORR_DYN_CAP may change membership per window). An empty set is a
++        // byte-identical no-op inside rematch().
++        g_preopen_rematch.excluded_agents.clear();
++        for (int agent = 0; agent < env->num_of_agents; ++agent) {
++            if (is_capped(agent)) g_preopen_rematch.excluded_agents.insert(agent);
++        }
+         g_preopen_rematch.rematch(env, sched, endtime);
+         // Reconcile dp_fork's file-static ledgers with the rematched schedule.
+         // The incumbent body maintains free_tasks/free_agents via two-pass

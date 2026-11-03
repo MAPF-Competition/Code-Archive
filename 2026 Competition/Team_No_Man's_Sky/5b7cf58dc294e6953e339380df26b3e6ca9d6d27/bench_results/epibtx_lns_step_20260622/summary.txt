@@ -1,0 +1,15 @@
+==============================================================================================================
+THROUGHPUT (finished tasks, summed per map-group)
+==============================================================================================================
+combo                                           simple       tunel       dense       TOTAL
+--------------------------------------------------------------------------------------------------------------
+EPIBTX_LNS(3) [epibtx_op_inherit=1,planner_mode=STEP]         942        4645       62638       68225
+
+==============================================================================================================
+VERIFICATION  (bad_exit / planner_errors / solve_ms_max / budget_viol / wait_share / planner_ms_avg / calls_avg)
+  budget_viol = cells where solve_ms_max > plan_budget (only meaningful for synchronous modes DEFAULT/SYNC_STEP/TICK;
+  STEP runs async across a multi-tick window so its solve_ms legitimately exceeds a single tick budget)
+==============================================================================================================
+combo                                      cells bad_exit perr_sum solve_max budget_viol wait_avg  pms_avg calls_avg
+--------------------------------------------------------------------------------------------------------------
+EPIBTX_LNS(3) [epibtx_op_inherit=1,planner_mode=STEP]    29        0   624145       969           1    0.364    0.023      1712

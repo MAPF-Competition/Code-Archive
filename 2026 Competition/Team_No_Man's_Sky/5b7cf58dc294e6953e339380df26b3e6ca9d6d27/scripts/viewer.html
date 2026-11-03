@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Agent viewer</title>
+<style>
+/* Catppuccin Mocha dark theme */
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 10px; background: #1e1e2e; color: #cdd6f4; }
+h2, h3 { color: #cdd6f4; margin: 6px 0; }
+#controls { margin-bottom: 10px; padding: 10px; background: #181825; border-radius: 6px; border: 1px solid #313244; }
+#controls > * { margin-right: 14px; vertical-align: middle; }
+#status { padding: 8px 12px; background: #313244; color: #bac2de; border-radius: 6px; margin-bottom: 10px; font-family: ui-monospace, 'SF Mono', monospace; font-size: 12px; white-space: pre-wrap; border-left: 3px solid #89b4fa; }
+#status.err { background: #3b1f25; color: #f38ba8; border-left-color: #f38ba8; }
+#root { display: flex; gap: 12px; align-items: flex-start; }
+#left { flex: 0 0 auto; }
+canvas { background: #181825; border: 1px solid #313244; border-radius: 4px; display: block; }
+button { padding: 5px 14px; cursor: pointer; background: #313244; color: #cdd6f4; border: 1px solid #45475a; border-radius: 4px; font-size: 13px; transition: background 0.1s; }
+button:hover:not(:disabled) { background: #45475a; border-color: #585b70; }
+button:active:not(:disabled) { background: #585b70; }
+button:disabled { color: #6c7086; cursor: default; opacity: 0.5; }
+input[type=range] { width: 420px; vertical-align: middle; accent-color: #89b4fa; }
+input[type=number], input[type=file] { background: #313244; color: #cdd6f4; border: 1px solid #45475a; border-radius: 4px; padding: 3px 6px; font-size: 13px; }
+input[type=number]:focus, input[type=file]:focus { outline: none; border-color: #89b4fa; }
+input[type=file]::file-selector-button { background: #45475a; color: #cdd6f4; border: 1px solid #585b70; border-radius: 3px; cursor: pointer; padding: 2px 8px; margin-right: 6px; }
+input[type=file]::file-selector-button:hover { background: #585b70; }
+input[type=checkbox] { accent-color: #89b4fa; }
+label { color: #bac2de; font-size: 13px; }
+label:has(input:disabled) { opacity: 0.45; cursor: default; }
+#root { display: flex; gap: 12px; align-items: flex-start; }
+.panel-title { color: #cdd6f4; font-size: 12px; font-weight: 600; margin: 2px 0 4px; }
+/* Metrics panel (per-tick diagnostic curves synced to playback). */
+#metricsPanel { margin-top: 12px; padding: 10px; background: #181825; border-radius: 6px; border: 1px solid #313244; }
+#metricsPanel.hidden { display: none; }
+#metricsWrap { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+#metricsChart { max-width: 100%; height: auto; }
+#metricLegend { flex: 1 1 280px; min-width: 240px; max-height: 360px; overflow-y: auto; font-size: 12px;
+                column-width: 150px; }
+#metricLegend .grp { color: #89b4fa; font-weight: 600; margin: 6px 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.mser { display: flex; align-items: center; gap: 6px; padding: 1px 4px; cursor: pointer; border-radius: 3px; white-space: nowrap; }
+.mser:hover { background: #313244; }
+.mser .sw { width: 12px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+.mser .nm { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+.mser .val { color: #a6adc8; font-family: ui-monospace, monospace; font-size: 11px; }
+.mser.off { opacity: 0.4; }
+.mser.off .val { color: #6c7086; }
+#metricBtns button { padding: 2px 8px; font-size: 11px; margin-right: 4px; }
+.layerlbl { color: #f9e2af; }
+</style>
+</head>
+<body>
+
+<div id="controls">
+  Map: <input type="file" id="mapFile" accept=".map,.txt">
+  JSON: <input type="file" id="jsonFile" accept=".json">
+  <br>
+  <button id="playBtn" disabled>▶</button>
+  <button id="prevBtn" disabled>◀</button>
+  <button id="nextBtn" disabled>▶|</button>
+  Tick <input type="range" id="slider" min="0" max="0" value="0" disabled>
+  <span id="tickLabel">0/0</span>
+  Speed <input type="number" id="speed" value="20" min="1" max="200" style="width:60px">
+  <label><input type="checkbox" id="showActual" checked> Actual</label>
+  <label><input type="checkbox" id="showPlanned" checked> Planned</label>
+  <label><input type="checkbox" id="showTargets" checked> Targets</label>
+  <label><input type="checkbox" id="showTrails"> Trails</label>
+  <label title="Per-tick карта застреваний (требует movementHeatmap в json)"><input type="checkbox" id="showHeatmap"> Heatmap</label>
+  <label title="Агрегатный heatmap за ВЕСЬ прогон, посчитанный из actualPaths (статичный, не realtime)"><input type="checkbox" id="showAggHeat"> Heatmap всего прогона</label>
+  <select id="aggMetric" title="метрика агрегата: visit=сколько агенто-тиков клетка занята, wait=ожидания, forward=проезды, rotate=повороты">
+    <option value="wait" selected>wait</option>
+    <option value="visit">visit</option>
+    <option value="forward">forward</option>
+    <option value="rotate">rotate</option>
+  </select>
+  <label title="Подписи весов на клетках"><input type="checkbox" id="showHmValues" checked> values</label>
+  <input type="number" id="hmAlpha" value="0.85" min="0" max="1" step="0.05" style="width:48px" title="Heatmap opacity">
+  <br>
+  <span class="layerlbl">Слои поверх карты (синхронно с тиком):</span>
+  <label title="Плотность агентов в клетке на текущем тике (синий→красный)"><input type="checkbox" id="ovCongestion"> Congestion</label>
+  <label title="Агенты, ждущие (action W) на текущем тике — жёлтая подсветка клетки"><input type="checkbox" id="ovWait"> Wait</label>
+  <label title="Агенты, не сменившие клетку за последние N тиков — красное кольцо"><input type="checkbox" id="ovStuck"> Stuck</label>
+  <span title="Окно (тиков) для детекции застрявших">stuck win <input type="number" id="stuckWin" value="30" min="2" max="2000" style="width:54px"></span>
+  <br>
+  Highlight: <input type="number" id="highlight" min="-1" value="-1" style="width:60px">
+  <button id="zoomIn" title="Zoom in (+)">+</button>
+  <button id="zoomOut" title="Zoom out (−)">−</button>
+  <button id="zoomFit" title="Fit to view">fit</button>
+  <span style="color:#888; font-size:11px">WASD/ЦФЫВ — pan, mouse drag — pan, wheel — zoom</span>
+</div>
+
+<div id="status">Pick .map and .json files above.</div>
+
+<div id="root">
+  <div id="left">
+    <div class="panel-title">Agents</div>
+    <canvas id="canvas" width="640" height="640"></canvas>
+  </div>
+  <div id="right" style="display:none;">
+    <div class="panel-title" id="heatTitle">Heatmap <span style="color:#888">(зелёный→жёлтый→красный)</span></div>
+    <canvas id="canvasHeat" width="640" height="640"></canvas>
+  </div>
+</div>
+
+<div id="metricsPanel" class="hidden">
+  <div class="panel-title">Диагностика по тикам — metrics.*.series (вертикальная линия = текущий тик)
+    <span style="color:#888">· клик по легенде = вкл/выкл кривую · колесо/таскание по графику = zoom/pan</span>
+  </div>
+  <div id="metricBtns" style="margin-bottom:6px;">
+    <button id="mAll">все</button><button id="mNone">ничего</button>
+    <label title="Нормировать каждую кривую к своему максимуму (0..1) — сопоставимость разных шкал"><input type="checkbox" id="mNorm" checked> normalize</label>
+    <button id="mReset">reset zoom</button>
+  </div>
+  <div id="metricsWrap">
+    <canvas id="metricsChart" width="1180" height="360"></canvas>
+    <div id="metricLegend"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+let MAP = null, DATA = null;
+let ACTION_COST = 10, MAKESPAN = 0;
+// AGENT_STATES[a] = компактный стрим {len, row, col, dir, actCode, primCode, frac}
+// (typed-массивы, см. buildActualStream); PLANNED_STATES[a] = Uint8Array кодов
+// действий планера или null. Доступ — через stateAt(a,t) / plannedActionAt(a,t).
+let AGENT_STATES = [], PLANNED_STATES = [];
+let TASK_INFO = null;
+let HEATMAP = null;  // {rows, cols, max, frames, frameMaps, tickIndex, maxTick}
+let AGG_HEATMAP = null;  // агрегат за весь прогон: {grids:{visit,wait,forward,rotate}, cap:{...}, cols, rows}
+let CUR_TICK = 0, PLAYING = false, PLAY_TIMER = null;
+const CANVAS_W = 720, CANVAS_H = 720;
+// Shared view state for both canvases.
+const VIEW = {pc: 24, originX: 22, originY: 22};  // pc = pixels per cell, origin = top-left of grid in canvas px
+let DRAG = null;  // {startX, startY, origOX, origOY}
+const KEYS = new Set();  // currently pressed pan keys
+
+function setStatus(msg, isErr) {
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.classList.toggle('err', !!isErr);
+  if (isErr) console.error(msg);
+  else console.log(msg);
+}
+
+function parseMap(text) {
+  const lines = text.split(/\r?\n/);
+  let w = 0, h = 0, dataStart = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const ln = lines[i].trim();
+    if (/^width\s+/i.test(ln)) w = parseInt(ln.split(/\s+/)[1]);
+    if (/^height\s+/i.test(ln)) h = parseInt(ln.split(/\s+/)[1]);
+    if (ln === 'map') { dataStart = i + 1; break; }
+  }
+  if (w <= 0 || h <= 0 || dataStart < 0) {
+    throw new Error(`Bad map header: w=${w} h=${h} dataStart=${dataStart}`);
+  }
+  const walls = [];
+  for (let r = 0; r < h; r++) {
+    const row = lines[dataStart + r] || '';
+    const arr = [];
+    for (let c = 0; c < w; c++) {
+      const ch = row[c] || '@';
+      arr.push(ch === '@' || ch === 'T');
+    }
+    walls.push(arr);
+  }
+  return {w, h, walls};
+}
+
+function parseDir(d) {
+  if (typeof d === 'number') return d & 3;
+  if (d === 'E' || d === 'e') return 0;
+  if (d === 'S' || d === 's') return 1;
+  if (d === 'W' || d === 'w') return 2;
+  if (d === 'N' || d === 'n') return 3;
+  const n = parseInt(d);
+  return isNaN(n) ? 0 : (n & 3);
+}
+
+function parseRLE(s) {
+  if (!s) return [];
+  const segs = [];
+  const re = /\[\(([^)]+)\):\(([^)]*)\)\]/g;
+  let m;
+  while ((m = re.exec(s)) !== null) {
+    const hdr = m[1].split(',').map(x => x.trim());
+    const seg = {
+      startTick: parseInt(hdr[0]),
+      row: parseInt(hdr[1]),
+      col: parseInt(hdr[2]),
+      dir: parseDir(hdr[3]),
+      actions: [],
+    };
+    if (m[2].trim()) {
+      for (const part of m[2].split(',')) {
+        const mm = part.trim().match(/^([WFRC])\s*(\d+)$/);
+        if (mm) seg.actions.push([mm[1], parseInt(mm[2])]);
+      }
+    }
+    segs.push(seg);
+  }
+  return segs;
+}
+
+// Compact per-tick reconstruction (Struct-of-Arrays). Раньше viewer
+// материализовал на каждый (agent × tick) полноценный JS-объект (~110 B) — для
+// orz (4000×10000 = 40M) это ≈4.4 GB и вкладка падала по OOM. Теперь состояние
+// агента хранится в КОЛОНОЧНЫХ typed-массивах: row/col (Uint16), dir/actCode/
+// primCode/frac (Uint8) — 8 B на состояние, в ~14 раз меньше (40M → ~320 MB).
+// visRow/visCol/visAngle НЕ хранятся, а восстанавливаются на лету в stateAt()
+// из primCode+frac (дёшево, только для видимых агентов).
+//
+// Поля одного состояния (AGENT_STATES[a] = {len, row, col, dir, actCode, primCode, frac}):
+//   row, col, dir   — INTEGER discrete state в НАЧАЛЕ тика (cell anchor, pre-completion).
+//   actCode         — raw action на тике (W/F/R/C → 0/1/2/3) для heatmap/wait.
+//   primCode        — какая primitive (F/R/C → 1/2/3) сейчас идёт (0 = none) для интерполяции.
+//   frac            — progress примитива (0..255 = 0..1), для visRow/visCol/visAngle.
+const DIR_DXDY = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+const ACT_CHARS = ['W', 'F', 'R', 'C'];
+function encodeAction(ch) { return ch === 'F' ? 1 : ch === 'R' ? 2 : ch === 'C' ? 3 : 0; }
+
+// Delay/in-progress-aware reconstruction — точный порт src/heatmap.cpp::
+// accumulate_agent. Примитив (F/R/C) длится actionCost тиков; при ЗАДЕРЖКЕ
+// симулятор вставляет W ВНУТРИ примитива — тогда counter НЕ сбрасывается (агент
+// ждёт, но прогресс примитива сохраняется), а action во время незавершённого
+// примитива игнорируется (executed = current). Без этого на картах с delay
+// позиции дрейфовали (агент «выезжал» за карту / в стену / сквозь других).
+// Заголовки чанков — лишь маркер start, не чекпоинт; источник истины — действия.
+// primAct/counter (current) сквозные между чанками. Reset только в начале.
+function buildActualStream(segments, startState, makespan, actionCost) {
+  const row = new Uint16Array(makespan);
+  const col = new Uint16Array(makespan);
+  const dir = new Uint8Array(makespan).fill(255);  // 255 = unwritten sentinel (real dir ∈ 0..3)
+  const actCode = new Uint8Array(makespan);         // default 0 = W
+  const primCode = new Uint8Array(makespan);        // default 0 = none
+  const frac = new Uint8Array(makespan);            // default 0
+  const stream = {len: makespan, row, col, dir, actCode, primCode, frac};
+
+  let cr = startState.row, cc = startState.col, cd = startState.dir;
+  if (segments.length === 0) {
+    row.fill(cr); col.fill(cc); dir.fill(cd);
+    return stream;
+  }
+  let current = 'N', counter = 0;  // in-progress primitive + ticks into него
+  for (const seg of segments) {
+    let tick = seg.startTick;
+    for (const [act, dur] of seg.actions) {
+      for (let i = 0; i < dur; i++) {
+        if (tick >= makespan) break;
+
+        // Delay / in-progress handling.
+        let executed = act, delayWait = false;
+        if (counter > 0 && current !== 'N') {
+          if (act === 'W') {
+            delayWait = true;                 // задержка: counter заморожен
+          } else {
+            executed = current;               // продолжаем текущий примитив
+          }
+        }
+
+        let prim = encodeAction(current), fr = 0;
+        if (delayWait) {
+          fr = current === 'N' ? 0 : Math.min(1, counter / actionCost);
+        } else if (executed === 'F' || executed === 'R' || executed === 'C') {
+          if (current !== executed) { current = executed; counter = 0; }
+          counter++;
+          prim = encodeAction(current);
+          fr = Math.min(1, counter / actionCost);
+        } else {
+          current = 'N'; counter = 0; prim = 0; fr = 0;
+        }
+
+        // Record discrete + animation state for THIS tick (pre-completion).
+        row[tick] = cr; col[tick] = cc; dir[tick] = cd;
+        actCode[tick] = encodeAction(act);
+        primCode[tick] = prim;
+        frac[tick] = (fr * 255 + 0.5) | 0;
+
+        // Apply primitive completion AFTER recording state.
+        if (!delayWait && prim && counter >= actionCost) {
+          if (prim === 1) { const d = DIR_DXDY[cd]; cc += d[0]; cr += d[1]; }
+          else if (prim === 2) { cd = (cd + 1) & 3; }
+          else if (prim === 3) { cd = (cd + 3) & 3; }
+          current = 'N'; counter = 0;
+        }
+        tick++;
+      }
+    }
+  }
+  // Forward-fill gaps/tail (dir sentinel 255) последним записанным discrete-
+  // состоянием (или startState до первого записанного тика); action = W, no primitive.
+  let haveLast = false, lr = 0, lc = 0, ld = 0;
+  for (let t = 0; t < makespan; t++) {
+    if (dir[t] !== 255) {
+      lr = row[t]; lc = col[t]; ld = dir[t]; haveLast = true;
+    } else {
+      if (haveLast) { row[t] = lr; col[t] = lc; dir[t] = ld; }
+      else { row[t] = startState.row; col[t] = startState.col; dir[t] = startState.dir; }
+    }
+  }
+  return stream;
+}
+
+// Planned stream: нужен ТОЛЬКО per-tick action (рисуем следующий ход планера и
+// предсказанную клетку), позиции planned не используются — храним один
+// Uint8Array кодов действий (1 B на тик вместо полного стрима). Gaps/tail = W.
+function buildActionStream(segments, makespan) {
+  const arr = new Uint8Array(makespan);  // default 0 = W
+  for (const seg of segments) {
+    let tick = seg.startTick;
+    for (const [act, dur] of seg.actions) {
+      const code = encodeAction(act);
+      for (let i = 0; i < dur; i++) {
+        if (tick >= makespan) break;
+        arr[tick++] = code;
+      }
+    }
+  }
+  return arr;
+}
+
+// Восстановить состояние агента a на тике t из колоночных массивов. Возвращает
+// {row, col, dir, action, visRow, visCol, visAngle} или null. visRow/visCol/
+// visAngle интерполируются из primCode+frac (то, что раньше хранилось явно).
+function stateAt(a, t) {
+  const st = AGENT_STATES[a];
+  if (!st || t < 0 || t >= st.len) return null;
+  const dir = st.dir[t];
+  const row = st.row[t], col = st.col[t];
+  const prim = st.primCode[t];
+  const fr = st.frac[t] / 255;
+  let visRow = row, visCol = col, visAngle = dir * 90;
+  if (prim === 1) { const d = DIR_DXDY[dir]; visCol = col + d[0] * fr; visRow = row + d[1] * fr; }
+  else if (prim === 2) { visAngle = dir * 90 + 90 * fr; }
+  else if (prim === 3) { visAngle = dir * 90 - 90 * fr; }
+  return {row, col, dir, action: ACT_CHARS[st.actCode[t]], visRow, visCol, visAngle};
+}
+
+// Planned action (char) агента a на тике t, или null если нет planner-пути.
+function plannedActionAt(a, t) {
+  const arr = PLANNED_STATES[a];
+  if (!arr || t < 0 || t >= arr.length) return null;
+  return ACT_CHARS[arr[t]];
+}
+
+function predictAfter(state, action) {
+  if (!state) return null;
+  let r = state.row, c = state.col, d = state.dir;
+  if (action === 'F') {
+    if (d === 0) c++;
+    else if (d === 1) r++;
+    else if (d === 2) c--;
+    else if (d === 3) r--;
+  } else if (action === 'R') d = (d + 1) & 3;
+  else if (action === 'C') d = (d + 3) & 3;
+  return {row: r, col: c, dir: d};
+}
+
+function buildTaskState(json) {
+  // Источник истины: actualSchedule — строка "t:taskID,t:taskID,..." per agent.
+  // taskID -1 = no task. На любом тике t in [t_k, t_{k+1}) agent держит task task_k.
+  const N = json.teamSize;
+  const M = json.makespan;
+  const tasks = json.tasks || [];
+  const taskInfo = {};
+  for (const t of tasks) {
+    const tid = t[0];
+    let locs = [];
+    if (Array.isArray(t[2])) {
+      const arr = t[2];
+      for (let i = 0; i + 1 < arr.length; i += 2) locs.push([arr[i], arr[i+1]]);
+    }
+    taskInfo[tid] = {locations: locs};
+  }
+  const curTask = [];
+  const curWp = [];
+  const sched = json.actualSchedule || [];
+  for (let a = 0; a < N; a++) {
+    curTask.push(new Array(M + 1).fill(-1));
+    curWp.push(new Array(M + 1).fill(0));
+    const s = sched[a];
+    if (!s) continue;
+    const pairs = [];
+    for (const tok of s.split(',')) {
+      const m = tok.trim().match(/^(\d+):(-?\d+)$/);
+      if (m) pairs.push([parseInt(m[1]), parseInt(m[2])]);
+    }
+    pairs.sort((a, b) => a[0] - b[0]);
+    for (let i = 0; i < pairs.length; i++) {
+      const [tStart, tid] = pairs[i];
+      const tEnd = (i + 1 < pairs.length) ? pairs[i + 1][0] : M + 1;
+      // При assignment curWp = 0 — agent направляется к locations[0] (pickup).
+      // Каждый event status=K означает "agent visited loc[K-1]", после event
+      // curWp = K (heading to loc[K]). Task done when curWp == locations.length.
+      for (let t = tStart; t < tEnd && t <= M; t++) {
+        curTask[a][t] = tid;
+        curWp[a][t] = 0;
+      }
+    }
+  }
+  // events: [timestep, agent, task, status]. status=K = "visited loc[K-1]".
+  const events = (json.events || []).slice().sort((a, b) => a[0] - b[0]);
+  for (const ev of events) {
+    const [t, agent, tid, status] = ev;
+    if (agent < 0 || agent >= N) continue;
+    if (t < 0 || t > M) continue;
+    if (status >= 1) {
+      for (let tt = t; tt <= M && curTask[agent][tt] === tid; tt++) {
+        curWp[agent][tt] = status;
+      }
+    }
+  }
+  return {curTask, curWp, taskInfo};
+}
+
+// Movement-heatmap: парсит поле out.json["movementHeatmap"] (дописывает
+// src/heatmap.cpp::append_movement_heatmap при LORR_EPIBTX_STUCK_DUMP — потиковая
+// карта застреваний, реконструированная из actualPaths):
+//   {rows, cols, max, frames: [{tick, cells: [[cell0, value], ...]}, ...]}
+// cell0 — 0-based row-major (= row*cols+col). Строит per-frame Map<cell0,value>
+// и tickIndex[t] → индекс последнего frame с tick ≤ t (между кадрами константа).
+function loadHeatmap(json) {
+  const frames = (json.frames || []).slice().sort((a, b) => a.tick - b.tick);
+  const frameMaps = frames.map(f => {
+    const m = new Map();
+    for (const cv of (f.cells || [])) m.set(cv[0], cv[1]);
+    return m;
+  });
+  const maxTick = frames.length ? frames[frames.length - 1].tick : 0;
+  const tickIndex = new Int32Array(maxTick + 1).fill(-1);
+  let fi = -1;
+  for (let t = 0; t <= maxTick; t++) {
+    while (fi + 1 < frames.length && frames[fi + 1].tick <= t) fi++;
+    tickIndex[t] = fi;
+  }
+  HEATMAP = {
+    rows: json.rows || 0,
+    cols: json.cols || 0,
+    max: (json.max && json.max > 0) ? json.max : 1,
+    frames, frameMaps, tickIndex, maxTick,
+  };
+}
+
+// Агрегатный traffic-heatmap за ВЕСЬ прогон (lazy, из AGENT_STATES). Для каждой
+// клетки суммирует по всем агентам и тикам: visit (занята), wait/forward/rotate
+// (действие на тике). Порт scripts/analyze_run.build_traffic_heatmaps. cap —
+// 99-й перцентиль ненулевых (чтобы пара супергорячих клеток не вымывала контраст).
+function computeAggregateHeatmap() {
+  if (!MAP || !AGENT_STATES.length) { AGG_HEATMAP = null; return; }
+  const cols = MAP.w, rows = MAP.h, n = rows * cols;
+  const grids = {
+    visit: new Float64Array(n), wait: new Float64Array(n),
+    forward: new Float64Array(n), rotate: new Float64Array(n),
+  };
+  for (const stream of AGENT_STATES) {
+    if (!stream) continue;
+    const srow = stream.row, scol = stream.col, sact = stream.actCode;
+    const len = stream.len;
+    for (let t = 0; t < len; t++) {
+      const cell = srow[t] * cols + scol[t];
+      if (cell < 0 || cell >= n) continue;
+      grids.visit[cell]++;
+      const a = sact[t];
+      if (a === 0) grids.wait[cell]++;          // W
+      else if (a === 1) grids.forward[cell]++;  // F
+      else if (a === 2 || a === 3) grids.rotate[cell]++;  // R/C
+    }
+  }
+  const cap = {};
+  for (const k in grids) {
+    const nz = [];
+    const g = grids[k];
+    for (let i = 0; i < n; i++) { if (g[i] > 0) nz.push(g[i]); }
+    nz.sort((x, y) => x - y);
+    cap[k] = nz.length ? Math.max(1, nz[Math.floor(nz.length * 0.99)]) : 1;
+  }
+  AGG_HEATMAP = { grids, cap, cols, rows };
+}
+
+// Цвет клетки heatmap: жёлтый (низкая застойность) → красный (высокая).
+function heatmapColor(t, alphaMul) {
+  // Зелёный (0, мало застреваний) → жёлтый (0.5) → красный (1, сильные заторы).
+  const tt = Math.max(0, Math.min(1, t));
+  let r, g;
+  if (tt < 0.5) {
+    r = Math.round(510 * tt);   // 0..255 (green→yellow)
+    g = 200 + Math.round(55 * (tt * 2));
+  } else {
+    r = 255;
+    g = Math.round(220 * (1 - tt) * 2);  // yellow→red
+  }
+  const a = (0.35 + 0.6 * tt) * alphaMul;
+  return `rgba(${r},${g},0,${a})`;
+}
+
+// Палитра 32 distinct цветов (Tableau-style + extras), затем repeat для >32 агентов.
+const PALETTE = [
+  '#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#42d4f4','#f032e6','#bfef45',
+  '#fabed4','#469990','#dcbeff','#9A6324','#800000','#aaffc3','#808000','#ffd8b1',
+  '#000075','#a9a9a9','#e6beff','#ff7f0e','#1f77b4','#2ca02c','#d62728','#9467bd',
+  '#8c564b','#e377c2','#7f7f7f','#bcbd22','#17becf','#ff9896','#98df8a','#c5b0d5',
+];
+function agentColor(id, alpha) {
+  const c = PALETTE[id % PALETTE.length];
+  if (alpha == null || alpha === 1) return c;
+  // Convert hex → rgba
+  const r = parseInt(c.slice(1,3), 16);
+  const g = parseInt(c.slice(3,5), 16);
+  const b = parseInt(c.slice(5,7), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+function agentColorDark(id) {
+  const c = PALETTE[id % PALETTE.length];
+  const r = Math.floor(parseInt(c.slice(1,3), 16) * 0.55);
+  const g = Math.floor(parseInt(c.slice(3,5), 16) * 0.55);
+  const b = Math.floor(parseInt(c.slice(5,7), 16) * 0.55);
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawArrowHead(ctx, x0, y0, x1, y1, size) {
+  const dx = x1 - x0, dy = y1 - y0;
+  const len = Math.sqrt(dx*dx + dy*dy);
+  if (len < 1e-6) return;
+  const ux = dx / len, uy = dy / len;
+  const px = -uy, py = ux;
+  const a1x = x1 - ux * size + px * size * 0.5;
+  const a1y = y1 - uy * size + py * size * 0.5;
+  const a2x = x1 - ux * size - px * size * 0.5;
+  const a2y = y1 - uy * size - py * size * 0.5;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(a1x, a1y);
+  ctx.lineTo(a2x, a2y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// World→screen helpers (использует общий VIEW для обоих canvas).
+function w2sX(col) { return col * VIEW.pc + VIEW.originX; }
+function w2sY(row) { return row * VIEW.pc + VIEW.originY; }
+function s2wCol(x) { return (x - VIEW.originX) / VIEW.pc; }
+function s2wRow(y) { return (y - VIEW.originY) / VIEW.pc; }
+
+function zoomAt(canvasX, canvasY, factor) {
+  const wc = s2wCol(canvasX);
+  const wr = s2wRow(canvasY);
+  VIEW.pc = Math.max(2, Math.min(150, VIEW.pc * factor));
+  VIEW.originX = canvasX - wc * VIEW.pc;
+  VIEW.originY = canvasY - wr * VIEW.pc;
+}
+
+function fitView() {
+  if (!MAP) return;
+  const padX = 30, padY = 30;
+  const fitW = (CANVAS_W - 2*padX) / MAP.w;
+  const fitH = (CANVAS_H - 2*padY) / MAP.h;
+  VIEW.pc = Math.max(2, Math.min(150, Math.min(fitW, fitH)));
+  VIEW.originX = (CANVAS_W - MAP.w * VIEW.pc) / 2;
+  VIEW.originY = (CANVAS_H - MAP.h * VIEW.pc) / 2;
+}
+
+function render() {
+  renderTo('canvas', CUR_TICK, 'agents');
+  const aggOn = document.getElementById('showAggHeat').checked && MAP && AGENT_STATES.length;
+  const frameOn = document.getElementById('showHeatmap').checked && HEATMAP && HEATMAP.frames.length;
+  const on = aggOn || frameOn;
+  document.getElementById('right').style.display = on ? '' : 'none';
+  const title = document.getElementById('heatTitle');
+  if (aggOn) {
+    const metric = document.getElementById('aggMetric').value || 'wait';
+    title.innerHTML = `Heatmap всего прогона: <b>${metric}</b> <span style="color:#888">(весь прогон, зелёный→жёлтый→красный, cap=p99)</span>`;
+    renderTo('canvasHeat', CUR_TICK, 'aggheat');
+  } else if (frameOn) {
+    title.innerHTML = `Heatmap — где агенты застревали <span style="color:#888">(per-tick, зелёный→жёлтый→красный)</span>`;
+    renderTo('canvasHeat', CUR_TICK, 'heat');
+  }
+}
+
+// Static map background (bg + floor/walls) кэшируется в offscreen-canvas: на
+// больших картах (orz: ~130k видимых клеток) перерисовка КАЖДОЙ клетки на каждом
+// тике была главным тормозом FPS (~20мс). Кэш инвалидируется только при смене
+// zoom/pan/карты; при проигрывании (меняется лишь tick) рендер фона = блит одной
+// картинки (~1мс). Один кэш разделяется обоими canvas (одинаковый VIEW).
+let BG_CACHE = null;  // {canvas, pc, ox, oy, map}
+function getMapBackground() {
+  if (BG_CACHE && BG_CACHE.map === MAP && BG_CACHE.pc === VIEW.pc &&
+      BG_CACHE.ox === VIEW.originX && BG_CACHE.oy === VIEW.originY) {
+    return BG_CACHE.canvas;
+  }
+  const off = (BG_CACHE && BG_CACHE.canvas) || document.createElement('canvas');
+  off.width = CANVAS_W; off.height = CANVAS_H;
+  const ctx = off.getContext('2d');
+  const pc = VIEW.pc;
+  ctx.fillStyle = '#2b2d31';
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  const cStart = Math.max(0, Math.floor(s2wCol(0)));
+  const cEnd = Math.min(MAP.w, Math.ceil(s2wCol(CANVAS_W)) + 1);
+  const rStart = Math.max(0, Math.floor(s2wRow(0)));
+  const rEnd = Math.min(MAP.h, Math.ceil(s2wRow(CANVAS_H)) + 1);
+  const drawGrid = pc >= 10;
+  ctx.strokeStyle = '#3a3d42';
+  for (let r = rStart; r < rEnd; r++) {
+    const wr = MAP.walls[r];
+    for (let c = cStart; c < cEnd; c++) {
+      ctx.fillStyle = wr[c] ? '#1f2126' : '#4a4d52';
+      ctx.fillRect(w2sX(c), w2sY(r), pc + 0.5, pc + 0.5);
+      if (drawGrid) ctx.strokeRect(w2sX(c), w2sY(r), pc, pc);
+    }
+  }
+  BG_CACHE = {canvas: off, pc: VIEW.pc, ox: VIEW.originX, oy: VIEW.originY, map: MAP};
+  return off;
+}
+
+function renderTo(canvasId, tick, mode /* 'agents' | 'heat' */) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  canvas.width = CANVAS_W; canvas.height = CANVAS_H;
+  if (!MAP) {
+    ctx.fillStyle = '#2b2d31';
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    ctx.fillStyle = '#888';
+    ctx.font = '14px sans-serif';
+    ctx.fillText('Load map and JSON above.', 10, 30);
+    return;
+  }
+  const pc = VIEW.pc;
+  // Blit cached static map (floor/walls); см. getMapBackground().
+  ctx.drawImage(getMapBackground(), 0, 0);
+
+  // Visible cell range (for culling overlays/heatmap/labels).
+  const cStart = Math.max(0, Math.floor(s2wCol(0)));
+  const cEnd = Math.min(MAP.w, Math.ceil(s2wCol(CANVAS_W)) + 1);
+  const rStart = Math.max(0, Math.floor(s2wRow(0)));
+  const rEnd = Math.min(MAP.h, Math.ceil(s2wRow(CANVAS_H)) + 1);
+
+  // Агрегатный heatmap за весь прогон (статичный, не зависит от tick): красим
+  // клетки по выбранной метрике (value/cap_p99, зелёный→жёлтый→красный).
+  if (mode === 'aggheat') {
+    if (!AGG_HEATMAP) computeAggregateHeatmap();
+    if (AGG_HEATMAP) {
+      const metric = document.getElementById('aggMetric').value || 'wait';
+      const grid = AGG_HEATMAP.grids[metric];
+      const cap = AGG_HEATMAP.cap[metric] || 1;
+      const cols = AGG_HEATMAP.cols;
+      const alphaMul = parseFloat(document.getElementById('hmAlpha').value) || 0.85;
+      const showVals = document.getElementById('showHmValues').checked;
+      const invCap = 1 / cap;
+      const valFont = Math.max(7, Math.min(12, pc * 0.3));
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let r = rStart; r < rEnd; r++) {
+        for (let c = cStart; c < cEnd; c++) {
+          if (MAP.walls[r][c]) continue;
+          const v = grid[r * cols + c];
+          if (!v) continue;
+          ctx.fillStyle = heatmapColor(Math.min(1, v * invCap), alphaMul);
+          ctx.fillRect(w2sX(c), w2sY(r), pc + 0.5, pc + 0.5);
+          if (showVals && pc >= 18) {
+            const label = v >= 1000 ? `${(v/1000).toFixed(1)}k` : String(v|0);
+            ctx.font = `${valFont}px monospace`;
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+            ctx.strokeText(label, w2sX(c) + pc/2, w2sY(r) + pc/2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(label, w2sX(c) + pc/2, w2sY(r) + pc/2);
+          }
+        }
+      }
+    }
+  }
+
+  // Heatmap-режим (правый canvas): красим клетки по «застойности» (value/max,
+  // зелёный→жёлтый→красный) и пишем числовой вес. snapshot — последний кадр с
+  // tick ≤ CUR_TICK (между кадрами поле константно).
+  if (mode === 'heat' && HEATMAP && HEATMAP.frames.length) {
+    const cols = HEATMAP.cols || MAP.w;
+    let fi = (tick <= HEATMAP.maxTick) ? HEATMAP.tickIndex[tick] : HEATMAP.frames.length - 1;
+    if (fi >= 0) {
+      const fmap = HEATMAP.frameMaps[fi];
+      const alphaMul = parseFloat(document.getElementById('hmAlpha').value) || 0.85;
+      const showVals = document.getElementById('showHmValues').checked;
+      const invMax = 1 / HEATMAP.max;
+      const valFont = Math.max(7, Math.min(13, pc * 0.32));
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let r = rStart; r < rEnd; r++) {
+        for (let c = cStart; c < cEnd; c++) {
+          if (MAP.walls[r][c]) continue;
+          const v = fmap.get(r * cols + c);
+          if (v === undefined || v <= 0) continue;
+          ctx.fillStyle = heatmapColor(v * invMax, alphaMul);
+          ctx.fillRect(w2sX(c), w2sY(r), pc + 0.5, pc + 0.5);
+          if (showVals && pc >= 16) {
+            const label = v >= 9.95 ? '10' : v.toFixed(1);
+            ctx.font = `${valFont}px monospace`;
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+            ctx.strokeText(label, w2sX(c) + pc/2, w2sY(r) + pc/2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(label, w2sX(c) + pc/2, w2sY(r) + pc/2);
+          }
+        }
+      }
+    }
+  }
+
+  // Coordinate labels — рисуем только когда клетка достаточно крупная, чтобы
+  // число читалось; на fit-зуме крупной карты подписи сливались бы в кашу и зря
+  // жгли кадр. Шаг прореживания зависит от размера клетки.
+  if (pc >= 6) {
+    ctx.fillStyle = '#a8a8a8';
+    const labelFont = Math.max(9, Math.min(14, pc * 0.4));
+    ctx.font = `${labelFont}px sans-serif`;
+    // Шаг подписей по фактической ширине числа (на крупных картах координаты
+    // 3-4-значные и при фикс. шаге налезали бы друг на друга): держим зазор.
+    const maxDigits = String(Math.max(MAP.w, MAP.h)).length;
+    const step = Math.max(1, Math.ceil((maxDigits * labelFont * 0.62 + 8) / pc));
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'center';
+    for (let c = cStart; c < cEnd; c++) {
+      if (c % step !== 0) continue;
+      const x = w2sX(c) + pc/2;
+      if (x > 12 && x < CANVAS_W - 12) ctx.fillText(String(c), x, 2);
+    }
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let r = rStart; r < rEnd; r++) {
+      if (r % step !== 0) continue;
+      const y = w2sY(r) + pc/2;
+      if (y > 8 && y < CANVAS_H - 8) ctx.fillText(String(r), Math.max(2, w2sX(0) - 4), y);
+    }
+  }
+  if (mode === 'heat' || mode === 'aggheat') return;  // правый canvas — только heatmap, без агентов
+  if (!DATA) return;
+  // Слои-оверлеи поверх карты (под агентами), синхронно с тиком: congestion-
+  // плотность, wait-клетки, stuck-кольца. Производятся из позиций AGENT_STATES
+  // на текущем тике — диагностика «где затор прямо сейчас».
+  drawMapOverlays(ctx, tick, pc, cStart, cEnd, rStart, rEnd);
+  const showActual = document.getElementById('showActual').checked;
+  const showPlanned = document.getElementById('showPlanned').checked;
+  const showTargets = document.getElementById('showTargets').checked;
+  const showTrails = document.getElementById('showTrails').checked;
+  const highlightId = parseInt(document.getElementById('highlight').value);
+  const N = DATA.teamSize;
+  const primaryStates = AGENT_STATES;
+  const tickIdx = tick;
+
+  if (showTargets && TASK_INFO) {
+    for (let a = 0; a < N; a++) {
+      const tid = TASK_INFO.curTask[a][tick];
+      if (tid === undefined || tid === -1) continue;
+      const wp = TASK_INFO.curWp[a][tick] || 0;
+      const info = TASK_INFO.taskInfo[tid];
+      if (!info || !info.locations[wp]) continue;
+      const [tr, tc] = info.locations[wp];
+      if (tc < cStart - 1 || tc > cEnd || tr < rStart - 1 || tr > rEnd) continue;  // off-screen cull
+      ctx.strokeStyle = agentColor(a, 0.8);
+      ctx.lineWidth = Math.max(1, Math.min(2, pc * 0.12));
+      const inset = pc >= 8 ? 2 : 0.5;  // не уходим в отрицательный размер на мелком зуме
+      ctx.strokeRect(w2sX(tc) + inset, w2sY(tr) + inset, pc - 2 * inset, pc - 2 * inset);
+    }
+  }
+
+  // Trails рисуем только когда клетка различима (pc>=5); на fit-зуме это
+  // невидимые штрихи, но 4000×50 сегментов зря жгли кадр. Off-screen агентов
+  // (без highlight) отсекаем с запасом: трейл ≤50 тиков ≈ ≤ ~17 клеток хода → margin 20.
+  if (showTrails && pc >= 5) {
+    for (let a = 0; a < N; a++) {
+      if (highlightId >= 0 && a !== highlightId) continue;
+      const st = primaryStates[a];
+      if (!st) continue;
+      const end = Math.min(tick, st.len - 1);
+      if (end < 0) continue;
+      if (highlightId < 0) {
+        const ac = st.col[end], ar = st.row[end];
+        if (ac < cStart - 20 || ac > cEnd + 20 || ar < rStart - 20 || ar > rEnd + 20) continue;
+      }
+      ctx.strokeStyle = agentColor(a, 0.7);
+      ctx.lineWidth = Math.max(3, pc * 0.15);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      const start = Math.max(0, tick - 50);
+      for (let t = start; t <= end; t++) {
+        const d = st.dir[t];
+        let vc = st.col[t], vr = st.row[t];
+        if (st.primCode[t] === 1) { const dd = DIR_DXDY[d], f = st.frac[t] / 255; vc += dd[0] * f; vr += dd[1] * f; }
+        const x = w2sX(vc + 0.5), y = w2sY(vr + 0.5);
+        if (t === start) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  for (let a = 0; a < N; a++) {
+    // Viewport cull: пропускаем агентов, чья клетка вне видимой области — иначе
+    // цикл обрабатывает все 4000 даже когда видно горстку (тормоз на зуме).
+    // Позицию читаем напрямую из typed-массива, чтобы не аллоцировать stateAt
+    // для off-screen агентов.
+    const raw = primaryStates[a];
+    if (!raw || tickIdx >= raw.len) continue;
+    const arow = raw.row[tickIdx], acol = raw.col[tickIdx];
+    if (acol < cStart - 1 || acol > cEnd || arow < rStart - 1 || arow > rEnd) continue;
+    if (highlightId >= 0 && a !== highlightId) {
+      const st = stateAt(a, tickIdx);
+      ctx.fillStyle = agentColor(a, 0.15);
+      if (pc < 7) {
+        ctx.fillRect(w2sX(st.visCol + 0.5) - 1, w2sY(st.visRow + 0.5) - 1, 2, 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(w2sX(st.visCol + 0.5), w2sY(st.visRow + 0.5), pc * 0.32, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+      continue;
+    }
+    const actual = stateAt(a, tickIdx);
+    const plAct = showPlanned ? plannedActionAt(a, tick) : null;
+    const color = agentColor(a);
+    if (showActual && actual) {
+      const cx = w2sX(actual.visCol + 0.5);
+      const cy = w2sY(actual.visRow + 0.5);
+      if (pc < 7) {
+        // LOD: на мелком зуме агент = заполненный квадратик — быстрее, чем
+        // arc+обводка+стрелка, и ВИДНЕЕ субпиксельного кружка; направление и
+        // подпись на таком масштабе всё равно не различимы.
+        const sz = Math.max(2, pc * 0.9);
+        ctx.fillStyle = color;
+        ctx.fillRect(cx - sz / 2, cy - sz / 2, sz, sz);
+        continue;
+      }
+      const radius = pc * 0.34;
+      ctx.fillStyle = agentColor(a);
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.strokeStyle = agentColorDark(a);
+      ctx.lineWidth = Math.max(1, pc * 0.05);
+      ctx.stroke();
+      const ang = actual.visAngle * Math.PI / 180;
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      const tipX = cx + dx * radius * 0.85;
+      const tipY = cy + dy * radius * 0.85;
+      const baseX = cx + dx * radius * 0.15;
+      const baseY = cy + dy * radius * 0.15;
+      const px = -dy, py = dx;
+      const wHalf = radius * 0.32;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      ctx.lineTo(baseX + px * wHalf, baseY + py * wHalf);
+      ctx.lineTo(baseX - px * wHalf, baseY - py * wHalf);
+      ctx.closePath();
+      ctx.fill();
+      if (pc >= 14) {
+        ctx.fillStyle = '#e8e8e8';
+        ctx.font = `bold ${Math.max(8, pc * 0.22)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(String(a), cx, cy + radius + 1);
+      }
+    }
+    if (plAct && actual) {
+      const predicted = predictAfter({row: actual.row, col: actual.col, dir: actual.dir}, plAct);
+      if (predicted && (predicted.row !== actual.row || predicted.col !== actual.col)) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1.5, pc * 0.06);
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.arc(w2sX(predicted.col + 0.5), w2sY(predicted.row + 0.5), pc * 0.24, 0, 2 * Math.PI);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (pc >= 18) {
+        ctx.fillStyle = (plAct === 'W') ? '#888' : '#e8e8e8';
+        ctx.font = `bold ${Math.max(8, pc * 0.24)}px monospace`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText(plAct, w2sX(actual.col + 1) - 3, w2sY(actual.row) + 2);
+      }
+    }
+  }
+
+  if (highlightId >= 0 && highlightId < N && TASK_INFO) {
+    const tid = TASK_INFO.curTask[highlightId][tick];
+    if (tid !== undefined && tid !== -1 && TASK_INFO.taskInfo[tid]) {
+      const info = TASK_INFO.taskInfo[tid];
+      const startWp = TASK_INFO.curWp[highlightId][tick] || 0;
+      const agentSt = stateAt(highlightId, tickIdx);
+      if (agentSt && info.locations.length > 0) {
+        const colorDark = agentColorDark(highlightId);
+        let px = w2sX(agentSt.visCol + 0.5);
+        let py = w2sY(agentSt.visRow + 0.5);
+        ctx.lineWidth = Math.max(2, pc * 0.08);
+        for (let wp = startWp; wp < info.locations.length; wp++) {
+          const [tr, tc] = info.locations[wp];
+          const nx = w2sX(tc + 0.5);
+          const ny = w2sY(tr + 0.5);
+          ctx.fillStyle = agentColor(highlightId, 0.35);
+          ctx.fillRect(w2sX(tc) + 1, w2sY(tr) + 1, pc - 2, pc - 2);
+          ctx.strokeStyle = colorDark;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(nx, ny);
+          ctx.stroke();
+          ctx.fillStyle = colorDark;
+          drawArrowHead(ctx, px, py, nx, ny, Math.max(6, pc * 0.25));
+          if (pc >= 16) {
+            ctx.fillStyle = '#f0f0f0';
+            ctx.strokeStyle = '#1f2126';
+            ctx.lineWidth = 2;
+            ctx.font = `bold ${Math.max(10, pc * 0.32)}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.strokeText(String(wp - startWp + 1), nx, ny);
+            ctx.fillText(String(wp - startWp + 1), nx, ny);
+          }
+          px = nx; py = ny;
+        }
+      }
+    }
+  }
+}
+
+
+// ============================================================================
+// Diagnostic metrics: per-tick кривые из out.json["metrics"][*]["series"]
+// (planner/scheduler/executor/environment/throughput — то, что пишет
+// src/motion_metrics.cpp под -DLORR_STATS). Рисуются на отдельном canvas с
+// вертикальным курсором текущего тика (синхронно с проигрыванием) + слои-оверлеи
+// поверх карты. Если поля metrics нет (submission-сборка) — панель скрыта.
+// ============================================================================
+let METRIC_SERIES = [];           // [{key, group, xs, ys, max, on, color}]
+let METRIC_VIEW = {lo: 0, hi: 0}; // видимый диапазон тиков (zoom по X)
+let METRIC_HOVER = null;          // тик под мышью (приоритетнее CUR_TICK для readout)
+
+const METRIC_PALETTE = [
+  '#89b4fa','#f38ba8','#a6e3a1','#fab387','#cba6f7','#94e2d5','#f9e2af','#74c7ec',
+  '#eba0ac','#b4befe','#f5c2e7','#89dceb','#f2cdcd','#c6a0f6','#8bd5ca','#ee99a0',
+];
+
+// Какие кривые включены по умолчанию (самые диагностичные «где/когда проседает»).
+const METRIC_DEFAULT_ON = /(executor\.series\.(agents_stuck|agents_in_delay|headguard_rewrites)|planner\.series\.(solve_ms|lns_sweeps|build_rejected)|scheduler\.series\.(free_tasks|solve_budget_remaining_us)|environment\.series\.agents_waiting|throughput\.series\.finished|predict\.series\.node_miss)$/;
+
+function isTickArray(name) { return /tick|timestep/i.test(name); }
+
+// Собирает все per-tick кривые из metrics.*.series. Каждая series-группа имеет
+// собственный массив tick (planner=boundary'и, executor=каждый тик и т.д.), к
+// нему привязываются остальные числовые массивы той же длины.
+function collectMetricSeries(metrics) {
+  const out = [];
+  if (!metrics || typeof metrics !== 'object') return out;
+  let colorIdx = 0;
+  for (const comp of Object.keys(metrics)) {
+    const node = metrics[comp];
+    if (!node || typeof node !== 'object') continue;
+    const ser = node.series;
+    if (!ser || typeof ser !== 'object') continue;
+    // X — массив tick этой группы.
+    let xs = null;
+    for (const k of Object.keys(ser)) {
+      if (isTickArray(k) && Array.isArray(ser[k])) { xs = ser[k]; break; }
+    }
+    if (!xs) continue;
+    for (const k of Object.keys(ser)) {
+      const arr = ser[k];
+      if (isTickArray(k) || !Array.isArray(arr) || arr.length !== xs.length) continue;
+      if (!arr.every(v => typeof v === 'number')) continue;
+      let mx = 0;
+      for (const v of arr) { const a = Math.abs(v); if (a > mx) mx = a; }
+      const key = `${comp}.series.${k}`;
+      out.push({
+        key, group: comp, label: k, xs, ys: arr, max: mx || 1,
+        on: METRIC_DEFAULT_ON.test(key), color: METRIC_PALETTE[colorIdx++ % METRIC_PALETTE.length],
+      });
+    }
+  }
+  return out;
+}
+
+// Бинарный поиск ближайшего индекса в (возрастающем) массиве xs к значению t.
+function nearestIdx(xs, t) {
+  if (!xs.length) return -1;
+  let lo = 0, hi = xs.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (xs[mid] < t) lo = mid + 1; else hi = mid;
+  }
+  if (lo > 0 && Math.abs(xs[lo - 1] - t) <= Math.abs(xs[lo] - t)) return lo - 1;
+  return lo;
+}
+
+function buildMetricLegend() {
+  const box = document.getElementById('metricLegend');
+  box.innerHTML = '';
+  const groups = {};
+  METRIC_SERIES.forEach((s, i) => { (groups[s.group] = groups[s.group] || []).push(i); });
+  for (const g of Object.keys(groups)) {
+    const h = document.createElement('div');
+    h.className = 'grp';
+    h.textContent = g;
+    box.appendChild(h);
+    for (const i of groups[g]) {
+      const s = METRIC_SERIES[i];
+      const row = document.createElement('div');
+      row.className = 'mser' + (s.on ? '' : ' off');
+      row.innerHTML = `<span class="sw" style="background:${s.color}"></span>` +
+                      `<span class="nm" title="${s.key}">${s.label}</span>` +
+                      `<span class="val" id="mval${i}"></span>`;
+      row.addEventListener('click', () => {
+        s.on = !s.on;
+        row.classList.toggle('off', !s.on);
+        drawMetricsChart();
+      });
+      box.appendChild(row);
+    }
+  }
+}
+
+function drawMetricsChart() {
+  const cv = document.getElementById('metricsChart');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#11111b';
+  ctx.fillRect(0, 0, W, H);
+  const padL = 8, padR = 8, padT = 8, padB = 18;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  if (!METRIC_SERIES.length || MAKESPAN <= 0) {
+    ctx.fillStyle = '#6c7086';
+    ctx.font = '13px sans-serif';
+    ctx.fillText('Нет metrics.*.series в этом out.json (submission-сборка без LORR_STATS?).', padL + 6, padT + 20);
+    return;
+  }
+  const lo = METRIC_VIEW.lo, hi = METRIC_VIEW.hi > METRIC_VIEW.lo ? METRIC_VIEW.hi : MAKESPAN;
+  const span = Math.max(1, hi - lo);
+  const x2px = t => padL + (t - lo) / span * cw;
+  const norm = document.getElementById('mNorm').checked;
+  // Сетка + ось X.
+  ctx.strokeStyle = '#1e1e2e';
+  ctx.lineWidth = 1;
+  ctx.fillStyle = '#6c7086';
+  ctx.font = '10px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  for (let g = 0; g <= 4; g++) {
+    const t = lo + span * g / 4;
+    const x = x2px(t);
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ch); ctx.stroke();
+    ctx.fillText(String(Math.round(t)), x, padT + ch + 3);
+  }
+  // Кривые (downsample к ширине пикселей: одна точка на x-пиксель, max в корзине).
+  // normalize ON → каждая кривая к СВОЕМУ max (0..1, сравнение ФОРМ кривых разного
+  // масштаба); OFF → общий линейный масштаб по max всех видимых (сравнение реальных
+  // магнитуд между кривыми).
+  let globalMax = 1;
+  if (!norm) {
+    for (const gs of METRIC_SERIES) {
+      if (gs.on && gs.max > globalMax) globalMax = gs.max;
+    }
+  }
+  for (const s of METRIC_SERIES) {
+    if (!s.on) continue;
+    const scale = norm ? (1 / s.max) : (1 / globalMax);
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    let started = false, lastPx = -1, colMax = -Infinity, colX = 0;
+    const flush = () => {
+      if (colMax === -Infinity) return;
+      const y = padT + ch - Math.max(0, Math.min(1, colMax * scale)) * ch;
+      if (!started) { ctx.moveTo(colX, y); started = true; } else { ctx.lineTo(colX, y); }
+    };
+    for (let i = 0; i < s.xs.length; i++) {
+      const t = s.xs[i];
+      if (t < lo || t > hi) continue;
+      const px = Math.round(x2px(t));
+      if (px !== lastPx) { flush(); lastPx = px; colMax = s.ys[i]; colX = px; }
+      else if (s.ys[i] > colMax) { colMax = s.ys[i]; }
+    }
+    flush();
+    ctx.stroke();
+  }
+  // Курсор текущего тика (синхронно с проигрыванием) + hover.
+  const drawCursor = (t, col) => {
+    if (t < lo || t > hi) return;
+    const x = x2px(t);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ch); ctx.stroke();
+    ctx.setLineDash([]);
+  };
+  drawCursor(CUR_TICK, '#f9e2af');
+  if (METRIC_HOVER != null) drawCursor(METRIC_HOVER, '#6c7086');
+  // Readout в легенде: значение каждой кривой на курсоре (hover приоритетнее тика).
+  const at = METRIC_HOVER != null ? METRIC_HOVER : CUR_TICK;
+  METRIC_SERIES.forEach((s, i) => {
+    const el = document.getElementById('mval' + i);
+    if (!el) return;
+    const idx = nearestIdx(s.xs, at);
+    el.textContent = idx >= 0 ? fmtMetric(s.ys[idx]) : '';
+  });
+}
+
+function fmtMetric(v) {
+  if (v === Math.round(v)) return String(v);
+  if (Math.abs(v) >= 1000) return v.toFixed(0);
+  if (Math.abs(v) >= 1) return v.toFixed(2);
+  return v.toFixed(4);
+}
+
+// blue (sparse) → red (jam) для congestion-плотности.
+function congestionColor(t) {
+  t = Math.max(0, Math.min(1, t));
+  const r = Math.round(50 + 205 * t);
+  const g = Math.round(90 + 60 * (1 - Math.abs(t - 0.5) * 2));
+  const b = Math.round(230 * (1 - t) + 20);
+  return `rgba(${r},${g},${b},${0.28 + 0.5 * t})`;
+}
+
+// Слои поверх карты на текущем тике (из позиций AGENT_STATES). Рисуются ПОД
+// агентами. Все три независимо включаются тогглами ovCongestion/ovWait/ovStuck.
+function drawMapOverlays(ctx, tick, pc, cStart, cEnd, rStart, rEnd) {
+  if (!DATA || !AGENT_STATES.length || !MAP) return;
+  const N = DATA.teamSize;
+  const wantCong = document.getElementById('ovCongestion').checked;
+  const wantWait = document.getElementById('ovWait').checked;
+  const wantStuck = document.getElementById('ovStuck').checked;
+  if (!wantCong && !wantWait && !wantStuck) return;
+  const KW = MAP.w;
+  if (wantCong || wantWait) {
+    const dens = new Map(), waitm = new Map();
+    let maxD = 1;
+    for (let a = 0; a < N; a++) {
+      const st = AGENT_STATES[a];
+      if (!st || tick >= st.len) continue;
+      const k = st.row[tick] * KW + st.col[tick];
+      if (wantCong) { const v = (dens.get(k) || 0) + 1; dens.set(k, v); if (v > maxD) maxD = v; }
+      if (wantWait && st.actCode[tick] === 0) { waitm.set(k, (waitm.get(k) || 0) + 1); }
+    }
+    for (let r = rStart; r < rEnd; r++) {
+      for (let c = cStart; c < cEnd; c++) {
+        if (MAP.walls[r][c]) continue;
+        const k = r * KW + c;
+        if (wantCong) {
+          const v = dens.get(k);
+          // maxD===1 → на этом тике заторов нет (нигде ≥2 агентов в клетке) → синий
+          // край шкалы (0), а не красный. Иначе одиночные агенты красились бы как «jam».
+          if (v) { ctx.fillStyle = congestionColor(maxD > 1 ? v / maxD : 0); ctx.fillRect(w2sX(c), w2sY(r), pc + 0.5, pc + 0.5); }
+        }
+        if (wantWait) {
+          const v = waitm.get(k);
+          if (v) { ctx.fillStyle = `rgba(249,226,175,${Math.min(0.7, 0.28 + 0.18 * v)})`; ctx.fillRect(w2sX(c), w2sY(r), pc + 0.5, pc + 0.5); }
+        }
+      }
+    }
+  }
+  if (wantStuck) {
+    const win = Math.max(2, parseInt(document.getElementById('stuckWin').value) || 30);
+    const back = Math.max(0, tick - win);
+    ctx.lineWidth = Math.max(1.5, pc * 0.12);
+    ctx.strokeStyle = '#f38ba8';
+    for (let a = 0; a < N; a++) {
+      const st = AGENT_STATES[a];
+      if (!st || tick >= st.len || back >= st.len) continue;
+      if (st.row[tick] === st.row[back] && st.col[tick] === st.col[back]) {
+        const s = stateAt(a, tick);
+        ctx.beginPath();
+        ctx.arc(w2sX(s.visCol + 0.5), w2sY(s.visRow + 0.5), pc * 0.44, 0, 2 * Math.PI);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function updateUI() {
+  document.getElementById('tickLabel').textContent = `${CUR_TICK}/${MAKESPAN}`;
+  document.getElementById('slider').value = CUR_TICK;
+  render();
+  drawMetricsChart();
+}
+
+function play() {
+  if (PLAYING) {
+    PLAYING = false;
+    if (PLAY_TIMER) clearInterval(PLAY_TIMER);
+    document.getElementById('playBtn').textContent = '▶';
+    return;
+  }
+  PLAYING = true;
+  document.getElementById('playBtn').textContent = '⏸';
+  const speed = parseInt(document.getElementById('speed').value);
+  PLAY_TIMER = setInterval(() => {
+    if (CUR_TICK >= MAKESPAN) { play(); return; }
+    CUR_TICK++;
+    updateUI();
+  }, Math.max(5, 1000 / speed));
+}
+
+function inferActionCost() {
+  // Точный источник: agentMaxCounter (== action_cost = primitive duration в ticks).
+  if (DATA.agentMaxCounter && DATA.agentMaxCounter > 0) return DATA.agentMaxCounter;
+  // Fallback: GCD не-W длительностей (исключая короткие partial primitive в начале segment).
+  const samples = [];
+  for (let a = 0; a < Math.min(DATA.teamSize, 20); a++) {
+    const segs = parseRLE(DATA.actualPaths && DATA.actualPaths[a]);
+    for (const s of segs) for (const [act, d] of s.actions) {
+      if (act !== 'W' && d > 0) samples.push(d);
+    }
+  }
+  if (samples.length === 0) return 10;
+  // Take most common large value (modal); fallback to max.
+  samples.sort((a, b) => b - a);
+  return samples[0] >= 10 ? 10 : samples[0];
+}
+
+function autoCellSize(mapW, mapH) {
+  // Target canvas size ~900px. Cell px range depends on map size:
+  //   tiny maps (<=8): cell up to 80 — чтобы агенты не были крошечными,
+  //   normal maps: cell до 50.
+  const targetMax = 900;
+  const maxCell = (Math.max(mapW, mapH) <= 8) ? 80 : 40;
+  let cell = Math.floor(Math.min(targetMax / mapW, targetMax / mapH));
+  cell = Math.max(4, Math.min(maxCell, cell));
+  return cell;
+}
+
+function reload() {
+  try {
+    if (!MAP) { setStatus('Map not loaded yet.'); return; }
+    if (!DATA) { setStatus('JSON not loaded yet (map ok).'); return; }
+    if (!DATA.start || !DATA.actualPaths) {
+      const looksLikeInput = DATA.mapFile || DATA.agentFile || DATA.taskFile;
+      const hint = looksLikeInput
+        ? ' — похоже на ВХОДНОЙ сценарий (example_problems/…). Грузи ВЫХОД прогона: logs/out/out_*.json'
+        : '';
+      throw new Error(`JSON missing fields: start=${!!DATA.start} actualPaths=${!!DATA.actualPaths}${hint}`);
+    }
+    ACTION_COST = inferActionCost();
+    MAKESPAN = DATA.makespan;
+    fitView();
+
+    // Guard: per-agent состояние теперь в колоночных typed-массивах (~8 B на
+    // (agent×tick) для actual + 1 B для planned vs ~110 B на JS-объект раньше),
+    // поэтому orz (4000×10000 = 40M ≈ 360 MB) грузится штатно. Блокируем лишь
+    // экстремальные прогоны, где массивы превысят байтовый бюджет (тогда — downsample).
+    const estStates = DATA.teamSize * MAKESPAN;
+    const bytesPerState = 8 + (DATA.plannerPaths ? 1 : 0);
+    const estBytes = estStates * bytesPerState;
+    const MAX_BYTES = 1.6e9;
+    if (estBytes > MAX_BYTES) {
+      const gb = (estBytes / 1e9).toFixed(1);
+      const keep = Math.max(100, Math.floor(DATA.teamSize * (MAX_BYTES / estBytes) * 0.9));
+      setStatus(`⚠ Прогон слишком большой даже для компактного режима: ${DATA.teamSize} агентов × ${MAKESPAN} тиков ≈ ${gb} GB typed-памяти.\n\nПрорядь агентов и загрузи РЕЗУЛЬТАТ:\n  python3 scripts/downsample_run.py <этот.json> out_ds.json --keep ${keep}\n\nheatmap-паттерн сохранится (страйд-выборка пространственно равномерна).`, true);
+      DATA = null;
+      return;
+    }
+
+    // Тяжёлый билд (до десятков млн состояний) синхронный — откладываем на
+    // следующий тик, чтобы статус «Building…» успел отрисоваться до фриза вкладки.
+    setStatus(`Building ${DATA.teamSize} agents × ${MAKESPAN} ticks (~${(estBytes / 1e6).toFixed(0)} MB)…`);
+    setTimeout(buildStatesAndRender, 0);
+  } catch (e) {
+    setStatus(`ERROR in reload: ${e.message}\n${e.stack || ''}`, true);
+  }
+}
+
+// Тяжёлая фаза reload(): строит компактные стримы всех агентов и заполняет
+// task/heatmap/metrics-структуры. Вынесена отдельно и вызывается через
+// setTimeout, чтобы статус «Building…» успел показаться. MAP/DATA/MAKESPAN/
+// ACTION_COST — глобалы, уже выставленные в reload().
+function buildStatesAndRender() {
+  try {
+    if (!MAP || !DATA) return;
+    AGENT_STATES = new Array(DATA.teamSize);
+    PLANNED_STATES = new Array(DATA.teamSize);
+    AGG_HEATMAP = null;  // инвалидируем агрегат — пересчитается лениво при показе
+    for (let a = 0; a < DATA.teamSize; a++) {
+      const start = DATA.start[a];
+      const startState = {
+        row: parseInt(start[0]),
+        col: parseInt(start[1]),
+        dir: parseDir(start[2]),
+      };
+      AGENT_STATES[a] = buildActualStream(parseRLE(DATA.actualPaths[a]), startState, MAKESPAN, ACTION_COST);
+      PLANNED_STATES[a] = (DATA.plannerPaths && DATA.plannerPaths[a])
+        ? buildActionStream(parseRLE(DATA.plannerPaths[a]), MAKESPAN)
+        : null;
+    }
+    TASK_INFO = buildTaskState(DATA);
+    // Movement-heatmap встроена в out.json под "movementHeatmap" (дописывается
+    // append_movement_heatmap при LORR_EPIBTX_STUCK_DUMP). Нет поля → нет оверлея.
+    if (DATA.movementHeatmap && DATA.movementHeatmap.frames) {
+      loadHeatmap(DATA.movementHeatmap);
+    } else {
+      HEATMAP = null;
+    }
+    // Per-tick «Heatmap» требует поля movementHeatmap (LORR_EPIBTX_STUCK_DUMP).
+    // Нет данных → гасим чекбокс, чтобы не был тихим no-op (агрегатный heatmap
+    // считается из путей и доступен всегда).
+    const hmChk = document.getElementById('showHeatmap');
+    hmChk.disabled = !(HEATMAP && HEATMAP.frames.length);
+    if (hmChk.disabled) hmChk.checked = false;
+    // Диагностические per-tick кривые (metrics.*.series). Feature-detect: на
+    // submission-сборке (без LORR_STATS) поля нет → панель скрыта.
+    METRIC_SERIES = collectMetricSeries(DATA.metrics);
+    METRIC_VIEW = {lo: 0, hi: MAKESPAN};
+    METRIC_HOVER = null;
+    const mp = document.getElementById('metricsPanel');
+    if (METRIC_SERIES.length) {
+      mp.classList.remove('hidden');
+      buildMetricLegend();
+    } else {
+      mp.classList.add('hidden');
+    }
+    CUR_TICK = 0;
+    document.getElementById('slider').max = MAKESPAN;
+    document.getElementById('slider').value = 0;
+    document.getElementById('slider').disabled = false;
+    document.getElementById('playBtn').disabled = false;
+    document.getElementById('prevBtn').disabled = false;
+    document.getElementById('nextBtn').disabled = false;
+    document.getElementById('highlight').max = DATA.teamSize - 1;
+    const hmInfo = HEATMAP ? `, heatmap=${HEATMAP.frames.length} frames (✓ нажми «Heatmap»)` : '';
+    const mInfo = METRIC_SERIES.length ? `\n📊 Диагностика по тикам: ${METRIC_SERIES.length} серий — панель ВНИЗУ страницы (прокрути вниз ↓).` : '';
+    setStatus(`Loaded: map ${MAP.w}x${MAP.h}, agents=${DATA.teamSize}, makespan=${MAKESPAN}, action_cost=${ACTION_COST}, tasks=${(DATA.tasks||[]).length}, events=${(DATA.events||[]).length}${hmInfo}${mInfo}`);
+    updateUI();
+  } catch (e) {
+    setStatus(`ERROR in build: ${e.message}\n${e.stack || ''}`, true);
+  }
+}
+
+document.getElementById('mapFile').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  setStatus(`Reading map: ${f.name} (${f.size} bytes)...`);
+  const r = new FileReader();
+  r.onerror = () => setStatus(`Map read error: ${r.error}`, true);
+  r.onload = () => {
+    try { MAP = parseMap(r.result); setStatus(`Map parsed: ${MAP.w}x${MAP.h}.`); reload(); }
+    catch (e) { setStatus(`Map parse error: ${e.message}`, true); }
+  };
+  r.readAsText(f);
+});
+
+document.getElementById('jsonFile').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  setStatus(`Reading JSON: ${f.name} (${f.size} bytes)...`);
+  const r = new FileReader();
+  r.onerror = () => setStatus(`JSON read error: ${r.error}`, true);
+  r.onload = () => {
+    try {
+      DATA = JSON.parse(r.result);
+      setStatus(`JSON parsed: teamSize=${DATA.teamSize}, makespan=${DATA.makespan}.`);
+      reload();
+    } catch (e) {
+      setStatus(`JSON parse error: ${e.message}`, true);
+    }
+  };
+  r.readAsText(f);
+});
+
+document.getElementById('slider').addEventListener('input', e => { CUR_TICK = parseInt(e.target.value); updateUI(); });
+document.getElementById('playBtn').addEventListener('click', play);
+document.getElementById('prevBtn').addEventListener('click', () => { if (CUR_TICK > 0) { CUR_TICK--; updateUI(); } });
+document.getElementById('nextBtn').addEventListener('click', () => { if (CUR_TICK < MAKESPAN) { CUR_TICK++; updateUI(); } });
+for (const id of ['showActual','showPlanned','showTargets','showTrails','showHeatmap','showAggHeat','aggMetric','showHmValues','hmAlpha','highlight',
+                  'ovCongestion','ovWait','ovStuck','stuckWin']) {
+  document.getElementById(id).addEventListener('change', render);
+  document.getElementById(id).addEventListener('input', render);
+}
+
+// Metrics-панель: кнопки и интеракция с графиком.
+document.getElementById('mAll').addEventListener('click', () => {
+  METRIC_SERIES.forEach(s => s.on = true); buildMetricLegend(); drawMetricsChart();
+});
+document.getElementById('mNone').addEventListener('click', () => {
+  METRIC_SERIES.forEach(s => s.on = false); buildMetricLegend(); drawMetricsChart();
+});
+document.getElementById('mNorm').addEventListener('change', drawMetricsChart);
+document.getElementById('mReset').addEventListener('click', () => {
+  METRIC_VIEW = {lo: 0, hi: MAKESPAN}; drawMetricsChart();
+});
+(function setupMetricsChart() {
+  const cv = document.getElementById('metricsChart');
+  const padL = 8, padR = 8;
+  const pxToTick = clientX => {
+    const rect = cv.getBoundingClientRect();
+    const x = (clientX - rect.left) * (cv.width / rect.width);
+    const cw = cv.width - padL - padR;
+    const hi = METRIC_VIEW.hi > METRIC_VIEW.lo ? METRIC_VIEW.hi : MAKESPAN;
+    return METRIC_VIEW.lo + Math.max(0, Math.min(1, (x - padL) / cw)) * (hi - METRIC_VIEW.lo);
+  };
+  cv.addEventListener('mousemove', e => { METRIC_HOVER = Math.round(pxToTick(e.clientX)); drawMetricsChart(); });
+  cv.addEventListener('mouseleave', () => { METRIC_HOVER = null; drawMetricsChart(); });
+  // Клик — перейти к тику (двигает проигрывание-курсор).
+  cv.addEventListener('click', e => {
+    if (MAKESPAN <= 0) return;
+    CUR_TICK = Math.max(0, Math.min(MAKESPAN, Math.round(pxToTick(e.clientX))));
+    updateUI();
+  });
+  // Колесо — zoom по X вокруг курсора мыши.
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (MAKESPAN <= 0) return;
+    const hi = METRIC_VIEW.hi > METRIC_VIEW.lo ? METRIC_VIEW.hi : MAKESPAN;
+    const lo = METRIC_VIEW.lo;
+    const focus = pxToTick(e.clientX);
+    const factor = e.deltaY < 0 ? 0.8 : 1.25;
+    let nlo = focus - (focus - lo) * factor;
+    let nhi = focus + (hi - focus) * factor;
+    nlo = Math.max(0, nlo); nhi = Math.min(MAKESPAN, nhi);
+    if (nhi - nlo >= 5) { METRIC_VIEW = {lo: nlo, hi: nhi}; drawMetricsChart(); }
+  }, {passive: false});
+})();
+document.getElementById('zoomIn').addEventListener('click', () => { zoomAt(CANVAS_W/2, CANVAS_H/2, 1.25); render(); });
+document.getElementById('zoomOut').addEventListener('click', () => { zoomAt(CANVAS_W/2, CANVAS_H/2, 0.8); render(); });
+document.getElementById('zoomFit').addEventListener('click', () => { fitView(); render(); });
+
+function setupCanvasHandlers(canvasId) {
+  const cv = document.getElementById(canvasId);
+  // Wheel zoom (at mouse pos).
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = cv.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (cv.width / rect.width);
+    const y = (e.clientY - rect.top) * (cv.height / rect.height);
+    const factor = e.deltaY < 0 ? 1.12 : 1/1.12;
+    zoomAt(x, y, factor);
+    render();
+  }, {passive: false});
+  // Drag pan.
+  cv.addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    DRAG = {startX: e.clientX, startY: e.clientY, origOX: VIEW.originX, origOY: VIEW.originY, moved: false};
+  });
+  // Click select — fired только если без drag motion.
+  cv.addEventListener('click', e => {
+    if (DRAG && DRAG.moved) return;
+    if (!DATA || !MAP || !AGENT_STATES.length) return;
+    const rect = cv.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (cv.width / rect.width);
+    const y = (e.clientY - rect.top) * (cv.height / rect.height);
+    const col = s2wCol(x);
+    const row = s2wRow(y);
+    let best = -1, bestDist = 0.6;
+    for (let a = 0; a < DATA.teamSize; a++) {
+      const st = stateAt(a, CUR_TICK);
+      if (!st) continue;
+      const dx = st.visCol + 0.5 - col;
+      const dy = st.visRow + 0.5 - row;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < bestDist) { bestDist = d; best = a; }
+    }
+    document.getElementById('highlight').value = best;
+    render();
+  });
+}
+setupCanvasHandlers('canvas');
+setupCanvasHandlers('canvasHeat');
+
+// Global mousemove/up (handles drag across canvases).
+window.addEventListener('mousemove', e => {
+  if (!DRAG) return;
+  const dx = e.clientX - DRAG.startX;
+  const dy = e.clientY - DRAG.startY;
+  if (Math.abs(dx) > 2 || Math.abs(dy) > 2) DRAG.moved = true;
+  VIEW.originX = DRAG.origOX + dx;
+  VIEW.originY = DRAG.origOY + dy;
+  render();
+});
+window.addEventListener('mouseup', () => { DRAG = null; });
+
+// PAN_KEYS = ключи которые мы перехватываем как pan.
+const PAN_KEYS = new Set(['w','a','s','d','ц','ф','ы','в']);
+let PAN_HOLD_START = 0;
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); play(); return; }
+  if (e.code === 'ArrowLeft' && CUR_TICK > 0) { CUR_TICK--; updateUI(); return; }
+  if (e.code === 'ArrowRight' && CUR_TICK < MAKESPAN) { CUR_TICK++; updateUI(); return; }
+  const k = e.key.toLowerCase();
+  if (PAN_KEYS.has(k)) {
+    e.preventDefault();
+    KEYS.add(k);
+  }
+});
+document.addEventListener('keyup', e => {
+  const k = e.key.toLowerCase();
+  KEYS.delete(k);
+  if (KEYS.size === 0) PAN_HOLD_START = 0;
+});
+function panLoop() {
+  if (KEYS.size > 0) {
+    if (!PAN_HOLD_START) PAN_HOLD_START = performance.now();
+    const held = (performance.now() - PAN_HOLD_START) / 1000;
+    // Acceleration: from 4 px/frame → up to 24 px/frame after 1.5s hold.
+    const base = 6;
+    const accel = Math.min(4, 1 + held * 2);
+    const step = base * accel;
+    let dx = 0, dy = 0;
+    if (KEYS.has('w') || KEYS.has('ц')) dy += step;
+    if (KEYS.has('s') || KEYS.has('ы')) dy -= step;
+    if (KEYS.has('a') || KEYS.has('ф')) dx += step;
+    if (KEYS.has('d') || KEYS.has('в')) dx -= step;
+    if (dx !== 0 || dy !== 0) {
+      VIEW.originX += dx;
+      VIEW.originY += dy;
+      render();
+    }
+  } else {
+    PAN_HOLD_START = 0;
+  }
+  requestAnimationFrame(panLoop);
+}
+requestAnimationFrame(panLoop);
+
+// Авто-загрузка при сервинге: viewer.html?out=<url>&map=<url> сам стянет map+json
+// (fetch) и вызовет reload(). Удобно для серверного просмотра и проверки
+// (serve_viewer.py + open .../viewer.html?out=out.json&map=x.map). На file://
+// без сервера fetch обычно заблокирован — тогда просто игнорируем и ждём ручной
+// загрузки через input'ы.
+async function loadFromUrls(outUrl, mapUrl) {
+  try {
+    if (mapUrl) {
+      setStatus(`Fetching map: ${mapUrl} ...`);
+      const mapTxt = await (await fetch(mapUrl)).text();
+      MAP = parseMap(mapTxt);
+    }
+    if (outUrl) {
+      setStatus(`Fetching out.json: ${outUrl} ...`);
+      DATA = await (await fetch(outUrl)).json();
+    }
+    reload();
+  } catch (e) {
+    setStatus(`Auto-load error: ${e.message} (на file:// fetch заблокирован — грузи через input'ы)`, true);
+  }
+}
+window.loadFromUrls = loadFromUrls;
+
+render();
+setStatus('Ready. Pick a .map file, then a .json file from out/ folder.');
+(function autoLoad() {
+  const p = new URLSearchParams(location.search);
+  const out = p.get('out'), map = p.get('map');
+  if (out || map) loadFromUrls(out, map);
+})();
+</script>
+
+</body>
+</html>

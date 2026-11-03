@@ -1,0 +1,30 @@
+// room-64-64-16 — rooms joined by width-1 doorways; clutch = corner betweenness.
+// Combined track: the semaphore stack (zone roles + room-5 goal gate cap 8 +
+//   bridge crossing-ticket cap 8 + corner region {0,1} occupancy cap 24 from
+//   tick 3000 — LIVE again since the system_timestep clock fix) + 0.55N
+//   activation cap; X-parking OFF (zone_xcap=0).
+// Scheduling track (stock planner, no semaphores): zone roles + X-park 33 +
+//   0.60N cap.
+// 2026-07-02: receding-horizon PIBT ensemble baked (K=8, H=12, diverse modes)
+//   — short32 doorpen~750 -> +doorsem/adapt (auto, SHORT regime, in code) ->
+//   +ens ~810 (+22% over 663 base); room-B cap-dead band ~1071 -> ens 1166 (+9%).
+//   DOORPEN/door-sem auto-arm per trip-regime in plan_impl (SHORT on, LONG off).
+{
+  "LORR_ZONE_G": 1,
+  "LORR_ZONE_XCAP": 0,
+  "LORR_XSEM_N": 8,
+  "LORR_ROOMSEM": "5:8",
+  "LORR_SEM": "0+1:24",
+  "LORR_SEM_TICK": 3000,
+  "LORR_ACTIVE_CAP": { "frac": 0.55 },
+  "LORR_SMALL_ENSK": 8,
+  "LORR_SMALL_ENSH": 12,
+  "LORR_SMALL_ENSMODE": 1,
+
+  "track_overrides": {
+    "sched": {
+      "LORR_ZONE_XCAP": 33,
+      "LORR_ACTIVE_CAP": { "frac": 0.60 }
+    }
+  }
+}

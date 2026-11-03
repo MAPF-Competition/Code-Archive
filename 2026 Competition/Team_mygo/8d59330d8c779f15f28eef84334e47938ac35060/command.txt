@@ -1,0 +1,1 @@
+ls output && ts=$(date +%Y%m%d_%H%M) && out_dir="output/room_experiment_${ts}" && mkdir -p "$out_dir" && ./build/lifelong --inputFile ./example_problems/room.domain/room-example_150.json -o "$out_dir/room-example_150.json"

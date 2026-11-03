@@ -1,0 +1,469 @@
+# Planner baselines — mode (STEP/SYNC_STEP/TICK/DEFAULT) × depth
+
+Методология, шум и расшифровка «CONFIG» — [`../baselines.md`](../baselines.md). Пути в `code`-спанах — от корня репо.
+
+Состав: кампании mode × planner-family на малых картах, deep-dive TICK и adaptive-TICK,
+STEP vs SYNC_STEP на fulfill (+ E1/E2 root-cause), depth-свипы EPIBTX/EPIBTX_LNS.
+
+## Кампания mode × EPIBTX-family (без LNS) — simple/tunel/dense (2026-06-22)
+Верификация: все режимы × семейство, проверка по логам (вызовы/дедлайн/простой). Single-run,
+p16×t1, 10k, реальный delay, depth=3, PULL_JSON=0. Полный разбор —
+[`loop_ideas/planner_mode_campaign/results.md`](../../../loop_ideas/planner_mode_campaign/results.md),
+парсер `scripts/parse_planner_sweep.py`. **ALL Σ29 finished**:
+
+| planner | DEFAULT | STEP | SYNC_STEP | TICK | bad_exit |
+|---|---:|---:|---:|---:|---|
+| **EPIBTX** (op_inherit=1) | 40723 | 57014 | **59878** | 51857 | 0 |
+| EPIBTX (op_inherit=0) | 40551 | 56468 | 58798 | 48399 | 0 |
+| MSEPIBTX | 40051 | 37860 | 40743 | 22961 | 0 |
+| EPIBTX_TICK | 33559 | 40521 | 46035 | 36016 | 0 |
+| MSEPIBTX_TICK | 39301 | 32795 | 41685 | 24436 | **1 (SIGSEGV simple-7·TICK)** |
+| **EPIBTX_LNS** (op_inherit=1) | 51147 | 68225 | **72285** 🏆 | 64578 | 0 |
+
+EPIBTX_LNS vs EPIBTX (op_inherit=1): DEFAULT +25.6%, STEP +19.7%, SYNC_STEP +20.7%, TICK +24.5% —
+**LNS поднимает каждый режим.** Полный ранг: **SYNC_STEP (72285) > STEP (68225) > TICK (64578) >
+DEFAULT (51147)**; SYNC_STEP = глобальный максимум. **SYNC_STEP — лучший режим у ВСЕХ 5 планеров**
+(TICK худший только у MSEPIBTX-семейства; у EPIBTX-семейства худший DEFAULT). Дедлайн: SYNC_STEP/STEP/
+TICK budget_viol≈0; DEFAULT имеет ~979ms solve-floor → вылезает на бюджетах <1s (rand-A 250→979=3.9×,
+планер крутится || executor'у с окном ~1s). EPIBTX_LNS·TICK НЕ падает (в отличие от MSEPIBTX_TICK·TICK).
+Для строгого дедлайна → SYNC_STEP.
+
+**Выводы:** (1) лучший инструмент = **EPIBTX·SYNC_STEP·op_inherit=1 = 59878**; EPIBTX ≫ MSEPIBTX
+(+47%) на мелких. (2) Для EPIBTX предиктивные режимы (SYNC_STEP/STEP) дают +45% к DEFAULT;
+TICK — худший везде. (3) op_inherit помогает только EPIBTX-цепочке (не MSEPIBTX), max на
+TICK +7%. (4) Дедлайн: EPIBTX budget_viol=0; MSEPIBTX переполняет (solve 2.3–3.0 s vs
+rand-A 250 ms). (5) Краш MSEPIBTX·STEP исправлен (`84a936b2`); найден новый MSEPIBTX_TICK·TICK
+SIGSEGV (follow-up задача). STEP(N)-свип: N=action_cost ≈ оптимум, N>1 только вредит.
+
+### Deep-dive «почему TICK < SYNC_STEP»: commitment, не частота (2026-06-22)
+Полный разбор — [`solution/readme/planners/planner_mode_deep_dive.md`](planner_mode_deep_dive.md).
+Контр-эксперимент period-ladder (EPIBTX, op_inherit=1, Σ29; данные
+`bench_results/epibtx_step_period_20260622/` + `epibtx_modes_inherit_20260622/`):
+
+| режим | simple | tunel | dense | **Σ29** |
+|---|---:|---:|---:|---:|
+| SYNC_STEP·N=1 (каждый тик) | 1089 | 4451 | 45787 | **51327** |
+| **SYNC_STEP·N=action_cost** (commit, default) | 976 | 4752 | **54150** | **59878** |
+| **TICK** (каждый тик) | 1085 | 4491 | 46281 | **51857** |
+
+**`TICK ≡ SYNC_STEP(period=1)`** (51857≈51327) → дело **не в частоте**, а в
+commitment'е многотактового горизонта: `SYNC_STEP(period=action_cost)`=+17% над
+period=1. На dense commitment решает (+18%), на крошечной simple (3×3, до 89%
+занятости — НЕ «разрежено», а гипер-плотно) ПЕРЕВОРОТ из-за размера карты (TICK
+лучший). Механизм TICK-дефицита = **rotation-thrashing**: trace-run
+`bench_results/epibtx_planner_mode_trace_20260622/` (tunnel-12 + rand-A, ac=5):
+
+| scenario | TICK | SYNC_STEP | rot_overhead T/S | rot/fwd (сырьё) T/S |
+|---|---:|---:|---:|---:|
+| rand-A | 11745 | 12934 (+10.1%) | 0.861 / 0.707 | 0.88 / 0.73 |
+| tunnel-12 | 496 | 513 (+3.4%) | 0.928 / 0.872 | 0.93 / 0.89 |
+
+TICK ждёт меньше (wait 0.165<0.191) но крутится больше (меньше forward) → меньше
+финишей. Новый инструмент `LORR_MICRO_AGENT_TRACE` (буферизованный per-agent json,
+без I/O в горячем цикле; default OFF).
+
+### Улучшение TICK: adaptive whole-fleet commitment → +14.5% ≈ SYNC (2026-06-22)
+Кампания `loop_ideas/tick_improve/` (iter1-5). Флаги (default-off у флагмана STEP):
+`LORR_TICK_ADAPTIVE_COMMIT=1` — в TICK-режиме коммитим joint-план как SYNC
+(re-solve всего флота на primitive boundary, между — GO по staged), `STALE_FLUSH`
+default-on под ним. Within-run на EPIBTX, simple+tunel+dense, 10k, p16×t1:
+
+| режим | simple | tunel | dense | **Σ29** | vs plain TICK |
+|---|---:|---:|---:|---:|---:|
+| plain TICK | 1085 | 4469 | 45771 | 51325 | — |
+| commit-TICK (boundary) | 998 | 4312 | 49935 | 55245 | +6.5% |
+| **commit-TICK + STALE_FLUSH** | 994 | 4784 | 53621 | **59399** | **+14.5%** |
+| SYNC_STEP (same-build ref) | ~1004 | ~4790 | ~54256 | **~60049** | +15.8% |
+
+**commit-TICK+STALE_FLUSH = 59399 ≈ SYNC (~60049) в пределах шума.** Дефицит TICK
+был = отсутствие whole-fleet commitment (НЕ частота). Провалы по пути: executor
+carryover stable_plan −23% (iter1), solver freeze committed −5% (iter2), early-
+resolve тупик (iter4) — все ломают/убирают joint-opt. Победа — whole-fleet commit
+без per-agent cherry-pick. Потолок commit-подхода = SYNC-уровень.
+
+**Подтверждение (clean within-run A/B, один флаг `LORR_TICK_ADAPTIVE_COMMIT=1`,
+STALE_FLUSH default-on):**
+
+| config | simple | tunel | dense | **Σ29** | vs plain |
+|---|---:|---:|---:|---:|---:|
+| plain TICK | 1085 | 4429 | 45737 | 51251 | — |
+| **adaptive-TICK** (1 флаг) | 1000 | 4776 | **54330** | **60106** | **+17.3%** |
+
+Сырьё: `bench_results/tick_adaptive_commit_20260622/`. **TICK поднят 51251→60106
+(+17.3%, dense +19%), совпадает с SYNC.** Включение: `LORR_PLANNER_MODE=TICK
+LORR_TICK_ADAPTIVE_COMMIT=1` (всё default-off у флагмана STEP → байт-в-байт).
+`LORR_EPIBTX_FREEZE_COMMITTED` (iter2) — негатив, оставлен default-off.
+
+**fulfill-A/B верификация** (`--parallel 2 --threads 16`, config-budget, 10k):
+
+| scenario | adaptive-TICK | STEP (flagship) | SYNC_STEP |
+|---|---:|---:|---:|
+| fulfill-A (10000 аг) | 13452 | **19294** | 13584 |
+| fulfill-B (5000 аг) | 24528 | **29550** | 24755 |
+
+adaptive-TICK ≈ SYNC на fulfill (в пределах шума) — режим **работает на больших
+картах без крашей**, но STEP (async, multi-tick budget) бьёт оба (−30%/−17%, как
+обычно на fulfill). Итог: adaptive-TICK = SYNC везде → лучший на мелких (+17% над
+plain TICK), на fulfill уступает async-STEP. Сырьё:
+`bench_results/tick_adaptive_commit_fulfill_20260622/`.
+
+**adaptive-TICK на EPIBTX_LNS → 72249 = глобальный максимум** (autoresearch
+`loop_ideas/smart_tick_planner/`, within-run):
+
+| EPIBTX_LNS | simple | tunel | dense | **Σ29** |
+|---|---:|---:|---:|---:|
+| **adaptive-TICK·LNS** | 1166 | 5474 | 65609 | **72249** |
+| SYNC·LNS (ref) | 1180 | 5418 | 64447 | 71045 |
+
+Прогресс TICK: plain EPIBTX 51857 → adaptive EPIBTX 60106 → **adaptive LNS 72249
+(+39%)** = уровень лучшего инструмента (кампания LNS·SYNC 72285). LNS = правильная
+форма «поддерживать план + чинить изменившееся» (maintain incumbent + repair
+neighborhood, не резервирует весь флот → не коллапсирует как pre-seed −77% /
+hard-inherit −92%). Включение: `--planners EPIBTX_LNS LORR_TICK_ADAPTIVE_COMMIT=1`.
+
+**EPIBTX_TICK + maintenance — слабая база (E4, 2026-06-22)**, within-run
+simple+tunel+dense, сырьё `bench_results/smart_tick_planner_20260622/`:
+
+| config | simple | tunel | dense | **Σ29** |
+|---|---:|---:|---:|---:|
+| EPIBTX_TICK plain | 968 | 3735 | 31660 | 36363 |
+| EPIBTX_TICK + commit | 883 | 2832 | 40147 | 43862 |
+| EPIBTX_TICK_MICRO (inherit) | 941 | 2929 | 30930 | 34800 |
+| EPIBTX_TICK_MICRO + commit | 901 | 2706 | 42082 | 45689 |
+
+`EPIBTX_TICK` (per-tick reservation) = слабая база (36363 ≪ EPIBTX·TICK 51857);
+commit помогает и тут (+20%), но лучшая EPIBTX_TICK-конфигурация (45689) ≪
+adaptive-TICK·EPIBTX (60106) ≪ adaptive-TICK·EPIBTX_LNS (72249). Ранг баз:
+`EPIBTX_TICK < EPIBTX < EPIBTX_LNS`; commit («держать план») — универсальный +17-20%.
+
+## non-LNS EPIBTX-family × planner mode × op_inherit — best combo (2026-06-21)
+Матрица 6 планеров × {DEFAULT,STEP,SYNC_STEP,TICK} × op_inherit{0,1} × simple/tunel/dense, 10k,
+p16×t1, real delay, CONFIG (TOPK_HG·BG/PRIORITY_TPG/GG ENABLE). Полный разбор —
+[`solution/readme/planners/results.md`](results.md). finished_total Σ29.
+
+| планер | лучший режим | finished Σ29 |
+|---|---|--:|
+| **EPIBTX (лучший)** | **SYNC_STEP, op_inherit=1** | **60003** |
+| EPIBTX_MICRO | SYNC_STEP, op_inherit=1 | 57976 |
+| EPIBTX | STEP, op_inherit=0 | 56048 |
+| MSEPIBTX | SYNC_STEP | 41732 |
+| EPIBT | SYNC_STEP | 43650 |
+
+**Лучшая non-LNS комбинация: EPIBTX·SYNC_STEP·op_inherit=1 = 60003.** Для EPIBTX режимы:
+SYNC_STEP(59-60k) > STEP(56k) > TICK(55k,op1) > DEFAULT(41k). op_inherit помогает EPIBTX в
+DEFAULT/SYNC_STEP/TICK (TICK +27%), нейтрал STEP. ⚠ MSEPIBTX/MSEPIBTX_TICK/EPIBTX_TICK
+**сегфолтят в STEP** (worker-ctor, multi-agent; не флагман — см. results.md).
+
+**STEP(N)/SYNC_STEP(N) свип периода (LORR_STEP_PERIOD, EPIBTX op_inherit=1):** дефолт N=0
+(=action_cost) лучший в обоих режимах (STEP 57017 / SYNC 59854); малый фикс. N только хуже
+(N=2 худший, −24..29%; период должен совпадать с action-примитивом). Фича работает, но не окупается.
+
+### EPIBTX vs EPIBTX_LNS · форсированный SYNC_STEP · fulfill (2026-06-24)
+
+A/B `LORR_PLANNER_MODE=SYNC_STEP` (env-override map-гейта; fulfill-A/B по дефолту async STEP),
+10000 тиков, real delay, `--parallel 2 --threads 16`, scheduler/guidance/executor = флагман CONFIG,
+depth=3, `LORR_LNS_DEBUG=1`. Budget per-scenario (A=5000ms, B=900ms, НЕ override).
+
+| Карта | агентов | EPIBTX | EPIBTX_LNS | Δ LNS |
+|---|---|---|---|---|
+| fulfill-A | 10000 | **14223** | 13098 | **−7.9%** (EPIBTX лучше) |
+| fulfill-B | 5000 | 24429 | **26420** | **+8.2%** (LNS лучше) |
+
+Знак LNS-эффекта в SYNC_STEP зависит от плотности агентов. **fulfill-A (плотная): EPIBTX_LNS ХУЖЕ.**
+Механизм по `lns_debug`+CSV: (1) LNS активен лишь в 28% boundary (1 baseline solve@10k аг съедает
+budget; iters_max=2), а EPIBTX-путь крутит до `solve_passes=4` полных re-solve без consider-гейта.
+(2) Где LNS активен — жадно убирает планируемый WAIT (`wait_delta` ВСЕГДА ≤0, никогда не добавляет),
+что на высокой congestion раскоординирует флот: `stuck_500t` 3.5%→17.9% (×5), `motion_ratio`
+0.46→0.40, агрегатный `wait_share` 0.34→0.40 (план-wait вниз, реальные заторы вверх). **fulfill-B
+(свободнее): LNS активен 100% (iters_avg 3.37), окупается +8.2%, stuck лишь 1.9%.** Опровергнута
+гипотеза «LNS откатывает sacrificial = добавляет план-WAIT» — LNS наоборот его убирает; вред идёт от
+близорукой per-agent раскоординации на плотной карте. Разбор:
+[step_vs_sync_fulfill.md](step_vs_sync_fulfill.md).
+
+## STEP vs SYNC_STEP на флагмане EPIBTX_LNS (kDefault) — simple/tunel/dense (2026-06-25)
+Свежее A/B на ТЕКУЩЕМ дефолте (`planner.type=EPIBTX_LNS`, резервация mask=51, depth=3,
+scheduler TOPK_HUNGARIAN_GREEDY, executor PRIORITY_TPG, guidance ENABLE — всё `CONFIG`/kDefault;
+меняется только `LORR_PLANNER_MODE`). 10k тиков, реальный pDelay, сервер 96 ядер / 188 GB.
+Single-run, `--parallel 64 --threads 1` (юзер просил p64; на 96 ядрах load≈57, не oversubscribe).
+Команда: `run_remote.sh --scenarios simple tunel dense --threads 1 --parallel 64 --env-sweep LORR_PLANNER_MODE=STEP,SYNC_STEP`.
+Архив CSV: `logs/benchmark_results_*.csv` (run `20260625T...`).
+
+| группа | STEP finished | SYNC_STEP finished | Δ% | STEP wall | SYNC_STEP wall |
+|---|---:|---:|---:|---:|---:|
+| simple | 983 | **1184** | **+20.4%** | ~895 s | **~81 s** |
+| tunel | 4808 | **5278** | **+9.8%** | ~938 s | **~161 s** |
+| dense | 72838 | **76037** | **+4.4%** | ~900–966 s | **~82–311 s** |
+| **ALL Σ29** | 78629 | **82499** | **+4.9%** | — | — |
+
+Per-scenario крайности: simple-8 STEP 3 → SYNC **48** (STEP-коллапс на 3×3/8 агентов);
+tunnel-24 192 → **304** (+58%); tunnel-26 70 → **122** (+74%); rand-B +9.0%, rand-C +4.2%.
+Регрессий вне шума нет (room-B −0.9% = шум). tunnel-28 0/0 (известный deadlock).
+
+**Вывод: на мелких/средних SYNC_STEP доминирует STEP по обеим осям** — и throughput (+5…+20%),
+и wall-time (в 3–11× быстрее). Причина двойная и согласуется с E2 (predicted-state) ниже:
+(1) STEP async-worker считает горизонт на ПРЕДСКАЗАННОМ состоянии — с реальными delays
+`[predict] pos_miss=95–100%` (видно в run-логах) → горизонт под неверный мир → ниже finished;
+(2) `EPIBTX_LNS` **budget-bound** (выжигает весь plan-budget каждый solve) — в async-worker это
+крутится непрерывно (avg step time STEP **89 ms** vs SYNC **8 ms** на simple-1), wall взрывается;
+SYNC LNS выходит рано, когда план не улучшается. Подтверждает кампанию 2026-06-22 (выше:
+EPIBTX_LNS SYNC_STEP 72285 > STEP 68225) и orz (SYNC_STEP +33%). Зеркальный кейс — fulfill,
+где STEP > SYNC (E1/E2: predicted-committed async = качество плана). **Map-гейт: SYNC_STEP на
+не-warehouse (simple/tunel/dense/orz), STEP на fulfill.**
+
+### depth=4 — ПЕРЕВОРОТ знака на dense (2026-06-25)
+Тот же A/B + `--env-sweep LORR_EPIBT_DEPTH=4`. Команда:
+`run_remote.sh --scenarios simple tunel dense --threads 1 --parallel 64 --env-sweep LORR_EPIBT_DEPTH=4 --env-sweep LORR_PLANNER_MODE=STEP,SYNC_STEP`.
+rc=0, wall 972s.
+
+| группа | STEP d4 | SYNC d4 | Δ (SYNC vs STEP) | STEP d3 | SYNC d3 | лучший из 4 |
+|---|---:|---:|---:|---:|---:|---|
+| simple | 1028 | **1265** | **+23.1%** (SYNC) | 983 | 1184 | **SYNC·d4 1265** |
+| tunel | 5555 | **6484** | **+16.7%** (SYNC) | 4808 | 5278 | **SYNC·d4 6484** |
+| dense | **78101** | 68997 | **−11.7%** (STEP!) | 72838 | 76037 | **STEP·d4 78101** |
+| **ALL Σ29** | **84684** | 76746 | −9.4% (STEP) | 78629 | 82499 | — |
+
+**depth=4 vs depth=3 по режиму:** STEP +7.7% ALL (simple +4.6%, tunel +15.5%, **dense +7.2%** — depth-4
+помогает STEP везде); SYNC +6.8%/+22.8% на simple/tunel, но **dense −9.3%** (depth-4 ВРЕДИТ SYNC на
+dense → ALL −7.0%). Все 4 rand на d4 в пользу STEP (rand-A +9.9%, rand-D +17.8%, rand-C +11.8%,
+rand-B +7.6% — консистентно, не шум). simple-8: STEP d3=3 → d4=23; SYNC d4=85. tunnel-28 0/0 (deadlock).
+
+**Вывод:** **режим взаимодействует с глубиной.** На simple/tunel SYNC_STEP лучший на ОБЕИХ глубинах
+(и d4>d3). На dense ПЕРЕВОРОТ: d3→SYNC лучший, **d4→STEP лучший** (STEP·d4 78101 = глобальный
+максимум dense, обгоняет даже SYNC·d3 76037 на +2.7%, хотя это уже на грани шума ~2.5%; STEP·d4 vs
+SYNC·d4 +13.2% — вне шума). Механизм согласуется с depth-sweep 2026-06-20: LNS budget-bound любит
+МЕЛКУЮ глубину (в SYNC d4 EPIBT-solve дороже → меньше LNS-итераций → dense −9%), тогда как STEP
+async-worker от глубокого горизонта на плотных rand выигрывает (исторический «EPIBTX STEP +20% dense»).
+**Уточнённый гейт:** simple/tunel → SYNC_STEP (depth 3-4); dense → если depth=3 то SYNC, если depth=4
+то STEP (и d4·STEP — лучший dense-вариант, но +900s wall — practical-риск для eval-таймлимита).
+dense-дельты d4·STEP vs d3·SYNC на грани шума → для submission-решения 3-run median.
+
+## fulfill-A/B (warehouse.domain) — STEP vs SYNC_STEP (2026-06-22)
+EPIBTX, 10000 тиков, реальный pDelay, budget config-дефолт (A=5000ms, B=900ms), depth 3,
+scheduler/exec/guid = CONFIG. Threading **`--parallel 2 --threads 16`** (по запросу — обе ячейки разом;
+OOM нет, RAM ≤27/125GB). Архивы: `bench_results/fulfill{A,B}_epibtx_step_sync_20260622/`.
+
+| дата | scenario | mode | finished | throughput | wait_share | stuck% | прим. |
+|---|---|---|---|---|---|---|---|
+| 2026-06-22 | fulfill-A (10000 аг) | **STEP** | **19248** | 1.925 | 0.181 | 0.09 | ≈ прежний baseline ~19700, шум |
+| 2026-06-22 | fulfill-A (10000 аг) | SYNC_STEP | 13827 | 1.383 | 0.367 | 12.91 | **−28.2% vs STEP** |
+| 2026-06-22 | fulfill-B (5000 аг) | **STEP** | **29540** | 2.954 | 0.101 | 0.0 | |
+| 2026-06-22 | fulfill-B (5000 аг) | SYNC_STEP | 25020 | 2.502 | 0.167 | 0.0 | **−15.3% vs STEP** |
+| 2026-06-22 | fulfill-A · **EPIBTX_LNS** | **STEP** | **21419** | 2.142 | 0.235 | 0.65 | **+11.3% vs EPIBTX·STEP**; +53.1% vs LNS·SYNC |
+| 2026-06-22 | fulfill-A · **EPIBTX_LNS** | SYNC_STEP | 13993 | 1.399 | 0.364 | 9.09 | **+1.2% vs EPIBTX·SYNC** — LNS в SYNC НЕ окупается |
+| 2026-06-22 | fulfill-B · **EPIBTX_LNS** | **STEP** | **34546** | 3.455 | 0.129 | 0.0 | **+16.9% vs EPIBTX·STEP**; +28.5% vs LNS·SYNC |
+| 2026-06-22 | fulfill-B · **EPIBTX_LNS** | SYNC_STEP | 26888 | 2.689 | 0.214 | 2.74 | **+7.5% vs EPIBTX·SYNC** — LNS в SYNC начал окупаться |
+| 2026-06-25 | fulfill-A · LNS **d3** | **STEP** | **22997** | 2.300 | — | — | sched_err=1; **+30.5% vs SYNC·d3**; ≈эталон 21419 (+7%, mask=51) |
+| 2026-06-25 | fulfill-A · LNS **d3** | SYNC_STEP | 17627 | 1.763 | — | — | **sched_err=581** (нестабилен); ↑ vs 13993 (mask=51) |
+| 2026-06-25 | fulfill-A · LNS **d4** | STEP | 20123 | 2.012 | — | — | sched_err=3; **d4 −12.5% vs d3** (глубина не окупается) |
+| 2026-06-25 | fulfill-A · LNS **d4** | SYNC_STEP | 12650 | 1.265 | — | — | sched_err=335; d4 −28% vs d3 |
+| 2026-06-25 | fulfill-B · LNS **d3** | STEP | 35042 | 3.504 | — | — | sched_err=0; **+13.7% vs SYNC·d3**; ≈эталон 34546 |
+| 2026-06-25 | fulfill-B · LNS **d3** | SYNC_STEP | 30822 | 3.082 | — | — | sched_err=0; ↑ vs 26888 (mask=51) |
+| 2026-06-25 | fulfill-B · LNS **d4** | **STEP** | **35193** | 3.519 | — | — | sched_err=0; **d4≈d3** (+0.4% шум); +20.7% vs SYNC·d4 |
+| 2026-06-25 | fulfill-B · LNS **d4** | SYNC_STEP | 29157 | 2.916 | — | — | sched_err=0; d4 −5.4% vs d3 |
+| 2026-06-26 | fulfill-B · LNS d3 **+TrafficFlow** combo, **GG ENABLE** | STEP | 34910–35094 | — | — | — | base(f0,n=6)=35170 шум0.36%; prefix-свип {10..200} ВСЕ −0.2…−0.7% (R8, negative) |
+| 2026-06-26 | fulfill-B · LNS d3 **+TrafficFlow** congest-only, **GG ENABLE** | STEP | 35113 (λ0.5) | — | — | — | base(f0,n=4)=35111 шум0.49%; congest λ0.5=+0.01%, λ4=−4.33% (R9, ортог-GG рычаг тоже негатив) |
+
+**2026-06-25 (depth × mode, p4×t16, 10k, реальный delay):** подтверждает STEP-доминирование на fulfill
+(A STEP·d3 **+30.5%**, B **+13.7%**) и добавляет: **depth=4 на fulfill НЕ окупается** (A d4 хуже d3 на
+12–28%; B d4≈d3); **SYNC даёт schedule-errors на fulfill-A** (581/335 vs STEP 1–3) — синхронный solve
+не успевает за 10000 агентов. Лучший fulfill-конфиг = **STEP·d3**. Полный разбор:
+`solution/readme/planners/step_sync_depth_matrix_2026-06-25.md`.
+
+**Вывод: STEP выигрывает на ОБЕИХ fulfill** (A +39.2%, B +18.1%), обратно мелким картам (≤1500 аг:
+SYNC≈STEP). **Тренд по числу агентов** (гипотеза «меньше агентов → SYNC успеет» направленно верна, но
+не дотягивает до победы): SYNC отстаёт −28.2% (10000 аг) → −15.3% (5000 аг) → ≈0 (≤1500). На fulfill-A
+SYNC замораживает 12.91% агентов; на fulfill-B stuck исчезает (0%), но STEP всё равно лучше за счёт
+routing (motion_ratio 0.78 vs 0.69, wait_share 0.10 vs 0.17). **Бюджет не лимитирует** (solver A=170ms/
+5000, B=63ms/900; dead_tick≈0, executor не голодает) — дело в КАЧЕСТВЕ плана. Гипотеза почему: async
+STEP-воркер крутит solver не блокируя executor и разруливает заторы; SYNC получает меньше эффективного
+solve-времени (прямо не измерено — telemetry-пробел owned-инстанса). [[project_step_vs_sync_verdict]].
+
+**EPIBTX_LNS (fulfill-A, 2026-06-22):** STEP 21419 vs SYNC 13993 = **STEP +53.1%** (разрыв ШИРЕ, чем
+у не-LNS +39.2%). **LNS окупается ТОЛЬКО в STEP** (+11.3% над EPIBTX·STEP 19248), а в SYNC почти ноль
+(**+1.2%** над EPIBTX·SYNC) — синхронный blocking стартвит LNS: 9.09% агентов застряли (vs 0.65% у
+STEP), LNS-итерации не успевают развести. bad_exit=0, OOM нет, dead_tick≈0 (краш-риска SYNC·LNS не
+реализовался). Архив `bench_results/fulfillA_epibtxlns_step_sync_20260622/`.
+
+**EPIBTX_LNS fulfill-B (5000 аг, budget 900ms):** STEP **34546** vs SYNC **26888** = STEP +28.5%
+(уже не +53% — разрыв сужается с меньшим числом агентов, как и у не-LNS). **Глобальный максимум
+fulfill = EPIBTX_LNS·STEP** (B 34546, A 21419). Ключевое: **LNS·SYNC прирост растёт A→B** (+1.2% →
+**+7.5%** над EPIBTX·SYNC) — на fulfill-B SYNC меньше стартвится (stuck 2.74% vs 9.09% на A), LNS
+успевает помочь. Но STEP·LNS прибавляет больше (+16.9%) → **связка LNS+STEP оптимальна на обеих**.
+bad_exit=0, OOM нет. Архив `bench_results/fulfillB_epibtxlns_step_sync_20260622/`.
+
+### E1: LORR_SYNC_STEP_FULL_BUDGET — рычаг ПРОВАЛИЛСЯ (2026-06-22, default-off)
+Гипотеза «SYNC budget-starved (80ms vs STEP 480/280ms) → дай period-бюджет → догонит».
+EPIBTX, 10k, real delay, p2×t16. Архив `bench_results/sync_fullbudget_e1_20260622/`.
+
+| дата | сценарий | planner mode | finished | throughput | заметка |
+|---|---|---|--:|--:|---|
+| 2026-06-22 | fulfill-A | STEP | 19155 | 1.916 | baseline (this build) |
+| 2026-06-22 | fulfill-A | SYNC_STEP (80ms) | 14991 | 1.499 | −22% vs STEP |
+| 2026-06-22 | fulfill-A | SYNC_STEP + **FULL_BUDGET** | **9902** | 0.990 | **−34% vs SYNC** ❌ tax-killed |
+| 2026-06-22 | fulfill-B | STEP | 29408 | 2.941 | baseline (this build) |
+| 2026-06-22 | fulfill-B | SYNC_STEP (80ms) | 25100 | 2.510 | −15% vs STEP |
+| 2026-06-22 | fulfill-B | SYNC_STEP + **FULL_BUDGET** | 24394 | 2.439 | −2.8% (шум; budget non-binding) |
+
+**Вывод:** бюджет-гипотеза РЕФУТИРОВАНА как fixable-рычаг. Full budget починил план
+(stuck A 6.2%→0.02%) НО throughput рухнул (q4_q1=1.07, w 2.9M→16.1M) из-за
+**move_all_wait tax** (`Simulator.cpp:127,146-155`: синхронный solve >100ms съедает
+тики из бюджета 10000; STEP прячет solve в async-worker → tax не платит). SYNC
+structurally не может заюзать больший бюджет synchronously. **FULL_BUDGET default-off.**
+
+### E2: LORR_EPIBTX_ZERO_PREDICT — predicted-state = ГЛАВНАЯ причина (2026-06-22)
+async STEP-worker от РЕАЛЬНОГО state (zero_predict) vs predicted. Нет tax + полный
+budget. EPIBTX, 10k, real delay, p2×t16. Архив `bench_results/sync_zeropredict_e2_20260622/`.
+
+| дата | сценарий | config | finished | throughput | заметка |
+|---|---|---|--:|--:|---|
+| 2026-06-22 | fulfill-A | STEP (predicted) | 19135 | 1.914 | baseline |
+| 2026-06-22 | fulfill-A | STEP **zero_predict** | **12824** | 1.282 | **−33% (real-state, async, no tax)** |
+| 2026-06-22 | fulfill-B | STEP (predicted) | 29516 | 2.952 | baseline |
+| 2026-06-22 | fulfill-B | STEP **zero_predict** | 24683 | 2.468 | −16% (≈SYNC-80ms 25100 → чисто quality) |
+
+**ИТОГ SYNC<STEP на fulfill:** причина = КАЧЕСТВО плана (predicted-vs-real), бюджет
+вторичен и нечиним. Real-state теряет −16% (B, без budget/tax-конфаундов) … −33% (A)
+ДАЖЕ async+full budget+no tax. EPIBTX нужен speculative forward-predict для
+reservation-координации. **Рабочий рычаг SYNC≥STEP НЕ найден (доказанный негатив):**
+все real-state режимы (SYNC/TICK/SIM_SYNC/zero_predict) = −16%…−34%; лекарство =
+predicted-committed async = STEP (текущий флагман). Ресёрч-ветка `planning-1`.
+
+## EPIBTX depth-sweep — simple/tunel/dense group totals (2026-06-20)
+planner **EPIBTX** (`LORR_EPIBT_DEPTH` ∈ {3,4,5,6}), scheduler TOPK_HUNGARIAN_GREEDY,
+executor PRIORITY_TPG, guidance DISABLE (= флагман CONFIG; depth 3 = дефолт), 10000 тиков,
+`--parallel 16 --threads 1`, реальный pDelay, plan-budget per-scenario. Прогон
+`20260620T121502Z`, rc=0, schedule errors ≈ 0. Агрегатор `scripts/epibtx_depth_sweep.py`,
+архив `bench_results/epibtx_depth_sweep_20260620/`.
+
+| depth | simple Σ8 | tunel Σ13 | dense Σ8 | ALL Σ29 | прим. |
+|------:|----------:|----------:|---------:|--------:|------|
+| 3 (CONFIG) | 812 | 4189 | 51491 | 56492 | дефолт; dense Σ8 ≈ low-end baseline-шума (51499–52307) |
+| 4 | 811 | **4413** | 51819 | **57043** | tunel **+5.4%** (вне шума); dense/ALL d3↔d4 в пределах ~2.5% between-run шума |
+| 5 | 757 | 4384 | 46102 | 51243 | dense **−10.5%** (solve_ms ↑, солвер не укладывается в budget) |
+| 6 | 717 | 4149 | 26247 | 31113 | dense **−49%** (solve_ms/call 14→154мс на dense) |
+
+**Вывод:** depth 3 (дефолт) ≈ оптимум. Реальны только: tunel +5.4% на depth 4, и коллапс
+dense на depth 5/6 (солвер слишком дорогой → теряет throughput; rand-A −82%, rand-D −77% на d6,
+а rand-C/maze-B, наоборот, любят глубину). d3↔d4 на dense/ALL (+0.6/+1.0%) — within-noise, не вывод.
+solve_ms/call (ALL) растёт ×11.3 от d3 к d6 — цена глубины. EPIBTX_LNS на тех же группах
+budget-bound (см. ниже). ⚠ **УСТАРЕЛО для EPIBTX-вывода:** на текущем коде оптимум сместился d3→**d4**
+(см. секцию 2026-06-26 ниже — dense d3 вырос 51491→61469, d4 теперь +5.5% вне шума).
+
+## EPIBTX_LNS depth-sweep + vs EPIBTX (simple/tunel/dense, 2026-06-20)
+Тот же конфиг/группы/threading, что EPIBTX-свип выше, planner **EPIBTX_LNS** (одношаговый LNS
+destroy/repair поверх EPIBTX). `PULL_LOGS=0` + точечный scp CSV (иначе 13 ГБ out.json). Прогон
+`20260620T124457Z`, rc=0, schedule errors = 4. Wall ≈ 100 мин (LNS budget-bound: solve_ms/call ≈
+**633 мс** на всех глубинах — жжёт почти весь per-tick budget; EPIBTX = 3-32 мс). Архив
+`bench_results/epibtx_lns_depth_sweep_20260620/`.
+
+finished_total по группам (EPIBTX_LNS), и Δ% к EPIBTX той же глубины:
+
+| depth | simple Σ8 | tunel Σ13 | dense Σ8 | ALL Σ29 | Δ_ALL vs EPIBTX |
+|------:|----------:|----------:|---------:|--------:|----------------:|
+| 3 | 941 | 5020 | **62734** | **68695** | **+21.6%** |
+| 4 | **1031** | 5625 | 59848 | 66504 | +16.6% |
+| 5 | 984 | 5564 | 54631 | 61179 | +19.4% |
+| 6 | 961 | **5895** | 16162 | 23018 | −26.0% (d6 коллапс) |
+
+**Вывод:** EPIBTX_LNS **обгоняет EPIBTX по throughput на ~+20%** (best: LNS-d3 **68695** vs
+EPIBTX-d4 57043 = **+20.5%**; вне шума). LNS любит МЕЛКУЮ глубину (d3 best на dense/ALL) — уже
+рефайнит сам, лишняя EPIBT-глубина съедает budget (dense d4 −4.6%, d5 −13%, d6 −74%). depth 6 рушит
+обоих. Выигрыш концентрирован на плотных rand (LNS-d3 vs EPX-d4: rand-A +33.6%, rand-D +23.7%,
+rand-C +17.1%, rand-B +15.8%, maze-B +21%; maze-A/room ±шум). Цена — solve ×20…×224 (LNS budget-bound;
+на eval бюджет всё равно есть, так что это чистый плюс throughput). Согласуется с историческим
+«EPIBTX_LNS +17% над EPIBTX» (fulfill-B STEP, `baselines_maps.md`).
+
+### iter-deepening «докрутка» depth-4 (EPIBTX, 2026-06-20)
+Идея: EPIBTX(N) строит base на коротких операциях (длина ≤ START), затем
+постепенно разрешает длиннее — при таймауте глубокого прохода остаётся хорошее
+короткое решение → depth-4 не регрессирует. Флаг `LORR_EPIBTX_ITER_DEEPENING=1`
+(был) + добавлен `LORR_EPIBTX_ITER_DEEPENING_START=K` (epibtx.cpp, default 1).
+A/B `EPIBTX(4)` × `--env-sweep ITER_DEEPENING=0,1 START=1,3`, CONFIG, 10k, 16×1,
+rc=0. finished_total ALL: plain-d4 56733 (dup 57262, шум 0.9%), **iter d3→4 57291**
+(+1.0% vs plain, +1.4% vs arch-d3), iter d1→4 55436 (−2.3% — старт с 1 ХУЖЕ).
+По группам iter d3→4: simple 824 / tunel **4519** (+7.9% vs d3, вне шума) / dense
+51948 — нигде не ниже лучшего plain. Цена: solve_ms 6.45→7.41 (+15%). Вывод:
+`ITER_DEEPENING=1 + START=3` делает EPIBTX(4) безопасным (≥ depth-3 везде); старт
+с ≤3 критичен. Архив `bench_results/epibtx_iterdeepen_d4_20260620/`. Dense-дельта в
+шуме → 3-run median для уверенности.
+
+**Перенос на целевой EPIBTX_LNS(4)** (A/B plain vs iter d3→4, 58 ячеек, rc=0,
+`bench_results/epibtx_lns_iterdeepen_d4_20260620/`): finished_total ALL plain-d4
+66037 → **iter d3→4 66845** (+1.2%), НО **arch LNS-d3 = 68695** → iter d3→4
+**−2.7% vs d3** (вне шума). **idea для LNS НЕ окупается**: LNS budget-bound
+(solve_ms=632.9 у ОБОИХ вариантов, iter-deepening не меняет расход бюджета); при
+depth-4 EPIBT-solve дороже → меньше LNS-итераций → меньше рефайна, base-passes
+лишь отъедают бюджет. depth-4 выигрывает на tunel (+10.8%) и rand-C (+8.4%), но
+тонет на rand-A/D (−16…−19%). **Флагман остаётся EPIBTX_LNS depth-3.** Флаги
+default-off (no-op). Для уверенности по dense — 3-run median.
+
+## EPIBT depth-sweep на ТЕКУЩЕМ коде — EPIBTX + EPIBTX_LNS (2026-06-26, planning-5)
+Перепрогон depth-свипа: STEP mode (флагман), sched TOPK_HUNGARIAN_GREEDY·BG, exec PRIORITY_TPG,
+guidance ENABLE, f_edge_mask=51, op_inherit=1, solve_passes=4; 10000 тиков, реальный pDelay,
+`--parallel 64 --threads 1` (small) / `--parallel 4 --threads 16` (fulfill), PULL_JSON=0; within-run
+`--env-sweep LORR_EPIBT_DEPTH=...`. EPIBTX small ×2, LNS small ×(STEP+SYNC) 1 прогон/режим, fulfill ×1.
+Архивы `bench_results/depth_{epibtx_small_run1,run2,lns_small_run1,lns_small_sync,epibtx_fulfill}/`.
+Разбор: [`readme/planners/epibt_depth_research_2026-06-26.md`](epibt_depth_research_2026-06-26.md).
+
+**EPIBTX (plain) small — Σ finished (среднее 2 прогонов; d6 1 прогон; between-run dense 0.04%):**
+| depth | simple Σ8 | tunel Σ13 | dense Σ8 | ALL Σ29 | solve_ms(dense) | вывод |
+|------:|----------:|----------:|---------:|--------:|----------------:|------|
+| 3 | 797 | 4258 | 61469 | 66524 | 14 | старый дефолт |
+| **4** | 795 | **4580** (+7.6%) | **64829** (+5.5%) | **70204** (+5.5%) | 26 | **оптимум, ВНЕ шума** |
+| 5 | 778 | 4501 | 64411 | 69690 | 63 | ≈d4 не окупается (×2.4 solve) |
+| 6 | 732 | 4329 | 58804 (−4.3%) | 63865 | 161 | коллапс + wall-explosion |
+
+**EPIBTX_LNS small — Σ finished (1 прогон/режим; воспроизводит 2026-06-25 в 0.4%):**
+| depth | dense STEP | dense SYNC | ALL STEP | ALL SYNC | tunel STEP/SYNC |
+|------:|-----------:|-----------:|---------:|---------:|----------------:|
+| 3 | 73025 | **75740** | 77981 | **82404** | 4005/5473 |
+| **4** | **77823** (+6.6%) | 67229 (−11%) | **84469** | 74971 | 5630/6452 |
+| 5 | 66408 (−9%) | 27888 (−63%) | 73198 | 35442 | 5784/6280 |
+| 6 | 17575 (−76%) | 3602 (−95%,SIGSEGV rand-C) | 24644 | 11809 | **6116/6983** |
+
+**fulfill EPIBTX (p4×t16, 1-run):** A d3 19800/d4 19977/d5 18488 (d4≈d3 +0.9% шум, d5 −6.6%, d4 режет
+schErr 448→191); B d3 30051/d4 30624/d5 30680 (плоско ±2%). Depth НЕЙТРАЛЕН на warehouse.
+**fulfill EPIBTX_LNS (p4×t16, 1-run, `bench_results/depth_lns_fulfill/`):** A d3 **22931**/d4 20203
+(−11.9%)/d5 17275 (−24.7%) — **глубина ВРЕДИТ монотонно, d3 best** (budget-bound: глубже base морит
+LNS-свипы; воспроизводит 2026-06-25 d4 −12.5% в 0.6%); B d3 35166/d4 35325/d5 35579 (плоско +1.2%).
+solve_ms ~const по глубине (LNS выжигает budget). **Лучший fulfill = d3** (LNS строго, EPIBTX d3-4).
+
+**ВЫВОД (best depth):** малые карты — **d4** (EPIBTX dense +5.5%/tunel +7.6%; LNS dense +6.6% STEP;
+simple нейтрал); LNS tunel любит макс глубину (d6 +52.7%); **fulfill нейтрален (d3-d4)**, LNS fulfill→d3.
+mode×depth: LNS dense STEP→d4, SYNC→d3. d5 нигде не оптимум; d6 коллапс+краш. **Дефолт d3 субоптимален
+на малых** (кандидат d3→d4, нужно eval-подтверждение orz/iron + wall ×1.9). LNS·d4 = лучший small (ALL 84469).
+
+## rand-A × planner × mode × depth — task-sampled (2026-07-06)
+Цель: лучший планер+режим+глубина именно для **rand-A** (eval-задача random-64-64-10, N=1500).
+4 независимых task-сэмпла `rand-A{,-2,-3,-4}` (одна карта, разные RNG-потоки задач) → усреднение
+шума. Флагманские дефолты (scheduler TOPK_HUNGARIAN_GREEDY BACKGROUND, executor PRIORITY_TPG,
+guidance ENABLE), track COMBINED (rand S-throttle 0.6 НЕ применяется — гейт track==SCHEDULER),
+10k тиков, plan_budget 250ms, реальный delay, `--parallel 16 --threads 4`. PEPIBTX_LNS = ALNS on
+(дефолт) + MT-LNS (threads=4). Архив: `logs_rand-A/` (4 CSV + summary.md). Разброс между 4
+сэмплами у топ-конфигов ~1-1.4% → выводы вне шума.
+
+**finished tasks (mean по 4 сэмплам):**
+| config | rA | rA-2 | rA-3 | rA-4 | MEAN | solve_ms |
+|---|---:|---:|---:|---:|---:|---:|
+| **EPIBTX_LNS(4) STEP** 🏆 | 17713 | 17456 | 17708 | 17953 | **17708** | 2.9 |
+| PEPIBTX_LNS(4) STEP | 16997 | 17012 | 17004 | 17015 | 17007 | 447 |
+| EPIBTX_LNS(3) STEP | 16369 | 16261 | 16431 | 16357 | 16354 | 1.4 |
+| PEPIBTX_LNS(3) SYNC_STEP | 15806 | 16481 | 16323 | 16286 | 16224 | 79 |
+| PEPIBTX_LNS(3) STEP (флагман) | 16027 | 15930 | 16191 | 16069 | 16054 | 450 |
+| EPIBTX_LNS(3) SYNC_STEP | 15284 | 15996 | 16168 | 16034 | 15870 | 1.8 |
+| EPIBTX(4) STEP | 14712 | 14456 | 14626 | 14722 | 14629 | 15.7 |
+| PEPIBTX_LNS(4) SYNC_STEP | 13885 | 14010 | 14079 | 14210 | 14046 | 83 |
+| EPIBTX(3) SYNC_STEP | 13980 | 13849 | 13880 | 14017 | 13932 | 7.5 |
+| EPIBTX(3) STEP | 13924 | 13777 | 13636 | 13827 | 13791 | 7.1 |
+| EPIBTX_LNS(4) SYNC_STEP | 11973 | 13473 | 12423 | 13004 | 12718 | 4.9 |
+| EPIBTX(4) SYNC_STEP | 12457 | 11200 | 12323 | 12288 | 12067 | 17.1 |
+
+**ВЫВОД (rand-A):** лучший = **EPIBTX_LNS d4 STEP (17708)** — обгоняет флагман PEPIBTX_LNS(3) STEP
+(16054) на **+10.3%** и PEPIBTX_LNS(4) STEP (17007) на +4.1%. Находки: (1) **STEP≫SYNC на d4** —
+rand·SYNC на d4 коллапсит (EPIBTX_LNS SYNC d4 12718 vs STEP d4 17708, −28%), подтверждает
+map-override «rand·SYNC валиден только d3»; d3 STEP≈SYNC. (2) **d4 помогает в STEP, вредит в SYNC**
+(в STEP d4>d3, в SYNC d4<d3 везде). (3) **Флагманский ALNS/MT НЕ окупается на rand-A**: PEPIBTX_LNS
+solve≈450ms пробивает budget 250ms → морит итерации; plain EPIBTX_LNS solve~3ms успевает ~130
+LNS-свипов и выигрывает +4%. (4) EPIBTX без LNS слабейший (LNS +18-28%). Согласуется с общим
+depth-выводом (LNS dense STEP→d4), но здесь **PEPIBTX_LNS уступает EPIBTX_LNS** — MT-построение при
+малом budget контрпродуктивно.

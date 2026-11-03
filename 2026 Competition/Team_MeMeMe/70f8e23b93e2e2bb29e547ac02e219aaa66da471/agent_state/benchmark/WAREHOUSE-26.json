@@ -1,0 +1,20 @@
+{
+    "mapFile": "maps/warehouse_long_corridor_large.map",
+    "agentFile": "agents/WAREHOUSE-26.agents",
+    "teamSize": 1315,
+    "taskFile": "tasks/WAREHOUSE-26.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2026 LoRR",
+    "agentCounter": 3,
+    "agentSize": 1.0,
+    "delayConfig": {
+        "seed": 395268826,
+        "minDelay": 103,
+        "maxDelay": 180,
+        "eventModel": "bernoulli",
+        "pDelay": 0.01178,
+        "durationModel": "uniform",
+        "gaussMeanRatio": 0.5,
+        "gaussStdRatio": 0.22
+    }
+}

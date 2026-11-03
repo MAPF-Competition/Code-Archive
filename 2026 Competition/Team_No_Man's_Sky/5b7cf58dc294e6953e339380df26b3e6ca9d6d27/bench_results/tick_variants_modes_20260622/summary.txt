@@ -1,0 +1,29 @@
+==============================================================================================================
+THROUGHPUT (finished tasks, summed per map-group)
+==============================================================================================================
+combo                                           simple       tunel       dense       TOTAL
+--------------------------------------------------------------------------------------------------------------
+EPIBTX_TICK(3) [planner_mode=DEFAULT]              880        1632       31047       33559
+EPIBTX_TICK(3) [planner_mode=STEP]                 679        2344       37498       40521
+EPIBTX_TICK(3) [planner_mode=SYNC_STEP]            879        2774       42382       46035
+EPIBTX_TICK(3) [planner_mode=TICK]                1009        3758       31249       36016
+MSEPIBTX_TICK(3) [planner_mode=DEFAULT]            931        2441       35929       39301
+MSEPIBTX_TICK(3) [planner_mode=STEP]               738        2788       29269       32795
+MSEPIBTX_TICK(3) [planner_mode=SYNC_STEP]          788        2128       38769       41685
+MSEPIBTX_TICK(3) [planner_mode=TICK]               624         325       23487       24436
+
+==============================================================================================================
+VERIFICATION  (bad_exit / planner_errors / solve_ms_max / budget_viol / wait_share / planner_ms_avg / calls_avg)
+  budget_viol = cells where solve_ms_max > plan_budget (only meaningful for synchronous modes DEFAULT/SYNC_STEP/TICK;
+  STEP runs async across a multi-tick window so its solve_ms legitimately exceeds a single tick budget)
+==============================================================================================================
+combo                                      cells bad_exit perr_sum solve_max budget_viol wait_avg  pms_avg calls_avg
+--------------------------------------------------------------------------------------------------------------
+EPIBTX_TICK(3) [planner_mode=DEFAULT]         29        0    39639        62           0    0.482    5.195      1046
+EPIBTX_TICK(3) [planner_mode=STEP]            29        0  1271700        54           0    0.453    0.021      1713
+EPIBTX_TICK(3) [planner_mode=SYNC_STEP]       29        0   547712        -1           0    0.443    0.020        -1
+EPIBTX_TICK(3) [planner_mode=TICK]            29        0  1963322        -1           0    0.342    0.021        -1
+MSEPIBTX_TICK(3) [planner_mode=DEFAULT]       29        0    37480      1591           3    0.432   18.665      1046
+MSEPIBTX_TICK(3) [planner_mode=STEP]          29        0   978742      2469           5    0.435    0.022      1710
+MSEPIBTX_TICK(3) [planner_mode=SYNC_STEP]     29        0   418590      2467           4    0.477    0.022      1707
+MSEPIBTX_TICK(3) [planner_mode=TICK]          29        1  1687899      2475          11    0.630    0.022      9882

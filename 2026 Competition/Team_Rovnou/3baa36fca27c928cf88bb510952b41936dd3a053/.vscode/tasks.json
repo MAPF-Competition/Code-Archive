@@ -1,0 +1,152 @@
+{
+    // Build tasks for step-debugging. Uses a dedicated build-debug/ tree
+    // (-O0 -g via CMAKE_BUILD_TYPE=Debug) so the existing RELEASE build/
+    // trees are never touched.
+    //
+    // Binaries are copied to dbg_lorr after each build: on the almightty
+    // box concurrent bench sessions run `pkill`-style cleanup matching
+    // "lifelong", and a debug inferior with that name would be killed
+    // mid-session. The copy keeps interactive debugging safe everywhere.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "cmake-configure-debug",
+            "type": "shell",
+            // pybind11 lives in the pip user site-packages, which cmake does
+            // not search on its own, so its cmake dir is queried from python
+            // and passed explicitly (the release build/ trees were configured
+            // the same way by hand). Wrapped in `sh -c` because the default
+            // shell may be fish < 3.4, which has no `$(...)` substitution.
+            "command": "sh -c 'cmake -S ${workspaceFolder} -B ${workspaceFolder}/build-debug -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -Dpybind11_DIR=$(python3 -m pybind11 --cmakedir)'",
+            "problemMatcher": []
+        },
+        {
+            // Default build task (Cmd+Shift+B). Builds only the `lifelong`
+            // binary, skipping the test executables for faster iteration.
+            "label": "build-debug-lifelong",
+            "type": "shell",
+            "command": "cmake --build ${workspaceFolder}/build-debug --target lifelong -j 10 && cp -f ${workspaceFolder}/build-debug/lifelong ${workspaceFolder}/build-debug/dbg_lorr",
+            "dependsOn": ["cmake-configure-debug"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            // ThreadSanitizer tree. RelWithDebInfo (-O2 -g): TSan at -O0 is
+            // too slow, and race stacks stay readable at -O2. No repo file
+            // is modified — flags are injected at configure time.
+            "label": "cmake-configure-tsan",
+            "type": "shell",
+            // Outer single quotes keep fish (< 3.4) from touching `$(...)`;
+            // the flag values are double-quoted for sh instead.
+            "command": "sh -c 'cmake -S ${workspaceFolder} -B ${workspaceFolder}/build-tsan -DCMAKE_BUILD_TYPE=RelWithDebInfo \"-DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer -g\" \"-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=thread\" -Dpybind11_DIR=$(python3 -m pybind11 --cmakedir)'",
+            "problemMatcher": []
+        },
+        {
+            "label": "build-tsan-lifelong",
+            "type": "shell",
+            "command": "cmake --build ${workspaceFolder}/build-tsan --target lifelong -j 10 && cp -f ${workspaceFolder}/build-tsan/lifelong ${workspaceFolder}/build-tsan/dbg_lorr",
+            "dependsOn": ["cmake-configure-tsan"],
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            // Visualize the most recent debug run (tkinter GUI; the task
+            // "runs" until the PlanViz window is closed). run.py imports
+            // sibling modules, so cwd must be PlanViz/script.
+            "label": "planviz: maze40 last run",
+            "type": "shell",
+            "command": "${workspaceFolder}/PlanViz/venv/bin/python",
+            "args": [
+                "run.py",
+                "--map", "${workspaceFolder}/example_problems/maze.domain/maps/maze-32-32-2.map",
+                "--plan", "${workspaceFolder}/build-debug/debug_output.json"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/PlanViz/script"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "planviz: room150 last run",
+            "type": "shell",
+            "command": "${workspaceFolder}/PlanViz/venv/bin/python",
+            "args": [
+                "run.py",
+                "--map", "${workspaceFolder}/example_problems/room.domain/maps/room-64-64-16.map",
+                "--plan", "${workspaceFolder}/build-debug/debug_output.json"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/PlanViz/script"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "planviz: rand400 last run",
+            "type": "shell",
+            "command": "${workspaceFolder}/PlanViz/venv/bin/python",
+            "args": [
+                "run.py",
+                "--map", "${workspaceFolder}/example_problems/random.domain/maps/random-64-64-10.map",
+                "--plan", "${workspaceFolder}/build-debug/debug_output.json"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/PlanViz/script"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "planviz: bos600 last run",
+            "type": "shell",
+            "command": "${workspaceFolder}/PlanViz/venv/bin/python",
+            "args": [
+                "run.py",
+                "--map", "${workspaceFolder}/example_problems/city.domain/maps/Boston_0_256.map",
+                "--plan", "${workspaceFolder}/build-debug/debug_output.json"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/PlanViz/script"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "planviz: fulfill2500 last run",
+            "type": "shell",
+            "command": "${workspaceFolder}/PlanViz/venv/bin/python",
+            "args": [
+                "run.py",
+                "--map", "${workspaceFolder}/example_problems/warehouse.domain/maps/warehouse_long_corridor_large.map",
+                "--plan", "${workspaceFolder}/build-debug/debug_output.json"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/PlanViz/script"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "planviz: iron-mini2000 last run",
+            "type": "shell",
+            "command": "${workspaceFolder}/PlanViz/venv/bin/python",
+            "args": [
+                "run.py",
+                "--map", "${workspaceFolder}/example_problems/iron_harvest.domain/maps/scene_mp_2p_01.map",
+                "--plan", "${workspaceFolder}/build-debug/debug_output.json"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/PlanViz/script"
+            },
+            "problemMatcher": []
+        },
+        {
+            // PlanViz is not synced to the almightty box (rsync excludes
+            // PlanViz/). Run this ON THE MAC to pull the JSON produced by a
+            // remote debug session and view it locally.
+            "label": "planviz: fetch remote json + view (maze40)",
+            "type": "shell",
+            "command": "scp ekusiadadus@ssh.almightty.org:LORR26_ekusiadadus/build-debug/debug_output.json ${workspaceFolder}/build-debug/remote_debug_output.json && cd ${workspaceFolder}/PlanViz/script && ${workspaceFolder}/PlanViz/venv/bin/python run.py --map ${workspaceFolder}/example_problems/maze.domain/maps/maze-32-32-2.map --plan ${workspaceFolder}/build-debug/remote_debug_output.json",
+            "problemMatcher": []
+        }
+    ]
+}

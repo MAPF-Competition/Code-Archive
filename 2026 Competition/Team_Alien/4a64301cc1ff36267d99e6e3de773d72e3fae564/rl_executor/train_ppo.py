@@ -1,0 +1,466 @@
+"""
+PPO training for executor policy using C++ simulator in the loop.
+
+Key fixes over v1:
+- MCP-equivalent initialization (no BC distribution shift)
+- Per-agent GAE (not across agent boundaries)
+- Task counting from output JSON (not fragile stdout parsing)
+- Better reward design with task completion events
+
+Pipeline:
+1. Initialize policy to MCP-equivalent (always GO) or load BC checkpoint
+2. Run C++ simulator with current policy -> collect trajectories
+3. Compute per-agent rewards + GAE
+4. PPO update
+5. Export updated TorchScript model, repeat
+"""
+
+import argparse
+import subprocess
+import json
+import os
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.distributions import Categorical
+from pathlib import Path
+import pandas as pd
+import numpy as np
+from model import ExecutorPolicy
+
+# PPO hyperparameters
+GAMMA = 0.99
+GAE_LAMBDA = 0.95
+CLIP_EPS = 0.2
+ENTROPY_COEF = 0.01
+VALUE_COEF = 0.5
+MAX_GRAD_NORM = 0.5
+
+
+def create_initial_policy(args, device):
+    """Create initial policy: either MCP-equivalent or BC-pretrained."""
+    if args.init_mode == "go_biased":
+        model = ExecutorPolicy.create_go_biased(hidden_dim=128).to(device)
+        # Auto-detect map dims from problem file
+        with open(args.problem_file) as f:
+            problem = json.load(f)
+        # Read map file to get dimensions
+        problem_dir = Path(args.problem_file).parent
+        map_file = problem_dir / problem["mapFile"]
+        map_cols, map_rows = 32, 32  # defaults
+        with open(map_file) as f:
+            for line in f:
+                if line.startswith("width"):
+                    map_cols = int(line.split()[-1])
+                elif line.startswith("height"):
+                    map_rows = int(line.split()[-1])
+        print(f"[Init] MCP-equivalent (always GO) policy, map {map_cols}x{map_rows}")
+        return model, map_cols, map_rows
+    else:
+        # Load BC checkpoint
+        ckpt = torch.load(args.bc_checkpoint, map_location=device, weights_only=False)
+        model = ExecutorPolicy(hidden_dim=ckpt.get("hidden_dim", 128)).to(device)
+        model.load_state_dict(ckpt["state_dict"])
+        map_cols = ckpt.get("map_cols", 57)
+        map_rows = ckpt.get("map_rows", 33)
+        print(f"[Init] BC policy from {args.bc_checkpoint}, map {map_cols}x{map_rows}")
+        return model, map_cols, map_rows
+
+
+def run_simulator(build_path, problem_file, file_storage_path, output_path, root_dir):
+    """Run C++ simulator and return (result, task_count, events)."""
+    env = os.environ.copy()
+    # Add libtorch to library path
+    # IMPORTANT: Use the same LibTorch the binary was built against.
+    # Do NOT add Python's torch lib — version mismatch causes crashes.
+    for lib_path in ["/tmp/libtorch/lib"]:
+        if os.path.exists(lib_path):
+            env["LD_LIBRARY_PATH"] = lib_path + ":" + env.get("LD_LIBRARY_PATH", "")
+
+    cmd = [
+        build_path,
+        "--inputFile", problem_file,
+        "-o", output_path,
+        "--fileStoragePath", file_storage_path,
+        "-c", "2",  # output screen level 2: include events but skip plannerPaths
+    ]
+
+    result = subprocess.run(
+        cmd, capture_output=True, text=True, timeout=900, env=env, cwd=root_dir
+    )
+
+    if result.returncode != 0:
+        print(f"Simulator stderr:\n{result.stderr[-500:]}")
+        return result, 0, []
+
+    # Parse output JSON for task count and events
+    task_count = 0
+    events = []
+    try:
+        with open(output_path) as f:
+            output = json.load(f)
+        task_count = output.get("numTaskFinished", 0)
+        events = output.get("events", [])
+    except Exception as e:
+        print(f"WARNING: Could not parse output JSON: {e}")
+        # Fallback: count from stdout
+        for line in result.stdout.split("\n"):
+            if "finishes task" in line:
+                task_count += 1
+
+    return result, task_count, events
+
+
+def encode_trajectory_features(df, map_cols, map_rows):
+    """Encode trajectory data into feature tensors (vectorized). Returns (n, 21) tensor."""
+    n = len(df)
+    mc = max(map_cols - 1, 1)
+    mr = max(map_rows - 1, 1)
+
+    features = torch.zeros(n, 21, dtype=torch.float32)
+
+    features[:, 0] = torch.tensor(df["actual_x"].values / mc, dtype=torch.float32)
+    features[:, 1] = torch.tensor(df["actual_y"].values / mr, dtype=torch.float32)
+
+    ori = df["orientation"].values.astype(int)
+    for i in range(4):
+        features[:, 2 + i] = torch.tensor((ori == i).astype(float), dtype=torch.float32)
+
+    features[:, 6] = torch.tensor(df["in_delay"].values.astype(float), dtype=torch.float32)
+    features[:, 7] = torch.tensor(df["predicted_x"].values / mc, dtype=torch.float32)
+    features[:, 8] = torch.tensor(df["predicted_y"].values / mr, dtype=torch.float32)
+    features[:, 9] = torch.tensor((df["predicted_x"].values - df["actual_x"].values) / mc, dtype=torch.float32)
+    features[:, 10] = torch.tensor((df["predicted_y"].values - df["actual_y"].values) / mr, dtype=torch.float32)
+    features[:, 11] = torch.tensor(np.minimum(df["staged_count"].values / 20.0, 1.0), dtype=torch.float32)
+
+    sf = df["staged_front"].values.astype(int)
+    features[:, 12] = torch.tensor((sf == -1).astype(float), dtype=torch.float32)
+    for i in range(4):
+        features[:, 13 + i] = torch.tensor((sf == i).astype(float), dtype=torch.float32)
+
+    features[:, 17] = torch.tensor(np.minimum(df["tpg_current"].values / 10.0, 1.0), dtype=torch.float32)
+    features[:, 18] = torch.tensor(np.minimum(df["tpg_target"].values / 10.0, 1.0), dtype=torch.float32)
+
+    dist = df["dist_to_goal"].values.copy()
+    features[:, 19] = torch.tensor(np.where(dist < 0, 1.0, np.minimum(dist / 100.0, 1.0)), dtype=torch.float32)
+    features[:, 20] = torch.tensor(df["has_goal"].values.astype(float), dtype=torch.float32)
+
+    return features
+
+
+def compute_rewards(df, events):
+    """
+    Compute per-agent per-tick rewards.
+
+    Rewards:
+    - Progress: +0.1 per cell closer to goal
+    - Task completion: +5.0 when an errand is completed (from events)
+    - Movement: +0.005 when agent moves
+    - Stuck penalty: -0.02 when stuck (not in delay)
+    """
+    rewards = np.zeros(len(df), dtype=np.float32)
+
+    # Build a lookup from (timestep, agent_id) -> df index for event matching
+    df_sorted = df.sort_values(["agent_id", "timestep"]).reset_index(drop=True)
+
+    # Create index for fast (agent, timestep) -> row lookup
+    event_index = {}
+    for idx, row in df_sorted.iterrows():
+        event_index[(int(row["agent_id"]), int(row["timestep"]))] = idx
+
+    # Task completion bonuses from events
+    for event in events:
+        timestep, agent_id = int(event[0]), int(event[1])
+        key = (agent_id, timestep)
+        if key in event_index:
+            rewards[event_index[key]] += 5.0
+
+    # Per-agent progress and movement rewards
+    for agent_id in df_sorted["agent_id"].unique():
+        mask = df_sorted["agent_id"] == agent_id
+        agent_data = df_sorted[mask]
+        indices = df_sorted.index[mask].values
+
+        if len(agent_data) < 2:
+            continue
+
+        dists = agent_data["dist_to_goal"].values
+        xs = agent_data["actual_x"].values
+        ys = agent_data["actual_y"].values
+        in_delay = agent_data["in_delay"].values
+
+        for t in range(1, len(agent_data)):
+            idx = indices[t]
+
+            # Progress reward
+            if dists[t] >= 0 and dists[t - 1] >= 0:
+                progress = (dists[t - 1] - dists[t]) * 0.1
+                rewards[idx] += progress
+
+            # Movement reward / stuck penalty
+            moved = (xs[t] != xs[t - 1]) or (ys[t] != ys[t - 1])
+            if moved:
+                rewards[idx] += 0.005
+            elif not in_delay[t]:
+                rewards[idx] -= 0.02  # stuck but not delayed = bad decision
+
+    return rewards, df_sorted
+
+
+def compute_gae_per_agent(df_sorted, rewards, values, gamma=GAMMA, lam=GAE_LAMBDA):
+    """Compute GAE per agent (not across agent boundaries)."""
+    advantages = np.zeros_like(rewards)
+    returns = np.zeros_like(rewards)
+
+    for agent_id in df_sorted["agent_id"].unique():
+        mask = (df_sorted["agent_id"] == agent_id).values
+        indices = np.where(mask)[0]
+
+        agent_r = rewards[indices]
+        agent_v = values[indices]
+        T = len(agent_r)
+
+        last_gae = 0.0
+        for t in reversed(range(T)):
+            next_val = 0.0 if t == T - 1 else agent_v[t + 1]
+            delta = agent_r[t] + gamma * next_val - agent_v[t]
+            last_gae = delta + gamma * lam * last_gae
+            advantages[indices[t]] = last_gae
+
+        returns[indices] = advantages[indices] + values[indices]
+
+    return advantages, returns
+
+
+def ppo_update(model, optimizer, features, actions, old_log_probs, advantages, returns,
+               epochs=4, batch_size=4096):
+    """PPO clipped objective update."""
+    dataset_size = len(features)
+    advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+
+    total_policy_loss = 0.0
+    total_value_loss = 0.0
+    total_entropy = 0.0
+    num_updates = 0
+
+    for epoch in range(epochs):
+        indices = torch.randperm(dataset_size)
+        for start in range(0, dataset_size, batch_size):
+            end = min(start + batch_size, dataset_size)
+            batch_idx = indices[start:end]
+
+            batch_features = features[batch_idx]
+            batch_actions = actions[batch_idx]
+            batch_old_log_probs = old_log_probs[batch_idx]
+            batch_advantages = advantages[batch_idx]
+            batch_returns = returns[batch_idx]
+
+            logits, values = model(batch_features)
+            values = values.squeeze(-1)
+            dist = Categorical(logits=logits)
+            new_log_probs = dist.log_prob(batch_actions)
+            entropy = dist.entropy().mean()
+
+            ratio = torch.exp(new_log_probs - batch_old_log_probs)
+            surr1 = ratio * batch_advantages
+            surr2 = torch.clamp(ratio, 1 - CLIP_EPS, 1 + CLIP_EPS) * batch_advantages
+            policy_loss = -torch.min(surr1, surr2).mean()
+
+            value_loss = F.mse_loss(values, batch_returns)
+            loss = policy_loss + VALUE_COEF * value_loss - ENTROPY_COEF * entropy
+
+            optimizer.zero_grad()
+            loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), MAX_GRAD_NORM)
+            optimizer.step()
+
+            total_policy_loss += policy_loss.item()
+            total_value_loss += value_loss.item()
+            total_entropy += entropy.item()
+            num_updates += 1
+
+    return {
+        "policy_loss": total_policy_loss / max(num_updates, 1),
+        "value_loss": total_value_loss / max(num_updates, 1),
+        "entropy": total_entropy / max(num_updates, 1),
+    }
+
+
+def export_model(model, output_path):
+    """Export model as TorchScript for C++ inference."""
+    model_cpu = model.cpu()
+    scripted = torch.jit.script(model_cpu)
+    scripted.save(str(output_path))
+
+
+def train(args):
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using device: {device}")
+
+    # Resolve paths
+    script_dir = Path(__file__).resolve().parent
+    root_dir = script_dir.parent
+
+    # Resolve problem file path
+    if Path(args.problem_file).is_absolute():
+        problem_file = str(Path(args.problem_file).resolve())
+    else:
+        problem_file = str((script_dir / args.problem_file).resolve())
+    args.problem_file = problem_file
+
+    # Resolve build path
+    if Path(args.build_path).is_absolute():
+        build_path = str(Path(args.build_path).resolve())
+    else:
+        build_path = str((script_dir / args.build_path).resolve())
+
+    # Initialize policy
+    model, map_cols, map_rows = create_initial_policy(args, device)
+    optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
+
+    # Save config for C++ inference
+    checkpoint_dir = script_dir / args.model_dir
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    config_path = checkpoint_dir / "model_config.json"
+    with open(config_path, "w") as f:
+        json.dump({"map_cols": map_cols, "map_rows": map_rows, "feature_dim": 21}, f)
+
+    model_path = checkpoint_dir / "bc_policy_scripted.pt"
+    output_json = str(root_dir / "ppo_output.json")
+    log_path = script_dir / args.data_dir / "executor_log.csv"
+
+    best_tasks = 0
+
+    for iteration in range(args.num_iterations):
+        print(f"\n{'='*60}")
+        print(f"PPO Iteration {iteration + 1}/{args.num_iterations}")
+        print(f"{'='*60}")
+
+        # Export current model for C++ simulator
+        export_model(model, model_path)
+        model.to(device)
+
+        # Clear old log
+        if log_path.exists():
+            log_path.unlink()
+
+        # Run simulator
+        print("Running simulator...")
+        result, task_count, events = run_simulator(
+            build_path, problem_file,
+            str(checkpoint_dir), output_json, str(root_dir),
+        )
+
+        if result.returncode != 0:
+            print(f"Simulator failed (exit code {result.returncode}), skipping")
+            continue
+
+        # Load trajectory data
+        if not log_path.exists():
+            print("WARNING: No trajectory data, skipping")
+            continue
+
+        df = pd.read_csv(log_path)
+        print(f"Collected {len(df)} samples, {task_count} tasks, {len(events)} events")
+
+        if len(df) < 100:
+            print("Too few samples, skipping")
+            continue
+
+        # Compute rewards (with task completion events)
+        rewards_np, df_sorted = compute_rewards(df, events)
+
+        # Encode features (from sorted df)
+        features = encode_trajectory_features(df_sorted, map_cols, map_rows).to(device)
+        actions = torch.tensor(df_sorted["action"].values.astype(int), dtype=torch.long).to(device)
+
+        # Compute values and old log probs
+        model.eval()
+        with torch.no_grad():
+            logits, values = model(features)
+            values = values.squeeze(-1)
+            dist = Categorical(logits=logits)
+            old_log_probs = dist.log_prob(actions)
+
+        values_np = values.cpu().numpy()
+
+        # Per-agent GAE
+        advantages_np, returns_np = compute_gae_per_agent(
+            df_sorted, rewards_np, values_np
+        )
+        advantages = torch.tensor(advantages_np, dtype=torch.float32).to(device)
+        returns = torch.tensor(returns_np, dtype=torch.float32).to(device)
+
+        # PPO update
+        model.train()
+        stats = ppo_update(
+            model, optimizer, features, actions, old_log_probs,
+            advantages, returns,
+            epochs=args.ppo_epochs,
+            batch_size=args.batch_size,
+        )
+
+        # Stats
+        go_pct = (df_sorted["action"] == 1).mean() * 100
+        print(f"Tasks: {task_count} | GO%: {go_pct:.1f}% | "
+              f"PL: {stats['policy_loss']:.4f} | VL: {stats['value_loss']:.4f} | "
+              f"Ent: {stats['entropy']:.4f}")
+
+        # Save best model
+        if task_count > best_tasks:
+            best_tasks = task_count
+            best_path = checkpoint_dir / "best_policy.pt"
+            torch.save({
+                "state_dict": model.state_dict(),
+                "map_cols": map_cols,
+                "map_rows": map_rows,
+                "hidden_dim": 128,
+                "tasks_completed": task_count,
+                "iteration": iteration,
+            }, best_path)
+            best_scripted = checkpoint_dir / "best_policy_scripted.pt"
+            export_model(model, best_scripted)
+            model.to(device)
+            print(f"  -> New best: {task_count} tasks (saved)")
+
+        # Save periodic checkpoint
+        if (iteration + 1) % 5 == 0:
+            ckpt_path = checkpoint_dir / f"ppo_iter_{iteration + 1}.pt"
+            torch.save({
+                "state_dict": model.state_dict(),
+                "map_cols": map_cols,
+                "map_rows": map_rows,
+                "hidden_dim": 128,
+                "tasks_completed": task_count,
+                "iteration": iteration,
+            }, ckpt_path)
+
+    print(f"\nTraining complete. Best: {best_tasks} tasks")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="PPO training for Executor Policy")
+    parser.add_argument("--init-mode", type=str, default="go_biased",
+                        choices=["go_biased", "bc"],
+                        help="Policy initialization: go_biased (MCP-equivalent) or bc (from checkpoint)")
+    parser.add_argument("--bc-checkpoint", type=str, default="checkpoints/bc_policy.pt",
+                        help="Path to BC checkpoint (only used with --init-mode bc)")
+    parser.add_argument("--build-path", type=str, default="../build_rl/lifelong",
+                        help="Path to compiled simulator (needs EXECUTOR_USE_RL + EXECUTOR_LOG_DATA)")
+    parser.add_argument("--problem-file", type=str,
+                        default="../example_problems/random.domain/random_32_32_20_100.json",
+                        help="Problem file for simulator")
+    parser.add_argument("--model-dir", type=str, default="checkpoints",
+                        help="Directory for model checkpoints")
+    parser.add_argument("--data-dir", type=str, default="data",
+                        help="Directory for trajectory logs")
+    parser.add_argument("--num-iterations", type=int, default=20,
+                        help="Number of PPO iterations")
+    parser.add_argument("--ppo-epochs", type=int, default=4,
+                        help="PPO epochs per iteration")
+    parser.add_argument("--batch-size", type=int, default=4096,
+                        help="Batch size for PPO updates")
+    parser.add_argument("--lr", type=float, default=3e-4,
+                        help="Learning rate")
+    args = parser.parse_args()
+    train(args)

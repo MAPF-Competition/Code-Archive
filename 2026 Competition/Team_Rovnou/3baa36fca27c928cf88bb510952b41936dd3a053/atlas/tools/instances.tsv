@@ -1,0 +1,24 @@
+# THE INSTANCE REGISTRY -- one name, one path, no guessing.
+#
+# WHY THIS FILE EXISTS. A sweep script hardcoded `warehouse-fulfillment_2500.json`, which does
+# not exist; three maps silently loaded an EMPTY file and a fourth fell back -- via a
+# `grep -i | head -1` -- to a DIFFERENT instance than the baseline had used. The resulting
+# table compared orz-example_1800 against a baseline measured on orz-boot_3600 and reported it
+# as a regression. The numbers were not wrong; they were about different problems.
+#
+# So: every measurement resolves its instance HERE. A name that is not in this file is an
+# ERROR, never a fallback -- a fallback is how you end up measuring something you did not name.
+#
+# key       path
+fulfill     example_problems/warehouse.domain/fulfill-example_2500.json
+fulfill_hi  example_problems/warehouse.domain/fulfill-proxy_5000.json
+random      example_problems/random.domain/random-example_400.json
+random_hi   example_problems/random.domain/rand-proxy_1500.json
+maze        example_problems/maze.domain/maze-example_40.json
+maze_hi     example_problems/maze.domain/maze-proxy_333.json
+room        example_problems/room.domain/room-example_150.json
+orz         example_problems/game.domain/orz-boot_3600.json
+orz_lo      example_problems/game.domain/orz-example_1800.json
+ironmini    example_problems/iron_harvest.domain/iron-mini_2000.json
+iron        example_problems/iron_harvest.domain/iron-example_10000.json
+bos         example_problems/city.domain/bos-example_600.json

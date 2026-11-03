@@ -1,0 +1,74 @@
+# Build artifacts
+build
+build*
+*-build/
+cmake-build-*/
+a.out
+*.o
+*.dSYM
+
+# Transient remote-push provenance (created -> rsynced -> removed by `make remote-push`;
+# tracked here so an interrupted push never dirties the work tree)
+.bench_provenance
+
+# IDE / OS
+.DS_Store
+.codex
+
+# Python
+__pycache__
+python/tmp
+python/__pycache__
+PlanViz/
+docs/
+
+# Docker
+Dockerfile
+Dockerfile.base
+
+# Results & data (large, per-machine)
+results/
+artifacts/
+*.duckdb
+*.duckdb.wal
+viz_ticks.ndjson
+
+# Misc generated files
+local
+output.json
+proposal/
+log*
+task_trend.png
+task_trend.txt
+Code-Archive/
+epibt.pdf
+# Anchored to the repo root so it ignores ONLY the top-level reference checkout
+# (./lllg) and NOT the Atlas port that legitimately lives at atlas/joint/lllg/.
+/lllg/
+/lacam3/
+
+.claude/
+box_results/
+docs/
+example_problems/proxy.domain/
+
+# Agent harness (independent git repo; prompts/tree/knowledge stay out of the submission repo)
+harness/
+
+# Leaderboard watcher outputs (scripts/fetch_leaderboard.sh)
+leaderboard.json
+leaderboard_prev.json
+.leaderboard.etag
+leaderboard_fetch.log
+leaderboard_summary.md
+
+# EVIDENCE RAW LOGS ARE NOT BUILD NOISE. The `log*` rule above silently swallowed every raw arm
+# log in every evidence directory -- S0e's 32, m0cut_v2's 6, m0_starve's 6 -- so `git add <dir>`
+# dropped them without a word and each verify.sh passed only because it was run against the working
+# tree it had just written. In a fresh clone none of those verdicts could be re-derived at all.
+!atlas/plans/evidence/**/*.log
+
+# The provenance stamp is GENERATED per sweep from a clean tree; it is not source.
+atlas/tools/SOURCE_STAMP
+pibt-tiebreaking/
+ubuntu@54.163.58.251ampaign.sh

@@ -1,0 +1,16 @@
+[package]
+name = "kernel-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "OPOCH kernel core: canonical bytes, hashes, packet/receipt schemas."
+
+[lib]
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+sha2 = "0.10"

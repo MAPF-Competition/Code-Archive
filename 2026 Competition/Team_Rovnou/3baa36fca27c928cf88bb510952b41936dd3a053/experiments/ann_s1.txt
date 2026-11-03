@@ -1,0 +1,5 @@
+# S=1 regime check for the composed fw-off x restarts on warehouse.
+# NOTE map defaults now ship fw=off+restarts=on for fulfill, so the
+# B arm explicitly restores the OLD behavior (fw on, restarts off);
+# lanes stay on via map default in BOTH arms.
+ann_wh_s1 | | LORR_FW=on LORR_RESTARTS=off | --problem warehouse --ticks 2000 --seeds 3

@@ -1,0 +1,30 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libboost-all-dev cmake
+
+      - name: Build
+        run: |
+          cmake -B build ./ -DPYTHON=false -DCMAKE_BUILD_TYPE=Release
+          make -C build -j$(nproc)
+
+      - name: Smoke test
+        run: |
+          timeout 120 ./build/lifelong \
+            --inputFile example_problems/random.domain/random-example_400.json \
+            -o /tmp/test_output.json
+          echo "Smoke test passed"

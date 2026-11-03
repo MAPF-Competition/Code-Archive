@@ -1,0 +1,20 @@
+{
+  "mapFile": "../../../../../example_problems/warehouse.domain/maps/warehouse_long_corridor_large.map",
+  "agentFile": "fulfill-example_2500_a3500_s3.agents",
+  "teamSize": 3500,
+  "taskFile": "../../../../../example_problems/warehouse.domain/tasks/fulfill-example_2500.tasks",
+  "numTasksReveal": 1.5,
+  "version": "2026 LoRR",
+  "agentCounter": 3,
+  "agentSize": 1.0,
+  "delayConfig": {
+    "seed": 3,
+    "minDelay": 2,
+    "maxDelay": 8,
+    "eventModel": "poisson",
+    "pDelay": 0.003,
+    "durationModel": "gaussian",
+    "gaussMeanRatio": 0.5,
+    "gaussStdRatio": 0.22
+  }
+}

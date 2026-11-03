@@ -1,0 +1,39 @@
+build
+.vscode
+Dockerfile
+local
+test.json
+test.txt
+.DS_Store
+python/tmp
+python/__pycache__
+output.json
+*-build/
+cmake-build-*/
+build*
+proposal/
+viz_ticks.ndjson
+LORR_Problem_Summary_JP.md
+docs/
+scripts/
+results/
+TODOS.md
+CLAUDE.md
+
+# Build artifacts
+docker-build/
+docker-build-debug/
+docker_build/
+
+# Test outputs
+epibt_result.json
+test_epibt_flow.json
+test_flow.json
+/*_test
+/*.dSYM/
+
+# Local settings
+.claude/settings.local.json
+guidance_cost_map_learning_plan.md
+PlanViz/
+scheduler_improvement_detailed_plan.md

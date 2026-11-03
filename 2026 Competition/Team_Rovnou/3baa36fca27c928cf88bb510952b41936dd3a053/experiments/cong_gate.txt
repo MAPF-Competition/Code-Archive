@@ -1,0 +1,3 @@
+# The FW-replacement verdict: does the live congestion counter recover the
+# -5.1% that discarding FW costs on random? Single decision per launch.
+cong_random | LORR_FW=off LORR_CONG=on LORR_CONG_W=1 | | --problem random --ticks 3000 --time-scale 4 --seeds 8

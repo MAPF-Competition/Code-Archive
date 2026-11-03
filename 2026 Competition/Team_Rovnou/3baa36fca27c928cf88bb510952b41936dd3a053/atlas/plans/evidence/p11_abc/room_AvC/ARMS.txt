@@ -1,0 +1,6 @@
+problem=room
+A=LORR_CONTROLLER=atlas LORR_ATLAS_ORDER=off LORR_ATLAS_HORIZON=2
+B=LORR_CONTROLLER=atlas LORR_ATLAS_ORDER=on
+expect_a=atlas_order=off,atlas_horizon=2
+expect_b=atlas_order=on,atlas_horizon=4
+seeds=6

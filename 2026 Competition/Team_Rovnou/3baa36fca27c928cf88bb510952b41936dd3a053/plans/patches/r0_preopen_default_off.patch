@@ -1,0 +1,44 @@
+# r0_preopen_default_off.patch -- NODE R0 (plans/PLANVIZ_REVIEW_CORRECTION_PLAN.md Sec. 4 R0)
+#
+# OWNER-APPLIED ONLY. Do NOT apply from a worker node: src/TaskScheduler.cpp is
+# another session's uncommitted pre-open batch WIP. Apply only AFTER that WIP's
+# owner hands off the file.
+#
+# What it does: demotes the legacy maze/room pre-open rematch map defaults to
+# OFF by replacing the inline maze||room signature pin with
+# PreopenRematchGate::map_default(env) (which ships 0 for every signature).
+# Defaults stay OFF until G0 (generation-safe schedule publication) and the
+# per-map AB gates pass. The env gate LORR_MAZE_PREOPEN_REMATCH=on remains the
+# experiment arm; =off remains the kill switch (resolve() precedence is locked
+# by tests/preopen_rematch_default_test.cpp).
+#
+# Context basis: generated with plain diff -u against the working-tree
+# src/TaskScheduler.cpp as of 2026-07-16 (branch feat/planner-rewrite-s0a,
+# HEAD e82e0fe + uncommitted WIP). Before applying, verify the hunk still
+# applies with:
+#   git apply --check plans/patches/r0_preopen_default_off.patch
+# then apply with:
+#   git apply plans/patches/r0_preopen_default_off.patch
+#
+--- a/src/TaskScheduler.cpp
++++ b/src/TaskScheduler.cpp
+@@ -308,13 +308,12 @@
+     // When the gate is OFF this branch is skipped and the incumbent body runs
+     // byte-identically.
+     // Gate: env override (LORR_MAZE_PREOPEN_REMATCH) wins in BOTH directions;
+-    // else the per-map default -- PINNED ON for the maze AND room signatures
+-    // (maze verified +14.3% numTaskFinished on maze-B Release; room ON by owner
+-    // request), OFF for every other map. LORR_MAZE_PREOPEN_REMATCH=off disables
+-    // both.
+-    const int preopen_map_default =
+-        (DPFork::has_maze_wall_signature(env) ||
+-         DPFork::has_room_wall_signature(env)) ? 1 : 0;
++    // else the per-map default from PreopenRematchGate::map_default, which
++    // ships 0 (OFF for EVERY signature). R0 (PLANVIZ_REVIEW_CORRECTION_PLAN
++    // Sec. 4): the legacy maze/room ON pins are demoted to OFF until G0
++    // (generation-safe schedule publication) and the per-map AB gates pass;
++    // LORR_MAZE_PREOPEN_REMATCH=on remains the experiment arm.
++    const int preopen_map_default = PreopenRematchGate::map_default(env);
+     if (PreopenRematchGate::resolve(PreopenRematchGate::env_override(),
+                                     preopen_map_default) &&
+         preopen_eligible(env)) {

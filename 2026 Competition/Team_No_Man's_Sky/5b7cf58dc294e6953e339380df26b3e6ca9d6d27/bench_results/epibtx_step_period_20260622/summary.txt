@@ -1,0 +1,29 @@
+==============================================================================================================
+THROUGHPUT (finished tasks, summed per map-group)
+==============================================================================================================
+combo                                           simple       tunel       dense       TOTAL
+--------------------------------------------------------------------------------------------------------------
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=STEP,step_period=1]        1048        4280       50813       56141
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=STEP,step_period=2]        1045        2871       38998       42914
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=STEP,step_period=4]         883        2927       32078       35888
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=STEP,step_period=8]         734        2226       25868       28828
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=SYNC_STEP,step_period=1]        1089        4451       45787       51327
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=SYNC_STEP,step_period=2]        1076        3947       40295       45318
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=SYNC_STEP,step_period=4]         956        3403       39835       44194
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=SYNC_STEP,step_period=8]         853        3287       34460       38600
+
+==============================================================================================================
+VERIFICATION  (bad_exit / planner_errors / solve_ms_max / budget_viol / wait_share / planner_ms_avg / calls_avg)
+  budget_viol = cells where solve_ms_max > plan_budget (only meaningful for synchronous modes DEFAULT/SYNC_STEP/TICK;
+  STEP runs async across a multi-tick window so its solve_ms legitimately exceeds a single tick budget)
+==============================================================================================================
+combo                                      cells bad_exit perr_sum solve_max budget_viol wait_avg  pms_avg calls_avg
+--------------------------------------------------------------------------------------------------------------
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=STEP,step_period=1]    29        0   534801        45           0    0.286    0.023      9998
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=STEP,step_period=2]    29        0   942198        49           0    0.306    0.023      4999
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=STEP,step_period=4]    29        0  1243563        55           0    0.345    0.022      2500
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=STEP,step_period=8]    29        0  1314797        53           0    0.432    0.022      1250
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=SYNC_STEP,step_period=1]    29        0   468679        -1           0    0.290    0.022        -1
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=SYNC_STEP,step_period=2]    29        0   866494        -1           0    0.301    0.022        -1
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=SYNC_STEP,step_period=4]    29        0   929013        -1           0    0.343    0.022        -1
+EPIBTX(3) [epibtx_op_inherit=1,planner_mode=SYNC_STEP,step_period=8]    29        0   847450        -1           0    0.412    0.022        -1

@@ -1,0 +1,66 @@
+name: smoke
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tools-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python tool help checks
+        run: |
+          python3 tools/lorrctl.py --help
+          for cmd in build run matrix compare gate report new-candidate record-online; do
+            python3 tools/lorrctl.py "$cmd" --help
+          done
+          python3 tools/run_case.py --help
+          python3 tools/run_matrix.py --help
+          python3 tools/parse_result.py --help
+          python3 tools/paired_stats.py --help
+          python3 tools/gate.py --help
+          python3 tools/report.py --help
+          python3 tools/update_online_log.py --help
+          python3 tools/protected_diff_check.py --explain
+      - name: Governance guards
+        run: |
+          python3 tools/check_sillm_default_opt_in.py
+          python3 tools/update_online_log.py validate
+          python3 tools/protected_diff_check.py --explain
+      - name: Harness unit tests
+        run: python3 -m unittest discover -s tests/tools -p '*_test.py'
+      - name: Build when dependencies are already available
+        run: |
+          if command -v cmake >/dev/null 2>&1 && command -v g++ >/dev/null 2>&1 && python3 - <<'PY'
+import importlib.util, sys
+sys.exit(0 if importlib.util.find_spec('pybind11') else 1)
+PY
+          then
+            python3 tools/lorrctl.py build
+          else
+            echo "Skipping ./compile.sh because cmake, g++, or pybind11 is unavailable on this runner."
+          fi
+      - name: Optional real-example paired smoke
+        env:
+          RUN_LORR_MATRIX: "0"
+        run: |
+          if [ "${RUN_LORR_MATRIX}" != "1" ]; then
+            echo "Skipping matrix run by default to keep CI fast; set RUN_LORR_MATRIX=1 to run a real example."
+            exit 0
+          fi
+          if [ ! -x ./build/lifelong ]; then
+            echo "Solver binary ./build/lifelong is unavailable after build; skipping matrix run."
+            exit 0
+          fi
+          if [ ! -f ./example_problems/maze.domain/maze-example_40.json ]; then
+            echo "Real smoke example is unavailable; skipping matrix run."
+            exit 0
+          fi
+          python3 tools/lorrctl.py matrix \
+            --config configs/bench/smoke.yaml \
+            --candidate-config configs/candidates/baseline_parity.yaml \
+            --max-cases 1 \
+            --case-timeout-sec 120 \
+            --skip-protected-check

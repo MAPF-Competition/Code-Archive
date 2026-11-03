@@ -1,0 +1,33 @@
+
+=== EPIBTX vs EPIBTX_LNS — avg score по снимкам (выше = лучше) ===
+group   scenario       map      agents      EPIBTX      LNS@10      LNS@50     LNS@200   best Δ%
+------------------------------------------------------------------------------------------------
+simple  simple_1       SIMPLE        1        44.3         1.6        44.3        44.3     +0.0%
+simple  simple_2       SIMPLE        2        67.3         5.3        70.4        70.4     +4.5%
+simple  simple_3       SIMPLE        3        77.9         9.1        83.7        83.7     +7.5%
+simple  simple_4       SIMPLE        4        76.5        -0.8        84.3        84.3    +10.1%
+simple  simple_5       SIMPLE        5       107.1        25.6       113.6       113.6     +6.1%
+simple  simple_6       SIMPLE        6        69.9        10.7        77.9        77.9    +11.5%
+simple  simple_7       SIMPLE        7        71.9        18.2        79.0        79.0     +9.9%
+simple  simple_8       SIMPLE        8        33.7        12.7        35.4        35.4     +5.2%
+tunel   tunnel_2       SIMPLE        2        91.8         4.9        92.6        92.6     +0.9%
+tunel   tunnel_4       SIMPLE        4       127.2         2.7       128.8       128.8     +1.3%
+tunel   tunnel_8       SIMPLE        8       118.9        -2.9       133.1       133.1    +11.9%
+tunel   tunnel_10      SIMPLE       10       129.4         1.2       155.4       155.4    +20.1%
+tunel   tunnel_12      SIMPLE       12       122.6         7.3       142.8       142.8    +16.5%
+tunel   tunnel_14      SIMPLE       14       150.5        -3.7       172.2       172.2    +14.4%
+tunel   tunnel_16      SIMPLE       16       143.9         3.8       166.8       166.8    +15.9%
+tunel   tunnel_18      SIMPLE       18       166.4        18.9       182.5       182.5     +9.7%
+tunel   tunnel_20      SIMPLE       20       167.3         7.0       175.7       175.7     +5.0%
+tunel   tunnel_22      SIMPLE       22       134.2         7.2       148.3       148.3    +10.5%
+tunel   tunnel_24      SIMPLE       24        86.3        -7.3        86.3        86.3     +0.0%
+tunel   tunnel_26      SIMPLE       26        99.2        40.8        99.7        99.7     +0.4%
+tunel   tunnel_28      SIMPLE       28        -0.0         0.0         0.0         0.0 +81589.1%
+dense   maze-A         MAZE         50     10745.3       553.6     10884.3     10884.3     +1.3%
+dense   room-A         ROOM        200      8008.7      1632.9      8868.1      8886.9    +11.0%
+dense   rand-A         RANDOM     1500     31505.6      6245.3     30351.1     33868.8     +7.5%
+fulfill fulfill-A      WAREHOUSE  10000   -163557.5     33302.4     30106.8    416585.5   +354.7%
+fulfill fulfill-B      WAREHOUSE   5000    427501.7     46570.7     71461.6    683998.5    +60.0%
+------------------------------------------------------------------------------------------------
+baseline = EPIBTX (flagship multi-pass); LNS@N = EPIBTX_LNS, бюджет N ms.
+best Δ% = лучший LNS-бюджет vs EPIBTX. На больших картах малый бюджет может быть ХУЖЕ multi-pass (LNS стартует с 1 прохода).

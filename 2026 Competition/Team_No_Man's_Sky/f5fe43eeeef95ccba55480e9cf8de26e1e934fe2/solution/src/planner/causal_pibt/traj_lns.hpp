@@ -1,0 +1,56 @@
+#pragma once
+#include <planner/causal_pibt/heap.hpp>
+#include <planner/causal_pibt/heuristics.hpp>
+#include <planner/causal_pibt/memory.hpp>
+#include <planner/causal_pibt/search_node.hpp>
+#include <planner/causal_pibt/types.hpp>
+#include <utils/time.hpp>
+
+#include <iostream>
+#include <random>
+#include <set>
+
+
+namespace straple {
+
+namespace CausalPlanner {
+    struct FW_Metric {
+        int id = 0;
+        int deviation = 0;
+        int last_replan_t = 0;
+        int rand = 0;
+
+        FW_Metric(int i, int d, int l);
+        FW_Metric() = default;
+    };
+
+    class TrajLNS {
+    public:
+        Environment *env;
+        std::vector<int> tasks;
+
+        std::vector<Traj> trajs;
+
+        std::vector<Int4> flow;
+        std::vector<HeuristicTable> &heuristics;
+        std::vector<Dist2Path> traj_dists;
+
+        std::vector<FW_Metric> fw_metrics;
+        Neighbors &neighbors;
+
+        int soc = 0;
+
+        MemoryPool mem;
+
+        std::mt19937 rnd;
+
+        void init_mem();
+
+        TrajLNS(Environment *env, std::vector<HeuristicTable> &heuristics, Neighbors &neighbors);
+
+        TrajLNS();
+    };
+}// namespace CausalPlanner
+
+} // namespace straple
+

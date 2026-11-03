@@ -1,0 +1,50 @@
+# TrafficFlow двух-карточный congestion — дизайн (агент-ресёрч 2026-07-14)
+
+## Подтверждённые баги (verified по коду)
+1. **Двух-карточность невозможна в текущем потреблении: тернарник берёт РОВНО ОДНО поле — presence_at ЛИБО traffic_at, никогда оба.**
+   - loc: solution/src/planner/epibtx/epibtx_score.cpp:519-522
+   - fix: Заменить ternary на сумму двух независимо-λ'ированных слагаемых: dist += λ_pres·presence_at(end) + λ_traf·traffic_at(end); гейт входа расширить с (λ_pres>0) до (λ_pres>0 || λ_traf>0).
+2. **presence-режим ВЫБРАСЫВАЕТ уже-посчитанную карту путей: paths_[a] строятся A*-ом (стр.1072) и персистят, но traffic_/traffic_in_ безусловно очищаются и НИКОГДА не агрегируются из paths_ → snap.traffic_at()==0 всегда. Это и есть 'вторая карта', которую просит юзер — она вычислена и стёрта.**
+   - loc: solution/src/planner/traffic_flow/traffic_flow.cpp:1008-1009 (clear) vs 1072 (paths_ строятся)
+   - fix: Под флагом tflow_presence_build_traffic (default false → clear() как сейчас): после join-барьера launch_threads (1086) traffic_.assign(map_size,0); traffic_in_.assign(map_size*4,0); for a: add_path_to_traffic(paths_[a]). Публикация в снимок уже безусловна (service:176) → 0 правок сервиса.
+3. **presence-канал congestion применяет λ·presence_at БЕЗ fleet-нормализации, тогда как соседний mode4 её ввёл именно потому что величина растёт линейно с числом агентов (presence_ аддитивен по перекрывающимся агентам, стр.946). Фиксированный λ пере-штрафует плотные карты vs maze 50 → λ не переносится между плотностями.**
+   - loc: solution/src/planner/epibtx/epibtx_score.cpp:519-524 (нет norm) vs 498-500 (mode4 norm)
+   - fix: Применить fleet-norm=min(1,5000/max(1,robots.size())) к ОБОИМ слагаемым (presence и traffic). Внимание: сдвинет существующие presence-only baselines — пере-baseline.
+4. **off_path_penalty docstring в ЗАГОЛОВКЕ лжёт: заявлен 'Manhattan (игнорирует walls)', а реализация (traffic_flow.cpp:761) и её же cpp-комментарий (750-752) используют HeuristicMatrix (walls-aware).**
+   - loc: solution/src/planner/traffic_flow/traffic_flow.hpp:111-125 vs traffic_flow.cpp:750-777
+   - fix: Переписать docstring: 'HM-distance (walls-aware) до ближайшей клетки paths_[r] в окне lookahead, capped'; убрать NB про Manhattan-through-walls. Правится в том же изменении по canon'у.
+5. **Латентный footgun: global-singleton compute() вызывается БЕЗ tick (default -1) → update_presence обходит stamp-gate и затухает на КАЖДЫЙ вызов (раз в boundary), рассинхрон с сервисной веткой. Плюс при tflow_presence=on mode3/4 читают get_traffic_flow().traffic_at (пуст в presence) → тихо no-op.**
+   - loc: solution/src/planner/planner_dispatch.cpp:733 и solution/src/executor/async_step_planner.cpp:521 (нет tick) + epibtx_score.cpp:487,494
+   - fix: Вне scope первого куска (флагман mode3/4 и presence не совмещает), но флагнуть: пробрасывать реальный tick в оба global compute; либо явно запретить presence+mode3/4.
+6. **PLAUSIBLE: decay поля presence применяется РОВНО ОДИН проход v*=d на вызов независимо от зазора тиков (887-899). Если boundary покрывает N sim-тиков — поле недо-затухает (1 раз вместо N). Ветки для d>=1.0 нет → при decay>=1 поле растёт неограниченно (в дефолте decay=0.95 не триггерится).**
+   - loc: solution/src/planner/traffic_flow/traffic_flow.cpp:887-899
+   - fix: d_eff = pow(decay, tick-last_presence_tick_) при пропуске; clamp decay в (0,1). Отдельный левер, ВНЕ первого куска чтобы не конфаундить двух-карточный эффект.
+
+## Дизайн
+ДВУХ-КАРТОЧНЫЙ CONGESTION (verified по коду). Два поля РАЗНОЙ природы, комплементарные по времени: presence_ (float, decay-EMA ПОЗИЦИЙ агентов, diamond-kernel spread) = реактивный 'текущий затор'; traffic_ (uint32 счётчик guide-путей через клетку + directed traffic_in_) = anticipatory 'будущая загрузка'. Сейчас тернарник (epibtx_score.cpp:519-522) выбирает РОВНО ОДНО. Обоснование (Scaling-LMAPF 2404.16162): presence ловит уже-сформированный затор, traffic — ДО образования; их надо СЛОЖИТЬ.
+
+(1) СТРОИМ traffic_ ДЁШЕВО без нового A*: paths_[a] уже посчитаны в compute_presence (стр.1072) и персистят. После join-барьера launch_threads (1086) — single-thread агрегация всех непустых paths_ через ту же add_path_to_traffic (локальная лямбда 440-450 внутри compute()). Вынести add/remove_path_from_traffic в приватные методы TrafficFlow → переиспользовать в обоих compute()/compute_presence без дублей. Стоимость O(Σ|path|) инкрементов ≈ presence-deposit, пренебрежимо на фоне N путевых A*.
+
+(2) НОРМАЛИЗАЦИЯ (units несопоставимы): presence_at ~ deposit/(1−decay)·kernel-overlap (float, растёт с ЛОКАЛЬНОЙ плотностью); traffic_at ~ целый счёт путей (растёт с РАЗМЕРОМ ФЛОТА). Нельзя λ·(presence+traffic). Решение — ДВА раздельных λ + fleet-norm=min(1,5000/fleet) к ОБОИМ (как mode4:498). Чинит и баг #3. Альтернатива [0,1]-нормировка бегущим max отвергнута: глобальное mutable-состояние, шум-чувствительна; раздельные λ — в стиле файла (mode3/4 уже так).
+
+(3) ВЕСА: λ_pres = существующий tflow_congestion_penalty_lambda (уже тюнен под presence); λ_traf = НОВОЕ tflow_traffic_penalty_lambda (default 0.0 → default-off, флагман байт-в-байт). Опциональный 3-й терм contraflow (λ_contra·traffic_in_[cell*4+opposite] встречка à la Chen AAAI'24/CMPP 2508.05253) — под своим флагом default 0, ВТОРАЯ фаза.
+
+(4) ПОТРЕБЛЕНИЕ — epibtx_score.cpp:512-525: расширить гейт (λ_pres>0 || λ_traf>0), заменить ternary на pen = fleet_norm·(λ_pres·presence_at(end) + λ_traf·traffic_at(end)); dist += (int64_t)pen. end_pos уже вычислен (515). Оба ВНЕ stale-guard. Follow reward/penalty (526-572) НЕ трогать.
+
+(5) DEFAULT-OFF + MAP-GATE: presence ВРЕДИТ на rand (−11%)/открытых, помогает на структурных (tunnel/warehouse/maze). Гейт — ИНВЕРСИЯ RANDOM_ONLY: применять когда get_map_type()!=MapType::RANDOM (флаг tflow_congestion_exclude_random). Публикация: traffic_ref уже безусловно копируется в снимок (service:176) → 0 правок сервиса; presence-копия гейтится need_presence_congestion (180-186) — расширить чтобы копировалась при активном combined-канале.
+
+ОПЦИОНАЛЬНЫЙ 2-й левер (не первый кусок): в presence-ветке compute_one_path (323-328) добавить слагаемое по traffic_[npos] (флаг tflow_presence_traffic_weight, default 0) → guide-пути саморасталкиваются по traffic_ прошлого цикла (1-tick lag, допустим). Разводит density-avoidance (руль) и congestion-anticipation.
+
+## План реализации
+1. config.hpp:~369 — `double tflow_traffic_penalty_lambda;` (env LORR_EPIBTX_TFLOW_TRAFFIC_PENALTY_LAMBDA, default 0.0). config.hpp:~434 — `bool tflow_presence_build_traffic;` (агрегировать paths_→traffic_ в presence-режиме; default false). config.hpp — `bool tflow_congestion_exclude_random;` (пропускать congestion на MapType::RANDOM; default false). Docstrings по образцу соседних tflow_*.
+2. config.cpp:~330-339 — env-parse трёх новых полей (parse_nonneg_double_env / parse_bool_env). config.cpp:~3199-3211 (kDefaults) — tflow_traffic_penalty_lambda=0.0, tflow_presence_build_traffic=false, tflow_congestion_exclude_random=false.
+3. traffic_flow.hpp — объявить приватные методы add_path_to_traffic(const std::vector<uint32_t>&) и remove_path_from_traffic(...) для переиспользования в compute() и compute_presence() без дублей.
+4. traffic_flow.cpp:440-464 — вынести локальные лямбды в тела приватных методов; compute() зовёт методы. compute_presence:1008-1009 — заменить безусловный clear(): if(cfg.tflow_presence_build_traffic){ после launch_threads(1086) traffic_.assign(map_size,0); traffic_in_.assign(map_size*4,0); for(a) if(!paths_[a].empty()) add_path_to_traffic(paths_[a]); } else { clear() как сейчас }. ВНИМАНИЕ: assign ДО агрегации, иначе ASSERT pos<traffic_.size() (стр.443) упадёт.
+5. epibtx_score.cpp:512-525 — расширить гейт до (tflow_congestion_penalty_lambda>0 || tflow_traffic_penalty_lambda>0); добавить exclude_random-гейт через get_map_type()!=MapType::RANDOM; заменить ternary (519-522) на fleet_norm=min(1.0,5000.0/max(1,robots.size())); pen = fleet_norm·(λ_pres·snap.presence_at(end) + λ_traf·snap.traffic_at(end)); dist+=(int64_t)pen. Follow-блок (526-572) не трогать.
+6. epibtx_tflow_service.cpp:180-186 — need_presence_congestion расширить: presence копируется когда tflow_presence && λ_pres>0 (traffic уже безусловна на 176). Убедиться build_traffic-флаг on чтобы traffic_ непуст в presence-режиме.
+7. traffic_flow.hpp:111-125 — переписать off_path_penalty docstring (Manhattan→HM walls-aware), баг #4, в том же изменении.
+8. Сборка через scripts/run_remote.sh (compile-smoke, --build-jobs 32). A/B: tunnel+dense (p16 t1) и fulfill-A/B (p2 t16), конфиг build_traffic=1 exclude_random=1, sweep λ_traf {0.5,1,2} при фикс λ_pres, vs флагман (три флага off). Обязательно baseline-сверка + results.md + bench_results-архив.
+9. (follow-up, ОТДЕЛЬНЫЕ ветки, не первый кусок) contraflow-терм по traffic_in_; decay-per-tick pow-fix+clamp (баг #6); tick-propagation в global compute (баг #5); presence-ветка A* traffic-weight (2-й левер). Держать вне первого A/B чтобы изолировать двух-карточный эффект.
+
+## Риски
+1) ДВОЙНОЙ УЧЁТ: клетка где агент стоит НА старте своего пути получает и presence, и traffic терм → риск пере-штрафа hot-клеток → detour-stuck на структурных картах. Два независимых λ дают демпфирование; exclude_random режет rand-регресс. 2) ЧАСТИЧНЫЕ paths_: rolling-cap перестраивает лишь `cap` агентов/цикл, но paths_ персистят → traffic_ = микс свежих+устаревших путей; на target-churn может мис-предсказать. best-response уже толерантен к staleness. 3) FLEET-NORM СДВИГАЕТ presence-only поведение (фикс #3) → старые presence-baselines невалидны, пере-baseline, НЕ сравнивать со старыми числами. 4) СНИМОК тяжелее: +vector<uint32_t> map_size (traffic) — на orz/iron (4000×4000) большой, того же порядка что presence; orz RAM-tight (HM ~69GiB, p1 t30) → следить за OOM. 5) ASSERT-ORDERING: traffic_.assign ДО add_path_to_traffic, иначе OOB-ASSERT(443). 6) Contraflow/decay-pow/tick-fix — отдельные левера, ВНЕ первого куска, иначе конфаундят измерение. 7) Global mode3/4+presence остаётся mutually no-op (#5) — этой правкой не чинится; если флагман совместит — предупредить.

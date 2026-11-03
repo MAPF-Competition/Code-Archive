@@ -1,0 +1,128 @@
+
+
+
+#include "utils.h"
+
+#include <utils/assert.hpp>
+
+namespace DefaultPlanner{
+int get_d(int diff, const SharedEnvironment* env)  {
+
+    return (diff == 1)? 0: (diff == -1)? 2: (diff == env->cols)? 1: 3;
+
+}
+
+bool validateMove(int loc, int loc2, const SharedEnvironment* env)
+{
+    int loc_x = loc/env->cols;
+    int loc_y = loc%env->cols;
+
+    if (loc_x < 0 || loc_y < 0 || loc_x >= env->rows || loc_y >= env->cols || env->map[loc] == 1)
+        return false;
+
+    int loc2_x = loc2/env->cols;
+    int loc2_y = loc2%env->cols;
+	 if (loc2_x < 0 || loc2_y < 0 ||loc2_x >= env->rows || loc2_y >= env->cols || env->map[loc2] == 1)
+        return false;
+    if (abs(loc_x-loc2_x) + abs(loc_y-loc2_y) > 1)
+        return false;
+    return true;
+
+}
+
+int manhattanDistance(int loc, int loc2,const SharedEnvironment* env){
+	int loc_x = loc/env->cols;
+	int loc_y = loc%env->cols;
+	int loc2_x = loc2/env->cols;
+	int loc2_y = loc2%env->cols;
+	return abs(loc_x-loc2_x) + abs(loc_y-loc2_y);
+
+}
+void getNeighbors(const SharedEnvironment* env, std::vector<std::pair<int,int>>& neighbors, int location,int direction) {
+    neighbors.clear();
+	//forward
+	ASSERT(location >= 0 && location < (int)env->map.size(), 288, "utils getNeighbors: location out of map");
+    int candidates[4] = { location + 1,location + env->cols, location - 1, location - env->cols};
+    int forward = candidates[direction];
+    int new_direction = direction;
+	ASSERT(forward != location, 289, "utils getNeighbors: forward == location");
+
+	#ifndef NDEBUG
+			std::cout<<"forward: "<<forward<<std::endl;
+	#endif
+    if (validateMove(location, forward, env)	){
+		#ifndef NDEBUG
+			std::cout<<"forward yes"<<std::endl;
+		#endif
+        neighbors.emplace_back(std::make_pair(forward,new_direction));
+	}
+    //turn left
+    new_direction = direction-1;
+    if (new_direction == -1)
+        new_direction = 3;
+	ASSERT(new_direction >= 0 && new_direction < 4, 290, "utils getNeighbors: new_direction (left) out of range");
+    neighbors.emplace_back(std::make_pair(location,new_direction));
+    //turn right
+    new_direction = direction+1;
+    if (new_direction == 4)
+        new_direction = 0;
+	ASSERT(new_direction >= 0 && new_direction < 4, 291, "utils getNeighbors: new_direction (right) out of range");
+    neighbors.emplace_back(std::make_pair(location,new_direction));
+    neighbors.emplace_back(std::make_pair(location,direction)); //wait
+}
+
+void getNeighbors_nowait(const SharedEnvironment* env, std::vector<std::pair<int,int>>& neighbors, int location,int direction) {
+    neighbors.clear();
+	//forward
+	ASSERT(location >= 0 && location < (int)env->map.size(), 292, "utils getNeighbors_nowait: location out of map");
+    int candidates[4] = { location + 1,location + env->cols, location - 1, location - env->cols};
+    int forward = candidates[direction];
+    int new_direction = direction;
+    if (validateMove(location, forward, env)){
+		ASSERT(forward >= 0 && forward < (int)env->map.size(), 293, "utils getNeighbors_nowait: forward out of map");
+        neighbors.emplace_back(std::make_pair(forward,new_direction));
+	}
+    //turn left
+    new_direction = direction-1;
+    if (new_direction == -1)
+        new_direction = 3;
+	ASSERT(new_direction >= 0 && new_direction < 4, 294, "utils getNeighbors_nowait: new_direction (left) out of range");
+    neighbors.emplace_back(std::make_pair(location,new_direction));
+    //turn right
+    new_direction = direction+1;
+    if (new_direction == 4)
+        new_direction = 0;
+	ASSERT(new_direction >= 0 && new_direction < 4, 295, "utils getNeighbors_nowait: new_direction (right) out of range");
+    neighbors.emplace_back(std::make_pair(location,new_direction));
+}
+
+void getNeighborLocs(const Neighbors* ns, std::vector<int>& neighbors, int location) {
+    neighbors.clear();
+	//forward
+	ASSERT(location >= 0 && location < (int)ns->size(), 296, "utils getNeighborLocs(vec): location out of range");
+    neighbors = ns->at(location);
+    return;
+
+}
+
+void getNeighborLocs(const Neighbors* ns, int neighbors[], int location) {
+	//forward
+    int size = 4;
+	ASSERT(location >= 0 && location < (int)ns->size(), 297, "utils getNeighborLocs(arr): location out of range");
+
+	for (int i = 0; i < size; i++) {
+		if (i < ns->at(location).size()){
+			neighbors[i] = ns->at(location)[i];
+		}
+        else
+            neighbors[i] = -1;
+	}
+
+}
+
+bool is_large_map(const SharedEnvironment* env)
+{
+    return env->rows * env->cols > 90000;
+}
+}
+

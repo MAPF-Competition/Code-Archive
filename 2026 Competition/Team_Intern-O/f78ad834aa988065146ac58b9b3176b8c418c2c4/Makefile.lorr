@@ -1,0 +1,105 @@
+# Makefile.lorr — operations for the LoRR 2026 submission integration.
+# Active on the `lorr-2026-submission` branch; harmless on other branches.
+#
+# Layout (flat — start-kit at repo root, OPOCH kernel under crates/):
+#
+#   Cargo.toml + crates/    OPOCH Rust kernel (kernel-core, kernel-cli, lorr-adapter)
+#   src/, inc/              C++ start-kit sources (modifiable: MAPFPlanner.cpp,
+#                           TaskScheduler.cpp, Executor.cpp, Entry.cpp)
+#   default_planner/        upstream default planner (modifiable in Combined track)
+#   example_problems/       reference fixtures (read by ./build/lifelong)
+#   compile.sh              what the LoRR evaluator invokes — Rust kernel + C++ start-kit
+#
+# Eval base image: pytorch/pytorch:2.5.1-cuda11.8-cudnn9-devel.
+# Push target: `lorr-eval` (MAPF-COMPETITION-REPOS/LORR26_dvcoolster).
+
+DOCKER_IMG := pytorch/pytorch:2.5.1-cuda11.8-cudnn9-devel
+EXAMPLE    := example_problems/maze.domain/maze-example_40.json
+
+.PHONY: help status build run-toy clean docker-shell \
+        upgrade-start-kit-dry upgrade-start-kit \
+        push-submission verify-evaluator-paths
+
+help:
+	@echo "LoRR 2026 submission targets"
+	@echo "  make -f Makefile.lorr status                Show repo + start-kit version + remotes"
+	@echo "  make -f Makefile.lorr build                 ./compile.sh — Rust kernel + C++ start-kit"
+	@echo "  make -f Makefile.lorr run-toy               Smoke-run lifelong on $(EXAMPLE) at simTime=50"
+	@echo "  make -f Makefile.lorr verify-evaluator-paths  Confirm ./compile.sh and ./build/lifelong are at the paths the evaluator expects"
+	@echo "  make -f Makefile.lorr upgrade-start-kit-dry Dry-run upstream MAPF-Competition Start-Kit upgrader"
+	@echo "  make -f Makefile.lorr upgrade-start-kit     Apply upgrade_start_kit.sh (3-way merge for participant files)"
+	@echo "  make -f Makefile.lorr vendor-cdylib         Rebuild vendor/lorr-adapter-linux-x86_64/liblorr_adapter.so via Docker (needs internet)"
+	@echo "  make -f Makefile.lorr push-submission       Push current branch to lorr-eval"
+	@echo "  make -f Makefile.lorr docker-shell          Drop into the evaluator Docker base image"
+	@echo "  make -f Makefile.lorr clean                 Remove ./build/"
+
+status:
+	@echo "== this repo =="
+	@git status -sb
+	@echo
+	@echo "== remotes =="
+	@git remote -v
+	@echo
+	@echo "== start-kit =="
+	@echo "version: $$(cat version.txt 2>/dev/null || echo MISSING)"
+	@if [ -x ./build/lifelong ]; then echo "build/lifelong: present ($$(stat -f%z ./build/lifelong) bytes)"; else echo "build/lifelong: not built"; fi
+
+build:
+	./compile.sh
+
+run-toy:
+	@test -x ./build/lifelong || { echo "build/lifelong missing — run 'make -f Makefile.lorr build' first"; exit 1; }
+	./build/lifelong --inputFile ./$(EXAMPLE) -o ./test.json --simulationTime 50 --prettyPrintJson 1
+	@echo "Output: ./test.json"
+
+verify-evaluator-paths:
+	@test -x ./compile.sh || { echo "FAIL: ./compile.sh missing or not executable"; exit 1; }
+	@echo "OK   ./compile.sh present and executable"
+	@test -d ./src && test -d ./inc || { echo "FAIL: ./src or ./inc missing — flat layout required"; exit 1; }
+	@echo "OK   ./src/ and ./inc/ present at root"
+	@echo "OK   evaluator-facing layout"
+
+upgrade-start-kit-dry:
+	curl -fsSL -o ./upgrade_start_kit.sh \
+		https://raw.githubusercontent.com/MAPF-Competition/Start-Kit/main/upgrade_start_kit.sh
+	bash ./upgrade_start_kit.sh
+
+upgrade-start-kit:
+	curl -fsSL -o ./upgrade_start_kit.sh \
+		https://raw.githubusercontent.com/MAPF-Competition/Start-Kit/main/upgrade_start_kit.sh
+	bash ./upgrade_start_kit.sh --apply
+	@echo
+	@echo "Conflicts (if any) are in standard git markers."
+	@echo "Resolve only inside the modifiable file pairs (TaskScheduler/MAPFPlanner/Executor/Entry + default_planner/)."
+
+vendor-cdylib:
+	@echo "Rebuilding vendor/lorr-adapter-linux-x86_64/liblorr_adapter.so via Docker"
+	@echo "(needed: outbound internet to install rustup; use a host with network access)"
+	docker rm -f lorr-vendor-build 2>/dev/null || true
+	docker run --name lorr-vendor-build --platform linux/amd64 -d \
+		$(DOCKER_IMG) sleep 1800
+	docker cp . lorr-vendor-build:/workspace
+	docker exec -w /workspace lorr-vendor-build bash -c '\
+		apt-get update -qq && \
+		apt-get install -y --no-install-recommends curl ca-certificates && \
+		curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs \
+		  | sh -s -- -y --default-toolchain stable --profile minimal && \
+		. $$HOME/.cargo/env && \
+		cargo build --release --workspace'
+	mkdir -p vendor/lorr-adapter-linux-x86_64
+	docker cp lorr-vendor-build:/workspace/target/release/liblorr_adapter.so \
+		vendor/lorr-adapter-linux-x86_64/liblorr_adapter.so
+	docker rm -f lorr-vendor-build
+	@ls -lh vendor/lorr-adapter-linux-x86_64/liblorr_adapter.so
+
+push-submission:
+	@branch=$$(git rev-parse --abbrev-ref HEAD); \
+	echo "Pushing $$branch to lorr-eval (the eval) AND submission (dvcoolster fork — for higher-intelligence review)"; \
+	git push lorr-eval $$branch && git push submission $$branch
+
+docker-shell:
+	docker run --rm -it -v "$$PWD":/workspace -w /workspace $(DOCKER_IMG) bash
+
+clean:
+	@if [ -d ./build ]; then rm -rf ./build; fi
+	@echo "cleaned ./build"

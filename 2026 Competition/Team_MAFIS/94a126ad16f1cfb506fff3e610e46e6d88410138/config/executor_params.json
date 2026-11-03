@@ -1,0 +1,10 @@
+{
+  "default":         { "tau": 0.55, "lookahead": 4, "drift_threshold_multiplier": 1.0, "bottleneck_weight": 0.6, "bottleneck_window": 3, "neighbor_delay_factor": 0.9, "override_threshold": 0.005 },
+  "maze-32-32-2":    { "tau": 0.60, "lookahead": 5, "override_threshold": 1.0 },
+  "room-64-64-16":   { "tau": 0.65, "lookahead": 4, "override_threshold": 1.0 },
+  "random-64-64-10": { "tau": 0.50, "lookahead": 3, "override_threshold": 0.01 },
+  "Boston_0_256":    { "tau": 0.55, "lookahead": 4, "drift_threshold_multiplier": 1.5, "override_threshold": 0.005 },
+  "fulfill":         { "tau": 0.70, "lookahead": 5, "drift_threshold_multiplier": 1.5, "override_threshold": 0.003 },
+  "orz900d":         { "tau": 0.55, "lookahead": 4, "drift_threshold_multiplier": 1.5, "override_threshold": 0.005 },
+  "iron_harvest":    { "tau": 0.50, "lookahead": 3, "drift_threshold_multiplier": 1.5, "override_threshold": 1.0 }
+}

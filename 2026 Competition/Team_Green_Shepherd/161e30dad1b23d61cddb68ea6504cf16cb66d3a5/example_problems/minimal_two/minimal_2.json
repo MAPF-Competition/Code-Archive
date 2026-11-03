@@ -1,0 +1,21 @@
+{
+  "mapFile": "tiny.map",
+  "agentFile": "tiny.agents",
+  "taskFile": "tiny.tasks",
+  "teamSize": 2,
+  "numTasksReveal": 1,
+  "agentCounter": 10,
+  "agentSize": 1.0,
+  "version": "2026 LoRR",
+  "delayConfig": {
+    "seed": 0,
+    "minDelay": 1,
+    "maxDelay": 10,
+    "eventModel": "bernoulli",
+    "pDelay": 0.2,
+    "poissonLambda": 2.0,
+    "durationModel": "uniform",
+    "gaussMeanRatio": 0.5,
+    "gaussStdRatio": 0.2
+  }
+}

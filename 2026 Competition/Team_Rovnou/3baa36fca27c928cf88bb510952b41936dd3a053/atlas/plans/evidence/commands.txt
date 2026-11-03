@@ -1,0 +1,7 @@
+# Frozen A4-failure evidence commands (LORR_CONTROLLER=atlas, staged validation ON).
+# Binary built via compile.sh from the working tree at the time (see R0_STATUS_AND_EVIDENCE.md).
+LORR_CONTROLLER=atlas ./build/lifelong -i example_problems/maze.domain/maze-example_40.json    -o out -s 2000
+LORR_CONTROLLER=atlas ./build/lifelong -i example_problems/random.domain/random-example_400.json -o out -s 1500
+LORR_CONTROLLER=atlas ./build/lifelong -i example_problems/random.domain/random-example_400.json -o out -s 3000
+# incumbent (dp_fork) reference, comparison only:
+./build/lifelong -i example_problems/maze.domain/maze-example_40.json -o out -s 500   # 48 tasks

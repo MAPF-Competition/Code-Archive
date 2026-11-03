@@ -1,0 +1,156 @@
+{
+  "metadata": {
+    "generated_on": "2026-04-02",
+    "competition_name": "League of Robot Runners",
+    "source_of_truth": "https://www.leagueofrobotrunners.org/",
+    "source_documents": [
+      "https://www.leagueofrobotrunners.org/rules",
+      "https://www.leagueofrobotrunners.org/problem",
+      "https://www.leagueofrobotrunners.org/evaluation",
+      "https://www.leagueofrobotrunners.org/instructions",
+      "https://www.leagueofrobotrunners.org/api/get_all_competitions"
+    ],
+    "precedence_rule": "Prefer website-derived values over bundled starter-kit documents when they differ."
+  },
+  "active_round": {
+    "name": "Test",
+    "tracks": [
+      "Combined",
+      "Scheduler",
+      "Execution"
+    ],
+    "daily_evaluation_limit": 5,
+    "start_time_utc": "2026-03-17T06:55:00Z",
+    "end_time_utc": "2026-04-10T16:00:00Z",
+    "start_time_asia_shanghai": "2026-03-17T14:55:00+08:00",
+    "end_time_asia_shanghai": "2026-04-11T00:00:00+08:00"
+  },
+  "objective": {
+    "maximize": "completed_tasks",
+    "score_formula": "sum(tasks_finished_i / virtual_best_tasks_finished_i)",
+    "hidden_instances": true,
+    "simulation_horizon_timesteps": 5000,
+    "seconds_per_timestep": 1,
+    "line_honours_enabled": true
+  },
+  "domains": [
+    "random-32-32-20",
+    "Paris_1_256",
+    "brc202d",
+    "warehouse_large",
+    "sortation_large"
+  ],
+  "offline_preprocessing": {
+    "time_limit_seconds_per_map": 1800
+  },
+  "execution_model": {
+    "planner_actions": [
+      "FW",
+      "CR",
+      "CCR",
+      "W"
+    ],
+    "executor_commands": [
+      "GO",
+      "STOP"
+    ],
+    "multi_tick_actions": true,
+    "min_ticks_for_fw_cr_ccr": 10,
+    "min_ticks_for_wait": 1,
+    "collision_model": "continuous_square_overlap",
+    "delay_model": "random execution delays may force STOP"
+  },
+  "api_contract": {
+    "scheduler": {
+      "returns": "valid task assignment for every robot",
+      "must_not": [
+        "assign the same task to multiple robots",
+        "assign unrevealed, completed, or nonexistent tasks",
+        "reassign opened tasks"
+      ]
+    },
+    "planner": {
+      "returns": "per-agent multi-step action sequences over FW/CR/CCR/W",
+      "must_not": [
+        "emit micro-actions",
+        "assume discrete vertex or edge collision semantics"
+      ]
+    },
+    "executor": {
+      "plan_processing": "may cut or replace staged plan windows, but must preserve action semantics except waits",
+      "tick_output": "GO or STOP per robot per tick"
+    }
+  },
+  "repo_policy": {
+    "build_entrypoint": "./compile.sh",
+    "expected_binary": "./build/lifelong",
+    "allowed_setup_customization": [
+      "compile.sh",
+      "CMakeLists.txt",
+      "apt.txt",
+      "pip.txt",
+      "new helper source files"
+    ],
+    "track_edit_scope": {
+      "scheduler": [
+        "src/TaskScheduler.cpp",
+        "new scheduler-owned helper files"
+      ],
+      "execution": [
+        "src/Executor.cpp",
+        "new executor-owned helper files"
+      ],
+      "combined": [
+        "src/TaskScheduler.cpp",
+        "src/MAPFPlanner.cpp",
+        "src/Executor.cpp",
+        "src/Entry.cpp",
+        "new planner/scheduler/executor helper files"
+      ]
+    },
+    "protected_files_reference": "./Evaluation_Environment.md",
+    "forbidden_behaviour": [
+      "modify protected starter-kit/system functionality",
+      "tamper with shared env/task/plan/state data to distort default component behaviour",
+      "interfere with timing, IO, or evaluation server logic",
+      "hijack or misappropriate evaluation infrastructure"
+    ]
+  },
+  "evaluation_environment": {
+    "cpu_vcpus": 32,
+    "cpu_class": "AMD EPYC",
+    "memory_gib": 128,
+    "gpu": "NVIDIA A10G",
+    "docker_default_image": "pytorch/pytorch:2.5.1-cuda11.8-cudnn9-devel",
+    "docker_alternative_images": [
+      "pytorch/pytorch:2.5.1-cuda12.1-cudnn9-devel",
+      "pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel",
+      "nvidia/cuda:12.6.3-cudnn-devel-ubuntu20.04",
+      "nvidia/cuda:12.6.3-cudnn-devel-ubuntu22.04",
+      "tensorflow/tensorflow:2.18.0-gpu",
+      "ubuntu:jammy",
+      "ubuntu:focal"
+    ],
+    "os_family": "Ubuntu 22.04",
+    "internet_access": false
+  },
+  "local_project_defaults": {
+    "keep_all_tracks_available": true,
+    "recommended_default_track": "Combined",
+    "preprocessed_data_dir": "local/preprocessed",
+    "logs_dir": "local/logs",
+    "outputs_dir": "local/output"
+  },
+  "observed_mismatches": [
+    {
+      "topic": "docker_default_image",
+      "website": "pytorch/pytorch:2.5.1-cuda11.8-cudnn9-devel",
+      "bundled_repo_before_init": "pytorch/pytorch:2.4.1-cuda11.8-cudnn9-devel"
+    },
+    {
+      "topic": "preprocess_budget",
+      "website_seconds_per_map": 1800,
+      "local_driver_default_milliseconds": 30000
+    }
+  ]
+}

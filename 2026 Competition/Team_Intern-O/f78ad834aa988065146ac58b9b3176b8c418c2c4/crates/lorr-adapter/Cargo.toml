@@ -1,0 +1,21 @@
+[package]
+name = "lorr-adapter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "OPOCH LoRR/MAPF substrate adapter (Phase 4) + Rust↔C++ FFI bridge."
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+# This crate is the Rust↔C++ FFI boundary. `#[no_mangle]` and `extern "C"`
+# raw-pointer surfaces are intrinsically unsafe; the workspace-level
+# `unsafe_code = "forbid"` is locally relaxed here only. All other crates
+# in the workspace continue to forbid `unsafe` (they inherit `workspace = true`).
+[lints.rust]
+unsafe_code = "allow"
+
+[dependencies]
+kernel-core = { path = "../kernel-core" }

@@ -1,0 +1,28 @@
+[BUILD] stamp=da16ad9-20260712T082420Z
+[ATLAS:CONFIG] controller=atlas agent_size=1.000 src=owner_pinned:2026-07-11 robots=400 map=64x64 trace=0 trace_sample=100 atlas_cand_cap=32 atlas_repair=off atlas_reroute=2 atlas_horizon=2 atlas_stall_release=24
+[ATLAS:SCHED] cycles=1 patch_entries=400 applied=400 skipped_stale=0 skipped_live_dup=0 skipped_build=0 conserved=1
+[ATLAS:PLAN] cycles=1 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=9 candidates=12800 astar_expansions=618316 cache_hit=1068 cache_miss=12132 horizon_depth=2 horizon_avg=1.95 horizon_robots=378 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:EXEC] cycle=1 staged=737 completed=0 in_queue=737 superseded=0 rejected=0 published=737 independent=737 ind_ok=1 closes=1 mismatch=0 degraded=0 identity_rejects=0 stall_releases=0
+[ATLAS:PERF] plan_calls=1 plan_p50_us=10000 plan_p95_us=10000 plan_p99_us=10000 plan_max_us=8938 exec_calls=0 exec_p50_us=0 exec_p95_us=0 exec_p99_us=0 exec_max_us=0 busy_after_deadline=0 cache_invalidations=0 ledger_cycles=1 ledger_closed=1 all_closed=1 ever_open=0 sched_conserved=1 ind_ok_all=1
+[ATLAS:PLAN] cycles=32 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=122368 astar_expansions=8660491 cache_hit=36647 cache_miss=98287 horizon_depth=2 horizon_avg=1.87 horizon_robots=10129 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=64 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=193728 astar_expansions=14148699 cache_hit=71842 cache_miss=146713 horizon_depth=2 horizon_avg=1.86 horizon_robots=19337 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=96 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=269344 astar_expansions=19679423 cache_hit=116809 cache_miss=189583 horizon_depth=2 horizon_avg=1.85 horizon_robots=28031 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=128 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=328800 astar_expansions=24533173 cache_hit=152929 cache_miss=225285 horizon_depth=2 horizon_avg=1.84 horizon_robots=36414 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=160 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=396384 astar_expansions=29328452 cache_hit=196698 cache_miss=261386 horizon_depth=2 horizon_avg=1.84 horizon_robots=44362 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=192 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=466336 astar_expansions=33449766 cache_hit=248129 cache_miss=292229 horizon_depth=2 horizon_avg=1.83 horizon_robots=51571 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:PLAN] cycles=224 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=529440 astar_expansions=36877221 cache_hit=298525 cache_miss=317273 horizon_depth=2 horizon_avg=1.83 horizon_robots=58134 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:SCHED] cycles=256 patch_entries=1197 applied=1197 skipped_stale=0 skipped_live_dup=0 skipped_build=17182 conserved=1
+[ATLAS:PLAN] cycles=256 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=588128 astar_expansions=39951219 cache_hit=350327 cache_miss=336611 horizon_depth=2 horizon_avg=1.82 horizon_robots=64276 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
+[ATLAS:EXEC] cycle=256 staged=112548 completed=112100 in_queue=448 superseded=4043 rejected=501 published=117092 independent=117092 ind_ok=1 closes=1 mismatch=0 degraded=0 identity_rejects=0 stall_releases=1747
+[ATLAS:PERF] plan_calls=256 plan_p50_us=20000 plan_p95_us=20000 plan_p99_us=50000 plan_max_us=25728 exec_calls=2550 exec_p50_us=1000 exec_p95_us=1000 exec_p99_us=1000 exec_max_us=680 busy_after_deadline=0 cache_invalidations=0 ledger_cycles=256 ledger_closed=256 all_closed=1 ever_open=0 sched_conserved=1 ind_ok_all=1
+[ATLAS:PLAN] cycles=288 busy_after_deadline=0 late_windows=0 tier=1 latency_ms_max=26 candidates=642752 astar_expansions=42422353 cache_hit=401705 cache_miss=352322 horizon_depth=2 horizon_avg=1.81 horizon_robots=69829 adaptive=0 cap=2
+[ATLAS:LIVE] repair=0 obstacle_permille=99 exact_inv=0 repaired=0 unresolved=0 inheritance=0 all_wait_streak_max=0 reroute_attempts=0 reroutes_engaged=0
